@@ -1781,6 +1781,7 @@ body.cyberquiz-modal-open {
 .cq-answers.true-false-mode .answer > span:last-child {
     /*font-size: 1.1rem;*/
     font-weight: 600;
+    text-transform: uppercase;
 }
 
 
