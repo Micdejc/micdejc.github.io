@@ -1393,41 +1393,50 @@ export function initCyberQuiz() {
 
         const question = mission[index];
     
-        // Prevent duplicate selections.
+        // Prevent duplicate selections or selections after processing.
         if (selected.includes(optionNumber)) return;
     
-        // Single-choice: only one option can be selected.
+        // Single-choice questions allow only one selection.
         if (question.type !== 'multiple-select' && selected.length > 0) {
             return;
         }
     
-        // Add the selected option.
+        // Record the selected option.
         selected.push(optionNumber);
     
-        // Highlight the selected option.
         const selectedButton = $('answers').querySelector(
             `[data-option="${optionNumber}"]`
         );
     
-        if (selectedButton) {
-            selectedButton.classList.add('selected');
+        // MULTIPLE-SELECT
+        if (question.type === 'multiple-select') {
+    
+            const isCorrectOption = question.correct.includes(optionNumber);
+    
+            // Immediately show whether this selection is correct.
+            if (selectedButton) {
+                selectedButton.classList.add(
+                    isCorrectOption ? 'correct' : 'wrong',
+                    isCorrectOption ? 'answer-correct' : 'answer-wrong'
+                );
+            }
+    
+            // Check whether all required selections have been made.
+            if (selected.length < question.correct.length) return;
+    
+            // Final answer is correct only if every correct option was selected.
+            const correct =
+                selected.length === question.correct.length &&
+                selected.every(option => question.correct.includes(option));
+    
+            processAnswer(correct, selected);
+    
+            return;
         }
     
-        // Determine how many selections are required.
-        const requiredSelections = question.type === 'multiple-select'
-            ? question.correct.length
-            : 1;
+        // SINGLE-CHOICE
+        const correct = optionNumber === question.correct;
     
-        // Wait until all required selections have been made.
-        if (selected.length < requiredSelections) return;
-    
-        // Evaluate the answer.
-        const correct = Array.isArray(question.correct)
-            ? selected.length === question.correct.length &&
-              selected.every(option => question.correct.includes(option))
-            : selected[0] === question.correct;
-    
-        // Process the answer through the shared pipeline.
         processAnswer(correct, selected);
         
     }
@@ -1442,35 +1451,31 @@ export function initCyberQuiz() {
     
         $('next').disabled = false;
     
-        // Disable all options and reveal the correct answers.
+        // Disable all options once the answer is finalised.
         const answerButtons = $('answers')
             .querySelectorAll('button');
     
         answerButtons.forEach(button => {
-    
             button.disabled = true;
     
             const optionIndex = Number(button.dataset.option);
     
+            // Check whether this option is correct.
             const isCorrectOption = Array.isArray(question.correct)
                 ? question.correct.includes(optionIndex)
                 : optionIndex === question.correct;
     
+            // Check whether the user selected this option.
             const isSelected = selectedOptions.includes(optionIndex);
     
-            if (isCorrectOption) {
+            // Reveal correct options that the user missed.
+            if (isCorrectOption && !isSelected) {
                 button.classList.add('correct');
             }
     
+            // Ensure selected incorrect options remain marked wrong.
             if (isSelected && !isCorrectOption) {
                 button.classList.add('wrong');
-            }
-    
-            // Animate selected options.
-            if (isSelected) {
-                button.classList.add(
-                    isCorrectOption ? 'answer-correct' : 'answer-wrong'
-                );
             }
         });
     
