@@ -1408,12 +1408,13 @@ export function initCyberQuiz() {
             `[data-option="${optionNumber}"]`
         );
     
-        // MULTIPLE-SELECT
+        // MULTIPLE-SELECT QUESTIONS
         if (question.type === 'multiple-select') {
     
-            const isCorrectOption = question.correct.includes(optionNumber);
+            const isCorrectOption =
+                question.correct.includes(optionNumber);
     
-            // Immediately show whether this selection is correct.
+            // Immediately mark and animate the selected answer.
             if (selectedButton) {
                 selectedButton.classList.add(
                     isCorrectOption ? 'correct' : 'wrong',
@@ -1421,21 +1422,30 @@ export function initCyberQuiz() {
                 );
             }
     
-            // Check whether all required selections have been made.
+            // Wait until the required number of options is selected.
             if (selected.length < question.correct.length) return;
     
-            // Final answer is correct only if every correct option was selected.
+            // The answer is correct only if all correct options were selected.
             const correct =
                 selected.length === question.correct.length &&
-                selected.every(option => question.correct.includes(option));
+                selected.every(option =>
+                    question.correct.includes(option)
+                );
     
             processAnswer(correct, selected);
-    
             return;
         }
     
-        // SINGLE-CHOICE
+        // SINGLE-CHOICE QUESTIONS
         const correct = optionNumber === question.correct;
+    
+        // Immediately mark and animate the selected answer.
+        if (selectedButton) {
+            selectedButton.classList.add(
+                correct ? 'correct' : 'wrong',
+                correct ? 'answer-correct' : 'answer-wrong'
+            );
+        }
     
         processAnswer(correct, selected);
         
@@ -1449,6 +1459,8 @@ export function initCyberQuiz() {
     
         const question = mission[index];
     
+
+        // Enable the Next button once the answer is finalised.
         $('next').disabled = false;
     
         // Disable all options once the answer is finalised.
@@ -1456,11 +1468,12 @@ export function initCyberQuiz() {
             .querySelectorAll('button');
     
         answerButtons.forEach(button => {
+    
             button.disabled = true;
     
             const optionIndex = Number(button.dataset.option);
     
-            // Check whether this option is correct.
+            // Identify correct options for both question types.
             const isCorrectOption = Array.isArray(question.correct)
                 ? question.correct.includes(optionIndex)
                 : optionIndex === question.correct;
@@ -1468,12 +1481,12 @@ export function initCyberQuiz() {
             // Check whether the user selected this option.
             const isSelected = selectedOptions.includes(optionIndex);
     
-            // Reveal correct options that the user missed.
+            // Reveal correct answers that the user missed.
             if (isCorrectOption && !isSelected) {
                 button.classList.add('correct');
             }
     
-            // Ensure selected incorrect options remain marked wrong.
+            // Preserve selected incorrect answers.
             if (isSelected && !isCorrectOption) {
                 button.classList.add('wrong');
             }
