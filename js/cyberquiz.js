@@ -1403,6 +1403,9 @@ export function initCyberQuiz() {
     
         // Record the selected option.
         selected.push(optionNumber);
+
+        // Disable hint after the first selection.
+        $('hint-button').disabled = true;
     
         const selectedButton = $('answers').querySelector(
             `[data-option="${optionNumber}"]`
