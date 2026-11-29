@@ -1336,7 +1336,7 @@ export function initCyberQuiz() {
             `)
             .join('');
 
-        answers.
+        answers
             .querySelectorAll('button')
             .forEach(button => {
                 button.addEventListener('click', () => {
