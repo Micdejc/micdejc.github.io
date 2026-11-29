@@ -1766,12 +1766,21 @@ body.cyberquiz-modal-open {
     transform: translateX(2px);
 }
 
-.answers.true-false-mode {
+/* True / False answer layout */
+.cq-answers.true-false-mode {
     grid-template-columns: repeat(2, 1fr);
 }
 
-.answers.true-false-mode .answer {
+.cq-answers.true-false-mode .answer {
     min-height: 100px;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.cq-answers.true-false-mode .answer > span:last-child {
+    /*font-size: 1.1rem;*/
+    font-weight: 600;
 }
 
 
