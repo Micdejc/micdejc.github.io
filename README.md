@@ -941,9 +941,10 @@ The game is integrated directly into the website through a responsive modal and 
 ## Key Features
 
 - **Topic-based questions:** Explore phishing, password security, identity and access management, incident response, cloud security, AI security, and more.
-- **2,500 Unique Questions:** Access an extensive question bank covering a wide range of cybersecurity topics, career paths and difficulty levels.
+- **4,000 Unique Questions:** Access an extensive question bank covering a wide range of cybersecurity topics, career paths and difficulty levels.
 - **Explanations:** Learn why an answer is correct and reinforce key cybersecurity concepts.
 - **Hints:** Get guidance when you need help answering a question.
+- **Multiple Question Formats:** Test your knowledge with True or False, Single-Choice and Multiple-Selection questions.
 - **Daily Challenge:** Put your knowledge to the test with a daily challenge.
 - **Interactive learning:** Strengthen your cybersecurity knowledge through practical scenarios and progressive difficulty levels.
 
