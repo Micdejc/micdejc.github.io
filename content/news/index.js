@@ -21,7 +21,8 @@ const newsFiles = [
     "cyberquizzy.html",
     "startupbootcamp-mentor.html",
     "head-talks-analyst.html",
-    "uea-teaching-assistant.html"
+    "uea-teaching-assistant.html",
+    "biotonezki-board-member.html"
 ];
 
 const NEWS_PER_PAGE = 5;
