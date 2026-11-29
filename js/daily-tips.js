@@ -5,6 +5,7 @@
 
 'use strict';
 
+// 20 tips for users to enjoy their CyberQuizzy journey
 const DAILY_TIPS = [
     {
         title: "Start with the fundamentals.",
@@ -61,7 +62,31 @@ const DAILY_TIPS = [
     {
         title: "Progress at your own pace.",
         description: "Focus on understanding each level before moving forward."
-    }
+    },
+       {
+        title: "Earn bonus XP.",
+        description: "Every three consecutive correct answers earn you a 5 XP bonus."
+    },
+    {
+        title: "Build your hint credits.",
+        description: "Every three consecutive correct answers also earn you an additional hint credit."
+    },
+    {
+        title: "Stay consistent with challenges.",
+        description: "Complete three consecutive Daily Challenges to earn a 50 XP bonus."
+    },
+    {
+        title: "Aim for perfect missions.",
+        description: "Earn 50 XP for a perfect mission (100% accuracy) or 25 XP for a strong mission (66%+ accuracy)."
+    },
+    {
+        title: "Choose the best answer.",
+        description: "Some questions require the best option among several plausible answers, so consider each carefully."
+    },
+    {
+        title: "Enjoy the learning journey.",
+        description: "Focus on developing your skills and remember that every expert started somewhere."
+    } 
 ];
 
 
