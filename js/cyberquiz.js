@@ -677,6 +677,8 @@ export function initCyberQuiz() {
 
     let state = loadState();
 
+    let selectedAnswers = [];
+
     // ========================================
     // CAREER PATHWAY SELECTION
     // ========================================
@@ -1386,62 +1388,103 @@ export function initCyberQuiz() {
     }
 
     /* =====================================================
-       11. PROCESS THE PLAYER'S ANSWER
+       11.1 PROCESS THE PLAYER'S ANSWER
        ===================================================== */
 
     function choose(optionNumber) {
-        if (selected !== null) return;
 
         const question = mission[index];
-
-        selected = optionNumber;
-
-        $('next').disabled = false;
-
-        const answerButtons = $('answers')
-            .querySelectorAll('button');
-
-        answerButtons.forEach(button => {
-            button.disabled = true;
-
-            const optionIndex =
-                Number(button.dataset.option);
-
-            if (optionIndex === question.correct) {
-                button.classList.add('correct');
-            }
-
-            if (
-                optionIndex === optionNumber &&
-                optionIndex !== question.correct
-            ) {
-                button.classList.add('wrong');
-            }
-        });
-
-
-        const correct = optionNumber === question.correct;
-
-        // Animate the selected answer according to its result.
+    
+        // Prevent duplicate selections.
+        if (selectedAnswers.includes(optionNumber)) return;
+    
+        // Single-choice: only one option can be selected.
+        if (question.type !== 'multiple-select' && selectedAnswers.length > 0) {
+            return;
+        }
+    
+        // Add the selected option.
+        selectedAnswers.push(optionNumber);
+    
+        // Highlight the selected option.
         const selectedButton = $('answers').querySelector(
             `[data-option="${optionNumber}"]`
         );
-        
+    
         if (selectedButton) {
-            selectedButton.classList.add(
-                correct ? 'answer-correct' : 'answer-wrong'
-            );
+            selectedButton.classList.add('selected');
         }
+    
+        // Determine how many selections are required.
+        const requiredSelections = question.type === 'multiple-select'
+            ? question.correct.length
+            : 1;
+    
+        // Wait until all required selections have been made.
+        if (selectedAnswers.length < requiredSelections) return;
+    
+        // Evaluate the answer.
+        const correct = Array.isArray(question.correct)
+            ? selectedAnswers.length === question.correct.length &&
+              selectedAnswers.every(option => question.correct.includes(option))
+            : selectedAnswers[0] === question.correct;
+    
+        // Process the answer through the shared pipeline.
+        processAnswer(correct, selectedAnswers);
+        
+    }
+    
+    /* =========================================================================
+       11.2 PROCESS THE PLAYER'S ANSWERS INCLUDING MULTIPLE SELECTION
+       ======================================================================== */
 
+        function processAnswer(correct, selectedOptions) {
+    
+        const question = mission[index];
+    
+        $('next').disabled = false;
+    
+        // Disable all options and reveal the correct answers.
+        const answerButtons = $('answers')
+            .querySelectorAll('button');
+    
+        answerButtons.forEach(button => {
+    
+            button.disabled = true;
+    
+            const optionIndex = Number(button.dataset.option);
+    
+            const isCorrectOption = Array.isArray(question.correct)
+                ? question.correct.includes(optionIndex)
+                : optionIndex === question.correct;
+    
+            const isSelected = selectedOptions.includes(optionIndex);
+    
+            if (isCorrectOption) {
+                button.classList.add('correct');
+            }
+    
+            if (isSelected && !isCorrectOption) {
+                button.classList.add('wrong');
+            }
+    
+            // Animate selected options.
+            if (isSelected) {
+                button.classList.add(
+                    isCorrectOption ? 'answer-correct' : 'answer-wrong'
+                );
+            }
+        });
+    
+        // Feedback styling.
         const feedback = $('feedback');
-        // Remove any previous result styles before applying the new one.
-        // Remove previous feedback styles before applying the new state.
+    
         feedback.classList.remove(
             'is-correct',
             'is-wrong',
             'is-tip'
         );
-        // Apply the appropriate style: correct, incorrect, or informational tip.
+    
         feedback.classList.add(
             correct === true
                 ? 'is-correct'
@@ -1449,7 +1492,7 @@ export function initCyberQuiz() {
                     ? 'is-wrong'
                     : 'is-tip'
         );
-        
+    
         // Eligibility is locked at mission start.
         // Only questions belonging to that starting rank
         // can generate answer rewards.
@@ -1572,7 +1615,10 @@ export function initCyberQuiz() {
             toast(`Rank unlocked: ${rank().icon} ${rank().name}!`);
             confettiExplosion()
         } */
-        
+
+        // We empty the selected answers list for the next question
+        selectedAnswers = [];
+
     }
 
     /* =====================================================
