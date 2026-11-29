@@ -1622,7 +1622,7 @@ export function initCyberQuiz() {
 
 
     function useHint() {
-        if (selected !== null || hintUsed) return;
+        if (selected.length > 0 || hintUsed) return;
     
         if (state.credits < 1) {
             toast('You need a hint credit.');
