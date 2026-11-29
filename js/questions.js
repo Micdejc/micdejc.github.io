@@ -72,7 +72,33 @@
  *
  * Correct-answer positions are balanced across A/B/C/D:
  * A=250, B=250, C=250, D=250 overall, and 50 of each letter in every rank.
+ * -----------------------------------------------------------------
+ * FOR TRUE-FALSE QUESTIONS AND ACRONYM (Within ids 2501-3000)
+ * ------------------------------------------------------------------
+ * Optional:
+ * type  ('true-false' for TRUE or FALSE questions
+ * 'true-false': options are always ["False","True"]; correct is 1 (True)
+ *   or 0 (False). 251 questions: 123 True and 128 False.
+ * Acronym questions (no type property): the question names an acronym and one letter of it and asks
+ *   what that letter stands for; 4 options. 249 questions.
+ *   Correct-answer positions: A=62, B=62, C=63, D=62.
  *
+ * Roles: generalist, soc, pentest, grc, security-engineering,
+ * cloud-security, digital-forensics. Ranks 0-4 (Associate, Professional,
+ * Practitioner, Architect, Expert) in every role.
+ * Statistics per rank (all roles combined):
+ *   0 = Associate: 100 questions (51 true-false, 49 acronym; 22 True, 29 False; 8 with exhibit)
+ *   1 = Professional: 100 questions (49 true-false, 51 acronym; 18 True, 31 False; 10 with exhibit)
+ *   2 = Practitioner: 100 questions (51 true-false, 49 acronym; 28 True, 23 False; 9 with exhibit)
+ *   3 = Architect: 100 questions (49 true-false, 51 acronym; 23 True, 26 False; 7 with exhibit)
+ *   4 = Expert: 100 questions (51 true-false, 49 acronym; 32 True, 19 False; 7 with exhibit)
+ *
+ * Counts: generalist 75, soc 75, and 70 for each other role.
+ * Ids run role-major in the order above; inside a role the ranks run 0-4.
+ *
+ * Exhibits: 41 questions include an exhibit.
+ * Pentest note: pentest questions stay conceptual and defensive (scoping,
+ * authorisation, reporting, rating, remediation); no exploitation steps.
  */
 
 window.CYBERQUIZ_QUESTIONS = [
@@ -18040,5 +18066,3546 @@ window.CYBERQUIZ_QUESTIONS = [
     options: ["End the contract at once, and report the person to the police, in most cases","Confront the person publicly on a video call with their whole team","Ignore it as the work is delivered on time and to standard","Involve HR, legal and security to verify identity and review access"],
     correct: 3, why: "Coordinated verification by HR, legal and security beats the runner-up of ending the contract at once, because evidence and lawful process come before action.",
     hint: "Coordinate and preserve."
+  },
+    {
+    id: 2501, rank: 0, role: "generalist", type: "true-false", topic: "Password Reuse Risk", difficulty: "BEGINNER",
+    q: "True or False: Reusing one long strong password across several websites is safe because its length prevents account takeover.",
+    options: ["False","True"],
+    correct: 0, why: "A breach at any one site exposes every account sharing that password, however long it is.",
+    hint: "One leak, many doors."
+  },
+  {
+    id: 2502, rank: 0, role: "generalist", topic: "Acronym: CIA (C)", difficulty: "BEGINNER",
+    q: "In the acronym CIA, what does the letter 'C' stand for?",
+    options: ["Compliance","Control","Confidentiality","Capacity"],
+    correct: 2, why: "Confidentiality means information is only available to those authorised to see it.",
+    hint: "First pillar."
+  },
+  {
+    id: 2503, rank: 0, role: "generalist", type: "true-false", topic: "Padlock Meaning", difficulty: "BEGINNER",
+    q: "True or False: A padlock icon in the browser means that the website is trustworthy and safe to enter personal details into.",
+    options: ["False","True"],
+    correct: 0, why: "The padlock only shows the connection is encrypted; a malicious site can also use HTTPS.",
+    hint: "Encryption is not trust."
+  },
+  {
+    id: 2504, rank: 0, role: "generalist", topic: "Acronym: CIA (A)", difficulty: "BEGINNER",
+    q: "What does the 'A' in CIA stand for?",
+    options: ["Availability","Accountability","Authenticity","Authorisation"],
+    correct: 0, why: "Availability means systems and data can be used when needed.",
+    hint: "Uptime."
+  },
+  {
+    id: 2505, rank: 0, role: "generalist", type: "true-false", topic: "Local-Only Backups", difficulty: "BEGINNER",
+    q: "True or False: A backup stored on the same computer as the original files protects well if that computer is stolen.",
+    options: ["False","True"],
+    correct: 0, why: "If the computer is lost or stolen both copies go with it, so a separate copy is needed.",
+    hint: "Where is the second copy?"
+  },
+  {
+    id: 2506, rank: 0, role: "generalist", topic: "Acronym: MFA (M)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'M' represent in the acronym MFA?",
+    options: ["Managed","Mutual","Master","Multi"],
+    correct: 3, why: "Multi-factor authentication needs more than one type of proof of identity.",
+    hint: "More than one."
+  },
+  {
+    id: 2507, rank: 0, role: "generalist", type: "true-false", topic: "Phishing Channels", difficulty: "BEGINNER",
+    q: "True or False: Phishing attempts can arrive by text message or phone call as well as by email.",
+    options: ["False","True"],
+    correct: 1, why: "Smishing and vishing use messages and calls to trick people in the same way.",
+    hint: "Not only email."
+  },
+  {
+    id: 2508, rank: 0, role: "generalist", topic: "Acronym: VPN (P)", difficulty: "BEGINNER",
+    q: "In the acronym VPN, what does the letter 'P' stand for?",
+    options: ["Public","Private","Proxy","Protected"],
+    correct: 1, why: "A virtual private network creates a private tunnel over a public network.",
+    hint: "Tunnel."
+  },
+  {
+    id: 2509, rank: 0, role: "generalist", type: "true-false", topic: "Security Updates", difficulty: "BEGINNER",
+    q: "True or False: Software updates are about new features rather than security.",
+    options: ["False","True"],
+    correct: 0, why: "Updates frequently contain fixes for known vulnerabilities.",
+    hint: "Patches close holes."
+  },
+  {
+    id: 2510, rank: 0, role: "generalist", topic: "Acronym: DNS (N)", difficulty: "BEGINNER",
+    q: "What does the 'N' in DNS stand for?",
+    options: ["Native","Name","Network","Node"],
+    correct: 1, why: "The Domain Name System turns names into IP addresses.",
+    hint: "Names to numbers."
+  },
+  {
+    id: 2511, rank: 0, role: "generalist", type: "true-false", topic: "VPN Limits", difficulty: "BEGINNER",
+    q: "True or False: A VPN on public Wi-Fi protects the device from malware as well as the traffic.",
+    options: ["False","True"],
+    correct: 0, why: "A VPN protects traffic in transit but does not stop malware phishing or weak passwords.",
+    hint: "Not a cure-all."
+  },
+  {
+    id: 2512, rank: 0, role: "generalist", topic: "Acronym: PII (I)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'I' represent in the acronym PII?",
+    options: ["Intellectual","Integrated","Internal","Identifiable"],
+    correct: 3, why: "Personally identifiable information can be used to identify a person.",
+    hint: "Who someone is."
+  },
+  {
+    id: 2513, rank: 0, role: "generalist", type: "true-false", topic: "Need-to-Know Access", difficulty: "BEGINNER",
+    q: "True or False: Giving every user only the access needed for their job supports the principle of least privilege.",
+    options: ["False","True"],
+    correct: 1, why: "Limiting access reduces the damage if an account is misused or compromised.",
+    hint: "Only what is needed."
+  },
+  {
+    id: 2514, rank: 0, role: "generalist", topic: "Acronym: DoS (D)", difficulty: "BEGINNER",
+    exhibit: "Monitoring alert: web-01 receiving 48,000 requests/s from 3,200 sources; service unavailable to users. Alert type: DoS",
+    q: "In the acronym DoS, what does the letter 'D' stand for?",
+    options: ["Delivery","Data","Denial","Detection"],
+    correct: 2, why: "A denial of service attack aims to make a service unavailable.",
+    hint: "Not available."
+  },
+  {
+    id: 2515, rank: 0, role: "generalist", type: "true-false", topic: "Private Browsing", difficulty: "BEGINNER",
+    exhibit: "Employer web proxy log (private window in use):\n10:14 jdoe GET https://news.example.com 200\n10:15 jdoe GET https://shop.example.net/cart 200",
+    q: "True or False: Private browsing mode hides your activity from the network monitoring tools used by your employer.",
+    options: ["False","True"],
+    correct: 0, why: "Private mode only stops the browser saving local history; network devices can still see the traffic.",
+    hint: "Local history only."
+  },
+  {
+    id: 2516, rank: 1, role: "generalist", type: "true-false", topic: "Two Types of Encryption", difficulty: "INTERMEDIATE",
+    q: "True or False: Symmetric encryption uses the same key to encrypt and decrypt data.",
+    options: ["False","True"],
+    correct: 1, why: "Asymmetric encryption uses a key pair, while symmetric uses one shared secret key.",
+    hint: "One key."
+  },
+  {
+    id: 2517, rank: 1, role: "generalist", topic: "Acronym: SSL (L)", difficulty: "INTERMEDIATE",
+    q: "What does the 'L' in SSL stand for?",
+    options: ["Layer","Level","Link","Logic"],
+    correct: 0, why: "Secure Sockets Layer is the older predecessor of TLS.",
+    hint: "Sockets and layer."
+  },
+  {
+    id: 2518, rank: 1, role: "generalist", type: "true-false", topic: "Hash Reversibility", difficulty: "INTERMEDIATE",
+    q: "True or False: A cryptographic hash can be reversed to recover the original data if the correct key is used.",
+    options: ["False","True"],
+    correct: 0, why: "Hashes are one-way functions and have no key to reverse them.",
+    hint: "One-way."
+  },
+  {
+    id: 2519, rank: 1, role: "generalist", topic: "Acronym: TLS (T)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'T' represent in the acronym TLS?",
+    options: ["Traffic","Transport","Trusted","Token"],
+    correct: 1, why: "Transport Layer Security protects data in transit.",
+    hint: "Layer for transport."
+  },
+  {
+    id: 2520, rank: 1, role: "generalist", type: "true-false", topic: "Zero-Day Meaning", difficulty: "INTERMEDIATE",
+    q: "True or False: A zero-day vulnerability is one for which a patch has been available for over a year.",
+    options: ["False","True"],
+    correct: 0, why: "A zero-day is unknown to the vendor or has no patch available when it is used.",
+    hint: "No patch yet."
+  },
+  {
+    id: 2521, rank: 1, role: "generalist", topic: "Acronym: IDS (D)", difficulty: "INTERMEDIATE",
+    q: "In the acronym IDS, what does the letter 'D' stand for?",
+    options: ["Directory","Defence","Detection","Delivery"],
+    correct: 2, why: "An intrusion detection system raises alerts about suspicious activity.",
+    hint: "Detect only."
+  },
+  {
+    id: 2522, rank: 1, role: "generalist", type: "true-false", topic: "Firewall Scope", difficulty: "INTERMEDIATE",
+    q: "True or False: A host-based firewall controls traffic on an individual computer.",
+    options: ["False","True"],
+    correct: 1, why: "Host firewalls filter inbound and outbound connections for the device they run on.",
+    hint: "Per device."
+  },
+  {
+    id: 2523, rank: 1, role: "generalist", topic: "Acronym: IPS (P)", difficulty: "INTERMEDIATE",
+    q: "What does the 'P' in IPS stand for?",
+    options: ["Policy","Process","Protection","Prevention"],
+    correct: 3, why: "An intrusion prevention system can block detected attacks.",
+    hint: "Stops traffic."
+  },
+  {
+    id: 2524, rank: 1, role: "generalist", type: "true-false", topic: "Risk Transfer", difficulty: "INTERMEDIATE",
+    q: "True or False: Buying cyber insurance is an example of risk acceptance.",
+    options: ["False","True"],
+    correct: 0, why: "Insurance is risk transfer; acceptance means knowingly taking the risk without further action.",
+    hint: "Who pays?"
+  },
+  {
+    id: 2525, rank: 1, role: "generalist", topic: "Acronym: RBAC (B)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'B' represent in the acronym RBAC?",
+    options: ["Based","Backed","Built","Bound"],
+    correct: 0, why: "Role-based access control grants permissions according to a role.",
+    hint: "Role based."
+  },
+  {
+    id: 2526, rank: 1, role: "generalist", type: "true-false", topic: "Spear Phishing", difficulty: "INTERMEDIATE",
+    q: "True or False: A spear phishing email is usually sent to a large random group of people.",
+    options: ["False","True"],
+    correct: 0, why: "Spear phishing is targeted at specific people or roles using personal details.",
+    hint: "Targeted."
+  },
+  {
+    id: 2527, rank: 1, role: "generalist", topic: "Acronym: SSO (S)", difficulty: "INTERMEDIATE",
+    q: "In the acronym SSO, what does the letter 'S' stand for?",
+    options: ["Sign","Session","Server","Secure"],
+    correct: 0, why: "Single sign-on lets a user access many services after one login.",
+    hint: "One login."
+  },
+  {
+    id: 2528, rank: 1, role: "generalist", type: "true-false", topic: "Patch Priority Scenario", difficulty: "INTERMEDIATE",
+    exhibit: "Patch list:\nweb-gw-01  internet-facing  exploited in the wild: yes  CVSS 9.1\ntest-app-04 internal lab   exploited: no          CVSS 9.1",
+    q: "True or False: In this scenario the internet-facing server should be patched before the internal test server.",
+    options: ["False","True"],
+    correct: 1, why: "Exposure and active exploitation raise priority.",
+    hint: "Exposure first."
+  },
+  {
+    id: 2529, rank: 1, role: "generalist", topic: "Acronym: BYOD (Y)", difficulty: "INTERMEDIATE",
+    q: "What does the 'Y' in BYOD stand for?",
+    options: ["Yield","Yearly","Yes","Your"],
+    correct: 3, why: "Bring your own device allows personal devices to be used for work.",
+    hint: "Personal device."
+  },
+  {
+    id: 2530, rank: 1, role: "generalist", topic: "Acronym: DLP (L)", difficulty: "INTERMEDIATE",
+    exhibit: "Policy alert: DLP rule 'Card numbers' blocked an email attachment to an external address (sender: ahmed@corp.example)",
+    q: "Which word does the letter 'L' represent in the acronym DLP?",
+    options: ["Log","Leak","Loss","Lock"],
+    correct: 2, why: "Data loss prevention tools help stop sensitive data leaving the organisation.",
+    hint: "Data leaving."
+  },
+  {
+    id: 2531, rank: 2, role: "generalist", type: "true-false", topic: "MFA Fatigue", difficulty: "ADVANCED",
+    q: "True or False: MFA fatigue attacks rely on flooding a user with approval prompts until they accept one.",
+    options: ["False","True"],
+    correct: 1, why: "Attackers hope the user approves to stop the prompts.",
+    hint: "Prompt bombing."
+  },
+  {
+    id: 2532, rank: 2, role: "generalist", topic: "Acronym: GDPR (D)", difficulty: "ADVANCED",
+    q: "In the acronym GDPR, what does the letter 'D' stand for?",
+    options: ["Directive","Data","Disclosure","Digital"],
+    correct: 1, why: "The General Data Protection Regulation governs personal data in the EU.",
+    hint: "General Data..."
+  },
+  {
+    id: 2533, rank: 2, role: "generalist", type: "true-false", topic: "Salted Hashes", difficulty: "ADVANCED",
+    q: "True or False: Adding a unique salt to each password hash means attackers can no longer guess the passwords.",
+    options: ["False","True"],
+    correct: 0, why: "Salting defeats precomputed tables but guessing is still possible; slow hashing and strong passwords remain important.",
+    hint: "Unique per password."
+  },
+  {
+    id: 2534, rank: 2, role: "generalist", topic: "Acronym: BCP (C)", difficulty: "ADVANCED",
+    q: "What does the 'C' in BCP stand for?",
+    options: ["Continuity","Contingency","Compliance","Control"],
+    correct: 0, why: "A business continuity plan keeps essential operations running during disruption.",
+    hint: "Keep operating."
+  },
+  {
+    id: 2535, rank: 2, role: "generalist", type: "true-false", topic: "Backup Rule", difficulty: "ADVANCED",
+    q: "True or False: The 3-2-1 backup rule recommends three copies on two media types with one copy off-site.",
+    options: ["False","True"],
+    correct: 1, why: "This spreads risk across media and locations.",
+    hint: "Three two one."
+  },
+  {
+    id: 2536, rank: 2, role: "generalist", topic: "Acronym: RTO (T)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'T' represent in the acronym RTO?",
+    options: ["Trust","Time","Test","Transfer"],
+    correct: 1, why: "Recovery time objective is the target time to restore a service.",
+    hint: "How long?"
+  },
+  {
+    id: 2537, rank: 2, role: "generalist", type: "true-false", topic: "DMARC Purpose", difficulty: "ADVANCED",
+    q: "True or False: DMARC tells receiving mail servers how to treat messages that fail SPF and DKIM checks.",
+    options: ["False","True"],
+    correct: 1, why: "A DMARC policy can ask receivers to monitor quarantine or reject.",
+    hint: "Policy for failures."
+  },
+  {
+    id: 2538, rank: 2, role: "generalist", topic: "Acronym: RPO (P)", difficulty: "ADVANCED",
+    q: "In the acronym RPO, what does the letter 'P' stand for?",
+    options: ["Procedure","Policy","Point","Process"],
+    correct: 2, why: "Recovery point objective is the maximum acceptable data loss measured as a point in time.",
+    hint: "Back to when?"
+  },
+  {
+    id: 2539, rank: 2, role: "generalist", type: "true-false", topic: "Risk Formula", difficulty: "ADVANCED",
+    q: "True or False: A risk is a certain event that has already happened to the organisation.",
+    options: ["False","True"],
+    correct: 0, why: "Risk is the possibility of loss, combining likelihood and impact.",
+    hint: "Possible not certain."
+  },
+  {
+    id: 2540, rank: 2, role: "generalist", topic: "Acronym: CVE (E)", difficulty: "ADVANCED",
+    q: "What does the 'E' in CVE stand for?",
+    options: ["Events","Errors","Exploits","Exposures"],
+    correct: 3, why: "Common Vulnerabilities and Exposures is a list of publicly known flaws.",
+    hint: "Vulnerabilities and..."
+  },
+  {
+    id: 2541, rank: 2, role: "generalist", type: "true-false", topic: "Security Awareness Training", difficulty: "ADVANCED",
+    q: "True or False: One annual training session is enough to keep phishing click rates permanently low.",
+    options: ["False","True"],
+    correct: 0, why: "Behaviour fades, so regular reinforcement and simulations work better.",
+    hint: "Repeat it."
+  },
+  {
+    id: 2542, rank: 2, role: "generalist", topic: "Acronym: CVSS (S)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'S' represent in the acronym CVSS?",
+    options: ["Severity","Security","Scoring","Standard"],
+    correct: 2, why: "The Common Vulnerability Scoring System rates the severity of vulnerabilities.",
+    hint: "Score."
+  },
+  {
+    id: 2543, rank: 2, role: "generalist", type: "true-false", topic: "Sudden Login Scenario", difficulty: "ADVANCED",
+    exhibit: "08:55 SIGNIN user=m.ortiz src=London GB\n09:03 SIGNIN user=m.ortiz src=Singapore SG",
+    q: "True or False: In this log the second sign-in is suspicious because it is impossible for the user to travel that far in the time.",
+    options: ["False","True"],
+    correct: 1, why: "Impossible travel suggests a stolen session or credentials.",
+    hint: "Check the places."
+  },
+  {
+    id: 2544, rank: 2, role: "generalist", topic: "Acronym: SLA (A)", difficulty: "ADVANCED",
+    exhibit: "Support contract excerpt: 'Critical incidents will receive a first response within 30 minutes. Service availability target 99.9%.' (document type: SLA)",
+    q: "In the acronym SLA, what does the letter 'A' stand for?",
+    options: ["Agreement","Assurance","Assessment","Authority"],
+    correct: 0, why: "A service level agreement defines the expected service from a provider.",
+    hint: "Contract."
+  },
+  {
+    id: 2545, rank: 2, role: "generalist", type: "true-false", topic: "Data Classification", difficulty: "ADVANCED",
+    q: "True or False: Data classification labels are mainly used to decide which department pays for storage.",
+    options: ["False","True"],
+    correct: 0, why: "Labels drive handling rules and the controls data needs.",
+    hint: "Label drives controls."
+  },
+  {
+    id: 2546, rank: 3, role: "generalist", type: "true-false", topic: "Defence in Depth", difficulty: "EXPERT",
+    q: "True or False: Defence in depth relies on layers of different controls so that one failure does not expose everything.",
+    options: ["False","True"],
+    correct: 1, why: "Multiple independent controls reduce the chance a single failure is fatal.",
+    hint: "Layers."
+  },
+  {
+    id: 2547, rank: 3, role: "generalist", topic: "Acronym: ISMS (M)", difficulty: "EXPERT",
+    q: "What does the 'M' in ISMS stand for?",
+    options: ["Maintenance","Management","Monitoring","Measurement"],
+    correct: 1, why: "An information security management system is a framework of policies and processes.",
+    hint: "System to manage."
+  },
+  {
+    id: 2548, rank: 3, role: "generalist", type: "true-false", topic: "Zero Trust", difficulty: "EXPERT",
+    q: "True or False: Zero trust architecture assumes that anything inside the corporate network can be trusted by default.",
+    options: ["False","True"],
+    correct: 0, why: "Zero trust removes implicit trust and verifies each request.",
+    hint: "Never trust by location."
+  },
+  {
+    id: 2549, rank: 3, role: "generalist", topic: "Acronym: GRC (R)", difficulty: "EXPERT",
+    q: "Which word does the letter 'R' represent in the acronym GRC?",
+    options: ["Reporting","Resilience","Response","Risk"],
+    correct: 3, why: "Governance risk and compliance combines oversight risk management and regulatory duties.",
+    hint: "The middle word."
+  },
+  {
+    id: 2550, rank: 3, role: "generalist", type: "true-false", topic: "Residual Risk", difficulty: "EXPERT",
+    q: "True or False: Residual risk is the risk that exists before controls have been applied.",
+    options: ["False","True"],
+    correct: 0, why: "That describes inherent risk; residual risk is what remains after controls.",
+    hint: "What is left."
+  },
+  {
+    id: 2551, rank: 3, role: "generalist", topic: "Acronym: SOAR (O)", difficulty: "EXPERT",
+    q: "In the acronym SOAR, what does the letter 'O' stand for?",
+    options: ["Orchestration","Oversight","Observation","Operations"],
+    correct: 0, why: "Security orchestration automation and response coordinates tools and playbooks.",
+    hint: "Tools working together."
+  },
+  {
+    id: 2552, rank: 3, role: "generalist", type: "true-false", topic: "Tabletop Exercises", difficulty: "EXPERT",
+    q: "True or False: A tabletop exercise requires the organisation to take its production systems offline.",
+    options: ["False","True"],
+    correct: 0, why: "Tabletops are discussion-based and do not disrupt systems.",
+    hint: "Discussion only."
+  },
+  {
+    id: 2553, rank: 3, role: "generalist", topic: "Acronym: XDR (X)", difficulty: "EXPERT",
+    q: "What does the 'X' in XDR stand for?",
+    options: ["Exchange","External","Extended","Explicit"],
+    correct: 2, why: "Extended detection and response correlates telemetry across several security layers.",
+    hint: "The X."
+  },
+  {
+    id: 2554, rank: 3, role: "generalist", type: "true-false", topic: "Shared Responsibility", difficulty: "EXPERT",
+    q: "True or False: In infrastructure as a service the provider is responsible for patching the customer's guest operating system.",
+    options: ["False","True"],
+    correct: 0, why: "The customer patches the guest operating system; the provider secures the underlying infrastructure.",
+    hint: "Customer's OS."
+  },
+  {
+    id: 2555, rank: 3, role: "generalist", topic: "Acronym: IAM (A)", difficulty: "EXPERT",
+    q: "Which word does the letter 'A' represent in the acronym IAM?",
+    options: ["Assurance","Authority","Account","Access"],
+    correct: 3, why: "Identity and access management controls who can use which resources.",
+    hint: "Identity and ..."
+  },
+  {
+    id: 2556, rank: 3, role: "generalist", type: "true-false", topic: "Security Metrics", difficulty: "EXPERT",
+    q: "True or False: Counting the number of alerts closed is the best single measure of how well a SOC reduces risk.",
+    options: ["False","True"],
+    correct: 0, why: "Volume says little about quality; time to detect and contain show outcomes better.",
+    hint: "Activity versus outcome."
+  },
+  {
+    id: 2557, rank: 3, role: "generalist", topic: "Acronym: PAM (P)", difficulty: "EXPERT",
+    q: "In the acronym PAM, what does the letter 'P' stand for?",
+    options: ["Protected","Privileged","Public","Personal"],
+    correct: 1, why: "Privileged access management controls and records the use of powerful accounts.",
+    hint: "Powerful accounts."
+  },
+  {
+    id: 2558, rank: 3, role: "generalist", type: "true-false", topic: "Third-Party Scenario", difficulty: "EXPERT",
+    exhibit: "Supplier: PayrollCo\nData held: employee bank details, national IDs\nBreach notification clause: none\nCertification: none provided",
+    q: "True or False: In this scenario the supplier should be rated higher risk because it holds sensitive data and has no breach notification clause.",
+    options: ["False","True"],
+    correct: 1, why: "Data sensitivity plus weak contract terms raise supplier risk.",
+    hint: "Data and terms."
+  },
+  {
+    id: 2559, rank: 3, role: "generalist", topic: "Acronym: SBOM (B)", difficulty: "EXPERT",
+    q: "What does the 'B' in SBOM stand for?",
+    options: ["Block","Build","Bill","Base"],
+    correct: 2, why: "A software bill of materials lists the components in a piece of software.",
+    hint: "Like a list of ingredients."
+  },
+  {
+    id: 2560, rank: 3, role: "generalist", topic: "Acronym: CASB (B)", difficulty: "EXPERT",
+    q: "Which word does the letter 'B' represent in the acronym CASB?",
+    options: ["Backup","Broker","Bridge","Boundary"],
+    correct: 1, why: "A cloud access security broker sits between users and cloud services to enforce policy.",
+    hint: "In the middle."
+  },
+  {
+    id: 2561, rank: 4, role: "generalist", type: "true-false", topic: "Quantum Threat", difficulty: "EXPERT",
+    q: "True or False: Large scale quantum computers are expected to threaten widely used public-key algorithms such as RSA.",
+    options: ["False","True"],
+    correct: 1, why: "Shor's algorithm could break RSA and elliptic curve schemes, driving migration to post-quantum cryptography.",
+    hint: "Public key at risk."
+  },
+  {
+    id: 2562, rank: 4, role: "generalist", topic: "Acronym: STIX (X)", difficulty: "EXPERT",
+    q: "In the acronym STIX, what does the letter 'X' stand for?",
+    options: ["eXpression","eXtension","eXchange","eXecution"],
+    correct: 0, why: "Structured Threat Information eXpression is a language for sharing threat intelligence.",
+    hint: "Last letter of the acronym."
+  },
+  {
+    id: 2563, rank: 4, role: "generalist", type: "true-false", topic: "Risk Appetite vs Tolerance", difficulty: "EXPERT",
+    q: "True or False: Risk tolerance is the overall amount of risk an organisation seeks to take to achieve its objectives.",
+    options: ["False","True"],
+    correct: 0, why: "That describes appetite; tolerance is the acceptable variation around it.",
+    hint: "Appetite or tolerance?"
+  },
+  {
+    id: 2564, rank: 4, role: "generalist", topic: "Acronym: TAXII (X)", difficulty: "EXPERT",
+    q: "What does the 'X' in TAXII stand for?",
+    options: ["eXtension","eXecution","eXpression","eXchange"],
+    correct: 3, why: "Trusted Automated eXchange of Indicator Information is a transport protocol for sharing threat intelligence.",
+    hint: "Middle letter."
+  },
+  {
+    id: 2565, rank: 4, role: "generalist", type: "true-false", topic: "Crown Jewels", difficulty: "EXPERT",
+    q: "True or False: Protection effort should be spread evenly across the estate regardless of how important each asset is.",
+    options: ["False","True"],
+    correct: 0, why: "Risk-based protection prioritises the most critical assets and their dependencies.",
+    hint: "Protect what matters."
+  },
+  {
+    id: 2566, rank: 4, role: "generalist", topic: "Acronym: CTI (T)", difficulty: "EXPERT",
+    q: "Which word does the letter 'T' represent in the acronym CTI?",
+    options: ["Tactical","Trusted","Threat","Technical"],
+    correct: 2, why: "Cyber threat intelligence is knowledge about adversaries and their methods.",
+    hint: "Intelligence about..."
+  },
+  {
+    id: 2567, rank: 4, role: "generalist", type: "true-false", topic: "Board Reporting", difficulty: "EXPERT",
+    q: "True or False: A board report on cyber risk should concentrate on technical detail such as individual vulnerability identifiers.",
+    options: ["False","True"],
+    correct: 0, why: "Boards need business impact trends and decisions required.",
+    hint: "Decision-ready."
+  },
+  {
+    id: 2568, rank: 4, role: "generalist", topic: "Acronym: DORA (O)", difficulty: "EXPERT",
+    q: "In the acronym DORA, what does the letter 'O' stand for?",
+    options: ["Organised","Open","Organisational","Operational"],
+    correct: 3, why: "The Digital Operational Resilience Act sets resilience rules for EU financial entities.",
+    hint: "Resilience type."
+  },
+  {
+    id: 2569, rank: 4, role: "generalist", type: "true-false", topic: "Third-Party Concentration", difficulty: "EXPERT",
+    q: "True or False: Heavy dependence on one cloud supplier for many critical services is a concentration risk.",
+    options: ["False","True"],
+    correct: 1, why: "One failure can affect many services at once.",
+    hint: "All eggs."
+  },
+  {
+    id: 2570, rank: 4, role: "generalist", topic: "Acronym: NIS2 (N)", difficulty: "EXPERT",
+    q: "What does the 'N' in NIS2 stand for?",
+    options: ["National","Network","Normal","Notification"],
+    correct: 1, why: "The NIS2 Directive covers the security of Network and Information Systems in the EU.",
+    hint: "Network and Information Systems."
+  },
+  {
+    id: 2571, rank: 4, role: "generalist", type: "true-false", topic: "Control Effectiveness", difficulty: "EXPERT",
+    q: "True or False: A control that exists on paper but has not been tested still provides assured protection.",
+    options: ["False","True"],
+    correct: 0, why: "Assurance requires evidence of design and operating effectiveness.",
+    hint: "Tested?"
+  },
+  {
+    id: 2572, rank: 4, role: "generalist", topic: "Acronym: HIPAA (P)", difficulty: "EXPERT",
+    q: "Which word does the letter 'P' represent in the acronym HIPAA?",
+    options: ["Portability","Protection","Privacy","Policy"],
+    correct: 0, why: "The Health Insurance Portability and Accountability Act is a US healthcare law that includes security and privacy rules.",
+    hint: "Insurance and..."
+  },
+  {
+    id: 2573, rank: 4, role: "generalist", type: "true-false", topic: "Regulation Overlap Scenario", difficulty: "EXPERT",
+    exhibit: "Requirements:\nReg A 4.2: Access reviews quarterly\nReg B 9.1: Review of privileged access every 90 days\nCurrent state: two separate review processes owned by two teams",
+    q: "True or False: In this scenario the company should map both regulations to a single common control set.",
+    options: ["False","True"],
+    correct: 1, why: "A unified control framework avoids duplicate work and gaps.",
+    hint: "One set of controls."
+  },
+  {
+    id: 2574, rank: 4, role: "generalist", topic: "Acronym: CISO (I)", difficulty: "EXPERT",
+    q: "In the acronym CISO, what does the letter 'I' stand for?",
+    options: ["Information","Internet","Intelligence","Infrastructure"],
+    correct: 0, why: "A chief information security officer leads the security function of an organisation.",
+    hint: "Chief ... Security Officer."
+  },
+  {
+    id: 2575, rank: 4, role: "generalist", type: "true-false", topic: "Security Debt", difficulty: "EXPERT",
+    q: "True or False: Overdue high-risk findings that keep ageing are a form of security debt.",
+    options: ["False","True"],
+    correct: 1, why: "Unresolved weaknesses accumulate exposure over time.",
+    hint: "Interest accrues."
+  },
+  {
+    id: 2576, rank: 0, role: "soc", type: "true-false", topic: "Alert vs Incident", difficulty: "BEGINNER",
+    q: "True or False: A security alert is a confirmed security incident as soon as it fires.",
+    options: ["False","True"],
+    correct: 0, why: "Alerts must be triaged; many are false positives or benign activity.",
+    hint: "Needs triage."
+  },
+  {
+    id: 2577, rank: 0, role: "soc", topic: "Acronym: SOC (O)", difficulty: "BEGINNER",
+    q: "What does the 'O' in SOC stand for?",
+    options: ["Organisation","Oversight","Operations","Observation"],
+    correct: 2, why: "A security operations centre monitors and responds to security events.",
+    hint: "Operations."
+  },
+  {
+    id: 2578, rank: 0, role: "soc", type: "true-false", topic: "Log Value", difficulty: "BEGINNER",
+    q: "True or False: System logs can help analysts reconstruct what happened during an event.",
+    options: ["False","True"],
+    correct: 1, why: "Logs record activity with times and sources which support investigations.",
+    hint: "Records of events."
+  },
+  {
+    id: 2579, rank: 0, role: "soc", topic: "Acronym: SIEM (E)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'E' represent in the acronym SIEM?",
+    options: ["Escalation","Evidence","Endpoint","Event"],
+    correct: 3, why: "A security information and event management platform collects and correlates logs.",
+    hint: "Information and ..."
+  },
+  {
+    id: 2580, rank: 0, role: "soc", type: "true-false", topic: "False Positive", difficulty: "BEGINNER",
+    q: "True or False: A false positive is a real attack that no alert detected.",
+    options: ["False","True"],
+    correct: 0, why: "That is a false negative; a false positive is an alert on harmless activity.",
+    hint: "Alert but no threat."
+  },
+  {
+    id: 2581, rank: 0, role: "soc", topic: "Acronym: IOC (C)", difficulty: "BEGINNER",
+    q: "In the acronym IOC, what does the letter 'C' stand for?",
+    options: ["Correlation","Compromise","Containment","Control"],
+    correct: 1, why: "An indicator of compromise is evidence that a system may have been breached.",
+    hint: "Indicator of ..."
+  },
+  {
+    id: 2582, rank: 0, role: "soc", type: "true-false", topic: "Escalation Role", difficulty: "BEGINNER",
+    q: "True or False: A Tier 1 analyst should handle serious alerts alone instead of escalating to a senior analyst.",
+    options: ["False","True"],
+    correct: 0, why: "Tier 1 escalates events that need deeper analysis or have higher impact.",
+    hint: "Know when to hand up."
+  },
+  {
+    id: 2583, rank: 0, role: "soc", topic: "Acronym: EDR (R)", difficulty: "BEGINNER",
+    q: "What does the 'R' in EDR stand for?",
+    options: ["Recovery","Reconnaissance","Response","Reporting"],
+    correct: 2, why: "Endpoint detection and response tools monitor hosts and help contain threats.",
+    hint: "Detection and ..."
+  },
+  {
+    id: 2584, rank: 0, role: "soc", type: "true-false", topic: "Failed Logins", difficulty: "BEGINNER",
+    exhibit: "09:14:01 FAIL user=j.adams src=203.0.113.50\n09:14:02 FAIL user=j.adams src=203.0.113.50\n09:14:03 FAIL user=j.adams src=203.0.113.50\n09:14:04 FAIL user=j.adams src=203.0.113.50",
+    q: "True or False: Many failed logins against one account in a few seconds may indicate password guessing.",
+    options: ["False","True"],
+    correct: 1, why: "Automated guessing produces rapid repeated failures.",
+    hint: "Rapid failures."
+  },
+  {
+    id: 2585, rank: 0, role: "soc", topic: "Acronym: CSIRT (C)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'C' represent in the acronym CSIRT?",
+    options: ["Corporate","Central","Cyber","Computer"],
+    correct: 3, why: "A computer security incident response team handles security incidents.",
+    hint: "Computer Security ... Response Team."
+  },
+  {
+    id: 2586, rank: 0, role: "soc", type: "true-false", topic: "Closing Alerts", difficulty: "BEGINNER",
+    q: "True or False: An analyst can close a false positive alert without recording why.",
+    options: ["False","True"],
+    correct: 0, why: "Notes help tuning and let others review the decision.",
+    hint: "Document it."
+  },
+  {
+    id: 2587, rank: 0, role: "soc", topic: "Acronym: NTP (P)", difficulty: "BEGINNER",
+    q: "In the acronym NTP, what does the letter 'P' stand for?",
+    options: ["Protocol","Process","Policy","Package"],
+    correct: 0, why: "The Network Time Protocol keeps system clocks synchronised.",
+    hint: "Network Time ..."
+  },
+  {
+    id: 2588, rank: 0, role: "soc", type: "true-false", topic: "Email Reporting", difficulty: "BEGINNER",
+    q: "True or False: Reporting a suspicious email to the SOC helps remove similar messages from other mailboxes.",
+    options: ["False","True"],
+    correct: 1, why: "The SOC can search for and delete copies across the organisation.",
+    hint: "Report it."
+  },
+  {
+    id: 2589, rank: 0, role: "soc", topic: "Acronym: IR (R)", difficulty: "BEGINNER",
+    q: "What does the 'R' in IR stand for?",
+    options: ["Review","Response","Resilience","Recovery"],
+    correct: 1, why: "Incident response is the organised handling of security incidents.",
+    hint: "Incident ..."
+  },
+  {
+    id: 2590, rank: 0, role: "soc", type: "true-false", topic: "Time Sync", difficulty: "BEGINNER",
+    q: "True or False: Analysts can rely on each system's own clock, so time synchronisation across systems is unnecessary.",
+    options: ["False","True"],
+    correct: 0, why: "Clock differences distort timelines, so time synchronisation matters.",
+    hint: "Same clock."
+  },
+  {
+    id: 2591, rank: 1, role: "soc", type: "true-false", topic: "Triage Priority", difficulty: "INTERMEDIATE",
+    q: "True or False: A low-risk alert on a test machine should be triaged before an alert showing active compromise of a critical server.",
+    options: ["False","True"],
+    correct: 0, why: "Triage prioritises by impact and likelihood, so the critical server comes first.",
+    hint: "Impact first."
+  },
+  {
+    id: 2592, rank: 1, role: "soc", topic: "Acronym: MTTD (D)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'D' represent in the acronym MTTD?",
+    options: ["Discover","Deploy","Detect","Deliver"],
+    correct: 2, why: "Mean time to detect measures how quickly threats are noticed.",
+    hint: "Mean time to..."
+  },
+  {
+    id: 2593, rank: 1, role: "soc", type: "true-false", topic: "Parent Process", difficulty: "INTERMEDIATE",
+    q: "True or False: A document application starting a command shell is normal behaviour that rarely needs investigation.",
+    options: ["False","True"],
+    correct: 0, why: "Office applications seldom spawn shells and this is a common malicious pattern.",
+    hint: "Unusual parent and child."
+  },
+  {
+    id: 2594, rank: 1, role: "soc", topic: "Acronym: MTTA (A)", difficulty: "INTERMEDIATE",
+    q: "In the acronym MTTA, what does the letter 'A' stand for?",
+    options: ["Alert","Acknowledge","Analyse","Assess"],
+    correct: 1, why: "Mean time to acknowledge measures how long it takes to start on an alert.",
+    hint: "Mean time to ..."
+  },
+  {
+    id: 2595, rank: 1, role: "soc", type: "true-false", topic: "Block vs Alert", difficulty: "INTERMEDIATE",
+    q: "True or False: An intrusion detection system blocks the traffic it flags, as an intrusion prevention system does.",
+    options: ["False","True"],
+    correct: 0, why: "IDS detects and alerts; an IPS can block.",
+    hint: "Detect versus prevent."
+  },
+  {
+    id: 2596, rank: 1, role: "soc", topic: "Acronym: TTP (T)", difficulty: "INTERMEDIATE",
+    q: "What does the 'T' in TTP stand for?",
+    options: ["Techniques","Threats","Tools","Targets"],
+    correct: 0, why: "Tactics techniques and procedures describe adversary behaviour.",
+    hint: "Tactics, ..."
+  },
+  {
+    id: 2597, rank: 1, role: "soc", type: "true-false", topic: "Containment Evidence", difficulty: "INTERMEDIATE",
+    q: "True or False: Powering off an infected host immediately is the best way to preserve volatile evidence.",
+    options: ["False","True"],
+    correct: 0, why: "Powering off loses the contents of memory.",
+    hint: "Keep it on."
+  },
+  {
+    id: 2598, rank: 1, role: "soc", topic: "Acronym: UEBA (B)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'B' represent in the acronym UEBA?",
+    options: ["Baseline","Boundary","Breach","Behaviour"],
+    correct: 3, why: "User and entity behaviour analytics looks for unusual behaviour compared with a norm.",
+    hint: "Behaviour."
+  },
+  {
+    id: 2599, rank: 1, role: "soc", type: "true-false", topic: "DNS Tunnelling", difficulty: "INTERMEDIATE",
+    exhibit: "query=a9f3kx0q7vb2m1zt8w4c.cdn-sync.example.net TXT\nquery=p0e8r5y2u7i3o1l6k9j4.cdn-sync.example.net TXT\nquery=q2w3e4r5t6y7u8i9o0p1.cdn-sync.example.net TXT",
+    q: "True or False: Very long random-looking subdomains queried repeatedly to one domain can indicate DNS tunnelling.",
+    options: ["False","True"],
+    correct: 1, why: "Data can be encoded in query names to move data covertly.",
+    hint: "Long strange names."
+  },
+  {
+    id: 2600, rank: 1, role: "soc", topic: "Acronym: NDR (N)", difficulty: "INTERMEDIATE",
+    q: "In the acronym NDR, what does the letter 'N' stand for?",
+    options: ["Network","Notification","Native","Node"],
+    correct: 0, why: "Network detection and response analyses network traffic for threats.",
+    hint: "The first letter."
+  },
+  {
+    id: 2601, rank: 1, role: "soc", type: "true-false", topic: "Alert Tuning", difficulty: "INTERMEDIATE",
+    q: "True or False: Disabling a noisy detection rule for the whole environment is the best way to reduce false positives.",
+    options: ["False","True"],
+    correct: 0, why: "A narrow exception or tuning preserves coverage elsewhere.",
+    hint: "Tune don't delete."
+  },
+  {
+    id: 2602, rank: 1, role: "soc", topic: "Acronym: BEC (E)", difficulty: "INTERMEDIATE",
+    q: "What does the 'E' in BEC stand for?",
+    options: ["Exposure","Endpoint","Event","Email"],
+    correct: 3, why: "Business email compromise uses email fraud against organisations.",
+    hint: "Business ... Compromise."
+  },
+  {
+    id: 2603, rank: 1, role: "soc", type: "true-false", topic: "Shift Handover", difficulty: "INTERMEDIATE",
+    q: "True or False: Every shift handover should state the status and next actions for open incidents.",
+    options: ["False","True"],
+    correct: 1, why: "The next shift must continue without gaps.",
+    hint: "Continuity."
+  },
+  {
+    id: 2604, rank: 1, role: "soc", topic: "Acronym: APT (P)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'P' represent in the acronym APT?",
+    options: ["Passive","Persistent","Private","Principal"],
+    correct: 1, why: "An advanced persistent threat is a stealthy long-term attacker.",
+    hint: "Advanced ..."
+  },
+  {
+    id: 2605, rank: 1, role: "soc", topic: "Acronym: TCP (C)", difficulty: "INTERMEDIATE",
+    exhibit: "Flow: 10.1.2.3:51514 -> 203.0.113.10:443 proto=TCP flags=SYN,ACK state=ESTABLISHED",
+    q: "In the acronym TCP, what does the letter 'C' stand for?",
+    options: ["Communication","Channel","Control","Connection"],
+    correct: 2, why: "Transmission Control Protocol provides reliable ordered delivery of data.",
+    hint: "Transmission ... Protocol."
+  },
+  {
+    id: 2606, rank: 2, role: "soc", type: "true-false", topic: "Lateral Movement", difficulty: "ADVANCED",
+    exhibit: "14:02:11 4624 type=3 src=WS-221 dst=SRV-APP01 user=svc-backup\n14:02:19 4624 type=3 src=WS-221 dst=SRV-DB02 user=svc-backup\n14:02:26 4624 type=3 src=WS-221 dst=SRV-FS03 user=svc-backup",
+    q: "True or False: One workstation logging on remotely to many servers within minutes can indicate lateral movement.",
+    options: ["False","True"],
+    correct: 1, why: "Rapid multi-target logons are a common sign of movement through a network.",
+    hint: "One source many targets."
+  },
+  {
+    id: 2607, rank: 2, role: "soc", topic: "Acronym: EPS (P)", difficulty: "ADVANCED",
+    q: "What does the 'P' in EPS stand for?",
+    options: ["Process","Per","Priority","Packet"],
+    correct: 1, why: "Events per second measures how many log events a system processes each second.",
+    hint: "Events ... second."
+  },
+  {
+    id: 2608, rank: 2, role: "soc", type: "true-false", topic: "DNS Sinkholing", difficulty: "ADVANCED",
+    q: "True or False: DNS sinkholing can redirect lookups of known malicious domains to a controlled address.",
+    options: ["False","True"],
+    correct: 1, why: "It stops clients reaching malicious servers and reveals infected hosts.",
+    hint: "Redirect lookups."
+  },
+  {
+    id: 2609, rank: 2, role: "soc", topic: "Acronym: IDP (P)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'P' represent in the acronym IDP?",
+    options: ["Platform","Protection","Provider","Policy"],
+    correct: 2, why: "An identity provider authenticates users and issues assertions to applications.",
+    hint: "Identity ..."
+  },
+  {
+    id: 2610, rank: 2, role: "soc", type: "true-false", topic: "Hunting Hypothesis", difficulty: "ADVANCED",
+    q: "True or False: A good threat hunting hypothesis names a behaviour and the data source needed to test it.",
+    options: ["False","True"],
+    correct: 1, why: "Testable hypotheses make hunts repeatable.",
+    hint: "Testable idea."
+  },
+  {
+    id: 2611, rank: 2, role: "soc", topic: "Acronym: SMB (B)", difficulty: "ADVANCED",
+    q: "In the acronym SMB, what does the letter 'B' stand for?",
+    options: ["Basic","Broker","Base","Block"],
+    correct: 3, why: "Server Message Block is a protocol for file and printer sharing.",
+    hint: "Message ..."
+  },
+  {
+    id: 2612, rank: 2, role: "soc", type: "true-false", topic: "Alert Fatigue", difficulty: "ADVANCED",
+    q: "True or False: Adding more untuned low-value alert rules is the best way to reduce alert fatigue.",
+    options: ["False","True"],
+    correct: 0, why: "More noise increases fatigue; tuning and prioritisation reduce it.",
+    hint: "Noise."
+  },
+  {
+    id: 2613, rank: 2, role: "soc", topic: "Acronym: RDP (D)", difficulty: "ADVANCED",
+    q: "What does the 'D' in RDP stand for?",
+    options: ["Desktop","Data","Domain","Directory"],
+    correct: 0, why: "Remote Desktop Protocol allows a user to control a computer remotely.",
+    hint: "Remote ..."
+  },
+  {
+    id: 2614, rank: 2, role: "soc", type: "true-false", topic: "Enrichment", difficulty: "ADVANCED",
+    q: "True or False: Enriching an alert with threat intelligence guarantees it is a true positive.",
+    options: ["False","True"],
+    correct: 0, why: "Enrichment adds context but does not prove maliciousness.",
+    hint: "Context not proof."
+  },
+  {
+    id: 2615, rank: 2, role: "soc", topic: "Acronym: WMI (M)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'M' represent in the acronym WMI?",
+    options: ["Messaging","Management","Memory","Monitoring"],
+    correct: 1, why: "Windows Management Instrumentation is used for system administration and is sometimes abused by attackers.",
+    hint: "Windows ... Instrumentation."
+  },
+  {
+    id: 2616, rank: 2, role: "soc", type: "true-false", topic: "Persistence", difficulty: "ADVANCED",
+    q: "True or False: A new service that runs an unsigned binary from a temporary folder at startup is a possible persistence mechanism.",
+    options: ["False","True"],
+    correct: 1, why: "Auto-start entries let malware survive reboots.",
+    hint: "Survives reboot."
+  },
+  {
+    id: 2617, rank: 2, role: "soc", topic: "Acronym: DGA (G)", difficulty: "ADVANCED",
+    q: "In the acronym DGA, what does the letter 'G' stand for?",
+    options: ["Group","Gateway","Gathering","Generation"],
+    correct: 3, why: "A domain generation algorithm creates many domain names that malware can use to reach its servers.",
+    hint: "Domain ... Algorithm."
+  },
+  {
+    id: 2618, rank: 2, role: "soc", type: "true-false", topic: "Cloud Key Exposure", difficulty: "ADVANCED",
+    q: "True or False: A cloud access key posted publicly can safely wait until the next scheduled rotation.",
+    options: ["False","True"],
+    correct: 0, why: "Exposed keys are abused quickly and should be revoked at once.",
+    hint: "Revoke first."
+  },
+  {
+    id: 2619, rank: 2, role: "soc", topic: "Acronym: ETW (W)", difficulty: "ADVANCED",
+    q: "What does the 'W' in ETW stand for?",
+    options: ["Web","Workstation","Windows","Wireless"],
+    correct: 2, why: "Event Tracing for Windows is a built-in tracing facility used for diagnostics and security telemetry.",
+    hint: "Event Tracing for ..."
+  },
+  {
+    id: 2620, rank: 2, role: "soc", type: "true-false", topic: "Proxy Upload Scenario", difficulty: "ADVANCED",
+    exhibit: "10:47:02 10.4.8.41 POST https://files-share-x.example.org/up 200 bytes_out=1,842,331,904 category=uncategorised",
+    q: "True or False: In this scenario the large upload to an unfamiliar file sharing site should be investigated as possible data theft.",
+    options: ["False","True"],
+    correct: 1, why: "Large outbound transfers to unknown sites are a data loss indicator.",
+    hint: "Direction and size."
+  },
+  {
+    id: 2621, rank: 3, role: "soc", type: "true-false", topic: "Detection as Code", difficulty: "EXPERT",
+    q: "True or False: Managing detection rules in version control with tests allows controlled review and rollback.",
+    options: ["False","True"],
+    correct: 1, why: "Engineering discipline improves quality and traceability.",
+    hint: "Version and test."
+  },
+  {
+    id: 2622, rank: 3, role: "soc", topic: "Acronym: ATT&CK (K)", difficulty: "EXPERT",
+    q: "Which word does the letter 'K' represent in the acronym ATT&CK?",
+    options: ["Knowledge","Kill","Keyword","Key"],
+    correct: 0, why: "MITRE ATT&CK stands for Adversarial Tactics Techniques and Common Knowledge.",
+    hint: "Common ..."
+  },
+  {
+    id: 2623, rank: 3, role: "soc", type: "true-false", topic: "SIEM Cost", difficulty: "EXPERT",
+    q: "True or False: Stopping collection of server logs is the best way to reduce SIEM costs without losing detection.",
+    options: ["False","True"],
+    correct: 0, why: "Removing logs removes visibility; tiering data keeps value at lower cost.",
+    hint: "Tier don't stop."
+  },
+  {
+    id: 2624, rank: 3, role: "soc", topic: "Acronym: OCSF (S)", difficulty: "EXPERT",
+    q: "In the acronym OCSF, what does the letter 'S' stand for?",
+    options: ["Standard","Schema","Syntax","Security"],
+    correct: 1, why: "The Open Cybersecurity Schema Framework is a common data schema for security events.",
+    hint: "Open Cybersecurity ... Framework."
+  },
+  {
+    id: 2625, rank: 3, role: "soc", type: "true-false", topic: "Log Source Health", difficulty: "EXPERT",
+    exhibit: "VPN gateway  expected 120 EPS  last event 41 h ago\nProxy cluster expected 1,400 EPS last event 6 days ago",
+    q: "True or False: A log source that has silently stopped sending events creates a detection blind spot.",
+    options: ["False","True"],
+    correct: 1, why: "Health monitoring of sources is essential.",
+    hint: "Silent failure."
+  },
+  {
+    id: 2626, rank: 3, role: "soc", topic: "Acronym: ECS (S)", difficulty: "EXPERT",
+    q: "What does the 'S' in ECS stand for?",
+    options: ["Security","System","Schema","Standard"],
+    correct: 2, why: "Elastic Common Schema defines a common set of field names for log data.",
+    hint: "Common ..."
+  },
+  {
+    id: 2627, rank: 3, role: "soc", type: "true-false", topic: "Normalisation", difficulty: "EXPERT",
+    q: "True or False: Normalising logs means deleting fields that differ between products.",
+    options: ["False","True"],
+    correct: 0, why: "Normalisation maps fields to a common schema without discarding useful data.",
+    hint: "Common fields."
+  },
+  {
+    id: 2628, rank: 3, role: "soc", topic: "Acronym: SOP (P)", difficulty: "EXPERT",
+    q: "Which word does the letter 'P' represent in the acronym SOP?",
+    options: ["Procedure","Policy","Protocol","Process"],
+    correct: 0, why: "A standard operating procedure documents routine steps for a task.",
+    hint: "Standard operating ..."
+  },
+  {
+    id: 2629, rank: 3, role: "soc", type: "true-false", topic: "SOAR Failure", difficulty: "EXPERT",
+    q: "True or False: A well-designed playbook that hits an error should mark the case resolved and move on.",
+    options: ["False","True"],
+    correct: 0, why: "It should stop safely and notify an analyst.",
+    hint: "Fail safe."
+  },
+  {
+    id: 2630, rank: 3, role: "soc", topic: "Acronym: MSSP (P)", difficulty: "EXPERT",
+    q: "In the acronym MSSP, what does the letter 'P' stand for?",
+    options: ["Product","Platform","Partner","Provider"],
+    correct: 3, why: "A managed security service provider operates security functions for customers.",
+    hint: "Managed Security Service ..."
+  },
+  {
+    id: 2631, rank: 3, role: "soc", type: "true-false", topic: "Purple Teaming", difficulty: "EXPERT",
+    q: "True or False: Purple team exercises aim to turn simulated attacks into improved detections.",
+    options: ["False","True"],
+    correct: 1, why: "Testers and defenders work together to close gaps.",
+    hint: "Collaboration."
+  },
+  {
+    id: 2632, rank: 3, role: "soc", topic: "Acronym: KQL (Q)", difficulty: "EXPERT",
+    q: "What does the 'Q' in KQL stand for?",
+    options: ["Query","Quality","Quota","Question"],
+    correct: 0, why: "Kusto Query Language is used to search data in several Microsoft security products.",
+    hint: "Kusto ..."
+  },
+  {
+    id: 2633, rank: 3, role: "soc", type: "true-false", topic: "Alert Enrichment", difficulty: "EXPERT",
+    q: "True or False: Enriching alerts with asset criticality and threat intelligence helps analysts prioritise.",
+    options: ["False","True"],
+    correct: 1, why: "Context improves triage.",
+    hint: "Add context."
+  },
+  {
+    id: 2634, rank: 3, role: "soc", topic: "Acronym: SPL (P)", difficulty: "EXPERT",
+    q: "Which word does the letter 'P' represent in the acronym SPL?",
+    options: ["Policy","Processing","Protocol","Package"],
+    correct: 1, why: "Search Processing Language is used to query data in Splunk.",
+    hint: "Search ..."
+  },
+  {
+    id: 2635, rank: 3, role: "soc", topic: "Acronym: UTC (C)", difficulty: "EXPERT",
+    q: "In the acronym UTC, what does the letter 'C' stand for?",
+    options: ["Common","Continental","Coordinated","Central"],
+    correct: 2, why: "Coordinated Universal Time is the standard used for consistent timestamps.",
+    hint: "Coordinated Universal ..."
+  },
+  {
+    id: 2636, rank: 4, role: "soc", type: "true-false", topic: "Detection Coverage", difficulty: "EXPERT",
+    q: "True or False: Mapping detections to attacker techniques and testing them shows which behaviours are actually covered.",
+    options: ["False","True"],
+    correct: 1, why: "Mapping plus testing reveals real gaps.",
+    hint: "Map and test."
+  },
+  {
+    id: 2637, rank: 4, role: "soc", topic: "Acronym: DFIR (F)", difficulty: "EXPERT",
+    q: "What does the 'F' in DFIR stand for?",
+    options: ["Framework","Firewall","Fraud","Forensics"],
+    correct: 3, why: "Digital forensics and incident response combines evidence analysis with response.",
+    hint: "Digital ..."
+  },
+  {
+    id: 2638, rank: 4, role: "soc", type: "true-false", topic: "Attribution", difficulty: "EXPERT",
+    q: "True or False: A single technique match is strong enough evidence to attribute an attack to a named group.",
+    options: ["False","True"],
+    correct: 0, why: "Techniques and infrastructure can be shared or imitated.",
+    hint: "Weak evidence."
+  },
+  {
+    id: 2639, rank: 4, role: "soc", topic: "Acronym: CERT (E)", difficulty: "EXPERT",
+    q: "Which word does the letter 'E' represent in the acronym CERT?",
+    options: ["Emergency","Escalation","Enterprise","Endpoint"],
+    correct: 0, why: "A computer emergency response team coordinates the response to security incidents.",
+    hint: "Computer ... Response Team."
+  },
+  {
+    id: 2640, rank: 4, role: "soc", type: "true-false", topic: "Dwell Time", difficulty: "EXPERT",
+    q: "True or False: Reducing attacker dwell time depends on detecting post-compromise behaviour sooner.",
+    options: ["False","True"],
+    correct: 1, why: "The earlier the detection the less harm done.",
+    hint: "Detect earlier."
+  },
+  {
+    id: 2641, rank: 4, role: "soc", topic: "Acronym: MDR (D)", difficulty: "EXPERT",
+    q: "In the acronym MDR, what does the letter 'D' stand for?",
+    options: ["Discovery","Defence","Detection","Delivery"],
+    correct: 2, why: "Managed detection and response is an outsourced threat monitoring and response service.",
+    hint: "Managed ... and Response."
+  },
+  {
+    id: 2642, rank: 4, role: "soc", type: "true-false", topic: "Insider Exfiltration", difficulty: "EXPERT",
+    exhibit: "User: r.patel  Last day: 2025-11-21\nNov 10-20: file downloads 5,840 (baseline 90)\nCloud uploads to personal storage: 14 GB",
+    q: "True or False: A sudden large download of files by an employee just before their leaving date is a recognised insider risk pattern.",
+    options: ["False","True"],
+    correct: 1, why: "Timing and volume together raise concern.",
+    hint: "Look at the timing."
+  },
+  {
+    id: 2643, rank: 4, role: "soc", topic: "Acronym: RCA (C)", difficulty: "EXPERT",
+    q: "What does the 'C' in RCA stand for?",
+    options: ["Capability","Compromise","Control","Cause"],
+    correct: 3, why: "A root cause analysis seeks the underlying reason an incident occurred.",
+    hint: "Root ..."
+  },
+  {
+    id: 2644, rank: 4, role: "soc", type: "true-false", topic: "Evidence Integrity", difficulty: "EXPERT",
+    q: "True or False: Taking a disk image without recording a hash or custody is acceptable for legal proceedings.",
+    options: ["False","True"],
+    correct: 0, why: "Without hashes and custody the evidence may be challenged.",
+    hint: "Hash and custody."
+  },
+  {
+    id: 2645, rank: 4, role: "soc", topic: "Acronym: PIR (I)", difficulty: "EXPERT",
+    q: "Which word does the letter 'I' represent in the acronym PIR?",
+    options: ["Investigation","Incident","Intrusion","Impact"],
+    correct: 1, why: "A post-incident review looks at what happened and how to improve.",
+    hint: "Post-... Review."
+  },
+  {
+    id: 2646, rank: 4, role: "soc", type: "true-false", topic: "Threat Hunting at Scale", difficulty: "EXPERT",
+    q: "True or False: Turning successful hunts into automated detections preserves their value.",
+    options: ["False","True"],
+    correct: 1, why: "Automation frees analysts to explore new questions.",
+    hint: "Automate what works."
+  },
+  {
+    id: 2647, rank: 4, role: "soc", topic: "Acronym: NOC (N)", difficulty: "EXPERT",
+    q: "In the acronym NOC, what does the letter 'N' stand for?",
+    options: ["National","Notification","Network","Node"],
+    correct: 2, why: "A network operations centre monitors the availability and performance of networks.",
+    hint: "Network ..."
+  },
+  {
+    id: 2648, rank: 4, role: "soc", type: "true-false", topic: "Incident Command", difficulty: "EXPERT",
+    q: "True or False: In a major incident the analyst who notices the problem first should decide alone whether to take a critical system offline.",
+    options: ["False","True"],
+    correct: 0, why: "Business impact decisions need clear authority such as the incident commander.",
+    hint: "Clear authority."
+  },
+  {
+    id: 2649, rank: 4, role: "soc", topic: "Acronym: TIP (I)", difficulty: "EXPERT",
+    q: "What does the 'I' in TIP stand for?",
+    options: ["Indicator","Information","Incident","Intelligence"],
+    correct: 3, why: "A threat intelligence platform manages and shares threat data.",
+    hint: "Threat ... Platform."
+  },
+  {
+    id: 2650, rank: 4, role: "soc", type: "true-false", topic: "Metrics", difficulty: "EXPERT",
+    q: "True or False: The number of alerts closed per analyst is the best single measure of SOC effectiveness.",
+    options: ["False","True"],
+    correct: 0, why: "Volume rewards fast closing; detection and containment times and quality are better measures.",
+    hint: "Speed of response."
+  },
+  {
+    id: 2651, rank: 0, role: "pentest", type: "true-false", topic: "Written Authorisation", difficulty: "BEGINNER",
+    q: "True or False: A penetration test may begin on verbal approval from a client employee.",
+    options: ["False","True"],
+    correct: 0, why: "Written authorisation from someone with authority protects both parties.",
+    hint: "Permission first."
+  },
+  {
+    id: 2652, rank: 0, role: "pentest", topic: "Acronym: ROE (E)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'E' represent in the acronym ROE?",
+    options: ["Escalation","Engagement","Evidence","Evaluation"],
+    correct: 1, why: "Rules of engagement define the permitted activity in a test.",
+    hint: "Rules of ..."
+  },
+  {
+    id: 2653, rank: 0, role: "pentest", type: "true-false", topic: "Scope Boundaries", difficulty: "BEGINNER",
+    q: "True or False: If a tester finds a system outside the agreed scope that looks weak the tester may test it anyway.",
+    options: ["False","True"],
+    correct: 0, why: "Testing outside scope can be unlawful and breaches the agreement.",
+    hint: "Stay in scope."
+  },
+  {
+    id: 2654, rank: 0, role: "pentest", topic: "Acronym: SOW (O)", difficulty: "BEGINNER",
+    q: "In the acronym SOW, what does the letter 'O' stand for?",
+    options: ["Of","Operations","Output","Objectives"],
+    correct: 0, why: "A statement of work describes the services to be delivered.",
+    hint: "Statement ... Work."
+  },
+  {
+    id: 2655, rank: 0, role: "pentest", type: "true-false", topic: "Rules of Engagement", difficulty: "BEGINNER",
+    q: "True or False: Rules of engagement must be agreed before testing starts and set out what is permitted and when.",
+    options: ["False","True"],
+    correct: 1, why: "They define limits timing contacts and methods.",
+    hint: "The ground rules."
+  },
+  {
+    id: 2656, rank: 0, role: "pentest", topic: "Acronym: CVSS (V)", difficulty: "BEGINNER",
+    q: "What does the 'V' in CVSS stand for?",
+    options: ["Verification","Validation","Vector","Vulnerability"],
+    correct: 3, why: "CVSS is the Common Vulnerability Scoring System.",
+    hint: "Common ... Scoring System."
+  },
+  {
+    id: 2657, rank: 0, role: "pentest", type: "true-false", topic: "Report Audience", difficulty: "BEGINNER",
+    q: "True or False: A penetration test report should contain technical details and leave out business impact.",
+    options: ["False","True"],
+    correct: 0, why: "Reports should also explain impact and priorities for decision makers.",
+    hint: "Two audiences."
+  },
+  {
+    id: 2658, rank: 0, role: "pentest", topic: "Acronym: OWASP (W)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'W' represent in the acronym OWASP?",
+    options: ["Windows","Web","Wide","Wireless"],
+    correct: 1, why: "The Open Web Application Security Project publishes guidance on web application security.",
+    hint: "Open ... Application Security Project."
+  },
+  {
+    id: 2659, rank: 0, role: "pentest", type: "true-false", topic: "Vulnerability Scan", difficulty: "BEGINNER",
+    exhibit: "Host 10.20.4.15 443/tcp: TLS certificate expired (Confidence: Tentative; banner shows shared load balancer)",
+    q: "True or False: A vulnerability scanner result is a confirmed vulnerability that needs no checking.",
+    options: ["False","True"],
+    correct: 0, why: "Results can be false positives and must be validated.",
+    hint: "Validate."
+  },
+  {
+    id: 2660, rank: 0, role: "pentest", topic: "Acronym: CVE (V)", difficulty: "BEGINNER",
+    q: "In the acronym CVE, what does the letter 'V' stand for?",
+    options: ["Vulnerabilities","Versions","Vectors","Variants"],
+    correct: 0, why: "Common Vulnerabilities and Exposures is a catalogue of known flaws.",
+    hint: "Common ..."
+  },
+  {
+    id: 2661, rank: 0, role: "pentest", type: "true-false", topic: "Retest Purpose", difficulty: "BEGINNER",
+    q: "True or False: A retest is used to find brand new weaknesses unrelated to earlier findings.",
+    options: ["False","True"],
+    correct: 0, why: "A retest checks whether previously reported issues were fixed.",
+    hint: "Check the fix."
+  },
+  {
+    id: 2662, rank: 0, role: "pentest", topic: "Acronym: NDA (D)", difficulty: "BEGINNER",
+    q: "What does the 'D' in NDA stand for?",
+    options: ["Data","Delivery","Disclosure","Defence"],
+    correct: 2, why: "A non-disclosure agreement protects confidential information shared during an engagement.",
+    hint: "Non-..."
+  },
+  {
+    id: 2663, rank: 0, role: "pentest", type: "true-false", topic: "Evidence Handling", difficulty: "BEGINNER",
+    q: "True or False: Test evidence containing client data must be stored encrypted with limited access.",
+    options: ["False","True"],
+    correct: 1, why: "Client data must be protected and disposed of per contract.",
+    hint: "Protect evidence."
+  },
+  {
+    id: 2664, rank: 0, role: "pentest", topic: "Acronym: POC (C)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'C' represent in the acronym POC?",
+    options: ["Control","Compliance","Concept","Capability"],
+    correct: 2, why: "A proof of concept shows that something is feasible.",
+    hint: "Proof of ..."
+  },
+  {
+    id: 2665, rank: 1, role: "pentest", type: "true-false", topic: "Risk Rating", difficulty: "INTERMEDIATE",
+    exhibit: "Finding: outdated web framework with a known remote code execution advisory\nAsset A: customer-portal (internet-facing, payment tokens)\nAsset B: lab-test-04 (isolated, no data)",
+    q: "True or False: A finding on an internet-facing system holding regulated data can justify a higher rating than the same flaw on an isolated test system.",
+    options: ["False","True"],
+    correct: 1, why: "Exposure and impact affect the rating.",
+    hint: "Context changes rating."
+  },
+  {
+    id: 2666, rank: 1, role: "pentest", topic: "Acronym: PTES (E)", difficulty: "INTERMEDIATE",
+    q: "In the acronym PTES, what does the letter 'E' stand for?",
+    options: ["Engagement","Execution","Evaluation","Exploitation"],
+    correct: 1, why: "The Penetration Testing Execution Standard describes phases of a test.",
+    hint: "Penetration Testing ... Standard."
+  },
+  {
+    id: 2667, rank: 1, role: "pentest", type: "true-false", topic: "Executive Summary", difficulty: "INTERMEDIATE",
+    q: "True or False: The executive summary of a report should list the commands used during testing.",
+    options: ["False","True"],
+    correct: 0, why: "It should summarise business impact overall risk and priorities.",
+    hint: "Business language."
+  },
+  {
+    id: 2668, rank: 1, role: "pentest", topic: "Acronym: PCI DSS (D)", difficulty: "INTERMEDIATE",
+    q: "What does the 'D' in PCI DSS stand for?",
+    options: ["Data","Document","Digital","Defence"],
+    correct: 0, why: "The Payment Card Industry Data Security Standard protects cardholder data.",
+    hint: "Payment Card Industry ... Security Standard."
+  },
+  {
+    id: 2669, rank: 1, role: "pentest", type: "true-false", topic: "Deconfliction", difficulty: "INTERMEDIATE",
+    q: "True or False: Agreeing a contact and process in advance helps the SOC tell a planned test from a real attack.",
+    options: ["False","True"],
+    correct: 1, why: "Deconfliction prevents wasted escalation.",
+    hint: "Tell someone."
+  },
+  {
+    id: 2670, rank: 1, role: "pentest", topic: "Acronym: CWE (W)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'W' represent in the acronym CWE?",
+    options: ["Web","Wireless","Window","Weakness"],
+    correct: 3, why: "Common Weakness Enumeration lists types of software weaknesses.",
+    hint: "Common ... Enumeration."
+  },
+  {
+    id: 2671, rank: 1, role: "pentest", type: "true-false", topic: "Duplicate Findings", difficulty: "INTERMEDIATE",
+    q: "True or False: The same missing patch on fifty hosts should be reported as fifty separate high-severity findings.",
+    options: ["False","True"],
+    correct: 0, why: "Grouping one root cause with an affected-host list keeps reports clear.",
+    hint: "Group by cause."
+  },
+  {
+    id: 2672, rank: 1, role: "pentest", topic: "Acronym: SSTI (I)", difficulty: "INTERMEDIATE",
+    q: "In the acronym SSTI, what does the letter 'I' stand for?",
+    options: ["Isolation","Injection","Interface","Integration"],
+    correct: 1, why: "Server-side template injection abuses how templates are processed on a server.",
+    hint: "Server-side Template ..."
+  },
+  {
+    id: 2673, rank: 1, role: "pentest", type: "true-false", topic: "Scope Boundary", difficulty: "INTERMEDIATE",
+    q: "True or False: If testers find a system outside the agreed scope they should stop and ask before touching it.",
+    options: ["False","True"],
+    correct: 1, why: "Testing outside scope breaks the authorisation.",
+    hint: "Ask first."
+  },
+  {
+    id: 2674, rank: 1, role: "pentest", topic: "Acronym: SQLi (Q)", difficulty: "INTERMEDIATE",
+    q: "What does the 'Q' in SQLi stand for?",
+    options: ["Query","Queue","Quality","Quota"],
+    correct: 0, why: "SQL injection abuses the way database queries are built.",
+    hint: "Structured ... Language."
+  },
+  {
+    id: 2675, rank: 1, role: "pentest", type: "true-false", topic: "Compliance Audit", difficulty: "INTERMEDIATE",
+    q: "True or False: Passing a compliance audit proves the organisation has no real security gaps.",
+    options: ["False","True"],
+    correct: 0, why: "Audits sample controls at a point in time.",
+    hint: "A baseline not a guarantee."
+  },
+  {
+    id: 2676, rank: 1, role: "pentest", topic: "Acronym: CSRF (R)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'R' represent in the acronym CSRF?",
+    options: ["Record","Response","Request","Resource"],
+    correct: 2, why: "Cross-site request forgery tricks a browser into sending an unwanted request.",
+    hint: "Cross-site ... Forgery."
+  },
+  {
+    id: 2677, rank: 1, role: "pentest", type: "true-false", topic: "Informational Findings", difficulty: "INTERMEDIATE",
+    q: "True or False: An informational finding represents a critical weakness that must be fixed within 24 hours.",
+    options: ["False","True"],
+    correct: 0, why: "Informational findings are observations with little or no direct impact.",
+    hint: "Low impact note."
+  },
+  {
+    id: 2678, rank: 1, role: "pentest", topic: "Acronym: JWT (W)", difficulty: "INTERMEDIATE",
+    q: "In the acronym JWT, what does the letter 'W' stand for?",
+    options: ["Wireless","Window","Wallet","Web"],
+    correct: 3, why: "A JSON Web Token carries signed claims between parties.",
+    hint: "JSON ... Token."
+  },
+  {
+    id: 2679, rank: 2, role: "pentest", type: "true-false", topic: "Purple Team", difficulty: "ADVANCED",
+    q: "True or False: A purple team exercise is designed so that testers and defenders improve detection together.",
+    options: ["False","True"],
+    correct: 1, why: "Collaboration turns each simulated action into a detection improvement.",
+    hint: "Share results."
+  },
+  {
+    id: 2680, rank: 2, role: "pentest", topic: "Acronym: TTP (P)", difficulty: "ADVANCED",
+    q: "What does the 'P' in TTP stand for?",
+    options: ["Plans","Practices","Procedures","Protocols"],
+    correct: 2, why: "Tactics techniques and procedures describe how adversaries operate.",
+    hint: "Tactics, techniques and ..."
+  },
+  {
+    id: 2681, rank: 2, role: "pentest", type: "true-false", topic: "Retest Evidence", difficulty: "ADVANCED",
+    q: "True or False: A ticket marked closed by the developer is sufficient evidence that a finding is fixed.",
+    options: ["False","True"],
+    correct: 0, why: "Verification should repeat the original check.",
+    hint: "Repeat the check."
+  },
+  {
+    id: 2682, rank: 2, role: "pentest", topic: "Acronym: RTO (R)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'R' represent in the acronym RTO?",
+    options: ["Recovery","Restoration","Resilience","Response"],
+    correct: 0, why: "Recovery time objective is the target time to restore a service.",
+    hint: "First letter."
+  },
+  {
+    id: 2683, rank: 2, role: "pentest", type: "true-false", topic: "Production Testing", difficulty: "ADVANCED",
+    q: "True or False: Testing production during business hours should only happen with agreed non-disruptive methods and stop conditions.",
+    options: ["False","True"],
+    correct: 1, why: "Safeguards reduce the risk of outages.",
+    hint: "Controlled testing."
+  },
+  {
+    id: 2684, rank: 2, role: "pentest", topic: "Acronym: SAST (S)", difficulty: "ADVANCED",
+    q: "In the acronym SAST, what does the letter 'S' stand for?",
+    options: ["Standard","Static","Secure","System"],
+    correct: 1, why: "Static application security testing analyses source code without running it.",
+    hint: "Static ..."
+  },
+  {
+    id: 2685, rank: 2, role: "pentest", type: "true-false", topic: "Risk Acceptance", difficulty: "ADVANCED",
+    exhibit: "Finding: Unsupported database version (Critical)\nDecision: Accept   Approved by: IT   Owner: -   Expiry: -",
+    q: "True or False: A risk acceptance should name an accountable owner and an expiry date.",
+    options: ["False","True"],
+    correct: 1, why: "Accepted risk must be owned and time-limited.",
+    hint: "Owner and expiry."
+  },
+  {
+    id: 2686, rank: 2, role: "pentest", topic: "Acronym: DAST (D)", difficulty: "ADVANCED",
+    q: "What does the 'D' in DAST stand for?",
+    options: ["Digital","Distributed","Defensive","Dynamic"],
+    correct: 3, why: "Dynamic application security testing tests a running application.",
+    hint: "Dynamic ..."
+  },
+  {
+    id: 2687, rank: 2, role: "pentest", type: "true-false", topic: "Shared Accounts", difficulty: "ADVANCED",
+    q: "True or False: Shared administrator accounts make it easier to link actions to one person.",
+    options: ["False","True"],
+    correct: 0, why: "Shared accounts hide individual accountability.",
+    hint: "Who did it?"
+  },
+  {
+    id: 2688, rank: 2, role: "pentest", topic: "Acronym: IAST (I)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'I' represent in the acronym IAST?",
+    options: ["Internal","Industrial","Interactive","Integrated"],
+    correct: 2, why: "Interactive application security testing combines code insight with runtime testing.",
+    hint: "Interactive ..."
+  },
+  {
+    id: 2689, rank: 2, role: "pentest", type: "true-false", topic: "Mapping to Frameworks", difficulty: "ADVANCED",
+    q: "True or False: Mapping findings to a control framework shows which control objectives are not met.",
+    options: ["False","True"],
+    correct: 1, why: "It links technical issues to governance requirements.",
+    hint: "Link to controls."
+  },
+  {
+    id: 2690, rank: 2, role: "pentest", topic: "Acronym: MFA (A)", difficulty: "ADVANCED",
+    q: "In the acronym MFA, what does the letter 'A' stand for?",
+    options: ["Access","Authentication","Audit","Authorisation"],
+    correct: 1, why: "Multi-factor authentication needs more than one proof of identity.",
+    hint: "Multi-factor ..."
+  },
+  {
+    id: 2691, rank: 2, role: "pentest", type: "true-false", topic: "Customer Data in Reports", difficulty: "ADVANCED",
+    q: "True or False: Full customer records should be pasted into a report to prove the severity of a data exposure.",
+    options: ["False","True"],
+    correct: 0, why: "Evidence should be masked or redacted.",
+    hint: "Mask it."
+  },
+  {
+    id: 2692, rank: 2, role: "pentest", topic: "Acronym: IDOR (D)", difficulty: "ADVANCED",
+    q: "What does the 'D' in IDOR stand for?",
+    options: ["Distributed","Digital","Dynamic","Direct"],
+    correct: 3, why: "Insecure direct object reference is a broken access control weakness.",
+    hint: "Insecure ... Object Reference."
+  },
+  {
+    id: 2693, rank: 3, role: "pentest", type: "true-false", topic: "Assume Breach", difficulty: "EXPERT",
+    q: "True or False: An assume-breach test requires the testers to gain initial access without a starting foothold.",
+    options: ["False","True"],
+    correct: 0, why: "Assume-breach exercises give a starting foothold to test detection and containment.",
+    hint: "Start inside."
+  },
+  {
+    id: 2694, rank: 3, role: "pentest", topic: "Acronym: TIBER (T)", difficulty: "EXPERT",
+    q: "Which word does the letter 'T' represent in the acronym TIBER?",
+    options: ["Threat","Trusted","Target","Test"],
+    correct: 0, why: "TIBER frameworks are threat intelligence-based ethical red teaming approaches.",
+    hint: "Threat Intelligence-based ..."
+  },
+  {
+    id: 2695, rank: 3, role: "pentest", type: "true-false", topic: "Risk-Tiered Testing", difficulty: "EXPERT",
+    q: "True or False: Testing applications at full depth every month is the most cost-effective programme design.",
+    options: ["False","True"],
+    correct: 0, why: "Risk tiers match depth and frequency to risk.",
+    hint: "Tier by risk."
+  },
+  {
+    id: 2696, rank: 3, role: "pentest", topic: "Acronym: CREST (C)", difficulty: "EXPERT",
+    q: "In the acronym CREST, what does the letter 'C' stand for?",
+    options: ["Council","Community","Committee","Centre"],
+    correct: 0, why: "CREST is the Council of Registered Ethical Security Testers.",
+    hint: "Council of ..."
+  },
+  {
+    id: 2697, rank: 3, role: "pentest", type: "true-false", topic: "White Cell", difficulty: "EXPERT",
+    q: "True or False: A red team operation benefits from a small trusted control group that can stop the exercise.",
+    options: ["False","True"],
+    correct: 1, why: "A control group keeps the exercise safe.",
+    hint: "Control group."
+  },
+  {
+    id: 2698, rank: 3, role: "pentest", topic: "Acronym: SDLC (L)", difficulty: "EXPERT",
+    q: "What does the 'L' in SDLC stand for?",
+    options: ["Level","Logic","Lifecycle","Layer"],
+    correct: 2, why: "The software development lifecycle is the process used to build software.",
+    hint: "Software Development ..."
+  },
+  {
+    id: 2699, rank: 3, role: "pentest", type: "true-false", topic: "Detection Coverage Map", difficulty: "EXPERT",
+    exhibit: "Tactic Tested Detected\nInitial access 8 7\nCredential access 9 2\nLateral movement 7 1",
+    q: "True or False: A coverage map showing weak detection for credential access suggests a priority for detection engineering.",
+    options: ["False","True"],
+    correct: 1, why: "Low coverage areas guide improvement.",
+    hint: "Lowest coverage."
+  },
+  {
+    id: 2700, rank: 3, role: "pentest", topic: "Acronym: BAS (S)", difficulty: "EXPERT",
+    q: "Which word does the letter 'S' represent in the acronym BAS?",
+    options: ["Security","Simulation","Scanning","Service"],
+    correct: 1, why: "Breach and attack simulation tools automate tests of defences.",
+    hint: "Breach and attack ..."
+  },
+  {
+    id: 2701, rank: 3, role: "pentest", type: "true-false", topic: "Third-Party Reports", difficulty: "EXPERT",
+    q: "True or False: A supplier's penetration test report can be relied on without checking its scope or date.",
+    options: ["False","True"],
+    correct: 0, why: "Reliance depends on scope method date and independence.",
+    hint: "Check the scope."
+  },
+  {
+    id: 2702, rank: 3, role: "pentest", topic: "Acronym: KPI (I)", difficulty: "EXPERT",
+    q: "In the acronym KPI, what does the letter 'I' stand for?",
+    options: ["Integrity","Instrument","Index","Indicator"],
+    correct: 3, why: "A key performance indicator measures progress against a goal.",
+    hint: "Key Performance ..."
+  },
+  {
+    id: 2703, rank: 3, role: "pentest", type: "true-false", topic: "Remediation Ownership", difficulty: "EXPERT",
+    q: "True or False: Findings do not need named owners because the security team fixes everything itself.",
+    options: ["False","True"],
+    correct: 0, why: "Owners and due dates drive remediation.",
+    hint: "Owner and date."
+  },
+  {
+    id: 2704, rank: 3, role: "pentest", topic: "Acronym: OKR (K)", difficulty: "EXPERT",
+    q: "What does the 'K' in OKR stand for?",
+    options: ["Key","Known","Knowledge","Kernel"],
+    correct: 0, why: "Objectives and key results is a goal-setting framework.",
+    hint: "Objectives and ... Results."
+  },
+  {
+    id: 2705, rank: 3, role: "pentest", type: "true-false", topic: "Metrics Misuse", difficulty: "EXPERT",
+    q: "True or False: Counting the number of findings is a reliable measure of security improvement.",
+    options: ["False","True"],
+    correct: 0, why: "Counts ignore severity and whether issues were fixed.",
+    hint: "Context matters."
+  },
+  {
+    id: 2706, rank: 3, role: "pentest", topic: "Acronym: NIST (S)", difficulty: "EXPERT",
+    q: "Which word does the letter 'S' represent in the acronym NIST?",
+    options: ["Security","Services","Systems","Standards"],
+    correct: 3, why: "The National Institute of Standards and Technology publishes guidance such as SP 800-53.",
+    hint: "National Institute of ..."
+  },
+  {
+    id: 2707, rank: 4, role: "pentest", type: "true-false", topic: "Independence", difficulty: "EXPERT",
+    q: "True or False: An assurance function that reports to the team it assesses is likely to be more independent than one reporting elsewhere.",
+    options: ["False","True"],
+    correct: 0, why: "Independent reporting lines reduce pressure to soften findings.",
+    hint: "Reporting line."
+  },
+  {
+    id: 2708, rank: 4, role: "pentest", topic: "Acronym: TLPT (P)", difficulty: "EXPERT",
+    q: "In the acronym TLPT, what does the letter 'P' stand for?",
+    options: ["Protection","Penetration","Planning","Procedure"],
+    correct: 1, why: "Threat-led penetration testing is an advanced test aligned to realistic threats.",
+    hint: "Threat-led ... Testing."
+  },
+  {
+    id: 2709, rank: 4, role: "pentest", type: "true-false", topic: "Control Drift", difficulty: "EXPERT",
+    exhibit: "2025-03 test: found  2025-05 retest: fixed\n2025-09 test: found again\nRelease 4.2 notes: restored legacy session settings for a customer",
+    q: "True or False: Findings that return after a later release suggest weak change control.",
+    options: ["False","True"],
+    correct: 1, why: "Regression shows fixes were not protected.",
+    hint: "Fixed then back."
+  },
+  {
+    id: 2710, rank: 4, role: "pentest", topic: "Acronym: DORA (R)", difficulty: "EXPERT",
+    q: "What does the 'R' in DORA stand for?",
+    options: ["Regulation","Reliability","Resilience","Recovery"],
+    correct: 2, why: "The Digital Operational Resilience Act applies to financial entities in the EU.",
+    hint: "Digital Operational ..."
+  },
+  {
+    id: 2711, rank: 4, role: "pentest", type: "true-false", topic: "Strategic Planning", difficulty: "EXPERT",
+    q: "True or False: A risk-led roadmap linked to critical services is better than identical annual tests of every system.",
+    options: ["False","True"],
+    correct: 1, why: "Plans should follow changing risk.",
+    hint: "Risk-led."
+  },
+  {
+    id: 2712, rank: 4, role: "pentest", topic: "Acronym: SCA (C)", difficulty: "EXPERT",
+    q: "Which word does the letter 'C' represent in the acronym SCA?",
+    options: ["Composition","Control","Code","Compliance"],
+    correct: 0, why: "Software composition analysis identifies open-source components and their risks.",
+    hint: "Software ... Analysis."
+  },
+  {
+    id: 2713, rank: 4, role: "pentest", type: "true-false", topic: "Finding Closure", difficulty: "EXPERT",
+    q: "True or False: A finding should be closed only when evidence shows the fix was verified.",
+    options: ["False","True"],
+    correct: 1, why: "Verification confirms the issue is resolved.",
+    hint: "Verify."
+  },
+  {
+    id: 2714, rank: 4, role: "pentest", topic: "Acronym: EASM (E)", difficulty: "EXPERT",
+    q: "In the acronym EASM, what does the letter 'E' stand for?",
+    options: ["Enterprise","Encrypted","External","Endpoint"],
+    correct: 2, why: "External attack surface management discovers internet-exposed assets.",
+    hint: "First letter."
+  },
+  {
+    id: 2715, rank: 4, role: "pentest", type: "true-false", topic: "Regulator Questions", difficulty: "EXPERT",
+    q: "True or False: When asked how it tests resilience a firm should provide programme scope frequency results and remediation evidence.",
+    options: ["False","True"],
+    correct: 1, why: "Regulators want governance and improvement evidence.",
+    hint: "Programme not details."
+  },
+  {
+    id: 2716, rank: 4, role: "pentest", topic: "Acronym: CTEM (E)", difficulty: "EXPERT",
+    q: "What does the 'E' in CTEM stand for?",
+    options: ["Enterprise","Exposure","Event","Endpoint"],
+    correct: 1, why: "Continuous threat exposure management is a programme of continuous exposure assessment and validation.",
+    hint: "Continuous Threat ... Management."
+  },
+  {
+    id: 2717, rank: 4, role: "pentest", type: "true-false", topic: "Offensive Governance", difficulty: "EXPERT",
+    q: "True or False: An internal offensive security team needs written authorisation oversight and logging.",
+    options: ["False","True"],
+    correct: 1, why: "Governance keeps offensive work safe and lawful.",
+    hint: "Authorise and log."
+  },
+  {
+    id: 2718, rank: 4, role: "pentest", topic: "Acronym: GRC (G)", difficulty: "EXPERT",
+    q: "Which word does the letter 'G' represent in the acronym GRC?",
+    options: ["Global","General","Guidance","Governance"],
+    correct: 3, why: "Governance risk and compliance covers oversight risk handling and regulatory duties.",
+    hint: "First letter."
+  },
+  {
+    id: 2719, rank: 4, role: "pentest", type: "true-false", topic: "Residual Exposure", difficulty: "EXPERT",
+    q: "True or False: After remediation, accepted risks can be left off leadership reports.",
+    options: ["False","True"],
+    correct: 0, why: "Remaining accepted items must stay visible with owners.",
+    hint: "Keep them visible."
+  },
+  {
+    id: 2720, rank: 4, role: "pentest", topic: "Acronym: RACI (I)", difficulty: "EXPERT",
+    q: "In the acronym RACI, what does the letter 'I' stand for?",
+    options: ["Independent","Informed","Internal","Integrated"],
+    correct: 1, why: "A RACI chart sets out who is responsible accountable consulted and informed.",
+    hint: "Responsible Accountable Consulted ..."
+  },
+  {
+    id: 2721, rank: 0, role: "grc", type: "true-false", topic: "Policy Purpose", difficulty: "BEGINNER",
+    q: "True or False: A security policy states management's intent and expectations for protecting information.",
+    options: ["False","True"],
+    correct: 1, why: "Policies set direction; standards and procedures give detail.",
+    hint: "Intent from the top."
+  },
+  {
+    id: 2722, rank: 0, role: "grc", topic: "Acronym: GRC (C)", difficulty: "BEGINNER",
+    q: "What does the 'C' in GRC stand for?",
+    options: ["Cyber","Control","Compliance","Cost"],
+    correct: 2, why: "Governance risk and compliance covers oversight risk and regulatory duties.",
+    hint: "Governance, Risk and ..."
+  },
+  {
+    id: 2723, rank: 0, role: "grc", type: "true-false", topic: "Risk Register", difficulty: "BEGINNER",
+    q: "True or False: A risk register is a list of security incidents that have already occurred.",
+    options: ["False","True"],
+    correct: 0, why: "It records identified risks with owners and ratings, not only past incidents.",
+    hint: "List of risks."
+  },
+  {
+    id: 2724, rank: 0, role: "grc", topic: "Acronym: ISMS (I)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'I' represent in the acronym ISMS?",
+    options: ["Internet","Identity","Integrity","Information"],
+    correct: 3, why: "An information security management system is a framework for managing security.",
+    hint: "First letter."
+  },
+  {
+    id: 2725, rank: 0, role: "grc", type: "true-false", topic: "Data Owner", difficulty: "BEGINNER",
+    q: "True or False: The data owner is usually the person who installs and maintains the servers holding the data.",
+    options: ["False","True"],
+    correct: 0, why: "Owners are accountable for data protection decisions; administrators operate systems.",
+    hint: "Accountable not technical."
+  },
+  {
+    id: 2726, rank: 0, role: "grc", topic: "Acronym: BIA (I)", difficulty: "BEGINNER",
+    q: "In the acronym BIA, what does the letter 'I' stand for?",
+    options: ["Impact","Integrity","Incident","Intelligence"],
+    correct: 0, why: "A business impact analysis identifies critical processes and the effect of disruption.",
+    hint: "Business ... Analysis."
+  },
+  {
+    id: 2727, rank: 0, role: "grc", type: "true-false", topic: "Clean Desk", difficulty: "BEGINNER",
+    q: "True or False: A clean desk policy is mainly about keeping office furniture tidy for appearance.",
+    options: ["False","True"],
+    correct: 0, why: "It reduces exposure of sensitive information left in view.",
+    hint: "Nothing left out."
+  },
+  {
+    id: 2728, rank: 0, role: "grc", topic: "Acronym: DPO (P)", difficulty: "BEGINNER",
+    q: "What does the 'P' in DPO stand for?",
+    options: ["Policy","Protection","Process","Privacy"],
+    correct: 1, why: "A data protection officer advises on data protection compliance.",
+    hint: "Data ... Officer."
+  },
+  {
+    id: 2729, rank: 0, role: "grc", type: "true-false", topic: "Policy Exceptions", difficulty: "BEGINNER",
+    q: "True or False: A manager may skip a policy requirement informally without a record if the project is urgent.",
+    options: ["False","True"],
+    correct: 0, why: "Exceptions should be documented time-limited and approved.",
+    hint: "Document it."
+  },
+  {
+    id: 2730, rank: 0, role: "grc", topic: "Acronym: PCI (C)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'C' represent in the acronym PCI?",
+    options: ["Card","Compliance","Cyber","Control"],
+    correct: 0, why: "PCI refers to the Payment Card Industry.",
+    hint: "Payment ... Industry."
+  },
+  {
+    id: 2731, rank: 0, role: "grc", type: "true-false", topic: "Awareness Training", difficulty: "BEGINNER",
+    q: "True or False: Security awareness training is part of administrative controls.",
+    options: ["False","True"],
+    correct: 1, why: "Training influences behaviour rather than technology.",
+    hint: "People control."
+  },
+  {
+    id: 2732, rank: 0, role: "grc", topic: "Acronym: SoD (D)", difficulty: "BEGINNER",
+    q: "In the acronym SoD, what does the letter 'D' stand for?",
+    options: ["Data","Delivery","Duties","Defence"],
+    correct: 2, why: "Segregation of duties splits critical tasks among different people.",
+    hint: "Segregation of ..."
+  },
+  {
+    id: 2733, rank: 0, role: "grc", type: "true-false", topic: "Privacy Notice", difficulty: "BEGINNER",
+    exhibit: "Notice excerpt: 'We use your email address to send order updates and keep it for 12 months after your last purchase.'",
+    q: "True or False: A privacy notice tells people how their personal data is used.",
+    options: ["False","True"],
+    correct: 1, why: "Transparency is a core privacy principle.",
+    hint: "Transparency."
+  },
+  {
+    id: 2734, rank: 0, role: "grc", topic: "Acronym: AUP (U)", difficulty: "BEGINNER",
+    q: "What does the 'U' in AUP stand for?",
+    options: ["Usage","User","Utility","Use"],
+    correct: 3, why: "An acceptable use policy defines how systems may be used.",
+    hint: "Acceptable ... Policy."
+  },
+  {
+    id: 2735, rank: 1, role: "grc", type: "true-false", topic: "Risk Treatment", difficulty: "INTERMEDIATE",
+    q: "True or False: Buying insurance to share the financial impact of a risk is risk avoidance.",
+    options: ["False","True"],
+    correct: 0, why: "That is risk transfer; avoidance removes the activity.",
+    hint: "Stop it."
+  },
+  {
+    id: 2736, rank: 1, role: "grc", topic: "Acronym: SOA (A)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'A' represent in the acronym SOA?",
+    options: ["Assurance","Authority","Audit","Applicability"],
+    correct: 3, why: "A statement of applicability lists controls selected for an ISMS.",
+    hint: "Statement of ..."
+  },
+  {
+    id: 2737, rank: 1, role: "grc", type: "true-false", topic: "Statement of Applicability", difficulty: "INTERMEDIATE",
+    q: "True or False: A statement of applicability lists which controls apply and why others are excluded.",
+    options: ["False","True"],
+    correct: 1, why: "It documents control selection under ISO 27001.",
+    hint: "Included and excluded."
+  },
+  {
+    id: 2738, rank: 1, role: "grc", topic: "Acronym: KRI (R)", difficulty: "INTERMEDIATE",
+    q: "In the acronym KRI, what does the letter 'R' stand for?",
+    options: ["Risk","Reporting","Resilience","Response"],
+    correct: 0, why: "A key risk indicator signals changes in risk exposure.",
+    hint: "Key ... Indicator."
+  },
+  {
+    id: 2739, rank: 1, role: "grc", type: "true-false", topic: "Control Owners", difficulty: "INTERMEDIATE",
+    exhibit: "ID Control Owner Last test\nAC-07 Privileged access review - 2024-02-10\nLM-03 Log review - never",
+    q: "True or False: A control without a named owner or a recent test is likely to operate reliably.",
+    options: ["False","True"],
+    correct: 0, why: "Controls without owners or testing often fail unnoticed.",
+    hint: "Owner and test."
+  },
+  {
+    id: 2740, rank: 1, role: "grc", topic: "Acronym: RTP (T)", difficulty: "INTERMEDIATE",
+    q: "What does the 'T' in RTP stand for?",
+    options: ["Tolerance","Treatment","Threshold","Transfer"],
+    correct: 1, why: "A risk treatment plan describes how identified risks will be handled.",
+    hint: "Risk ... Plan."
+  },
+  {
+    id: 2741, rank: 1, role: "grc", type: "true-false", topic: "Audit Sampling", difficulty: "INTERMEDIATE",
+    q: "True or False: Auditors usually test a sample of items because testing every item is rarely practical.",
+    options: ["False","True"],
+    correct: 1, why: "Sampling supports reasonable conclusions with limited effort.",
+    hint: "Practicality."
+  },
+  {
+    id: 2742, rank: 1, role: "grc", topic: "Acronym: DPIA (I)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'I' represent in the acronym DPIA?",
+    options: ["Incident","Information","Impact","Integrity"],
+    correct: 2, why: "A data protection impact assessment evaluates privacy risks of processing.",
+    hint: "Data Protection ... Assessment."
+  },
+  {
+    id: 2743, rank: 1, role: "grc", type: "true-false", topic: "Supplier Tiering", difficulty: "INTERMEDIATE",
+    q: "True or False: Suppliers should get identical due diligence regardless of the data they handle.",
+    options: ["False","True"],
+    correct: 0, why: "Proportionate checks focus effort on higher risk suppliers.",
+    hint: "Proportionate."
+  },
+  {
+    id: 2744, rank: 1, role: "grc", topic: "Acronym: SCC (C)", difficulty: "INTERMEDIATE",
+    q: "In the acronym SCC, what does the letter 'C' stand for?",
+    options: ["Codes","Certificates","Controls","Clauses"],
+    correct: 3, why: "Standard contractual clauses are used to support international data transfers.",
+    hint: "Standard Contractual ..."
+  },
+  {
+    id: 2745, rank: 1, role: "grc", type: "true-false", topic: "Retention", difficulty: "INTERMEDIATE",
+    q: "True or False: A retention schedule means records are kept indefinitely.",
+    options: ["False","True"],
+    correct: 0, why: "Schedules set how long records are kept before deletion.",
+    hint: "Keep then delete."
+  },
+  {
+    id: 2746, rank: 1, role: "grc", topic: "Acronym: SOX (O)", difficulty: "INTERMEDIATE",
+    q: "What does the 'O' in SOX stand for?",
+    options: ["Outcomes","Oversight","Oxley","Operations"],
+    correct: 2, why: "The Sarbanes-Oxley Act sets financial reporting controls for US public companies.",
+    hint: "Sarbanes-..."
+  },
+  {
+    id: 2747, rank: 1, role: "grc", type: "true-false", topic: "Subject Access", difficulty: "INTERMEDIATE",
+    q: "True or False: A person has the right to ask an organisation what personal data it holds about them.",
+    options: ["False","True"],
+    correct: 1, why: "Data subject requests must be handled lawfully and in time.",
+    hint: "Individual rights."
+  },
+  {
+    id: 2748, rank: 1, role: "grc", topic: "Acronym: NIST CSF (F)", difficulty: "INTERMEDIATE",
+    exhibit: "Framework core functions: Govern, Identify, Protect, Detect, Respond, Recover",
+    q: "Which word does the letter 'F' represent in the acronym NIST CSF?",
+    options: ["Function","Framework","Foundation","Format"],
+    correct: 1, why: "The NIST Cybersecurity Framework organises security outcomes into functions.",
+    hint: "Cybersecurity ..."
+  },
+  {
+    id: 2749, rank: 2, role: "grc", type: "true-false", topic: "Risk Aggregation", difficulty: "ADVANCED",
+    q: "True or False: Reporting many small risks that affect one critical service as a combined view helps leaders see the total exposure.",
+    options: ["False","True"],
+    correct: 1, why: "Aggregated risk shows combined impact.",
+    hint: "Combined view."
+  },
+  {
+    id: 2750, rank: 2, role: "grc", topic: "Acronym: ALE (E)", difficulty: "ADVANCED",
+    q: "In the acronym ALE, what does the letter 'E' stand for?",
+    options: ["Expectancy","Exposure","Estimate","Exception"],
+    correct: 0, why: "Annualised loss expectancy estimates expected yearly loss from a risk.",
+    hint: "Annualised Loss ..."
+  },
+  {
+    id: 2751, rank: 2, role: "grc", type: "true-false", topic: "Internal Audit", difficulty: "ADVANCED",
+    q: "True or False: Internal audit should report to the manager of the area it audits for efficiency.",
+    options: ["False","True"],
+    correct: 0, why: "Independence from audited areas supports objective assurance.",
+    hint: "Objective."
+  },
+  {
+    id: 2752, rank: 2, role: "grc", topic: "Acronym: SLE (L)", difficulty: "ADVANCED",
+    q: "What does the 'L' in SLE stand for?",
+    options: ["Loss","Limit","Liability","Level"],
+    correct: 0, why: "Single loss expectancy is the expected loss from one occurrence of a risk event.",
+    hint: "Single ... Expectancy."
+  },
+  {
+    id: 2753, rank: 2, role: "grc", type: "true-false", topic: "Exception Register", difficulty: "ADVANCED",
+    exhibit: "ID Exception Owner Expires\n11 Legacy TLS on payment API - 2025-02-01\n13 No MFA for contractor VPN - 2025-05-15",
+    q: "True or False: An expired exception without an owner is acceptable if nobody has complained about it.",
+    options: ["False","True"],
+    correct: 0, why: "Expired unowned exceptions become hidden risk.",
+    hint: "Expiry matters."
+  },
+  {
+    id: 2754, rank: 2, role: "grc", topic: "Acronym: ARO (R)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'R' represent in the acronym ARO?",
+    options: ["Review","Risk","Range","Rate"],
+    correct: 3, why: "Annualised rate of occurrence is how often a risk event is expected each year.",
+    hint: "Annualised ... of Occurrence."
+  },
+  {
+    id: 2755, rank: 2, role: "grc", type: "true-false", topic: "Maturity Gap", difficulty: "ADVANCED",
+    q: "True or False: A maturity assessment gap between current and target level shows where improvement is needed most.",
+    options: ["False","True"],
+    correct: 1, why: "The largest gap should usually be addressed first.",
+    hint: "Biggest gap."
+  },
+  {
+    id: 2756, rank: 2, role: "grc", topic: "Acronym: RACI (C)", difficulty: "ADVANCED",
+    q: "In the acronym RACI, what does the letter 'C' stand for?",
+    options: ["Certified","Checked","Consulted","Controlled"],
+    correct: 2, why: "A RACI chart shows who is responsible accountable consulted and informed.",
+    hint: "Responsible, Accountable, ..."
+  },
+  {
+    id: 2757, rank: 2, role: "grc", type: "true-false", topic: "Cross-Border Transfer", difficulty: "ADVANCED",
+    q: "True or False: Personal data can be moved to another country without safeguards.",
+    options: ["False","True"],
+    correct: 0, why: "Transfers need a lawful mechanism and safeguards.",
+    hint: "Legal mechanism."
+  },
+  {
+    id: 2758, rank: 2, role: "grc", topic: "Acronym: CCPA (P)", difficulty: "ADVANCED",
+    q: "What does the 'P' in CCPA stand for?",
+    options: ["Personal","Privacy","Protection","Policy"],
+    correct: 1, why: "The California Consumer Privacy Act gives California residents data privacy rights.",
+    hint: "California Consumer ... Act."
+  },
+  {
+    id: 2759, rank: 2, role: "grc", type: "true-false", topic: "Evidence Retention", difficulty: "ADVANCED",
+    q: "True or False: Auditors always need records showing that a control operated throughout the review period.",
+    options: ["False","True"],
+    correct: 1, why: "Evidence must cover the period tested.",
+    hint: "Prove operation."
+  },
+  {
+    id: 2760, rank: 2, role: "grc", topic: "Acronym: SIG (I)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'I' represent in the acronym SIG?",
+    options: ["Internal","Inventory","Information","Integrity"],
+    correct: 2, why: "The Standardized Information Gathering questionnaire collects supplier security information.",
+    hint: "Standardized ... Gathering."
+  },
+  {
+    id: 2761, rank: 2, role: "grc", type: "true-false", topic: "Quantitative Risk", difficulty: "ADVANCED",
+    q: "True or False: Annualised loss expectancy adds single loss expectancy to the annual rate of occurrence.",
+    options: ["False","True"],
+    correct: 0, why: "ALE multiplies SLE by ARO.",
+    hint: "Impact times frequency."
+  },
+  {
+    id: 2762, rank: 2, role: "grc", topic: "Acronym: CAIQ (Q)", difficulty: "ADVANCED",
+    q: "In the acronym CAIQ, what does the letter 'Q' stand for?",
+    options: ["Quota","Query","Quality","Questionnaire"],
+    correct: 3, why: "The Consensus Assessments Initiative Questionnaire assesses cloud provider controls.",
+    hint: "Consensus Assessments Initiative ..."
+  },
+  {
+    id: 2763, rank: 3, role: "grc", type: "true-false", topic: "Enterprise Risk", difficulty: "EXPERT",
+    q: "True or False: Cyber risk is easier to compare with other enterprise risks when expressed on the common risk scale.",
+    options: ["False","True"],
+    correct: 1, why: "A common scale supports leadership decisions.",
+    hint: "Common language."
+  },
+  {
+    id: 2764, rank: 3, role: "grc", topic: "Acronym: TPRM (R)", difficulty: "EXPERT",
+    q: "What does the 'R' in TPRM stand for?",
+    options: ["Risk","Response","Reporting","Review"],
+    correct: 0, why: "Third-party risk management assesses risks from suppliers.",
+    hint: "Third-Party ... Management."
+  },
+  {
+    id: 2765, rank: 3, role: "grc", type: "true-false", topic: "Assurance Mapping", difficulty: "EXPERT",
+    q: "True or False: Assurance mapping shows who provides assurance over each risk and where gaps exist.",
+    options: ["False","True"],
+    correct: 1, why: "It avoids duplication and reveals gaps.",
+    hint: "Who covers what."
+  },
+  {
+    id: 2766, rank: 3, role: "grc", topic: "Acronym: ERM (E)", difficulty: "EXPERT",
+    q: "Which word does the letter 'E' represent in the acronym ERM?",
+    options: ["Emerging","Enterprise","Executive","External"],
+    correct: 1, why: "Enterprise risk management covers risks across the whole organisation.",
+    hint: "First letter."
+  },
+  {
+    id: 2767, rank: 3, role: "grc", type: "true-false", topic: "Concentration Risk", difficulty: "EXPERT",
+    exhibit: "Critical services: 12\nHosted by Supplier A: 10\nExit plan documented: 1 of 12\nTested failover: 0",
+    q: "True or False: A single cloud supplier hosting most critical services is a concentration risk.",
+    options: ["False","True"],
+    correct: 1, why: "One failure could affect many services.",
+    hint: "Look at the share."
+  },
+  {
+    id: 2768, rank: 3, role: "grc", topic: "Acronym: CCM (C)", difficulty: "EXPERT",
+    q: "In the acronym CCM, what does the letter 'C' stand for?",
+    options: ["Controls","Checklist","Certification","Compliance"],
+    correct: 0, why: "The Cloud Controls Matrix is a framework of cloud security controls.",
+    hint: "Cloud ... Matrix."
+  },
+  {
+    id: 2769, rank: 3, role: "grc", type: "true-false", topic: "Control Library", difficulty: "EXPERT",
+    q: "True or False: A shared control library mapped to several frameworks can reduce duplicated effort.",
+    options: ["False","True"],
+    correct: 1, why: "One control set can serve many requirements.",
+    hint: "One set."
+  },
+  {
+    id: 2770, rank: 3, role: "grc", topic: "Acronym: ISAE (A)", difficulty: "EXPERT",
+    q: "What does the 'A' in ISAE stand for?",
+    options: ["Analysis","Authority","Audit","Assurance"],
+    correct: 3, why: "ISAE 3402 is an international standard for assurance reports on service organisation controls.",
+    hint: "International Standard on ... Engagements."
+  },
+  {
+    id: 2771, rank: 3, role: "grc", type: "true-false", topic: "Appetite Breach", difficulty: "EXPERT",
+    q: "True or False: Metrics outside risk tolerance can wait until the annual review.",
+    options: ["False","True"],
+    correct: 0, why: "Breaches of tolerance need timely escalation.",
+    hint: "Tolerance column."
+  },
+  {
+    id: 2772, rank: 3, role: "grc", topic: "Acronym: IRM (R)", difficulty: "EXPERT",
+    q: "Which word does the letter 'R' represent in the acronym IRM?",
+    options: ["Reporting","Risk","Resilience","Response"],
+    correct: 1, why: "Integrated risk management brings together risk activities across the organisation.",
+    hint: "Integrated ... Management."
+  },
+  {
+    id: 2773, rank: 3, role: "grc", type: "true-false", topic: "Culture Metric", difficulty: "EXPERT",
+    q: "True or False: Staff avoiding contact with the security team indicates a positive security culture.",
+    options: ["False","True"],
+    correct: 0, why: "Open reporting of mistakes indicates trust.",
+    hint: "Reporting."
+  },
+  {
+    id: 2774, rank: 3, role: "grc", topic: "Acronym: DPA (A)", difficulty: "EXPERT",
+    q: "In the acronym DPA, what does the letter 'A' stand for?",
+    options: ["Assessment","Act","Agreement","Authority"],
+    correct: 2, why: "A data processing agreement sets out how a processor handles personal data.",
+    hint: "Data Processing ..."
+  },
+  {
+    id: 2775, rank: 3, role: "grc", type: "true-false", topic: "Continuous Monitoring", difficulty: "EXPERT",
+    q: "True or False: Continuous control monitoring removes the need for independent audit.",
+    options: ["False","True"],
+    correct: 0, why: "It finds failures sooner but does not replace independent assurance.",
+    hint: "Complement not replace."
+  },
+  {
+    id: 2776, rank: 3, role: "grc", topic: "Acronym: MSA (S)", difficulty: "EXPERT",
+    q: "What does the 'S' in MSA stand for?",
+    options: ["Standard","Services","Support","Security"],
+    correct: 1, why: "A master services agreement sets general terms for services between parties.",
+    hint: "Master ... Agreement."
+  },
+  {
+    id: 2777, rank: 4, role: "grc", type: "true-false", topic: "Board Role", difficulty: "EXPERT",
+    q: "True or False: A board's primary role in cyber governance is to configure firewalls directly.",
+    options: ["False","True"],
+    correct: 0, why: "Boards oversee strategy and set risk appetite.",
+    hint: "Oversight."
+  },
+  {
+    id: 2778, rank: 4, role: "grc", topic: "Acronym: DORA (A)", difficulty: "EXPERT",
+    q: "Which word does the letter 'A' represent in the acronym DORA?",
+    options: ["Act","Authority","Agreement","Assessment"],
+    correct: 0, why: "The Digital Operational Resilience Act sets resilience rules for EU financial entities.",
+    hint: "Digital Operational Resilience ..."
+  },
+  {
+    id: 2779, rank: 4, role: "grc", type: "true-false", topic: "Residual Beyond Appetite", difficulty: "EXPERT",
+    exhibit: "Risk Inherent Residual Appetite\nRansomware on core ERP Very high High Medium\nPhishing High Medium Medium",
+    q: "True or False: Risks that remain above appetite after treatment need senior decisions.",
+    options: ["False","True"],
+    correct: 1, why: "Residual risk beyond appetite must be accepted or treated further.",
+    hint: "Residual versus appetite."
+  },
+  {
+    id: 2780, rank: 4, role: "grc", topic: "Acronym: NIS2 (I)", difficulty: "EXPERT",
+    q: "In the acronym NIS2, what does the letter 'I' stand for?",
+    options: ["Infrastructure","Internet","Information","Intelligence"],
+    correct: 2, why: "The NIS2 Directive covers Network and Information Systems.",
+    hint: "Network and ... Systems."
+  },
+  {
+    id: 2781, rank: 4, role: "grc", type: "true-false", topic: "Insurance", difficulty: "EXPERT",
+    q: "True or False: Cyber insurance removes the need for security controls.",
+    options: ["False","True"],
+    correct: 0, why: "Insurance transfers some financial impact but does not remove risk.",
+    hint: "Complement."
+  },
+  {
+    id: 2782, rank: 4, role: "grc", topic: "Acronym: CRA (R)", difficulty: "EXPERT",
+    q: "What does the 'R' in CRA stand for?",
+    options: ["Reporting","Risk","Regulation","Resilience"],
+    correct: 3, why: "The Cyber Resilience Act sets security requirements for products with digital elements in the EU.",
+    hint: "Cyber ... Act."
+  },
+  {
+    id: 2783, rank: 4, role: "grc", type: "true-false", topic: "Ethics", difficulty: "EXPERT",
+    q: "True or False: A manager who asks for a finding to be downgraded to avoid a bad audit result should be refused if the evidence supports the rating.",
+    options: ["False","True"],
+    correct: 1, why: "Ratings must follow evidence.",
+    hint: "Integrity."
+  },
+  {
+    id: 2784, rank: 4, role: "grc", topic: "Acronym: KYC (Y)", difficulty: "EXPERT",
+    q: "Which word does the letter 'Y' represent in the acronym KYC?",
+    options: ["Yes","Year","Your","Yield"],
+    correct: 2, why: "Know your customer rules require firms to verify customer identity.",
+    hint: "Know ... Customer."
+  },
+  {
+    id: 2785, rank: 4, role: "grc", type: "true-false", topic: "Resilience", difficulty: "EXPERT",
+    q: "True or False: Operational resilience requires mapping important services and testing impact tolerances.",
+    options: ["False","True"],
+    correct: 1, why: "Resilience focuses on important business services.",
+    hint: "Important services."
+  },
+  {
+    id: 2786, rank: 4, role: "grc", topic: "Acronym: AML (M)", difficulty: "EXPERT",
+    q: "In the acronym AML, what does the letter 'M' stand for?",
+    options: ["Management","Monitoring","Malware","Money"],
+    correct: 3, why: "Anti-money laundering rules aim to prevent financial crime.",
+    hint: "Anti-... Laundering."
+  },
+  {
+    id: 2787, rank: 4, role: "grc", type: "true-false", topic: "Regulatory Conflict", difficulty: "EXPERT",
+    q: "True or False: When two regulations conflict seek legal advice and document the chosen approach.",
+    options: ["False","True"],
+    correct: 1, why: "Documented reasoning protects the organisation.",
+    hint: "Legal advice."
+  },
+  {
+    id: 2788, rank: 4, role: "grc", topic: "Acronym: TCFD (F)", difficulty: "EXPERT",
+    q: "What does the 'F' in TCFD stand for?",
+    options: ["Financial","Framework","Functional","Federal"],
+    correct: 0, why: "The Task Force on Climate-related Financial Disclosures framework covers climate risk reporting.",
+    hint: "Climate-related ... Disclosures."
+  },
+  {
+    id: 2789, rank: 4, role: "grc", type: "true-false", topic: "Scenario Analysis", difficulty: "EXPERT",
+    q: "True or False: Scenario analysis predicts the exact date on which an attack will occur.",
+    options: ["False","True"],
+    correct: 0, why: "Scenarios explore plausible severe events and their impacts.",
+    hint: "Not prediction."
+  },
+  {
+    id: 2790, rank: 4, role: "grc", topic: "Acronym: ESG (S)", difficulty: "EXPERT",
+    q: "Which word does the letter 'S' represent in the acronym ESG?",
+    options: ["Strategy","Social","Systems","Security"],
+    correct: 1, why: "Environmental social and governance factors guide responsible organisation performance.",
+    hint: "Environmental, ... and Governance."
+  },
+  {
+    id: 2791, rank: 0, role: "security-engineering", type: "true-false", topic: "Failing Closed", difficulty: "BEGINNER",
+    q: "True or False: A system that fails closed denies access when a security component breaks.",
+    options: ["False","True"],
+    correct: 1, why: "Failing closed favours security over availability when a control fails.",
+    hint: "Deny on failure."
+  },
+  {
+    id: 2792, rank: 0, role: "security-engineering", topic: "Acronym: TLS (L)", difficulty: "BEGINNER",
+    q: "In the acronym TLS, what does the letter 'L' stand for?",
+    options: ["Level","Layer","Link","Logic"],
+    correct: 1, why: "Transport Layer Security protects data in transit.",
+    hint: "Transport ... Security."
+  },
+  {
+    id: 2793, rank: 0, role: "security-engineering", type: "true-false", topic: "Least Privilege", difficulty: "BEGINNER",
+    q: "True or False: Giving developers administrator rights on production simplifies security and follows least privilege.",
+    options: ["False","True"],
+    correct: 0, why: "Least privilege grants only the access needed for a role.",
+    hint: "Only what is needed."
+  },
+  {
+    id: 2794, rank: 0, role: "security-engineering", topic: "Acronym: MFA (F)", difficulty: "BEGINNER",
+    q: "What does the 'F' in MFA stand for?",
+    options: ["Format","Firewall","Function","Factor"],
+    correct: 3, why: "Multi-factor authentication uses more than one verification factor.",
+    hint: "Multi-... Authentication."
+  },
+  {
+    id: 2795, rank: 0, role: "security-engineering", type: "true-false", topic: "Hashing Passwords", difficulty: "BEGINNER",
+    q: "True or False: Passwords are best protected by encoding them with Base64 before storage.",
+    options: ["False","True"],
+    correct: 0, why: "Base64 is reversible encoding, not protection; use salted slow hashes.",
+    hint: "Never plain."
+  },
+  {
+    id: 2796, rank: 0, role: "security-engineering", topic: "Acronym: IAM (I)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'I' represent in the acronym IAM?",
+    options: ["Integrity","Internet","Identity","Interface"],
+    correct: 2, why: "Identity and access management controls who can use what.",
+    hint: "First letter."
+  },
+  {
+    id: 2797, rank: 0, role: "security-engineering", type: "true-false", topic: "Patching", difficulty: "BEGINNER",
+    q: "True or False: Security patches should never be skipped just because a system seems to be working fine.",
+    options: ["False","True"],
+    correct: 1, why: "Known flaws are widely documented.",
+    hint: "Timely."
+  },
+  {
+    id: 2798, rank: 0, role: "security-engineering", topic: "Acronym: WAF (F)", difficulty: "BEGINNER",
+    q: "In the acronym WAF, what does the letter 'F' stand for?",
+    options: ["Firewall","Framework","Function","Filter"],
+    correct: 0, why: "A web application firewall filters HTTP traffic to web applications.",
+    hint: "Web Application ..."
+  },
+  {
+    id: 2799, rank: 0, role: "security-engineering", type: "true-false", topic: "Encryption Scope", difficulty: "BEGINNER",
+    q: "True or False: Encrypting a disk also protects data from a user who is logged in and running malware.",
+    options: ["False","True"],
+    correct: 0, why: "Disk encryption mainly protects data at rest when the device is off or lost.",
+    hint: "At rest."
+  },
+  {
+    id: 2800, rank: 0, role: "security-engineering", topic: "Acronym: PKI (K)", difficulty: "BEGINNER",
+    q: "What does the 'K' in PKI stand for?",
+    options: ["Kernel","Key","Knowledge","Keystore"],
+    correct: 1, why: "Public key infrastructure manages certificates and keys.",
+    hint: "Public ... Infrastructure."
+  },
+  {
+    id: 2801, rank: 0, role: "security-engineering", type: "true-false", topic: "Default Credentials", difficulty: "BEGINNER",
+    exhibit: "New router checklist:\n[x] Firmware updated\n[ ] Admin password changed from default\n[ ] Management port restricted",
+    q: "True or False: Default vendor passwords on new network devices should be changed before deployment.",
+    options: ["False","True"],
+    correct: 1, why: "Defaults are public knowledge.",
+    hint: "Change first."
+  },
+  {
+    id: 2802, rank: 0, role: "security-engineering", topic: "Acronym: HSM (H)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'H' represent in the acronym HSM?",
+    options: ["Hardware","Hybrid","Hashing","Host"],
+    correct: 0, why: "A hardware security module protects cryptographic keys in dedicated hardware.",
+    hint: "First letter."
+  },
+  {
+    id: 2803, rank: 0, role: "security-engineering", type: "true-false", topic: "Secure Defaults", difficulty: "BEGINNER",
+    q: "True or False: A secure by default product ships with the safest reasonable settings enabled.",
+    options: ["False","True"],
+    correct: 1, why: "Users should not need to harden it first.",
+    hint: "Safe out of the box."
+  },
+  {
+    id: 2804, rank: 0, role: "security-engineering", topic: "Acronym: VPN (V)", difficulty: "BEGINNER",
+    q: "In the acronym VPN, what does the letter 'V' stand for?",
+    options: ["Vendor","Verified","Virtual","Vault"],
+    correct: 2, why: "A virtual private network encrypts traffic across a shared network.",
+    hint: "First letter."
+  },
+  {
+    id: 2805, rank: 1, role: "security-engineering", type: "true-false", topic: "Input Validation", difficulty: "INTERMEDIATE",
+    q: "True or False: Client-side validation alone is enough to protect a server from malformed input.",
+    options: ["False","True"],
+    correct: 0, why: "Client checks can be bypassed so the server must validate.",
+    hint: "Never trust client."
+  },
+  {
+    id: 2806, rank: 1, role: "security-engineering", topic: "Acronym: CSRF (F)", difficulty: "INTERMEDIATE",
+    q: "What does the 'F' in CSRF stand for?",
+    options: ["Failure","Fraud","Filter","Forgery"],
+    correct: 3, why: "Cross-site request forgery tricks a browser into sending unwanted requests.",
+    hint: "Cross-Site Request ..."
+  },
+  {
+    id: 2807, rank: 1, role: "security-engineering", type: "true-false", topic: "HTTPS Redirect", difficulty: "INTERMEDIATE",
+    exhibit: "Response header:\nStrict-Transport-Security: max-age=31536000; includeSubDomains",
+    q: "True or False: An HSTS header tells browsers to use HTTPS only for the site.",
+    options: ["False","True"],
+    correct: 1, why: "HTTP Strict Transport Security reduces downgrade risk.",
+    hint: "Strict transport."
+  },
+  {
+    id: 2808, rank: 1, role: "security-engineering", topic: "Acronym: RBAC (C)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'C' represent in the acronym RBAC?",
+    options: ["Context","Control","Connection","Check"],
+    correct: 1, why: "Role-based access control grants permissions through roles.",
+    hint: "Role-based Access ..."
+  },
+  {
+    id: 2809, rank: 1, role: "security-engineering", type: "true-false", topic: "Secrets in Code", difficulty: "INTERMEDIATE",
+    q: "True or False: Storing API keys in a public source repository is acceptable if the file name looks obscure.",
+    options: ["False","True"],
+    correct: 0, why: "Secrets in repositories are routinely discovered and must be kept in a secrets manager.",
+    hint: "Obscurity fails."
+  },
+  {
+    id: 2810, rank: 1, role: "security-engineering", topic: "Acronym: SAST (T)", difficulty: "INTERMEDIATE",
+    q: "In the acronym SAST, what does the letter 'T' stand for?",
+    options: ["Tuning","Tracing","Tooling","Testing"],
+    correct: 3, why: "Static application security testing analyses source code without running it.",
+    hint: "Static Application Security ..."
+  },
+  {
+    id: 2811, rank: 1, role: "security-engineering", type: "true-false", topic: "Logging", difficulty: "INTERMEDIATE",
+    q: "True or False: Logging full passwords helps troubleshooting and is a recommended practice.",
+    options: ["False","True"],
+    correct: 0, why: "Logs must not record secrets.",
+    hint: "Sensitive data."
+  },
+  {
+    id: 2812, rank: 1, role: "security-engineering", topic: "Acronym: DAST (A)", difficulty: "INTERMEDIATE",
+    q: "What does the 'A' in DAST stand for?",
+    options: ["Access","Analysis","Application","Authentication"],
+    correct: 2, why: "Dynamic application security testing assesses a running application.",
+    hint: "Dynamic ... Security Testing."
+  },
+  {
+    id: 2813, rank: 1, role: "security-engineering", type: "true-false", topic: "Rate Limiting", difficulty: "INTERMEDIATE",
+    q: "True or False: Rate limiting can reduce the impact of automated abuse against login endpoints.",
+    options: ["False","True"],
+    correct: 1, why: "It slows repeated attempts.",
+    hint: "Throttle."
+  },
+  {
+    id: 2814, rank: 1, role: "security-engineering", topic: "Acronym: SBOM (M)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'M' represent in the acronym SBOM?",
+    options: ["Materials","Modules","Manifests","Metrics"],
+    correct: 0, why: "A software bill of materials lists the components in software.",
+    hint: "Software Bill of ..."
+  },
+  {
+    id: 2815, rank: 1, role: "security-engineering", type: "true-false", topic: "SAML", difficulty: "INTERMEDIATE",
+    q: "True or False: SAML is used to share authorisation decisions for APIs through short JSON tokens.",
+    options: ["False","True"],
+    correct: 0, why: "SAML uses XML assertions mainly for single sign-on; JSON tokens relate to JWT.",
+    hint: "XML."
+  },
+  {
+    id: 2816, rank: 1, role: "security-engineering", topic: "Acronym: HMAC (M)", difficulty: "INTERMEDIATE",
+    q: "In the acronym HMAC, what does the letter 'M' stand for?",
+    options: ["Memory","Method","Module","Message"],
+    correct: 3, why: "A hash-based message authentication code verifies integrity and authenticity.",
+    hint: "Hash-based ... Authentication Code."
+  },
+  {
+    id: 2817, rank: 1, role: "security-engineering", type: "true-false", topic: "Container Root", difficulty: "INTERMEDIATE",
+    q: "True or False: Running a container process as root is considered best practice for isolation.",
+    options: ["False","True"],
+    correct: 0, why: "Containers should run as non-root where possible.",
+    hint: "Avoid root."
+  },
+  {
+    id: 2818, rank: 1, role: "security-engineering", topic: "Acronym: OWASP (P)", difficulty: "INTERMEDIATE",
+    q: "What does the 'P' in OWASP stand for?",
+    options: ["Protocol","Project","Program","Platform"],
+    correct: 1, why: "OWASP is the Open Worldwide Application Security Project.",
+    hint: "Open Worldwide Application Security ..."
+  },
+  {
+    id: 2819, rank: 2, role: "security-engineering", type: "true-false", topic: "Threat Modelling", difficulty: "ADVANCED",
+    q: "True or False: Threat modelling is most useful when done early in design.",
+    options: ["False","True"],
+    correct: 1, why: "Design changes are cheaper than later fixes.",
+    hint: "Early."
+  },
+  {
+    id: 2820, rank: 2, role: "security-engineering", topic: "Acronym: ZTNA (N)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'N' represent in the acronym ZTNA?",
+    options: ["Native","Node","Network","Namespace"],
+    correct: 2, why: "Zero trust network access grants application access based on identity and context.",
+    hint: "Zero Trust ... Access."
+  },
+  {
+    id: 2821, rank: 2, role: "security-engineering", type: "true-false", topic: "Token Lifetime", difficulty: "ADVANCED",
+    q: "True or False: Long-lived access tokens reduce risk because they lower the number of times tokens are issued.",
+    options: ["False","True"],
+    correct: 0, why: "Short lifetimes limit the value of stolen tokens.",
+    hint: "Short is safer."
+  },
+  {
+    id: 2822, rank: 2, role: "security-engineering", topic: "Acronym: CSP (P)", difficulty: "ADVANCED",
+    q: "In the acronym CSP, what does the letter 'P' stand for?",
+    options: ["Policy","Protection","Proxy","Protocol"],
+    correct: 0, why: "Content Security Policy restricts what content a page may load.",
+    hint: "Content Security ..."
+  },
+  {
+    id: 2823, rank: 2, role: "security-engineering", type: "true-false", topic: "Service Accounts", difficulty: "ADVANCED",
+    exhibit: "Service account svc-backup\nLast password change: 1,620 days ago\nMember of: Domain Admins",
+    q: "True or False: Service accounts should use unique credentials that are rotated and scoped.",
+    options: ["False","True"],
+    correct: 1, why: "Shared static credentials are hard to audit.",
+    hint: "Unique."
+  },
+  {
+    id: 2824, rank: 2, role: "security-engineering", topic: "Acronym: SLSA (L)", difficulty: "ADVANCED",
+    q: "What does the 'L' in SLSA stand for?",
+    options: ["Levels","Limits","Logs","Layers"],
+    correct: 0, why: "SLSA is Supply-chain Levels for Software Artifacts.",
+    hint: "Supply-chain ... for Software Artifacts."
+  },
+  {
+    id: 2825, rank: 2, role: "security-engineering", type: "true-false", topic: "Network Segmentation", difficulty: "ADVANCED",
+    q: "True or False: Segmentation makes lateral movement easier because systems are isolated.",
+    options: ["False","True"],
+    correct: 0, why: "Segmentation limits lateral movement.",
+    hint: "Contain."
+  },
+  {
+    id: 2826, rank: 2, role: "security-engineering", topic: "Acronym: IaC (C)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'C' represent in the acronym IaC?",
+    options: ["Control","Cluster","Code","Compliance"],
+    correct: 2, why: "Infrastructure as code defines infrastructure in versioned files.",
+    hint: "Infrastructure as ..."
+  },
+  {
+    id: 2827, rank: 2, role: "security-engineering", type: "true-false", topic: "Pipeline Security", difficulty: "ADVANCED",
+    q: "True or False: Build pipeline credentials must be protected as carefully as production credentials.",
+    options: ["False","True"],
+    correct: 1, why: "A compromised pipeline can change what is deployed.",
+    hint: "Pipeline is a target."
+  },
+  {
+    id: 2828, rank: 2, role: "security-engineering", topic: "Acronym: SCA (S)", difficulty: "ADVANCED",
+    q: "In the acronym SCA, what does the letter 'S' stand for?",
+    options: ["Security","Software","Service","System"],
+    correct: 1, why: "Software composition analysis finds known issues in third-party components.",
+    hint: "First letter."
+  },
+  {
+    id: 2829, rank: 2, role: "security-engineering", type: "true-false", topic: "Certificate Pinning", difficulty: "ADVANCED",
+    q: "True or False: Certificate validation can be turned off safely in production to avoid errors.",
+    options: ["False","True"],
+    correct: 0, why: "Disabling validation removes protection against impersonation.",
+    hint: "Do not disable."
+  },
+  {
+    id: 2830, rank: 2, role: "security-engineering", topic: "Acronym: CORS (R)", difficulty: "ADVANCED",
+    q: "What does the 'R' in CORS stand for?",
+    options: ["Response","Request","Route","Resource"],
+    correct: 3, why: "Cross-origin resource sharing controls which origins may access resources.",
+    hint: "Cross-Origin ... Sharing."
+  },
+  {
+    id: 2831, rank: 2, role: "security-engineering", type: "true-false", topic: "Immutable Infrastructure", difficulty: "ADVANCED",
+    q: "True or False: Immutable infrastructure replaces servers rather than patching them in place.",
+    options: ["False","True"],
+    correct: 1, why: "It reduces configuration drift.",
+    hint: "Replace."
+  },
+  {
+    id: 2832, rank: 2, role: "security-engineering", topic: "Acronym: DMARC (C)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'C' represent in the acronym DMARC?",
+    options: ["Check","Conformance","Control","Compliance"],
+    correct: 1, why: "DMARC is Domain-based Message Authentication Reporting and Conformance.",
+    hint: "Last letter."
+  },
+  {
+    id: 2833, rank: 3, role: "security-engineering", type: "true-false", topic: "Key Rotation", difficulty: "EXPERT",
+    q: "True or False: Rotating encryption keys regularly increases the amount of data exposed by a single compromised key.",
+    options: ["False","True"],
+    correct: 0, why: "Rotation reduces the data exposed per key.",
+    hint: "Limit exposure."
+  },
+  {
+    id: 2834, rank: 3, role: "security-engineering", topic: "Acronym: ABAC (B)", difficulty: "EXPERT",
+    q: "In the acronym ABAC, what does the letter 'B' stand for?",
+    options: ["Based","Built","Backed","Bound"],
+    correct: 0, why: "Attribute-based access control decides access using attributes.",
+    hint: "Attribute-... Access Control."
+  },
+  {
+    id: 2835, rank: 3, role: "security-engineering", type: "true-false", topic: "Debug Mode", difficulty: "EXPERT",
+    q: "True or False: Debug mode should stay enabled in production to help support teams.",
+    options: ["False","True"],
+    correct: 0, why: "Debug features expose internals and should be disabled in production.",
+    hint: "Disable debug."
+  },
+  {
+    id: 2836, rank: 3, role: "security-engineering", topic: "Acronym: PAM (A)", difficulty: "EXPERT",
+    q: "What does the 'A' in PAM stand for?",
+    options: ["Authority","Audit","Account","Access"],
+    correct: 3, why: "Privileged access management controls and monitors elevated access.",
+    hint: "Privileged ... Management."
+  },
+  {
+    id: 2837, rank: 3, role: "security-engineering", type: "true-false", topic: "Break Glass", difficulty: "EXPERT",
+    exhibit: "Alert: break-glass account 'emerg-admin' signed in at 03:12\nNo open change ticket",
+    q: "True or False: Emergency break-glass accounts should be monitored and their use alerted.",
+    options: ["False","True"],
+    correct: 1, why: "They are powerful and rarely used.",
+    hint: "Alert on use."
+  },
+  {
+    id: 2838, rank: 3, role: "security-engineering", topic: "Acronym: KMS (K)", difficulty: "EXPERT",
+    q: "Which word does the letter 'K' represent in the acronym KMS?",
+    options: ["Kernel","Knowledge","Key","Keystore"],
+    correct: 2, why: "A key management service creates stores and rotates keys.",
+    hint: "Key Management ..."
+  },
+  {
+    id: 2839, rank: 3, role: "security-engineering", type: "true-false", topic: "mTLS", difficulty: "EXPERT",
+    q: "True or False: In mutual TLS only the server presents a certificate.",
+    options: ["False","True"],
+    correct: 0, why: "Mutual TLS authenticates both client and server with certificates.",
+    hint: "Both directions."
+  },
+  {
+    id: 2840, rank: 3, role: "security-engineering", topic: "Acronym: TPM (P)", difficulty: "EXPERT",
+    q: "In the acronym TPM, what does the letter 'P' stand for?",
+    options: ["Protocol","Platform","Process","Policy"],
+    correct: 1, why: "A Trusted Platform Module is a hardware chip for security functions.",
+    hint: "Trusted ... Module."
+  },
+  {
+    id: 2841, rank: 3, role: "security-engineering", type: "true-false", topic: "Signing", difficulty: "EXPERT",
+    q: "True or False: Signing build artifacts helps consumers verify where software came from.",
+    options: ["False","True"],
+    correct: 1, why: "Signatures support provenance.",
+    hint: "Provenance."
+  },
+  {
+    id: 2842, rank: 3, role: "security-engineering", topic: "Acronym: SSDF (F)", difficulty: "EXPERT",
+    q: "What does the 'F' in SSDF stand for?",
+    options: ["Framework","Foundation","Function","Format"],
+    correct: 0, why: "The Secure Software Development Framework is published by NIST.",
+    hint: "Secure Software Development ..."
+  },
+  {
+    id: 2843, rank: 3, role: "security-engineering", type: "true-false", topic: "Secrets Sprawl", difficulty: "EXPERT",
+    q: "True or False: Copying one shared secret into many services is a good way to simplify rotation.",
+    options: ["False","True"],
+    correct: 0, why: "Sprawl makes rotation and revocation harder.",
+    hint: "Centralise."
+  },
+  {
+    id: 2844, rank: 3, role: "security-engineering", topic: "Acronym: OAuth (A)", difficulty: "EXPERT",
+    q: "Which word does the letter 'A' represent in the acronym OAuth?",
+    options: ["Access","Audit","Authentication","Authorization"],
+    correct: 3, why: "OAuth stands for Open Authorization.",
+    hint: "Open ..."
+  },
+  {
+    id: 2845, rank: 3, role: "security-engineering", type: "true-false", topic: "Policy as Code", difficulty: "EXPERT",
+    q: "True or False: Policy as code lets controls be reviewed and tested like software.",
+    options: ["False","True"],
+    correct: 1, why: "Version control and tests apply.",
+    hint: "Treat as code."
+  },
+  {
+    id: 2846, rank: 3, role: "security-engineering", topic: "Acronym: WORM (M)", difficulty: "EXPERT",
+    q: "In the acronym WORM, what does the letter 'M' stand for?",
+    options: ["Mutable","Multiple","Many","More"],
+    correct: 2, why: "Write Once Read Many storage protects records from change.",
+    hint: "Write Once Read ..."
+  },
+  {
+    id: 2847, rank: 4, role: "security-engineering", type: "true-false", topic: "Crypto Agility", difficulty: "EXPERT",
+    q: "True or False: Hard-coding one algorithm everywhere is the best way to achieve cryptographic agility.",
+    options: ["False","True"],
+    correct: 0, why: "Agility requires being able to change algorithms easily.",
+    hint: "Swap algorithms."
+  },
+  {
+    id: 2848, rank: 4, role: "security-engineering", topic: "Acronym: ZTA (A)", difficulty: "EXPERT",
+    q: "What does the 'A' in ZTA stand for?",
+    options: ["Authentication","Architecture","Access","Authorisation"],
+    correct: 1, why: "Zero trust architecture is a design built on continuous verification.",
+    hint: "Zero Trust ..."
+  },
+  {
+    id: 2849, rank: 4, role: "security-engineering", type: "true-false", topic: "Hardware-Backed Keys", difficulty: "EXPERT",
+    q: "True or False: Hardware-backed keys can make private keys harder to extract than keys stored in ordinary files.",
+    options: ["False","True"],
+    correct: 1, why: "Hardware protection resists key theft.",
+    hint: "Hardware."
+  },
+  {
+    id: 2850, rank: 4, role: "security-engineering", topic: "Acronym: PQC (Q)", difficulty: "EXPERT",
+    q: "Which word does the letter 'Q' represent in the acronym PQC?",
+    options: ["Queue","Quality","Quantum","Query"],
+    correct: 2, why: "Post-quantum cryptography resists attacks from quantum computers.",
+    hint: "Post-... Cryptography."
+  },
+  {
+    id: 2851, rank: 4, role: "security-engineering", type: "true-false", topic: "Single Sign On", difficulty: "EXPERT",
+    q: "True or False: Putting applications behind one identity provider removes the need to protect the identity provider.",
+    options: ["False","True"],
+    correct: 0, why: "The identity provider becomes a critical asset.",
+    hint: "Single point."
+  },
+  {
+    id: 2852, rank: 4, role: "security-engineering", topic: "Acronym: SPIFFE (I)", difficulty: "EXPERT",
+    q: "In the acronym SPIFFE, what does the letter 'I' stand for?",
+    options: ["Identity","Internet","Interface","Integrity"],
+    correct: 0, why: "SPIFFE is the Secure Production Identity Framework For Everyone.",
+    hint: "Secure Production ... Framework For Everyone."
+  },
+  {
+    id: 2853, rank: 4, role: "security-engineering", type: "true-false", topic: "Paved Road", difficulty: "EXPERT",
+    q: "True or False: A paved road gives teams secure default patterns that are easier to use than alternatives.",
+    options: ["False","True"],
+    correct: 1, why: "Making the secure path easy increases adoption.",
+    hint: "Easy path."
+  },
+  {
+    id: 2854, rank: 4, role: "security-engineering", topic: "Acronym: CNAPP (N)", difficulty: "EXPERT",
+    q: "What does the 'N' in CNAPP stand for?",
+    options: ["Node","Namespace","Network","Native"],
+    correct: 3, why: "A cloud-native application protection platform combines several cloud security capabilities.",
+    hint: "Cloud-... Application Protection Platform."
+  },
+  {
+    id: 2855, rank: 4, role: "security-engineering", type: "true-false", topic: "Blast Radius", difficulty: "EXPERT",
+    exhibit: "Design A: one account hosts all environments\nDesign B: separate account per environment and workload",
+    q: "True or False: Smaller accounts and tenants can reduce blast radius.",
+    options: ["False","True"],
+    correct: 1, why: "Isolation limits impact.",
+    hint: "Contain."
+  },
+  {
+    id: 2856, rank: 4, role: "security-engineering", topic: "Acronym: SSE (E)", difficulty: "EXPERT",
+    q: "Which word does the letter 'E' represent in the acronym SSE?",
+    options: ["Engine","Endpoint","Edge","Enforcement"],
+    correct: 2, why: "Security service edge delivers security services from the cloud edge.",
+    hint: "Security Service ..."
+  },
+  {
+    id: 2857, rank: 4, role: "security-engineering", type: "true-false", topic: "Certificate Expiry", difficulty: "EXPERT",
+    q: "True or False: Expired certificates can cause outages, so expiry dates should be monitored.",
+    options: ["False","True"],
+    correct: 1, why: "Monitoring prevents surprise failures.",
+    hint: "Watch dates."
+  },
+  {
+    id: 2858, rank: 4, role: "security-engineering", topic: "Acronym: FIDO (I)", difficulty: "EXPERT",
+    q: "In the acronym FIDO, what does the letter 'I' stand for?",
+    options: ["Identity","Integrity","Interface","Internet"],
+    correct: 0, why: "FIDO stands for Fast Identity Online.",
+    hint: "Fast ... Online."
+  },
+  {
+    id: 2859, rank: 4, role: "security-engineering", type: "true-false", topic: "Security Champions", difficulty: "EXPERT",
+    q: "True or False: Security champions inside teams can extend a small central team's reach.",
+    options: ["False","True"],
+    correct: 1, why: "They spread knowledge and ownership.",
+    hint: "Embedded."
+  },
+  {
+    id: 2860, rank: 4, role: "security-engineering", topic: "Acronym: SASE (A)", difficulty: "EXPERT",
+    q: "What does the 'A' in SASE stand for?",
+    options: ["Architecture","Access","Assurance","Authentication"],
+    correct: 1, why: "Secure access service edge merges networking and security services.",
+    hint: "Secure ... Service Edge."
+  },
+  {
+    id: 2861, rank: 0, role: "cloud-security", type: "true-false", topic: "Provider Certificates", difficulty: "BEGINNER",
+    q: "True or False: A provider compliance certificate shows the provider assessed its own controls, not that the customer configuration is secure.",
+    options: ["False","True"],
+    correct: 1, why: "Customers still secure their own configuration.",
+    hint: "Provider versus you."
+  },
+  {
+    id: 2862, rank: 0, role: "cloud-security", topic: "Acronym: IaaS (I)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'I' represent in the acronym IaaS?",
+    options: ["Integration","Information","Internet","Infrastructure"],
+    correct: 3, why: "IaaS provides virtual infrastructure as a service.",
+    hint: "First letter."
+  },
+  {
+    id: 2863, rank: 0, role: "cloud-security", type: "true-false", topic: "Public Bucket", difficulty: "BEGINNER",
+    exhibit: "Bucket: hr-exports\nBlock public access: Off\nObject ACL: public-read",
+    q: "True or False: A storage bucket set to public read can expose its contents to anyone with the link.",
+    options: ["False","True"],
+    correct: 1, why: "Access settings determine exposure.",
+    hint: "Public means anyone."
+  },
+  {
+    id: 2864, rank: 0, role: "cloud-security", topic: "Acronym: PaaS (P)", difficulty: "BEGINNER",
+    q: "In the acronym PaaS, what does the letter 'P' stand for?",
+    options: ["Program","Platform","Process","Package"],
+    correct: 1, why: "PaaS provides a platform for building and running applications.",
+    hint: "First letter."
+  },
+  {
+    id: 2865, rank: 0, role: "cloud-security", type: "true-false", topic: "Root Account", difficulty: "BEGINNER",
+    q: "True or False: The cloud root account should be used for everyday administration tasks.",
+    options: ["False","True"],
+    correct: 0, why: "Root should be protected and rarely used.",
+    hint: "Protect root."
+  },
+  {
+    id: 2866, rank: 0, role: "cloud-security", topic: "Acronym: CSP (C)", difficulty: "BEGINNER",
+    q: "What does the 'C' in CSP stand for?",
+    options: ["Core","Cyber","Compliance","Cloud"],
+    correct: 3, why: "A cloud service provider supplies cloud computing services.",
+    hint: "Cloud ... Provider."
+  },
+  {
+    id: 2867, rank: 0, role: "cloud-security", type: "true-false", topic: "Encryption at Rest", difficulty: "BEGINNER",
+    q: "True or False: Cloud providers offer encryption for data stored in services.",
+    options: ["False","True"],
+    correct: 1, why: "It protects stored data.",
+    hint: "At rest."
+  },
+  {
+    id: 2868, rank: 0, role: "cloud-security", topic: "Acronym: IAM (M)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'M' represent in the acronym IAM?",
+    options: ["Management","Maintenance","Monitoring","Mapping"],
+    correct: 0, why: "IAM controls identities and their permissions.",
+    hint: "Identity and Access ..."
+  },
+  {
+    id: 2869, rank: 0, role: "cloud-security", type: "true-false", topic: "Region Choice", difficulty: "BEGINNER",
+    q: "True or False: Choosing a cloud region has little effect on data residency obligations.",
+    options: ["False","True"],
+    correct: 0, why: "Region location can matter for legal and compliance requirements.",
+    hint: "Location matters."
+  },
+  {
+    id: 2870, rank: 0, role: "cloud-security", topic: "Acronym: VPC (V)", difficulty: "BEGINNER",
+    q: "In the acronym VPC, what does the letter 'V' stand for?",
+    options: ["Vendor","Verified","Virtual","Vault"],
+    correct: 2, why: "A virtual private cloud is an isolated network in a public cloud.",
+    hint: "First letter."
+  },
+  {
+    id: 2871, rank: 0, role: "cloud-security", type: "true-false", topic: "Object Versioning", difficulty: "BEGINNER",
+    q: "True or False: Object versioning in a storage bucket can help recover data after accidental deletion or overwrite.",
+    options: ["False","True"],
+    correct: 1, why: "Earlier versions remain available.",
+    hint: "Keep versions."
+  },
+  {
+    id: 2872, rank: 0, role: "cloud-security", topic: "Acronym: SLA (S)", difficulty: "BEGINNER",
+    q: "What does the 'S' in SLA stand for?",
+    options: ["Service","System","Support","Security"],
+    correct: 0, why: "A service level agreement defines expected service performance.",
+    hint: "First letter."
+  },
+  {
+    id: 2873, rank: 0, role: "cloud-security", type: "true-false", topic: "Tagging", difficulty: "BEGINNER",
+    q: "True or False: Every cloud resource should carry tags that identify its owner and data sensitivity.",
+    options: ["False","True"],
+    correct: 1, why: "Tags support governance.",
+    hint: "Labels."
+  },
+  {
+    id: 2874, rank: 0, role: "cloud-security", topic: "Acronym: CDN (D)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'D' represent in the acronym CDN?",
+    options: ["Distribution","Defence","Delivery","Data"],
+    correct: 2, why: "A content delivery network caches content close to users.",
+    hint: "Content ... Network."
+  },
+  {
+    id: 2875, rank: 1, role: "cloud-security", type: "true-false", topic: "Security Groups", difficulty: "INTERMEDIATE",
+    q: "True or False: Security groups encrypt data stored on cloud disks.",
+    options: ["False","True"],
+    correct: 0, why: "They filter network traffic like virtual firewalls.",
+    hint: "Virtual firewall."
+  },
+  {
+    id: 2876, rank: 1, role: "cloud-security", topic: "Acronym: CSPM (M)", difficulty: "INTERMEDIATE",
+    q: "In the acronym CSPM, what does the letter 'M' stand for?",
+    options: ["Monitoring","Management","Mapping","Maintenance"],
+    correct: 1, why: "Cloud security posture management finds misconfigurations.",
+    hint: "Cloud Security Posture ..."
+  },
+  {
+    id: 2877, rank: 1, role: "cloud-security", type: "true-false", topic: "Open Ports", difficulty: "INTERMEDIATE",
+    exhibit: "Inbound rule: TCP 22 from 0.0.0.0/0 to bastion-sg",
+    q: "True or False: Leaving a management port reachable from the whole internet is a good default.",
+    options: ["False","True"],
+    correct: 0, why: "Management access should be restricted.",
+    hint: "Restrict."
+  },
+  {
+    id: 2878, rank: 1, role: "cloud-security", topic: "Acronym: CASB (S)", difficulty: "INTERMEDIATE",
+    q: "What does the 'S' in CASB stand for?",
+    options: ["System","Service","Software","Security"],
+    correct: 3, why: "A cloud access security broker sits between users and cloud services.",
+    hint: "Cloud Access ... Broker."
+  },
+  {
+    id: 2879, rank: 1, role: "cloud-security", type: "true-false", topic: "Access Keys", difficulty: "INTERMEDIATE",
+    q: "True or False: Long-lived access keys embedded in code are safer than temporary credentials because they are simpler.",
+    options: ["False","True"],
+    correct: 0, why: "Temporary credentials limit the value of a leak.",
+    hint: "Short-lived."
+  },
+  {
+    id: 2880, rank: 1, role: "cloud-security", topic: "Acronym: DLP (P)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'P' represent in the acronym DLP?",
+    options: ["Policy","Protection","Prevention","Privacy"],
+    correct: 2, why: "Data loss prevention stops sensitive data leaving the organisation.",
+    hint: "Data Loss ..."
+  },
+  {
+    id: 2881, rank: 1, role: "cloud-security", type: "true-false", topic: "Logging Trail", difficulty: "INTERMEDIATE",
+    q: "True or False: Cloud audit logs record API activity useful for investigations.",
+    options: ["False","True"],
+    correct: 1, why: "They show who did what.",
+    hint: "Audit trail."
+  },
+  {
+    id: 2882, rank: 1, role: "cloud-security", topic: "Acronym: KMS (M)", difficulty: "INTERMEDIATE",
+    q: "In the acronym KMS, what does the letter 'M' stand for?",
+    options: ["Module","Mapping","Monitoring","Management"],
+    correct: 3, why: "A key management service handles cryptographic keys.",
+    hint: "Key ... Service."
+  },
+  {
+    id: 2883, rank: 1, role: "cloud-security", type: "true-false", topic: "Multi-Tenancy", difficulty: "INTERMEDIATE",
+    q: "True or False: Multi-tenancy means several customers share underlying provider infrastructure with logical separation.",
+    options: ["False","True"],
+    correct: 1, why: "Isolation is provided by the platform.",
+    hint: "Shared hosts."
+  },
+  {
+    id: 2884, rank: 1, role: "cloud-security", topic: "Acronym: RBAC (R)", difficulty: "INTERMEDIATE",
+    q: "What does the 'R' in RBAC stand for?",
+    options: ["Role","Rule","Resource","Request"],
+    correct: 0, why: "Role-based access control grants permissions by role.",
+    hint: "First letter."
+  },
+  {
+    id: 2885, rank: 1, role: "cloud-security", type: "true-false", topic: "Snapshots", difficulty: "INTERMEDIATE",
+    q: "True or False: A snapshot of an encrypted disk is stored unencrypted by default in most services.",
+    options: ["False","True"],
+    correct: 0, why: "Snapshots of encrypted volumes are generally encrypted too.",
+    hint: "Inherited."
+  },
+  {
+    id: 2886, rank: 1, role: "cloud-security", topic: "Acronym: DDoS (S)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'S' represent in the acronym DDoS?",
+    options: ["System","Service","Security","Server"],
+    correct: 1, why: "Distributed denial of service floods a target from many sources.",
+    hint: "Denial of ..."
+  },
+  {
+    id: 2887, rank: 1, role: "cloud-security", type: "true-false", topic: "Backups", difficulty: "INTERMEDIATE",
+    q: "True or False: Backups stored in the same account as production are protected from account compromise.",
+    options: ["False","True"],
+    correct: 0, why: "A compromised account could delete both.",
+    hint: "Separate account."
+  },
+  {
+    id: 2888, rank: 1, role: "cloud-security", topic: "Acronym: SSO (O)", difficulty: "INTERMEDIATE",
+    q: "In the acronym SSO, what does the letter 'O' stand for?",
+    options: ["Open","Only","Online","On"],
+    correct: 3, why: "Single sign-on lets users authenticate once for multiple apps.",
+    hint: "Single Sign-..."
+  },
+  {
+    id: 2889, rank: 2, role: "cloud-security", type: "true-false", topic: "Misconfiguration", difficulty: "ADVANCED",
+    q: "True or False: Misconfiguration is a leading cause of cloud data exposure.",
+    options: ["False","True"],
+    correct: 1, why: "Complex settings are often set incorrectly.",
+    hint: "Configuration."
+  },
+  {
+    id: 2890, rank: 2, role: "cloud-security", topic: "Acronym: CIEM (E)", difficulty: "ADVANCED",
+    q: "What does the 'E' in CIEM stand for?",
+    options: ["Encryption","Environment","Entitlement","Endpoint"],
+    correct: 2, why: "Cloud infrastructure entitlement management analyses cloud permissions.",
+    hint: "Cloud Infrastructure ... Management."
+  },
+  {
+    id: 2891, rank: 2, role: "cloud-security", type: "true-false", topic: "Instance Metadata", difficulty: "ADVANCED",
+    q: "True or False: Protecting instance metadata services can reduce credential theft risk.",
+    options: ["False","True"],
+    correct: 1, why: "Metadata can reveal temporary credentials.",
+    hint: "Harden metadata."
+  },
+  {
+    id: 2892, rank: 2, role: "cloud-security", topic: "Acronym: CWPP (W)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'W' represent in the acronym CWPP?",
+    options: ["Workload","Window","Web","Wireless"],
+    correct: 0, why: "A cloud workload protection platform secures workloads.",
+    hint: "Cloud ... Protection Platform."
+  },
+  {
+    id: 2893, rank: 2, role: "cloud-security", type: "true-false", topic: "Policy Wildcards", difficulty: "ADVANCED",
+    exhibit: "{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}",
+    q: "True or False: Using wildcard permissions on actions and resources follows least privilege.",
+    options: ["False","True"],
+    correct: 0, why: "Wildcards grant broad access.",
+    hint: "Be specific."
+  },
+  {
+    id: 2894, rank: 2, role: "cloud-security", topic: "Acronym: SCP (P)", difficulty: "ADVANCED",
+    q: "In the acronym SCP, what does the letter 'P' stand for?",
+    options: ["Protocols","Policies","Principals","Permissions"],
+    correct: 1, why: "Service control policies set permission guardrails across accounts.",
+    hint: "Service Control ..."
+  },
+  {
+    id: 2895, rank: 2, role: "cloud-security", type: "true-false", topic: "Private Endpoints", difficulty: "ADVANCED",
+    q: "True or False: Private endpoints let services be reached without traversing the public internet.",
+    options: ["False","True"],
+    correct: 1, why: "They keep traffic on the provider network.",
+    hint: "Private path."
+  },
+  {
+    id: 2896, rank: 2, role: "cloud-security", topic: "Acronym: IdP (P)", difficulty: "ADVANCED",
+    q: "What does the 'P' in IdP stand for?",
+    options: ["Process","Platform","Policy","Provider"],
+    correct: 3, why: "An identity provider authenticates users for applications.",
+    hint: "Identity ..."
+  },
+  {
+    id: 2897, rank: 2, role: "cloud-security", type: "true-false", topic: "Cross Account", difficulty: "ADVANCED",
+    q: "True or False: Cross-account roles should define which principals may assume them.",
+    options: ["False","True"],
+    correct: 1, why: "Trust policies limit who can assume.",
+    hint: "Trust policy."
+  },
+  {
+    id: 2898, rank: 2, role: "cloud-security", topic: "Acronym: ARM (M)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'M' represent in the acronym ARM?",
+    options: ["Manager","Monitor","Mapping","Module"],
+    correct: 0, why: "Azure Resource Manager is the management layer for Azure.",
+    hint: "Azure Resource ..."
+  },
+  {
+    id: 2899, rank: 2, role: "cloud-security", type: "true-false", topic: "Serverless", difficulty: "ADVANCED",
+    q: "True or False: Serverless functions remove the customer's responsibility for function permissions.",
+    options: ["False","True"],
+    correct: 0, why: "Function permissions and code remain customer responsibilities.",
+    hint: "Still yours."
+  },
+  {
+    id: 2900, rank: 2, role: "cloud-security", topic: "Acronym: VPN (N)", difficulty: "ADVANCED",
+    q: "In the acronym VPN, what does the letter 'N' stand for?",
+    options: ["Node","Network","Namespace","Native"],
+    correct: 1, why: "A virtual private network encrypts traffic across networks.",
+    hint: "Virtual Private ..."
+  },
+  {
+    id: 2901, rank: 2, role: "cloud-security", type: "true-false", topic: "Drift", difficulty: "ADVANCED",
+    q: "True or False: Infrastructure drift is when changes are deployed only through the approved pipeline.",
+    options: ["False","True"],
+    correct: 0, why: "Drift is live resources differing from their defined code.",
+    hint: "Difference."
+  },
+  {
+    id: 2902, rank: 2, role: "cloud-security", topic: "Acronym: TLS (S)", difficulty: "ADVANCED",
+    q: "What does the 'S' in TLS stand for?",
+    options: ["System","Standard","Security","Service"],
+    correct: 2, why: "Transport Layer Security.",
+    hint: "Transport Layer ..."
+  },
+  {
+    id: 2903, rank: 3, role: "cloud-security", type: "true-false", topic: "Landing Zone", difficulty: "EXPERT",
+    q: "True or False: Every new cloud account should start from the governed baseline that a landing zone provides.",
+    options: ["False","True"],
+    correct: 1, why: "It applies guardrails from the start.",
+    hint: "Baseline."
+  },
+  {
+    id: 2904, rank: 3, role: "cloud-security", topic: "Acronym: CNAPP (C)", difficulty: "EXPERT",
+    q: "Which word does the letter 'C' represent in the acronym CNAPP?",
+    options: ["Container","Cloud","Compliance","Control"],
+    correct: 1, why: "A cloud-native application protection platform unifies cloud security tools.",
+    hint: "First letter."
+  },
+  {
+    id: 2905, rank: 3, role: "cloud-security", type: "true-false", topic: "Egress Control", difficulty: "EXPERT",
+    q: "True or False: Controlling outbound traffic has little effect on data exfiltration.",
+    options: ["False","True"],
+    correct: 0, why: "Egress filtering limits where data can be sent.",
+    hint: "Outbound."
+  },
+  {
+    id: 2906, rank: 3, role: "cloud-security", topic: "Acronym: DSPM (S)", difficulty: "EXPERT",
+    q: "In the acronym DSPM, what does the letter 'S' stand for?",
+    options: ["Security","Storage","Service","System"],
+    correct: 0, why: "Data security posture management finds and protects sensitive data in cloud stores.",
+    hint: "Data ... Posture Management."
+  },
+  {
+    id: 2907, rank: 3, role: "cloud-security", type: "true-false", topic: "Shadow IT", difficulty: "EXPERT",
+    q: "True or False: Shadow IT can be eliminated by blocking discussion of cloud services with staff.",
+    options: ["False","True"],
+    correct: 0, why: "Offering approved easy options reduces workarounds.",
+    hint: "Offer alternatives."
+  },
+  {
+    id: 2908, rank: 3, role: "cloud-security", topic: "Acronym: IaC (I)", difficulty: "EXPERT",
+    q: "What does the 'I' in IaC stand for?",
+    options: ["Information","Integration","Infrastructure","Identity"],
+    correct: 2, why: "Infrastructure as code defines resources declaratively.",
+    hint: "First letter."
+  },
+  {
+    id: 2909, rank: 3, role: "cloud-security", type: "true-false", topic: "Customer Keys", difficulty: "EXPERT",
+    q: "True or False: Customer-managed keys give more control over encryption key lifecycle than provider-managed defaults.",
+    options: ["False","True"],
+    correct: 1, why: "The customer controls rotation and revocation.",
+    hint: "More control."
+  },
+  {
+    id: 2910, rank: 3, role: "cloud-security", topic: "Acronym: OPA (O)", difficulty: "EXPERT",
+    q: "Which word does the letter 'O' represent in the acronym OPA?",
+    options: ["Online","Optimised","Operational","Open"],
+    correct: 3, why: "Open Policy Agent is a policy engine.",
+    hint: "First letter."
+  },
+  {
+    id: 2911, rank: 3, role: "cloud-security", type: "true-false", topic: "Single Account", difficulty: "EXPERT",
+    exhibit: "Account A: production, test, shared admin tools, log archive",
+    q: "True or False: Hosting production development and security tooling in one account is the recommended isolation pattern.",
+    options: ["False","True"],
+    correct: 0, why: "Separation improves blast radius control.",
+    hint: "Separate accounts."
+  },
+  {
+    id: 2912, rank: 3, role: "cloud-security", topic: "Acronym: CCM (M)", difficulty: "EXPERT",
+    q: "In the acronym CCM, what does the letter 'M' stand for?",
+    options: ["Model","Monitor","Matrix","Method"],
+    correct: 2, why: "The Cloud Controls Matrix is published by the Cloud Security Alliance.",
+    hint: "Cloud Controls ..."
+  },
+  {
+    id: 2913, rank: 3, role: "cloud-security", type: "true-false", topic: "Vendor Lock-in", difficulty: "EXPERT",
+    q: "True or False: Multi-cloud removes provider-related risk.",
+    options: ["False","True"],
+    correct: 0, why: "It changes the risk and adds complexity.",
+    hint: "Trade-off."
+  },
+  {
+    id: 2914, rank: 3, role: "cloud-security", topic: "Acronym: CSA (A)", difficulty: "EXPERT",
+    q: "What does the 'A' in CSA stand for?",
+    options: ["Authority","Agency","Association","Alliance"],
+    correct: 3, why: "The Cloud Security Alliance publishes cloud guidance.",
+    hint: "Cloud Security ..."
+  },
+  {
+    id: 2915, rank: 3, role: "cloud-security", type: "true-false", topic: "Container Image Scanning", difficulty: "EXPERT",
+    q: "True or False: Scanning container images in the registry finds known vulnerable packages before deployment.",
+    options: ["False","True"],
+    correct: 1, why: "Shift left.",
+    hint: "Before deploy."
+  },
+  {
+    id: 2916, rank: 3, role: "cloud-security", topic: "Acronym: SOAR (R)", difficulty: "EXPERT",
+    q: "Which word does the letter 'R' represent in the acronym SOAR?",
+    options: ["Remediation","Response","Recovery","Reporting"],
+    correct: 1, why: "Security orchestration automation and response.",
+    hint: "Last letter."
+  },
+  {
+    id: 2917, rank: 4, role: "cloud-security", type: "true-false", topic: "Exit Strategy", difficulty: "EXPERT",
+    q: "True or False: A cloud exit plan should consider data export and alternative providers.",
+    options: ["False","True"],
+    correct: 1, why: "Planning reduces dependency risk.",
+    hint: "Plan to leave."
+  },
+  {
+    id: 2918, rank: 4, role: "cloud-security", topic: "Acronym: STAR (R)", difficulty: "EXPERT",
+    q: "In the acronym STAR, what does the letter 'R' stand for?",
+    options: ["Risk","Reporting","Review","Registry"],
+    correct: 0, why: "Security Trust Assurance and Risk is the Cloud Security Alliance programme.",
+    hint: "Security Trust Assurance and ..."
+  },
+  {
+    id: 2919, rank: 4, role: "cloud-security", type: "true-false", topic: "Sovereignty", difficulty: "EXPERT",
+    q: "True or False: Data sovereignty can influence where and how data is stored.",
+    options: ["False","True"],
+    correct: 1, why: "Laws of the hosting country can apply.",
+    hint: "Jurisdiction."
+  },
+  {
+    id: 2920, rank: 4, role: "cloud-security", topic: "Acronym: FedRAMP (R)", difficulty: "EXPERT",
+    q: "What does the 'R' in FedRAMP stand for?",
+    options: ["Risk","Resilience","Regulatory","Response"],
+    correct: 0, why: "Federal Risk and Authorization Management Program.",
+    hint: "Federal ... and Authorization Management Program."
+  },
+  {
+    id: 2921, rank: 4, role: "cloud-security", type: "true-false", topic: "Guardrails", difficulty: "EXPERT",
+    q: "True or False: Preventive guardrails stop risky configurations; detective guardrails alert after the fact.",
+    options: ["False","True"],
+    correct: 1, why: "Both types are useful.",
+    hint: "Prevent versus detect."
+  },
+  {
+    id: 2922, rank: 4, role: "cloud-security", topic: "Acronym: CCSP (P)", difficulty: "EXPERT",
+    q: "Which word does the letter 'P' represent in the acronym CCSP?",
+    options: ["Program","Practitioner","Protection","Professional"],
+    correct: 3, why: "Certified Cloud Security Professional.",
+    hint: "Last letter."
+  },
+  {
+    id: 2923, rank: 4, role: "cloud-security", type: "true-false", topic: "Provider Trust", difficulty: "EXPERT",
+    q: "True or False: A SOC 2 report from a provider removes the customer's need to assess shared responsibility.",
+    options: ["False","True"],
+    correct: 0, why: "Customers must still assess how controls apply to them.",
+    hint: "Report is input."
+  },
+  {
+    id: 2924, rank: 4, role: "cloud-security", topic: "Acronym: CSPM (P)", difficulty: "EXPERT",
+    q: "In the acronym CSPM, what does the letter 'P' stand for?",
+    options: ["Policy","Platform","Posture","Protection"],
+    correct: 2, why: "Cloud security posture management finds misconfigurations.",
+    hint: "Cloud Security ... Management."
+  },
+  {
+    id: 2925, rank: 4, role: "cloud-security", type: "true-false", topic: "Confidential Computing", difficulty: "EXPERT",
+    q: "True or False: Confidential computing protects data in use using hardware-based isolation.",
+    options: ["False","True"],
+    correct: 1, why: "It complements encryption at rest and in transit.",
+    hint: "In use."
+  },
+  {
+    id: 2926, rank: 4, role: "cloud-security", topic: "Acronym: ZTNA (Z)", difficulty: "EXPERT",
+    q: "What does the 'Z' in ZTNA stand for?",
+    options: ["Zeta","Zero","Zonal","Zone"],
+    correct: 1, why: "Zero trust network access.",
+    hint: "First letter."
+  },
+  {
+    id: 2927, rank: 4, role: "cloud-security", type: "true-false", topic: "Zone Failure", difficulty: "EXPERT",
+    exhibit: "Service: payments-api\nInstances: 3\nAvailability zones used: 1 (eu-west-1a)",
+    q: "True or False: Running all instances of a critical service in one availability zone creates a single point of failure.",
+    options: ["False","True"],
+    correct: 1, why: "A zone outage would take the service down.",
+    hint: "One zone."
+  },
+  {
+    id: 2928, rank: 4, role: "cloud-security", topic: "Acronym: CASB (A)", difficulty: "EXPERT",
+    q: "Which word does the letter 'A' represent in the acronym CASB?",
+    options: ["Access","Authentication","Application","Asset"],
+    correct: 0, why: "Cloud access security broker.",
+    hint: "Second letter."
+  },
+  {
+    id: 2929, rank: 4, role: "cloud-security", type: "true-false", topic: "Cost Controls", difficulty: "EXPERT",
+    q: "True or False: Unexpected spikes in cloud spending are not relevant to security.",
+    options: ["False","True"],
+    correct: 0, why: "Spikes can reveal unauthorised resources.",
+    hint: "Billing signals."
+  },
+  {
+    id: 2930, rank: 4, role: "cloud-security", topic: "Acronym: BYOK (K)", difficulty: "EXPERT",
+    q: "In the acronym BYOK, what does the letter 'K' stand for?",
+    options: ["Knowledge","Keystore","Key","Kernel"],
+    correct: 2, why: "Bring your own key lets customers supply keys.",
+    hint: "Bring Your Own ..."
+  },
+  {
+    id: 2931, rank: 0, role: "digital-forensics", type: "true-false", topic: "Chain of Custody", difficulty: "BEGINNER",
+    q: "True or False: Evidence should never change hands without the transfer being recorded in the chain of custody.",
+    options: ["False","True"],
+    correct: 1, why: "It supports integrity and admissibility.",
+    hint: "Who and when."
+  },
+  {
+    id: 2932, rank: 0, role: "digital-forensics", topic: "Acronym: DFIR (R)", difficulty: "BEGINNER",
+    q: "What does the 'R' in DFIR stand for?",
+    options: ["Review","Reporting","Recovery","Response"],
+    correct: 3, why: "DFIR combines digital forensics and incident response.",
+    hint: "Digital Forensics and Incident ..."
+  },
+  {
+    id: 2933, rank: 0, role: "digital-forensics", type: "true-false", topic: "Original Evidence", difficulty: "BEGINNER",
+    q: "True or False: Investigators should analyse the original drive directly rather than a copy.",
+    options: ["False","True"],
+    correct: 0, why: "Work on forensic copies to protect originals.",
+    hint: "Copy first."
+  },
+  {
+    id: 2934, rank: 0, role: "digital-forensics", topic: "Acronym: UEFI (F)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'F' represent in the acronym UEFI?",
+    options: ["Filesystem","Firmware","Format","Framework"],
+    correct: 1, why: "UEFI is the Unified Extensible Firmware Interface used at system boot.",
+    hint: "Unified Extensible ... Interface."
+  },
+  {
+    id: 2935, rank: 0, role: "digital-forensics", type: "true-false", topic: "Write Blocker", difficulty: "BEGINNER",
+    q: "True or False: A write blocker lets investigators safely modify files on a drive during analysis.",
+    options: ["False","True"],
+    correct: 0, why: "It prevents any writes to the source device.",
+    hint: "Read only."
+  },
+  {
+    id: 2936, rank: 0, role: "digital-forensics", topic: "Acronym: RAM (R)", difficulty: "BEGINNER",
+    q: "In the acronym RAM, what does the letter 'R' stand for?",
+    options: ["Random","Remote","Reserved","Resident"],
+    correct: 0, why: "Random access memory is volatile storage.",
+    hint: "First letter."
+  },
+  {
+    id: 2937, rank: 0, role: "digital-forensics", type: "true-false", topic: "Hash Verification", difficulty: "BEGINNER",
+    exhibit: "Source SHA-256: 9f2c...a41e\nImage SHA-256: 9f2c...a41e",
+    q: "True or False: Matching hash values of an image and its source indicate the copy is identical.",
+    options: ["False","True"],
+    correct: 1, why: "Hashes show integrity.",
+    hint: "Compare hashes."
+  },
+  {
+    id: 2938, rank: 0, role: "digital-forensics", topic: "Acronym: OSINT (S)", difficulty: "BEGINNER",
+    q: "What does the 'S' in OSINT stand for?",
+    options: ["System","Server","Security","Source"],
+    correct: 3, why: "Open source intelligence uses publicly available information.",
+    hint: "Open ... Intelligence."
+  },
+  {
+    id: 2939, rank: 0, role: "digital-forensics", type: "true-false", topic: "Powering Off", difficulty: "BEGINNER",
+    q: "True or False: Powering off a computer does not affect volatile evidence.",
+    options: ["False","True"],
+    correct: 0, why: "RAM contents are lost when power is removed.",
+    hint: "Volatile."
+  },
+  {
+    id: 2940, rank: 0, role: "digital-forensics", topic: "Acronym: HDD (H)", difficulty: "BEGINNER",
+    q: "Which word does the letter 'H' represent in the acronym HDD?",
+    options: ["Host","Hard","Hybrid","High"],
+    correct: 1, why: "A hard disk drive stores data on spinning platters.",
+    hint: "First letter."
+  },
+  {
+    id: 2941, rank: 0, role: "digital-forensics", type: "true-false", topic: "Documentation", difficulty: "BEGINNER",
+    q: "True or False: Notes taken during an examination should be accurate and contemporaneous.",
+    options: ["False","True"],
+    correct: 1, why: "Good records support later review.",
+    hint: "Write as you go."
+  },
+  {
+    id: 2942, rank: 0, role: "digital-forensics", topic: "Acronym: SSD (D)", difficulty: "BEGINNER",
+    q: "In the acronym SSD, what does the letter 'D' stand for?",
+    options: ["Disk","Data","Drive","Device"],
+    correct: 2, why: "A solid-state drive uses flash memory.",
+    hint: "Solid-State ..."
+  },
+  {
+    id: 2943, rank: 0, role: "digital-forensics", type: "true-false", topic: "Metadata", difficulty: "BEGINNER",
+    q: "True or False: File metadata does not record when a file was created or changed.",
+    options: ["False","True"],
+    correct: 0, why: "Timestamps are common metadata.",
+    hint: "Data about data."
+  },
+  {
+    id: 2944, rank: 0, role: "digital-forensics", topic: "Acronym: EXIF (X)", difficulty: "BEGINNER",
+    q: "What does the 'X' in EXIF stand for?",
+    options: ["Extracted","Exchangeable","Extended","External"],
+    correct: 1, why: "EXIF is Exchangeable Image File Format.",
+    hint: "Second letter."
+  },
+  {
+    id: 2945, rank: 1, role: "digital-forensics", type: "true-false", topic: "Order of Volatility", difficulty: "INTERMEDIATE",
+    q: "True or False: Disk contents should be collected before RAM because disks hold more data.",
+    options: ["False","True"],
+    correct: 0, why: "Volatile data such as RAM is collected first.",
+    hint: "Volatile first."
+  },
+  {
+    id: 2946, rank: 1, role: "digital-forensics", topic: "Acronym: MFT (T)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'T' represent in the acronym MFT?",
+    options: ["Trace","Tag","Tree","Table"],
+    correct: 3, why: "The NTFS Master File Table records files.",
+    hint: "Master File ..."
+  },
+  {
+    id: 2947, rank: 1, role: "digital-forensics", type: "true-false", topic: "Forensic Image", difficulty: "INTERMEDIATE",
+    q: "True or False: A bit-for-bit image includes deleted file remnants in unallocated space.",
+    options: ["False","True"],
+    correct: 1, why: "Images capture all sectors.",
+    hint: "Bit for bit."
+  },
+  {
+    id: 2948, rank: 1, role: "digital-forensics", topic: "Acronym: NTFS (N)", difficulty: "INTERMEDIATE",
+    q: "In the acronym NTFS, what does the letter 'N' stand for?",
+    options: ["New","Native","Named","Network"],
+    correct: 0, why: "NTFS is New Technology File System.",
+    hint: "First letter."
+  },
+  {
+    id: 2949, rank: 1, role: "digital-forensics", type: "true-false", topic: "Timestamps", difficulty: "INTERMEDIATE",
+    exhibit: "Device clock: 2025-03-02 09:00 UTC\nReference time: 2025-03-02 11:30 UTC",
+    q: "True or False: A system clock set to the wrong time has little effect on timeline analysis.",
+    options: ["False","True"],
+    correct: 0, why: "Clock errors can distort timelines.",
+    hint: "Check clock."
+  },
+  {
+    id: 2950, rank: 1, role: "digital-forensics", topic: "Acronym: FAT (A)", difficulty: "INTERMEDIATE",
+    q: "What does the 'A' in FAT stand for?",
+    options: ["Address","Access","Allocation","Archive"],
+    correct: 2, why: "FAT is File Allocation Table.",
+    hint: "File ... Table."
+  },
+  {
+    id: 2951, rank: 1, role: "digital-forensics", type: "true-false", topic: "Deleted Files", difficulty: "INTERMEDIATE",
+    q: "True or False: Deleting a file overwrites its contents immediately.",
+    options: ["False","True"],
+    correct: 0, why: "Often only the reference is removed.",
+    hint: "Not overwritten."
+  },
+  {
+    id: 2952, rank: 1, role: "digital-forensics", topic: "Acronym: GPT (T)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'T' represent in the acronym GPT?",
+    options: ["Type","Tree","Table","Tag"],
+    correct: 2, why: "GPT is the GUID Partition Table.",
+    hint: "GUID Partition ..."
+  },
+  {
+    id: 2953, rank: 1, role: "digital-forensics", type: "true-false", topic: "Legal Authority", difficulty: "INTERMEDIATE",
+    q: "True or False: Examiners must confirm they have authority to search a device before starting.",
+    options: ["False","True"],
+    correct: 1, why: "Authority protects evidence use.",
+    hint: "Authorised."
+  },
+  {
+    id: 2954, rank: 1, role: "digital-forensics", topic: "Acronym: MBR (B)", difficulty: "INTERMEDIATE",
+    q: "In the acronym MBR, what does the letter 'B' stand for?",
+    options: ["Block","Boot","Binary","Backup"],
+    correct: 1, why: "MBR is the Master Boot Record.",
+    hint: "Master ... Record."
+  },
+  {
+    id: 2955, rank: 1, role: "digital-forensics", type: "true-false", topic: "Live Response", difficulty: "INTERMEDIATE",
+    q: "True or False: Running tools on a live system does not change its state.",
+    options: ["False","True"],
+    correct: 0, why: "Every action on a live system can alter it.",
+    hint: "Minimise."
+  },
+  {
+    id: 2956, rank: 1, role: "digital-forensics", topic: "Acronym: PCAP (P)", difficulty: "INTERMEDIATE",
+    q: "What does the 'P' in PCAP stand for?",
+    options: ["Packet","Protocol","Port","Process"],
+    correct: 0, why: "PCAP stands for packet capture.",
+    hint: "First letter."
+  },
+  {
+    id: 2957, rank: 1, role: "digital-forensics", type: "true-false", topic: "Log Retention", difficulty: "INTERMEDIATE",
+    q: "True or False: Short log retention can limit what investigators can reconstruct.",
+    options: ["False","True"],
+    correct: 1, why: "Old logs may no longer exist.",
+    hint: "Retention."
+  },
+  {
+    id: 2958, rank: 1, role: "digital-forensics", topic: "Acronym: IoC (I)", difficulty: "INTERMEDIATE",
+    q: "Which word does the letter 'I' represent in the acronym IoC?",
+    options: ["Intrusion","Intelligence","Incident","Indicator"],
+    correct: 3, why: "An indicator of compromise suggests a system may have been breached.",
+    hint: "First letter."
+  },
+  {
+    id: 2959, rank: 2, role: "digital-forensics", type: "true-false", topic: "Memory Analysis", difficulty: "ADVANCED",
+    q: "True or False: Memory images can contain running processes and network connections.",
+    options: ["False","True"],
+    correct: 1, why: "They provide live state.",
+    hint: "RAM holds state."
+  },
+  {
+    id: 2960, rank: 2, role: "digital-forensics", topic: "Acronym: SIFT (I)", difficulty: "ADVANCED",
+    q: "In the acronym SIFT, what does the letter 'I' stand for?",
+    options: ["Integrated","Investigative","Internet","Incident"],
+    correct: 1, why: "SIFT is the SANS Investigative Forensic Toolkit.",
+    hint: "SANS ... Forensic Toolkit."
+  },
+  {
+    id: 2961, rank: 2, role: "digital-forensics", type: "true-false", topic: "Prefetch", difficulty: "ADVANCED",
+    q: "True or False: Windows prefetch files record which websites a user has visited.",
+    options: ["False","True"],
+    correct: 0, why: "Prefetch files show program execution.",
+    hint: "Execution evidence."
+  },
+  {
+    id: 2962, rank: 2, role: "digital-forensics", topic: "Acronym: ADS (S)", difficulty: "ADVANCED",
+    q: "What does the 'S' in ADS stand for?",
+    options: ["Streams","Sectors","Storage","Segments"],
+    correct: 0, why: "Alternate data streams are extra data attached to NTFS files.",
+    hint: "Alternate Data ..."
+  },
+  {
+    id: 2963, rank: 2, role: "digital-forensics", type: "true-false", topic: "Registry", difficulty: "ADVANCED",
+    q: "True or False: The Windows registry stores hardware settings but not user or software activity.",
+    options: ["False","True"],
+    correct: 0, why: "It stores system and user configuration including software use.",
+    hint: "Much more."
+  },
+  {
+    id: 2964, rank: 2, role: "digital-forensics", topic: "Acronym: TSK (K)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'K' represent in the acronym TSK?",
+    options: ["Knowledge","Kernel","Key","Kit"],
+    correct: 3, why: "The Sleuth Kit is a set of forensic analysis tools.",
+    hint: "The Sleuth ..."
+  },
+  {
+    id: 2965, rank: 2, role: "digital-forensics", type: "true-false", topic: "Hash Sets", difficulty: "ADVANCED",
+    q: "True or False: Known-good hash sets can help filter out ordinary system files.",
+    options: ["False","True"],
+    correct: 1, why: "They reduce review effort.",
+    hint: "Filtering."
+  },
+  {
+    id: 2966, rank: 2, role: "digital-forensics", topic: "Acronym: UAC (A)", difficulty: "ADVANCED",
+    q: "In the acronym UAC, what does the letter 'A' stand for?",
+    options: ["Authentication","Account","Access","Authority"],
+    correct: 2, why: "User Account Control.",
+    hint: "User ... Control."
+  },
+  {
+    id: 2967, rank: 2, role: "digital-forensics", type: "true-false", topic: "Time Zone", difficulty: "ADVANCED",
+    exhibit: "Source A logs: local time (UTC+2)\nSource B logs: UTC\nEvent seen at 14:05 and 12:05",
+    q: "True or False: Timeline analysis should note which time zone each source uses.",
+    options: ["False","True"],
+    correct: 1, why: "Mixed zones cause errors.",
+    hint: "UTC."
+  },
+  {
+    id: 2968, rank: 2, role: "digital-forensics", topic: "Acronym: SAM (A)", difficulty: "ADVANCED",
+    q: "What does the 'A' in SAM stand for?",
+    options: ["Accounts","Authentication","Access","Authority"],
+    correct: 0, why: "The Security Accounts Manager stores local account data.",
+    hint: "Security ... Manager."
+  },
+  {
+    id: 2969, rank: 2, role: "digital-forensics", type: "true-false", topic: "Anti-forensics", difficulty: "ADVANCED",
+    q: "True or False: Anti-forensic activity such as log clearing may itself be evidence of intent.",
+    options: ["False","True"],
+    correct: 1, why: "Cleared logs are a finding.",
+    hint: "Traces."
+  },
+  {
+    id: 2970, rank: 2, role: "digital-forensics", topic: "Acronym: DLL (L)", difficulty: "ADVANCED",
+    q: "Which word does the letter 'L' represent in the acronym DLL?",
+    options: ["Load","Link","Logic","Library"],
+    correct: 1, why: "Dynamic Link Library.",
+    hint: "Dynamic ... Library."
+  },
+  {
+    id: 2971, rank: 2, role: "digital-forensics", type: "true-false", topic: "Write Order", difficulty: "ADVANCED",
+    q: "True or False: Mounting a suspect disk read-write is acceptable if you are careful.",
+    options: ["False","True"],
+    correct: 0, why: "Use write protection.",
+    hint: "Never RW."
+  },
+  {
+    id: 2972, rank: 2, role: "digital-forensics", topic: "Acronym: VSS (V)", difficulty: "ADVANCED",
+    q: "In the acronym VSS, what does the letter 'V' stand for?",
+    options: ["Virtual","Vault","Verified","Volume"],
+    correct: 3, why: "Volume Shadow Copy Service creates point-in-time copies of volumes.",
+    hint: "First letter."
+  },
+  {
+    id: 2973, rank: 3, role: "digital-forensics", type: "true-false", topic: "Cloud Evidence", difficulty: "EXPERT",
+    q: "True or False: Cloud evidence collection often depends on provider cooperation and retention.",
+    options: ["False","True"],
+    correct: 1, why: "Customers may lack direct access.",
+    hint: "Provider logs."
+  },
+  {
+    id: 2974, rank: 3, role: "digital-forensics", topic: "Acronym: FTK (T)", difficulty: "EXPERT",
+    q: "What does the 'T' in FTK stand for?",
+    options: ["Transfer","Technology","Toolkit","Terminal"],
+    correct: 2, why: "FTK is Forensic Toolkit, a commercial forensic suite.",
+    hint: "Forensic ..."
+  },
+  {
+    id: 2975, rank: 3, role: "digital-forensics", type: "true-false", topic: "Mobile Forensics", difficulty: "EXPERT",
+    q: "True or False: Mobile devices may auto-lock or receive remote wipe commands unless isolated.",
+    options: ["False","True"],
+    correct: 1, why: "Isolation preserves data.",
+    hint: "Isolate."
+  },
+  {
+    id: 2976, rank: 3, role: "digital-forensics", topic: "Acronym: SMS (M)", difficulty: "EXPERT",
+    q: "Which word does the letter 'M' represent in the acronym SMS?",
+    options: ["Media","Message","Memory","Module"],
+    correct: 1, why: "Short Message Service carries text messages on mobile networks.",
+    hint: "Short ... Service."
+  },
+  {
+    id: 2977, rank: 3, role: "digital-forensics", type: "true-false", topic: "Expert Opinion", difficulty: "EXPERT",
+    q: "True or False: An examiner's report should separate observed facts from opinions.",
+    options: ["False","True"],
+    correct: 1, why: "Clarity aids reviewers.",
+    hint: "Fact versus opinion."
+  },
+  {
+    id: 2978, rank: 3, role: "digital-forensics", topic: "Acronym: LIMS (S)", difficulty: "EXPERT",
+    q: "In the acronym LIMS, what does the letter 'S' stand for?",
+    options: ["Service","Storage","System","Software"],
+    correct: 2, why: "Laboratory information management system.",
+    hint: "Laboratory Information Management ..."
+  },
+  {
+    id: 2979, rank: 3, role: "digital-forensics", type: "true-false", topic: "Reproducibility", difficulty: "EXPERT",
+    q: "True or False: Another competent examiner should be able to reproduce findings from documented methods.",
+    options: ["False","True"],
+    correct: 1, why: "Reproducibility supports reliability.",
+    hint: "Repeatable."
+  },
+  {
+    id: 2980, rank: 3, role: "digital-forensics", topic: "Acronym: ACPO (P)", difficulty: "EXPERT",
+    q: "What does the 'P' in ACPO stand for?",
+    options: ["Police","Protection","Procedure","Practice"],
+    correct: 0, why: "Association of Chief Police Officers.",
+    hint: "Chief ... Officers."
+  },
+  {
+    id: 2981, rank: 3, role: "digital-forensics", type: "true-false", topic: "Encrypted Disks", difficulty: "EXPERT",
+    exhibit: "Seized laptop: full-disk encryption enabled\nSystem found powered on and unlocked",
+    q: "True or False: Encrypted storage cannot be examined by investigators even when keys or a live unlocked session are available.",
+    options: ["False","True"],
+    correct: 0, why: "Keys or live access may allow examination.",
+    hint: "Not always."
+  },
+  {
+    id: 2982, rank: 3, role: "digital-forensics", topic: "Acronym: NSRL (S)", difficulty: "EXPERT",
+    q: "Which word does the letter 'S' represent in the acronym NSRL?",
+    options: ["Security","Standard","System","Software"],
+    correct: 3, why: "National Software Reference Library.",
+    hint: "National ... Reference Library."
+  },
+  {
+    id: 2983, rank: 3, role: "digital-forensics", type: "true-false", topic: "Data Minimisation", difficulty: "EXPERT",
+    q: "True or False: Examiners should limit review to what the authorised scope allows.",
+    options: ["False","True"],
+    correct: 1, why: "Privacy and legal limits apply.",
+    hint: "Scope."
+  },
+  {
+    id: 2984, rank: 3, role: "digital-forensics", topic: "Acronym: SWGDE (G)", difficulty: "EXPERT",
+    q: "In the acronym SWGDE, what does the letter 'G' stand for?",
+    options: ["General","Guidance","Governance","Group"],
+    correct: 3, why: "Scientific Working Group on Digital Evidence.",
+    hint: "Scientific Working ..."
+  },
+  {
+    id: 2985, rank: 3, role: "digital-forensics", type: "true-false", topic: "Anchoring Bias", difficulty: "EXPERT",
+    q: "True or False: Forming an early theory and then ignoring alternative explanations is good forensic practice.",
+    options: ["False","True"],
+    correct: 0, why: "Alternatives must be considered to avoid bias.",
+    hint: "Bias."
+  },
+  {
+    id: 2986, rank: 3, role: "digital-forensics", topic: "Acronym: ESI (S)", difficulty: "EXPERT",
+    q: "What does the 'S' in ESI stand for?",
+    options: ["Secure","Stored","System","Shared"],
+    correct: 1, why: "Electronically stored information.",
+    hint: "Electronically ... Information."
+  },
+  {
+    id: 2987, rank: 4, role: "digital-forensics", type: "true-false", topic: "Admissibility", difficulty: "EXPERT",
+    q: "True or False: Evidence handling flaws can affect whether evidence is accepted by a court.",
+    options: ["False","True"],
+    correct: 1, why: "Integrity gaps weaken weight.",
+    hint: "Handling matters."
+  },
+  {
+    id: 2988, rank: 4, role: "digital-forensics", topic: "Acronym: CJIS (J)", difficulty: "EXPERT",
+    q: "Which word does the letter 'J' represent in the acronym CJIS?",
+    options: ["Justice","Jurisdiction","Judicial","Joint"],
+    correct: 0, why: "CJIS is Criminal Justice Information Services.",
+    hint: "Criminal ... Information Services."
+  },
+  {
+    id: 2989, rank: 4, role: "digital-forensics", type: "true-false", topic: "Cross Border", difficulty: "EXPERT",
+    q: "True or False: Collecting data stored in another country may involve legal constraints.",
+    options: ["False","True"],
+    correct: 1, why: "Jurisdiction rules apply.",
+    hint: "Legal advice."
+  },
+  {
+    id: 2990, rank: 4, role: "digital-forensics", topic: "Acronym: eDiscovery (D)", difficulty: "EXPERT",
+    q: "In the acronym eDiscovery, what does the letter 'D' stand for?",
+    options: ["Digital","Data","Discovery","Disclosure"],
+    correct: 2, why: "Electronic discovery identifies electronic information for legal matters.",
+    hint: "Electronic ..."
+  },
+  {
+    id: 2991, rank: 4, role: "digital-forensics", type: "true-false", topic: "Privilege", difficulty: "EXPERT",
+    q: "True or False: Attorney-client privilege can apply to investigations directed by counsel.",
+    options: ["False","True"],
+    correct: 1, why: "Structure matters.",
+    hint: "Counsel direction."
+  },
+  {
+    id: 2992, rank: 4, role: "digital-forensics", topic: "Acronym: EDRM (M)", difficulty: "EXPERT",
+    q: "What does the 'M' in EDRM stand for?",
+    options: ["Model","Method","Matrix","Management"],
+    correct: 0, why: "Electronic Discovery Reference Model.",
+    hint: "Electronic Discovery Reference ..."
+  },
+  {
+    id: 2993, rank: 4, role: "digital-forensics", type: "true-false", topic: "Expert Witness", difficulty: "EXPERT",
+    q: "True or False: An expert witness owes a duty to be objective rather than favour the instructing party.",
+    options: ["False","True"],
+    correct: 1, why: "Independence is expected.",
+    hint: "Objective."
+  },
+  {
+    id: 2994, rank: 4, role: "digital-forensics", topic: "Acronym: MLAT (T)", difficulty: "EXPERT",
+    q: "Which word does the letter 'T' represent in the acronym MLAT?",
+    options: ["Transfer","Trust","Treaty","Treatment"],
+    correct: 2, why: "Mutual Legal Assistance Treaty.",
+    hint: "Mutual Legal Assistance ..."
+  },
+  {
+    id: 2995, rank: 4, role: "digital-forensics", type: "true-false", topic: "Case Complexity", difficulty: "EXPERT",
+    exhibit: "Seized: 40 TB across 22 devices\nTime available: 5 days",
+    q: "True or False: More data makes forensic conclusions more certain.",
+    options: ["False","True"],
+    correct: 0, why: "Large volumes can hide relevant findings.",
+    hint: "Volume is not clarity."
+  },
+  {
+    id: 2996, rank: 4, role: "digital-forensics", topic: "Acronym: GDPR (R)", difficulty: "EXPERT",
+    q: "In the acronym GDPR, what does the letter 'R' stand for?",
+    options: ["Requirement","Rule","Review","Regulation"],
+    correct: 3, why: "General Data Protection Regulation.",
+    hint: "General Data Protection ..."
+  },
+  {
+    id: 2997, rank: 4, role: "digital-forensics", type: "true-false", topic: "Quality Management", difficulty: "EXPERT",
+    q: "True or False: Laboratories can be accredited to show they meet recognised quality requirements.",
+    options: ["False","True"],
+    correct: 1, why: "Accreditation supports confidence.",
+    hint: "Standards."
+  },
+  {
+    id: 2998, rank: 4, role: "digital-forensics", topic: "Acronym: CFAA (F)", difficulty: "EXPERT",
+    q: "What does the 'F' in CFAA stand for?",
+    options: ["Federal","Fraud","Framework","Forensic"],
+    correct: 1, why: "Computer Fraud and Abuse Act.",
+    hint: "Computer ... and Abuse Act."
+  },
+  {
+    id: 2999, rank: 4, role: "digital-forensics", type: "true-false", topic: "Legal Hold", difficulty: "EXPERT",
+    q: "True or False: A legal hold allows routine deletion of relevant data to continue as normal.",
+    options: ["False","True"],
+    correct: 0, why: "A hold requires preserving relevant data.",
+    hint: "Stop deletion."
+  },
+  {
+    id: 3000, rank: 4, role: "digital-forensics", topic: "Acronym: FRE (E)", difficulty: "EXPERT",
+    q: "Which word does the letter 'E' represent in the acronym FRE?",
+    options: ["Enforcement","Exhibits","Evidence","Examination"],
+    correct: 2, why: "The Federal Rules of Evidence govern evidence in US federal courts.",
+    hint: "Federal Rules of ..."
   }
 ];
