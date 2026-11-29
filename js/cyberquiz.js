@@ -677,8 +677,6 @@ export function initCyberQuiz() {
 
     let state = loadState();
 
-    let selectedAnswers = [];
-
     // ========================================
     // CAREER PATHWAY SELECTION
     // ========================================
@@ -801,7 +799,7 @@ export function initCyberQuiz() {
 
     let mission = [];
     let index = 0;
-    let selected = null;
+    let selected = [];
     let hintUsed = false;
     let eliminated = false;
 
@@ -1209,7 +1207,7 @@ export function initCyberQuiz() {
         index = daily && state.dailyMission?.length
             ? (state.dailyProgress || 0)
             : 0;
-        selected = null;
+        selected = [];
         hintUsed = false;
         eliminated = false;
 
@@ -1249,7 +1247,7 @@ export function initCyberQuiz() {
     function renderQuestion() {
         const question = mission[index];
 
-        selected = null;
+        selected = [];
         hintUsed = false;
         eliminated = false;
 
@@ -1396,15 +1394,15 @@ export function initCyberQuiz() {
         const question = mission[index];
     
         // Prevent duplicate selections.
-        if (selectedAnswers.includes(optionNumber)) return;
+        if (selected.includes(optionNumber)) return;
     
         // Single-choice: only one option can be selected.
-        if (question.type !== 'multiple-select' && selectedAnswers.length > 0) {
+        if (question.type !== 'multiple-select' && selected.length > 0) {
             return;
         }
     
         // Add the selected option.
-        selectedAnswers.push(optionNumber);
+        selected.push(optionNumber);
     
         // Highlight the selected option.
         const selectedButton = $('answers').querySelector(
@@ -1421,16 +1419,16 @@ export function initCyberQuiz() {
             : 1;
     
         // Wait until all required selections have been made.
-        if (selectedAnswers.length < requiredSelections) return;
+        if (selected.length < requiredSelections) return;
     
         // Evaluate the answer.
         const correct = Array.isArray(question.correct)
-            ? selectedAnswers.length === question.correct.length &&
-              selectedAnswers.every(option => question.correct.includes(option))
-            : selectedAnswers[0] === question.correct;
+            ? selected.length === question.correct.length &&
+              selected.every(option => question.correct.includes(option))
+            : selected[0] === question.correct;
     
         // Process the answer through the shared pipeline.
-        processAnswer(correct, selectedAnswers);
+        processAnswer(correct, selected);
         
     }
     
@@ -1615,9 +1613,6 @@ export function initCyberQuiz() {
             toast(`Rank unlocked: ${rank().icon} ${rank().name}!`);
             confettiExplosion()
         } */
-
-        // We empty the selected answers list for the next question
-        selectedAnswers = [];
 
     }
 
