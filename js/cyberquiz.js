@@ -1313,7 +1313,14 @@ export function initCyberQuiz() {
         }
 
         // Generate the answer options.
-        $('answers').innerHTML = question.options
+        const answers = $('answers');
+
+        answers.classList.toggle(
+            'true-false-mode',
+            question.type === 'true-false'
+        );
+
+        answers.innerHTML = question.options
             .map((option, i) => `
                 <button
                     class="answer"
@@ -1329,7 +1336,7 @@ export function initCyberQuiz() {
             `)
             .join('');
 
-        $('answers')
+        answers.
             .querySelectorAll('button')
             .forEach(button => {
                 button.addEventListener('click', () => {
