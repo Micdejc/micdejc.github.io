@@ -760,6 +760,20 @@ function loadInternationalHolidays(year) {
         "International"
     );
 
+    /*
+     * Cyber Monday
+     * = Monday after Black Friday.
+     */
+    const cyberMonday = new Date(blackFriday);
+    cyberMonday.setDate(cyberMonday.getDate() + 3);
+
+    addDateEvent(
+        events,
+        cyberMonday,
+        "Cyber Monday",
+        "Cultural"
+    );
+
     return events;
 }
 
@@ -1644,6 +1658,7 @@ function getHolidayIcon(event) {
     if (title.includes("cybersecurity awareness month")) return "🛡️";
     if (title.includes("stem day")) return "💻";
     if (title.includes("black friday")) return "🛒";
+    if (title.includes("cyber monday")) return "🛍️";
     if (title.includes("remembrance day")) return "🌺";
     if (title.includes("international day of happiness")) return "🌞";
     if (title.includes("world mental health day")) return "🧘";
@@ -1838,6 +1853,12 @@ function getHolidayGreeting(event) {
         title.includes("black friday")
     ) {
         return "Happy Black Friday!";
+    }
+
+    if (
+        title.includes("cyber monday")
+    ) {
+        return "Happy Cyber Monday!";
     }
 
     if (title.includes("remembrance day")) {
@@ -2053,6 +2074,9 @@ function getHolidayDescription(event) {
         "black friday":
             "Black Friday is a major annual shopping event featuring promotional offers and discounts across retailers, marking an important part of the Christmas shopping season.",
 
+        "cyber monday":
+            "Cyber Monday is an annual online shopping event held on the Monday after Black Friday, featuring special promotions and discounts from retailers worldwide.",
+        
         "remembrance day":
             "Remembrance Day is observed on 11 November in the UK to honour members of the armed forces and civilians who lost their lives in conflicts.",
         
