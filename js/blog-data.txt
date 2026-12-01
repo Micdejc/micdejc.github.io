@@ -153,6 +153,16 @@
       "url": "https://www.linkedin.com/posts/michael-tchuindjang-38829317b_%F0%9D%90%82%F0%9D%90%B2%F0%9D%90%9B%F0%9D%90%9E%F0%9D%90%AB-%F0%9D%90%83%F0%9D%90%AB%F0%9D%90%9A%F0%9D%90%A6%F0%9D%90%9A%F0%9D%90%AC-%F0%9D%9F%8F%F0%9D%9F%8E-%F0%9D%90%96%F0%9D%90%A1%F0%9D%90%9E%F0%9D%90%A7-%F0%9D%90%9A-ugcPost-7522984504878243841-HWz9/",
       "description": "Ashley Madison specifically offers a dating service for cheating spouses. The group of hackers, known as Impact Team, said the website's Cybersecurity was almost non-existent. They also exposed the company for failing to delete users' data after charging them to do so.",
       "tags": ["Series", "Cybersecurity", "Hacking", "Drama", "LinkedIn"]
+    },
+    {
+      "title": "Cyber Dramas #11: The Microsoft Vengeful Hacker",
+      "slug": "cyberdrama11",
+      "date": "2026-12-01",
+      "category": "Series",
+      "type": "external",
+      "url": "https://www.linkedin.com/posts/michael-tchuindjang-38829317b_%F0%9D%90%82%F0%9D%90%B2%F0%9D%90%9B%F0%9D%90%9E%F0%9D%90%AB-%F0%9D%90%83%F0%9D%90%AB%F0%9D%90%9A%F0%9D%90%A6%F0%9D%90%9A%F0%9D%90%AC-%F0%9D%9F%8F%F0%9D%9F%8F-%F0%9D%90%93%F0%9D%90%A1%F0%9D%90%9E-%F0%9D%90%8C%F0%9D%90%A2%F0%9D%90%9C%F0%9D%90%AB%F0%9D%90%A8%F0%9D%90%AC%F0%9D%90%A8%F0%9D%90%9F%F0%9D%90%AD-ugcPost-7533488590706896897-t5x0/",
+      "description": "In 2026, Abdelhamid Naceri, a former Microsoft security researcher based in Germany, was just a few months away from getting permanent EU residence in Germany before Microsoft fired him. Unhappy and amid a bitter and highly personal dispute with his former employer, he has repeatedly published Windows exploits including Chaotic Eclipse, MS Nightmare, and Infinite Nightmare.",
+      "tags": ["Series", "Cybersecurity", "Hacking", "Drama", "LinkedIn"]
     }
   ]
 
