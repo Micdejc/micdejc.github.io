@@ -1,5 +1,5 @@
 /*
- * CyberQuiz question bank - role-based edition (1500 questions)
+ * CyberQuiz question bank (5000 questions total)
  *
  * Required properties:
  * id, rank, role, topic, difficulty, q, options,
@@ -162,6 +162,45 @@
  *
  * Ids run role-major in the order above; inside a role the ranks run 0-4.
  * Exhibits: 29 questions include an exhibit.
+ * -----------------------------------------------------------------
+ * VARIETY QUESTION KINDS (Within ids 4001-5000)
+ * ------------------------------------------------------------------
+ * Five question kinds (the topic starts with the kind):
+ * - Red Flag: spot the suspicious indicator in the exhibit
+ * - Prioritise: apply the stated rule to the table and pick what comes first
+ * - Root Cause: pick the most likely underlying cause
+ * - Remediation: pick the best fix (one or two)
+ * - Fact Check: do the calculation (risk, networking, forensics, cloud...)
+ *
+ * Question formats in this file:
+ * - single-answer (606 questions): 4 options, `correct` is one index.
+ *   Correct positions: A=151, B=152, C=151, D=152.
+ * - 'multiple-select' (210 questions): 5 options, exactly TWO correct;
+ *   `correct` is an array of two indexes in ascending order, e.g. [1, 3].
+ * - 'true-false' (184 questions): options are always ["False","True"];
+ *   correct is 1 (True) or 0 (False). 87 True and 97 False.
+ *
+ * Roles: generalist, soc, pentest, grc, security-engineering,
+ * cloud-security, digital-forensics. Ranks 0-4 (Associate, Professional,
+ * Practitioner, Architect, Expert) in every role.
+ * Questions per role:
+ *   generalist: 143
+ *   soc: 143
+ *   pentest: 143
+ *   grc: 143
+ *   security-engineering: 143
+ *   cloud-security: 143
+ *   digital-forensics: 142
+ * Statistics per rank (all roles combined):
+ *   0 = Associate: 203 questions (124 single-answer, 42 multiple-select, 37 true-false; 96 with exhibit)
+ *   1 = Professional: 203 questions (120 single-answer, 38 multiple-select, 45 true-false; 99 with exhibit)
+ *   2 = Practitioner: 202 questions (122 single-answer, 46 multiple-select, 34 true-false; 88 with exhibit)
+ *   3 = Architect: 196 questions (118 single-answer, 43 multiple-select, 35 true-false; 85 with exhibit)
+ *   4 = Expert: 196 questions (122 single-answer, 41 multiple-select, 33 true-false; 81 with exhibit)
+ *
+ * Ids run role-major in the order above; inside a role the ranks run 0-4.
+ * Kinds: Red Flag 213, Prioritise 214, Root Cause 180, Remediation 180, Fact Check 213
+ * Exhibits: 449 questions include an exhibit.
  */
 
 window.CYBERQUIZ_QUESTIONS = [
@@ -28732,5 +28771,7454 @@ window.CYBERQUIZ_QUESTIONS = [
     options: ["False","True"],
     correct: 0, why: "Terms miss variants and non-text content. So the statement is false.",
     hint: "Not certain."
+  },
+  {
+    id: 4001, rank: 0, role: "generalist", type: "true-false", topic: "Prioritise: Likelihood × impact (pair)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nOld staff accounts still active | 5 | 2\nVisitors left unescorted | 5 | 5\nMissing weekly backups | 5 | 2\nUnlocked server cabinet | 5 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Missing weekly backups\" should be addressed before \"Visitors left unescorted\".",
+    options: ["False","True"],
+    correct: 0, why: "10 versus 25: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4002, rank: 0, role: "generalist", topic: "Root Cause: Lost Laptop Exposure", difficulty: "BEGINNER",
+    q: "A sales laptop was left in a taxi and later found to hold an unencrypted customer spreadsheet. What is the most likely root cause?",
+    options: ["Full-disk encryption had not been enabled on the device, in many situations","The laptop screen lock timeout was set too long to matter, as is common in many organisations","The taxi company is known to steal equipment from passengers, under typical conditions in practice","The spreadsheet was too large for the laptop to store safely, although exceptions can occur"],
+    correct: 0, why: "Encryption would have protected the data despite loss.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4003, rank: 0, role: "generalist", topic: "Remediation: Phishing Click Cause", difficulty: "BEGINNER",
+    q: "Problem: Employees entered passwords on a fake HR page reached from an email link. Which remediation is best?",
+    options: ["Ask employees to use the same password everywhere to remember it, under typical conditions in practice","Delete the HR mailbox and stop sending HR email, as most teams would do after a short internal review","Report the email, reset the exposed passwords and run phishing awareness training","Disable all web browsing for a week"],
+    correct: 2, why: "Reset and MFA limit the damage of stolen passwords.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4004, rank: 0, role: "generalist", topic: "Fact Check: Patch Compliance Rate", difficulty: "BEGINNER",
+    q: "A company has 500 servers, of which 25 have an approved patching exception. 180 servers are patched. What is the patch compliance rate for in-scope servers?",
+    options: ["34.3%","41.0%","36.0%","37.9%"],
+    correct: 3, why: "In scope = 500−25 = 475; 180/475 = 37.9%. Remember: exclude the excepted systems.",
+    hint: "Exclude the excepted systems."
+  },
+  {
+    id: 4005, rank: 0, role: "generalist", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Outdated antivirus agents)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nOutdated antivirus agents | 4 | 2\nVisitors left unescorted | 1 | 3\nPersonal cloud file sharing | 1 | 1\nMissing weekly backups | 1 | 1\nUnlocked server cabinet | 2 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["Visitors left unescorted","Personal cloud file sharing","Missing weekly backups","Unlocked server cabinet","Outdated antivirus agents"],
+    correct: [3, 4], why: "Top two are 8 and 6.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4006, rank: 0, role: "generalist", topic: "Fact Check: Phishing Click Rate", difficulty: "BEGINNER",
+    q: "A phishing test email was sent to 500 staff, but 100 messages bounced and were never delivered. 57 recipients clicked. What was the click rate among those who received it?",
+    options: ["57.0%","14.2%","9.5%","11.4%"],
+    correct: 1, why: "Delivered = 400; 57/400 = 14.2%. Remember: use delivered messages.",
+    hint: "Use delivered messages."
+  },
+  {
+    id: 4007, rank: 0, role: "generalist", type: "multiple-select", topic: "Fact Check: Patch Compliance Rate (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["500 servers, 20 excepted, 200 patched: compliance = 38.5%","400 servers, 25 excepted, 320 patched: compliance = 85.3%","250 servers, 20 excepted, 200 patched: compliance = 92.0%","200 servers, 25 excepted, 155 patched: compliance = 88.6%","200 servers, 40 excepted, 150 patched: compliance = 80.0%"],
+    correct: [1, 3], why: "In scope = 200−25 = 175; 155/175 = 88.6%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4008, rank: 0, role: "generalist", type: "true-false", topic: "Root Cause: Phishing Click Cause", difficulty: "BEGINNER",
+    q: "Three employees clicked a link in an email that claimed to come from HR and entered their passwords on a fake page. True or false: the most likely root cause is that the email passed as legitimate because staff lack a habit of verifying links and senders.",
+    options: ["False","True"],
+    correct: 1, why: "The attack relied on trust in a convincing message.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4009, rank: 0, role: "generalist", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Unpatched office software)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nMissing weekly backups | 3 | 3\nUnpatched office software | 5 | 5\nVisitors left unescorted | 3 | 5\nWeak guest Wi-Fi password | 2 | 2\nPersonal cloud file sharing | 3 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["Personal cloud file sharing","Missing weekly backups","Visitors left unescorted","Weak guest Wi-Fi password","Unpatched office software"],
+    correct: [2, 4], why: "Top two are 25 and 15.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4010, rank: 0, role: "generalist", topic: "Red Flag: Thousands of files renamed to .locked in minutes", difficulty: "BEGINNER",
+    exhibit: "Backup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nTraining log: 94% of staff completed phishing module this quarter\nFile server audit: 4,800 files renamed to .locked in 3 minutes by user=jsmith\nPatch report: 97% of laptops compliant, 3% pending reboot",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["High training completion this quarter","Thousands of files renamed to .locked in minutes","Completed backups with a recent restore test","Patch compliance at 97% with a few reboots pending"],
+    correct: 1, why: "Mass renames match ransomware activity. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4011, rank: 0, role: "generalist", topic: "Red Flag: A caller pushing for an unverified urgent passwo", difficulty: "BEGINNER",
+    exhibit: "Badge log 08:57: door=MainEntrance user=staff-412 result=GRANTED\nHelp desk ticket: Caller asks to reset CEO password now, cannot verify, says it is urgent\nFirewall change CR-9012: open port 443 to web server, approved and tested\nPatch report: 97% of laptops compliant, 3% pending reboot",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A documented, approved change to open a web port","A staff badge opening the main entrance in the morning","A caller pushing for an unverified urgent password reset","Patch compliance at 97% with a few reboots pending"],
+    correct: 2, why: "Pressure plus no verification suggests social engineering. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4012, rank: 0, role: "generalist", topic: "Remediation: Tailgating Incidents", difficulty: "BEGINNER",
+    q: "Problem: An unbadged visitor entered a secure area behind an employee. Which remediation is best?",
+    options: ["Train staff to challenge or report unbadged people and require visitor escorts, which is how many teams approach this kind of problem","Increase the length of the badge ID numbers, provided the owners agree and the decision is documented","Ask the visitor to sign a document promising good behaviour, although the details differ between organisations and systems","Remove badge readers to speed up entry for everyone, as most teams would do after a short internal review"],
+    correct: 0, why: "Culture and physical design both close the gap.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4013, rank: 0, role: "generalist", type: "multiple-select", topic: "Remediation: Lost Laptop Exposure", difficulty: "BEGINNER",
+    q: "Problem: A lost laptop held an unencrypted customer spreadsheet. Which TWO remediations are best?",
+    options: ["Enable full-disk encryption on all laptops and enforce it through policy","Report the loss, assess what data was exposed and remote-wipe if possible","Rename the spreadsheet so the contents are harder to guess, in most organisations","Buy laptops with larger screens, provided the owners agree and the decision is documented","Ban employees from travelling by taxi with equipment, as is common in many organisations"],
+    correct: [0, 1], why: "Encrypt, plus respond to the loss quickly.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4014, rank: 0, role: "generalist", topic: "Prioritise: Likelihood × impact (Outdated antivirus agents) (2)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nOutdated antivirus agents | 3 | 5\nUnlocked server cabinet | 3 | 4\nUnencrypted laptops | 1 | 4\nVisitors left unescorted | 2 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unlocked server cabinet","Unencrypted laptops","Visitors left unescorted","Outdated antivirus agents"],
+    correct: 3, why: "Outdated antivirus agents ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4015, rank: 0, role: "generalist", topic: "Root Cause: Repeated Lockouts", difficulty: "BEGINNER",
+    exhibit: "2025-03-01 02:14 FAIL user=asmith src=203.0.113.50\n2025-03-01 02:14 FAIL user=bjones src=203.0.113.50\n2025-03-01 02:15 FAIL user=cwu src=203.0.113.50",
+    q: "Several staff are locked out of their accounts every Monday morning, and sign-in logs show many failed attempts from one external address over the weekend. What is the most likely root cause?",
+    options: ["A recent software update corrupted the stored password hashes, in most organisations","Staff forget their passwords over the weekend and retry repeatedly on Monday","An automated password-guessing attack is triggering the account lockout policy, in most cases","The directory server clock drifts and rejects valid sign-ins, under typical conditions"],
+    correct: 2, why: "Many weekend failures from one source point to automation.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4016, rank: 0, role: "generalist", topic: "Fact Check: Risk Score After Control", difficulty: "BEGINNER",
+    q: "A risk has likelihood 5 and impact 3 on 1–5 scales (score = likelihood × impact). A control lowers likelihood by 2 points. What is the new score?",
+    options: ["13","9","6","15"],
+    correct: 1, why: "(5−2) × 3 = 9. Remember: recalculate with the new likelihood.",
+    hint: "Recalculate with the new likelihood."
+  },
+  {
+    id: 4017, rank: 0, role: "generalist", topic: "Remediation: Shadow File Sharing", difficulty: "BEGINNER",
+    q: "Problem: Staff share client contracts through a personal file sharing account. Which remediation is best?",
+    options: ["Offer a quick approved alternative and explain why personal accounts are risky","Move all contracts to paper only, as most teams would do after a short internal review","Fine staff each time a contract is shared externally without a policy review","Block the entire internet during working hours, in most cases and in normal conditions"],
+    correct: 0, why: "Usable approved tools reduce shadow IT. Correct: offer a quick approved alternative.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4018, rank: 0, role: "generalist", topic: "Remediation: Repeated Lockouts", difficulty: "BEGINNER",
+    exhibit: "2025-03-01 02:14 FAIL user=asmith src=203.0.113.50\n2025-03-01 02:14 FAIL user=bjones src=203.0.113.50\n2025-03-01 02:15 FAIL user=cwu src=203.0.113.50",
+    q: "Problem: Weekend failed sign-ins from one external address lock staff out each Monday. Which remediation is best?",
+    options: ["Force every employee to change their password to a longer one only","Disable the lockout policy so staff are never locked out, in most teams","Reboot the directory server each Sunday night, under typical conditions in practice","Enable alerting on bursts of failed sign-ins and review lockout settings"],
+    correct: 3, why: "Blocking and MFA address the attack, not the lockouts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4019, rank: 0, role: "generalist", topic: "Fact Check: Risk Score After Control (2)", difficulty: "BEGINNER",
+    q: "A risk has likelihood 3 and impact 3 on 1–5 scales (score = likelihood × impact). A control lowers likelihood by 2 points. What is the new score?",
+    options: ["9","4","7","3"],
+    correct: 3, why: "(3−2) × 3 = 3. Remember: recalculate with the new likelihood.",
+    hint: "Recalculate with the new likelihood."
+  },
+  {
+    id: 4020, rank: 0, role: "generalist", topic: "Red Flag: A supplier bank change that discourages a call-b", difficulty: "BEGINNER",
+    exhibit: "Training log: 94% of staff completed phishing module this quarter\nVendor access: acme-support VPN 35 minutes, ticket INC-2231, 12 MB transferred\nSign-in 09:02 user=a.khan location=London device=managed laptop\nPayment request: Change supplier bank details today, reply only to this email, do not call",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A supplier bank change that discourages a call-back","A morning sign-in from the usual city on a managed laptop","A short vendor session tied to a ticket","High training completion this quarter"],
+    correct: 0, why: "Blocking verification suggests invoice fraud. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4021, rank: 0, role: "generalist", topic: "Prioritise: Likelihood × impact (Shared admin password)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnpatched office software | 1 | 1\nShared admin password | 5 | 5\nOutdated antivirus agents | 5 | 4\nNo phishing reporting button | 4 | 4",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["No phishing reporting button","Unpatched office software","Shared admin password","Outdated antivirus agents"],
+    correct: 2, why: "Shared admin password ranks first with 25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4022, rank: 0, role: "generalist", topic: "Root Cause: Shadow File Sharing", difficulty: "BEGINNER",
+    q: "Staff are sending client contracts through a personal file sharing account because the approved tool is slow. What is the most likely root cause?",
+    options: ["Clients refuse to receive files through approved tools, although the details differ between organisations and systems","The approved tool does not meet user needs, so people choose unapproved alternatives, under typical conditions","Personal accounts are required by law for contracts, which is how many teams approach this kind of problem","The internet connection blocks the approved tool permanently, provided the owners agree and the decision is documented"],
+    correct: 1, why: "Friction drives workarounds. Correct: the approved tool does not meet user needs.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4023, rank: 0, role: "generalist", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Old staff accounts still active)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnencrypted laptops | 1 | 3\nMissing weekly backups | 1 | 1\nNo phishing reporting button | 2 | 4\nWeak guest Wi-Fi password | 2 | 1\nOld staff accounts still active | 2 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["Missing weekly backups","Weak guest Wi-Fi password","No phishing reporting button","Old staff accounts still active","Unencrypted laptops"],
+    correct: [2, 3], why: "Top two are 10 and 8.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4024, rank: 0, role: "generalist", topic: "Fact Check: Patch Compliance Rate (3)", difficulty: "BEGINNER",
+    q: "A company has 400 servers, of which 20 have an approved patching exception. 150 servers are patched. What is the patch compliance rate for in-scope servers?",
+    options: ["35.7%","39.5%","42.5%","37.5%"],
+    correct: 1, why: "In scope = 400−20 = 380; 150/380 = 39.5%. Remember: exclude the excepted systems.",
+    hint: "Exclude the excepted systems."
+  },
+  {
+    id: 4025, rank: 0, role: "generalist", type: "true-false", topic: "Red Flag: A morning sign-in from the usual city on a manag", difficulty: "BEGINNER",
+    exhibit: "Firewall change CR-9012: open port 443 to web server, approved and tested\nAccount review: svc-backup has backup operator rights, owner IT Ops, reviewed in May\nSign-in 09:02 user=a.khan location=London device=managed laptop\nFrom: it-support@examp1e-corp.com  Subject: Password expires today - click to keep access",
+    q: "True or false: the entry described as \"a morning sign-in from the usual city on a managed laptop\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Consistent with normal behaviour. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4026, rank: 0, role: "generalist", type: "true-false", topic: "Red Flag: A documented, approved change to open a web port", difficulty: "BEGINNER",
+    exhibit: "Account review: svc-backup has backup operator rights, owner IT Ops, reviewed in May\nFirewall change CR-9012: open port 443 to web server, approved and tested\nTraining log: 94% of staff completed phishing module this quarter\nMail rule created: forward all messages containing 'invoice' to external@mailbox-free.net",
+    q: "True or false: the entry described as \"a documented, approved change to open a web port\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Followed process. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4027, rank: 0, role: "generalist", type: "true-false", topic: "Fact Check: Risk Score After Control (3)", difficulty: "BEGINNER",
+    q: "True or false: Likelihood 5 reduced by 2, impact 5: new score = 15.",
+    options: ["False","True"],
+    correct: 1, why: "(5−2) × 5 = 15. Remember: recalculate with the new likelihood.",
+    hint: "Recalculate with the new likelihood."
+  },
+  {
+    id: 4028, rank: 0, role: "generalist", type: "true-false", topic: "Red Flag: A sign-in from a distant country hours after Lon", difficulty: "BEGINNER",
+    exhibit: "Sign-in 03:12 user=m.davies location=Nigeria; previous sign-in 08:55 London\nBadge log 08:57: door=MainEntrance user=staff-412 result=GRANTED\nVendor access: acme-support VPN 35 minutes, ticket INC-2231, 12 MB transferred\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday",
+    q: "True or false: the entry described as \"a sign-in from a distant country hours after London\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Travel between these places is not plausible. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4029, rank: 0, role: "generalist", topic: "Root Cause: Tailgating Incidents", difficulty: "BEGINNER",
+    q: "An unbadged visitor followed an employee through the secure door and worked unnoticed in an office for an hour. What is the most likely root cause?",
+    options: ["Staff were not trained or encouraged to challenge people without badges, in most cases and in normal conditions","The door lock was broken and could not secure the area, under typical conditions","The badge reader software had a security vulnerability, as is common in many organisations","The visitor used stolen administrator credentials"],
+    correct: 0, why: "The door worked; the human check failed. Correct: staff were not trained or encouraged.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4030, rank: 1, role: "generalist", topic: "Fact Check: Annualised Loss Expectancy", difficulty: "INTERMEDIATE",
+    q: "An asset is worth $400,000. One incident would destroy 50% of its value and is expected 3 times a year. What is the annualised loss expectancy (ALE)?",
+    options: ["$66,667","$1,200,000","$200,000","$600,000"],
+    correct: 3, why: "SLE = $400,000 × 50% = $200,000; ALE = SLE × ARO = $600,000.",
+    hint: "SLE times ARO."
+  },
+  {
+    id: 4031, rank: 1, role: "generalist", type: "multiple-select", topic: "Remediation: Excess Admin Rights", difficulty: "INTERMEDIATE",
+    q: "Problem: Many employees hold local administrator rights. Which TWO remediations are best?",
+    options: ["Remove standing admin rights and provide a controlled elevation process for exceptions","Assume risk is acceptable because staff are trusted","Hide the Administrator menu in the user interface only, although exceptions can occur","Give everyone admin rights so that no one is blocked, as is common in many organisations","Review access periodically and record the business reason for each admin grant"],
+    correct: [0, 4], why: "Least privilege plus periodic reviews. Correct includes: remove standing admin rights.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4032, rank: 1, role: "generalist", topic: "Prioritise: Exploited first (Visitors left unescorted)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nVisitors left unescorted | 5 | 4 | Yes\nUnencrypted laptops | 1 | 4 | No\nPrinter left on default login | 3 | 5 | No\nOld staff accounts still active | 3 | 3 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Printer left on default login","Unencrypted laptops","Visitors left unescorted","Old staff accounts still active"],
+    correct: 2, why: "Visitors left unescorted ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4033, rank: 1, role: "generalist", type: "true-false", topic: "Root Cause: Vendor Access Misuse", difficulty: "INTERMEDIATE",
+    q: "A cleaning vendor's shared account was used at night to open the finance share, although the vendor has no business need for finance data. True or false: the most likely root cause is that the finance share is public by design.",
+    options: ["False","True"],
+    correct: 0, why: "Over-broad shared access is the weakness. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4034, rank: 1, role: "generalist", type: "multiple-select", topic: "Red Flag: An email from a look-alike domain demanding acti", difficulty: "INTERMEDIATE",
+    exhibit: "From: it-support@examp1e-corp.com  Subject: Password expires today - click to keep access\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nHelp desk ticket: User forgot password, identity verified by manager callback\nPatch report: 97% of laptops compliant, 3% pending reboot\nMail rule created: forward all messages containing 'invoice' to external@mailbox-free.net",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A new rule forwarding invoice mail to an outside address","A password reset after a manager call-back","An email from a look-alike domain demanding action","Completed backups with a recent restore test","Patch compliance at 97% with a few reboots pending"],
+    correct: [0, 2], why: "Misspelled domain and urgency are classic phishing signs. Silent forwarding is a common persistence trick.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4035, rank: 1, role: "generalist", type: "true-false", topic: "Red Flag: A new rule forwarding invoice mail to an outside", difficulty: "INTERMEDIATE",
+    exhibit: "Training log: 94% of staff completed phishing module this quarter\nAccount review: svc-backup has backup operator rights, owner IT Ops, reviewed in May\nMail rule created: forward all messages containing 'invoice' to external@mailbox-free.net\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday",
+    q: "True or false: the entry described as \"a new rule forwarding invoice mail to an outside address\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Silent forwarding is a common persistence trick. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4036, rank: 1, role: "generalist", topic: "Prioritise: Exploited first (Outdated antivirus agents)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted laptops | 2 | 5 | No\nOutdated antivirus agents | 3 | 5 | Yes\nPrinter left on default login | 1 | 1 | Yes\nOld staff accounts still active | 3 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Unencrypted laptops","Old staff accounts still active","Outdated antivirus agents","Printer left on default login"],
+    correct: 2, why: "Outdated antivirus agents ranks first with 15 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4037, rank: 1, role: "generalist", type: "multiple-select", topic: "Fact Check: Password Entropy", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["10 random characters from 36 symbols: entropy = 360.0 bits","8 random characters from 94 symbols: entropy = 52.4 bits","10 random characters from 94 symbols: entropy = 65.5 bits","12 random characters from 26 symbols: entropy = 312.0 bits","16 random characters from 62 symbols: entropy = 22.0 bits"],
+    correct: [1, 2], why: "Entropy = 8 × log2(94) = 52.4 bits. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4038, rank: 1, role: "generalist", topic: "Remediation: Unpatched Web Server", difficulty: "INTERMEDIATE",
+    exhibit: "Server: shop.example.com\nSoftware: ExampleCMS 4.2.1 (fixed in 4.2.9)\nFinding: CVE-2024-0001 Critical\nFirst published: 6 months ago",
+    q: "Problem: A public web server runs software with a known critical flaw that has a patch. Which remediation is best?",
+    options: ["Restrict exposure of the server with a WAF or network rule while patching, under typical conditions","Disable the scanner that found the flaw, although the details differ between organisations and systems","Remove the version banner so scanners can no longer detect the software, in most cases and in normal conditions","Wait until the next annual maintenance window, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Patch and compensate, not hide. Correct: restrict exposure of the server.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4039, rank: 1, role: "generalist", type: "true-false", topic: "Fact Check: Allowed Downtime", difficulty: "INTERMEDIATE",
+    q: "True or false: 99.9% availability over 31 days: allowed downtime = 44.6 minutes.",
+    options: ["False","True"],
+    correct: 1, why: "31×24×60 = 44,640 min; × 0.10% = 44.6 min. Remember: minutes in the period times the unavailable fraction.",
+    hint: "Minutes in the period times the unavailable fraction."
+  },
+  {
+    id: 4040, rank: 1, role: "generalist", topic: "Red Flag: A sign-in from a distant country hours after Lon (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Sign-in 03:12 user=m.davies location=Nigeria; previous sign-in 08:55 London\nAccount review: svc-backup has backup operator rights, owner IT Ops, reviewed in May\nSign-in 09:02 user=a.khan location=London device=managed laptop\nTraining log: 94% of staff completed phishing module this quarter",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A backup service account with matching, reviewed rights","A morning sign-in from the usual city on a managed laptop","High training completion this quarter","A sign-in from a distant country hours after London"],
+    correct: 3, why: "Travel between these places is not plausible. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4041, rank: 1, role: "generalist", type: "multiple-select", topic: "Remediation: Backup Restore Failure", difficulty: "INTERMEDIATE",
+    q: "Problem: Nightly backups had silently failed for weeks and could not be restored. Which TWO remediations are best?",
+    options: ["Store backups on the same server for speed, in many situations","Keep at least one offline or immutable copy separate from the main network, under typical conditions in practice","Increase the backup frequency without monitoring results, provided the owners agree and the decision is documented","Stop using backups and rely on antivirus instead, although the details differ between organisations and systems","Monitor and alert on backup job results and test restores on a regular schedule"],
+    correct: [1, 4], why: "Testing and isolation make backups dependable.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4042, rank: 1, role: "generalist", topic: "Red Flag: A visitor badge opening the server room unescort", difficulty: "INTERMEDIATE",
+    exhibit: "Help desk ticket: User forgot password, identity verified by manager callback\nBadge log 02:14: door=ServerRoom user=visitor-07 result=GRANTED escort=none\nSign-in 09:02 user=a.khan location=London device=managed laptop\nPatch report: 97% of laptops compliant, 3% pending reboot",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A password reset after a manager call-back","A visitor badge opening the server room unescorted","Patch compliance at 97% with a few reboots pending","A morning sign-in from the usual city on a managed laptop"],
+    correct: 1, why: "Visitors should be escorted in secure areas. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4043, rank: 1, role: "generalist", topic: "Root Cause: Backup Restore Failure", difficulty: "INTERMEDIATE",
+    q: "During a ransomware drill the team found its nightly backups could not be restored because the backup job had silently failed for weeks. What is the most likely root cause?",
+    options: ["Nightly schedules are unsuitable for any backup strategy, in most cases","Backups were never tested or monitored, so failures went unnoticed, under typical conditions","The restore tool is too old to read any backup, in most cases and in normal conditions","Ransomware always deletes backups regardless of location, in most organisations"],
+    correct: 1, why: "Untested backups are only hopes. Correct: backups were never tested or monitored.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4044, rank: 1, role: "generalist", topic: "Root Cause: Missing Event Logs", difficulty: "INTERMEDIATE",
+    q: "After a suspected breach the team found that logs on the main file server only covered the previous three days. What is the most likely root cause?",
+    options: ["Log files are legally not allowed to be kept longer than three days, in most cases and in normal conditions","The attacker wrote logs in a format that forensic tools cannot read","Log retention was configured too short and not aligned with investigation needs","The server has no operating system"],
+    correct: 2, why: "Short retention removes investigation evidence.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4045, rank: 1, role: "generalist", topic: "Red Flag: Fourteen failed backups with the ticket closed", difficulty: "INTERMEDIATE",
+    exhibit: "Training log: 94% of staff completed phishing module this quarter\nHelp desk ticket: User forgot password, identity verified by manager callback\nFrom: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nBackup report: Job FileServer FAILED x14 consecutive nights; ticket status Closed - no action",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A password reset after a manager call-back","High training completion this quarter","A routine HR notice pointing to the intranet","Fourteen failed backups with the ticket closed"],
+    correct: 3, why: "Repeated failures closed without action leave no recovery. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4046, rank: 1, role: "generalist", topic: "Prioritise: Exploited first (Old staff accounts still active)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo phishing reporting button | 3 | 4 | No\nWeak guest Wi-Fi password | 3 | 1 | No\nOld staff accounts still active | 3 | 5 | No\nOutdated antivirus agents | 1 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Old staff accounts still active","Outdated antivirus agents","No phishing reporting button","Weak guest Wi-Fi password"],
+    correct: 0, why: "Old staff accounts still active ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4047, rank: 1, role: "generalist", topic: "Root Cause: Unpatched Web Server", difficulty: "INTERMEDIATE",
+    exhibit: "Server: shop.example.com\nSoftware: ExampleCMS 4.2.1 (fixed in 4.2.9)\nFinding: CVE-2024-0001 Critical\nFirst published: 6 months ago",
+    q: "A scan found the public website running a version of its software with a known critical flaw, patched six months ago. What is the most likely root cause?",
+    options: ["Scanners generate false positives for old versions","The vendor never released a fix for the flaw, in most cases and in normal conditions","There is no working patch management process with ownership and deadlines, although exceptions can occur","The firewall automatically installs software updates, under typical conditions"],
+    correct: 2, why: "A known fix unused signals a process gap. Correct: there is no working patch management process.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4048, rank: 1, role: "generalist", type: "true-false", topic: "Prioritise: Exploited first (pair)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo phishing reporting button | 2 | 5 | No\nPrinter left on default login | 5 | 1 | Yes\nUnlocked server cabinet | 1 | 1 | Yes\nMissing weekly backups | 5 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unlocked server cabinet\" should be addressed before \"No phishing reporting button\".",
+    options: ["False","True"],
+    correct: 1, why: "1 (exploited) versus 10: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4049, rank: 1, role: "generalist", topic: "Fact Check: Annualised Loss Expectancy (2)", difficulty: "INTERMEDIATE",
+    q: "An asset is worth $600,000. One incident would destroy 50% of its value and is expected 2 times a year. What is the annualised loss expectancy (ALE)?",
+    options: ["$150,000","$600,000","$1,200,000","$300,000"],
+    correct: 1, why: "SLE = $600,000 × 50% = $300,000; ALE = SLE × ARO = $600,000.",
+    hint: "SLE times ARO."
+  },
+  {
+    id: 4050, rank: 1, role: "generalist", topic: "Remediation: Vendor Access Misuse", difficulty: "INTERMEDIATE",
+    q: "Problem: A vendor account accessed the finance share at night. Which remediation is best?",
+    options: ["Rename the finance share to make it harder to find, as is common in many organisations","Add the vendor account to the finance group so it is not blocked, in most organisations","Ask the vendor to promise not to look at finance files, in most cases and in normal conditions","Restrict the vendor to the minimum access it needs and monitor and review its activity"],
+    correct: 3, why: "Named and limited access aids accountability.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4051, rank: 1, role: "generalist", type: "true-false", topic: "Root Cause: Excess Admin Rights", difficulty: "INTERMEDIATE",
+    q: "A routine review found that 40 percent of employees have local administrator rights on their laptops. True or false: the most likely root cause is that admin rights were granted for convenience without a least-privilege review process.",
+    options: ["False","True"],
+    correct: 1, why: "Convenience-driven grants accumulate over time.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4052, rank: 1, role: "generalist", type: "true-false", topic: "Prioritise: Exploited first (pair) (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nVisitors left unescorted | 4 | 3 | Yes\nUnpatched office software | 4 | 2 | Yes\nOutdated antivirus agents | 2 | 2 | Yes\nWeak guest Wi-Fi password | 1 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unpatched office software\" should be addressed before \"Visitors left unescorted\".",
+    options: ["False","True"],
+    correct: 0, why: "12 (exploited) versus 8 (exploited): the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4053, rank: 1, role: "generalist", topic: "Prioritise: Exploited first (Weak guest Wi-Fi password)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted laptops | 2 | 1 | Yes\nOld staff accounts still active | 5 | 3 | Yes\nWeak guest Wi-Fi password | 4 | 5 | Yes\nNo phishing reporting button | 5 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Weak guest Wi-Fi password","No phishing reporting button","Old staff accounts still active","Unencrypted laptops"],
+    correct: 0, why: "Weak guest Wi-Fi password ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4054, rank: 1, role: "generalist", topic: "Red Flag: Many TXT queries to a random-looking domain", difficulty: "INTERMEDIATE",
+    exhibit: "DNS query log: 1,900 TXT queries to a1b2c3.tunnel-update.biz in one hour from a laptop\nVendor access: acme-support VPN 35 minutes, ticket INC-2231, 12 MB transferred\nHelp desk ticket: User forgot password, identity verified by manager callback\nTraining log: 94% of staff completed phishing module this quarter",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["High training completion this quarter","Many TXT queries to a random-looking domain","A password reset after a manager call-back","A short vendor session tied to a ticket"],
+    correct: 1, why: "This pattern is consistent with DNS tunnelling. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4055, rank: 1, role: "generalist", type: "true-false", topic: "Fact Check: Password Entropy (2)", difficulty: "INTERMEDIATE",
+    q: "True or false: 14 random characters from 26 symbols: entropy = 65.8 bits.",
+    options: ["False","True"],
+    correct: 1, why: "Entropy = 14 × log2(26) = 65.8 bits. Remember: length times log2 of the set size.",
+    hint: "Length times log2 of the set size."
+  },
+  {
+    id: 4056, rank: 1, role: "generalist", type: "multiple-select", topic: "Red Flag: Thousands of files renamed to .locked in minutes (2)", difficulty: "INTERMEDIATE",
+    exhibit: "From: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nFile server audit: 4,800 files renamed to .locked in 3 minutes by user=jsmith\nBadge log 08:57: door=MainEntrance user=staff-412 result=GRANTED\nBadge log 02:14: door=ServerRoom user=visitor-07 result=GRANTED escort=none\nHelp desk ticket: User forgot password, identity verified by manager callback",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A visitor badge opening the server room unescorted","A staff badge opening the main entrance in the morning","A routine HR notice pointing to the intranet","Thousands of files renamed to .locked in minutes","A password reset after a manager call-back"],
+    correct: [0, 3], why: "Mass renames match ransomware activity. Visitors should be escorted in secure areas.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4057, rank: 1, role: "generalist", topic: "Prioritise: Exploited first (Unpatched office software)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnpatched office software | 2 | 4 | Yes\nPersonal cloud file sharing | 3 | 5 | No\nWeak guest Wi-Fi password | 1 | 3 | No\nNo phishing reporting button | 1 | 3 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Personal cloud file sharing","No phishing reporting button","Weak guest Wi-Fi password","Unpatched office software"],
+    correct: 3, why: "Unpatched office software ranks first with 8 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4058, rank: 1, role: "generalist", topic: "Remediation: Missing Event Logs", difficulty: "INTERMEDIATE",
+    q: "Problem: Server logs only cover three days when an investigation needs older records. Which remediation is best?",
+    options: ["Keep logs only on the affected server","Delete logs older than one day to simplify reviews, under typical conditions in practice","Protect logs from modification and review retention periods annually","Turn off logging to save disk space, as most teams would do after a short internal review"],
+    correct: 2, why: "Central, protected, longer logs. Correct: protect logs from modification.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4059, rank: 2, role: "generalist", topic: "Red Flag: A new rule forwarding invoice mail to an outside (2)", difficulty: "ADVANCED",
+    exhibit: "Backup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nFirewall change CR-9012: open port 443 to web server, approved and tested\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nMail rule created: forward all messages containing 'invoice' to external@mailbox-free.net",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A new rule forwarding invoice mail to an outside address","Completed backups with a recent restore test","A documented, approved change to open a web port","An early sign-in matching an open incident on-call duty"],
+    correct: 0, why: "Silent forwarding is a common persistence trick. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4060, rank: 2, role: "generalist", topic: "Remediation: Privacy Notice Gap", difficulty: "ADVANCED",
+    q: "Problem: Customer data is used for profiling beyond what the privacy notice states. Which remediation is best?",
+    options: ["Delete the oldest customer records and continue, as a general rule","Make the notice longer without describing the new use, although the details differ between organisations and systems","Add privacy review to project approval so new uses are assessed before launch, as is common in many organisations","Keep profiling and hope customers do not read the notice, as most teams would do after a short internal review"],
+    correct: 2, why: "Early review prevents repeat gaps. Correct: add privacy review to project approval.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4061, rank: 2, role: "generalist", type: "multiple-select", topic: "Prioritise: Weighted by asset (Printer left on default login)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nPrinter left on default login | 5 | 3 | 2\nUnencrypted laptops | 1 | 3 | 2\nShared admin password | 3 | 2 | 2\nUnpatched office software | 3 | 4 | 2\nPersonal cloud file sharing | 2 | 2 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Personal cloud file sharing","Shared admin password","Printer left on default login","Unencrypted laptops","Unpatched office software"],
+    correct: [2, 4], why: "Top two are 30 and 24.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4062, rank: 2, role: "generalist", topic: "Root Cause: Vishing Resets", difficulty: "ADVANCED",
+    q: "The help desk reset a director's password after a caller with the correct employee ID and a convincing story requested it. What is the most likely root cause?",
+    options: ["Identity verification of callers relied on information that is easy to learn or guess, under typical conditions","The help desk phone line was faulty, provided the owners agree and the decision is documented","The director's password was too complex to remember, as most teams would do after a short internal review","Directors are not allowed to have passwords, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Social engineers use facts that are easy to find.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4063, rank: 2, role: "generalist", topic: "Root Cause: Alert Fatigue Cause", difficulty: "ADVANCED",
+    q: "Analysts ignored a genuine alert last week because the dashboard shows 3,000 alerts a day, most of them informational. What is the most likely root cause?",
+    options: ["The SIEM tool is broken whenever more than 100 alerts appear","Analysts are not capable of reading dashboards","The dashboard hides alerts that are important by default, in most environments","Alert rules were never tuned, so low-value alerts bury high-value ones"],
+    correct: 3, why: "Untuned detections create noise that hides real events.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4064, rank: 2, role: "generalist", topic: "Fact Check: Allowed Downtime (2)", difficulty: "ADVANCED",
+    q: "A service promises 99.9% availability. Over 365 days, about how many minutes of downtime does that allow?",
+    options: ["8.8 minutes","525.6 minutes","31,536.0 minutes","525,074.4 minutes"],
+    correct: 1, why: "365×24×60 = 525,600 min; × 0.10% = 525.6 min. Remember: minutes in the period times the unavailable fraction.",
+    hint: "Minutes in the period times the unavailable fraction."
+  },
+  {
+    id: 4065, rank: 2, role: "generalist", type: "true-false", topic: "Root Cause: Privacy Notice Gap", difficulty: "ADVANCED",
+    q: "A marketing team started using customer purchase data for profiling, but the privacy notice only mentions order processing. True or false: the most likely root cause is that data use changed without a privacy review or an update to the notice.",
+    options: ["False","True"],
+    correct: 1, why: "Purpose creep needs a basis and notice. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4066, rank: 2, role: "generalist", topic: "Root Cause: Stale Account Abuse", difficulty: "ADVANCED",
+    exhibit: "2025-04-12 23:41 LOGIN user=r.patel result=SUCCESS geo=BR\nHR status: terminated 2025-01-31\nAccount status: ENABLED",
+    q: "A former employee's account, left active after departure, was used from another country last night. What is the most likely root cause?",
+    options: ["Former employees are always allowed to keep working remotely","The account was migrated to a faster server, provided the owners agree and the decision is documented","The account was created by the attacker with no history, which is how many teams approach this kind of problem","The offboarding process did not disable the account promptly, as most teams would do after a short internal review"],
+    correct: 3, why: "Offboarding gaps leave live credentials.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4067, rank: 2, role: "generalist", type: "multiple-select", topic: "Red Flag: A change approved after it had already been appl", difficulty: "ADVANCED",
+    exhibit: "Account review: svc-print has Domain Admin; last used for printing 2 years ago\nSign-in 09:02 user=a.khan location=London device=managed laptop\nHelp desk ticket: User forgot password, identity verified by manager callback\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nChange record CR-8841: Firewall rule any->any allow, approved after the change was made",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A change approved after it had already been applied","A password reset after a manager call-back","A print service account with Domain Admin rights","An early sign-in matching an open incident on-call duty","A morning sign-in from the usual city on a managed laptop"],
+    correct: [0, 2], why: "Retrospective approval bypasses change control. Excessive rights on service accounts are risky.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4068, rank: 2, role: "generalist", topic: "Red Flag: Many TXT queries to a random-looking domain (2)", difficulty: "ADVANCED",
+    exhibit: "From: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nDNS query log: 1,900 TXT queries to a1b2c3.tunnel-update.biz in one hour from a laptop\nHelp desk ticket: User forgot password, identity verified by manager callback",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A time-limited exception with recorded owner and controls","Many TXT queries to a random-looking domain","A password reset after a manager call-back","A routine HR notice pointing to the intranet"],
+    correct: 1, why: "This pattern is consistent with DNS tunnelling. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4069, rank: 2, role: "generalist", topic: "Remediation: Alert Fatigue Cause", difficulty: "ADVANCED",
+    q: "Problem: A genuine alert was missed among thousands of low-value alerts. Which remediation is best?",
+    options: ["Measure false positive rates and review them on a regular schedule, in most cases","Raise every alert to critical so that none are missed, in most cases and in normal conditions","Mute the dashboard so analysts are not distracted","Hire more analysts to read everything without changes, although exceptions can occur"],
+    correct: 0, why: "Tuning and measurement keep alerts useful. Correct: measure false positive rates.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4070, rank: 2, role: "generalist", topic: "Remediation: Vishing Resets", difficulty: "ADVANCED",
+    q: "Problem: The help desk reset a password after an unverified phone request. Which remediation is best?",
+    options: ["Accept resets only for non-privileged accounts, with no verification, in most teams","Disable the help desk so nobody can request a reset, in most environments","Train the help desk to resist urgency and log all reset requests for review","Ask callers for their birthday instead of their employee ID, in most organisations"],
+    correct: 2, why: "Process controls beat trusting a caller. Correct: train the help desk to resist urgency.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4071, rank: 2, role: "generalist", topic: "Prioritise: Weighted by asset (Visitors left unescorted)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nOld staff accounts still active | 1 | 1 | 1\nVisitors left unescorted | 5 | 3 | 3\nNo phishing reporting button | 4 | 2 | 1\nPrinter left on default login | 2 | 1 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Old staff accounts still active","Visitors left unescorted","Printer left on default login","No phishing reporting button"],
+    correct: 1, why: "Visitors left unescorted ranks first with 45 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4072, rank: 2, role: "generalist", type: "multiple-select", topic: "Remediation: Wide Open Share", difficulty: "ADVANCED",
+    q: "Problem: An HR share is accessible to Everyone including a partner network. Which TWO remediations are best?",
+    options: ["Add periodic permission reviews and an owner for each share, in practice","Rename the share so the name does not mention HR, under typical conditions in practice","Block the partner network only and leave Everyone in place, in most cases and in normal conditions","Replace Everyone with specific groups, review inherited rights and audit access, under typical conditions","Encrypt the share and keep permissions as they are"],
+    correct: [0, 3], why: "Owners and reviews keep access tight. Correct includes: add periodic permission reviews.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4073, rank: 2, role: "generalist", type: "true-false", topic: "Root Cause: Wide Open Share", difficulty: "ADVANCED",
+    q: "An internal share set to Everyone exposes HR files to all staff and to a connected partner network. True or false: the most likely root cause is that partners always need access to HR files.",
+    options: ["False","True"],
+    correct: 0, why: "Default access without review exposes data. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4074, rank: 2, role: "generalist", topic: "Prioritise: Weighted by asset (Shared admin password)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nVisitors left unescorted | 2 | 5 | 3\nShared admin password | 4 | 5 | 2\nOutdated antivirus agents | 2 | 2 | 2\nUnencrypted laptops | 1 | 4 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Shared admin password","Outdated antivirus agents","Unencrypted laptops","Visitors left unescorted"],
+    correct: 0, why: "Shared admin password ranks first with 40 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4075, rank: 2, role: "generalist", type: "multiple-select", topic: "Red Flag: Fourteen failed backups with the ticket closed (2)", difficulty: "ADVANCED",
+    exhibit: "Patch report: 97% of laptops compliant, 3% pending reboot\nFrom: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nChange record CR-8841: Firewall rule any->any allow, approved after the change was made\nBackup report: Job FileServer FAILED x14 consecutive nights; ticket status Closed - no action\nEmail gateway: 1,200 messages blocked as spam overnight",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Fourteen failed backups with the ticket closed","A routine HR notice pointing to the intranet","Patch compliance at 97% with a few reboots pending","A large number of spam messages blocked overnight","A change approved after it had already been applied"],
+    correct: [0, 4], why: "Repeated failures closed without action leave no recovery. Retrospective approval bypasses change control.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4076, rank: 2, role: "generalist", topic: "Fact Check: Annualised Loss Expectancy (3)", difficulty: "ADVANCED",
+    q: "An asset is worth $120,000. One incident would destroy 50% of its value and is expected 0.2 times a year. What is the annualised loss expectancy (ALE)?",
+    options: ["$24,000","$300,000","$60,000","$12,000"],
+    correct: 3, why: "SLE = $120,000 × 50% = $60,000; ALE = SLE × ARO = $12,000.",
+    hint: "SLE times ARO."
+  },
+  {
+    id: 4077, rank: 2, role: "generalist", type: "true-false", topic: "Fact Check: Restore Time", difficulty: "ADVANCED",
+    q: "True or false: 5 TB restored at 400 MB/s: time = 3.5 hours.",
+    options: ["False","True"],
+    correct: 1, why: "5×1,000,000/400 = 12,500 s = 3.5 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4078, rank: 2, role: "generalist", type: "multiple-select", topic: "Fact Check: Restore Time (2)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["5 TB restored at 200 MB/s: time = 6.9 hours","5 TB restored at 150 MB/s: time = 9.3 hours","20 TB restored at 400 MB/s: time = 1.7 hours","8 TB restored at 250 MB/s: time = 71.1 hours","8 TB restored at 150 MB/s: time = 53333.3 hours"],
+    correct: [0, 1], why: "5×1,000,000/150 = 33,333 s = 9.3 h. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4079, rank: 2, role: "generalist", topic: "Red Flag: A supplier bank change that discourages a call-b (2)", difficulty: "ADVANCED",
+    exhibit: "Sign-in 09:02 user=a.khan location=London device=managed laptop\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nPayment request: Change supplier bank details today, reply only to this email, do not call\nBadge log 08:57: door=MainEntrance user=staff-412 result=GRANTED",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A staff badge opening the main entrance in the morning","A morning sign-in from the usual city on a managed laptop","A supplier bank change that discourages a call-back","A time-limited exception with recorded owner and controls"],
+    correct: 2, why: "Blocking verification suggests invoice fraud. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4080, rank: 2, role: "generalist", type: "multiple-select", topic: "Red Flag: A vendor session of 41 hours with a large upload", difficulty: "ADVANCED",
+    exhibit: "Help desk ticket: User forgot password, identity verified by manager callback\nDNS query log: 1,900 TXT queries to a1b2c3.tunnel-update.biz in one hour from a laptop\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nVendor access log: acme-support VPN session lasting 41 hours, 9 GB uploaded, no ticket\nPatch report: 97% of laptops compliant, 3% pending reboot",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An early sign-in matching an open incident on-call duty","A vendor session of 41 hours with a large upload","Patch compliance at 97% with a few reboots pending","A password reset after a manager call-back","Many TXT queries to a random-looking domain"],
+    correct: [1, 4], why: "Long unticketed sessions with uploads suggest misuse. This pattern is consistent with DNS tunnelling.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4081, rank: 2, role: "generalist", type: "multiple-select", topic: "Prioritise: Weighted by asset (Weak guest Wi-Fi password)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnencrypted laptops | 2 | 3 | 2\nMissing weekly backups | 1 | 4 | 2\nPersonal cloud file sharing | 4 | 3 | 1\nWeak guest Wi-Fi password | 5 | 5 | 2\nNo phishing reporting button | 2 | 4 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Personal cloud file sharing","Weak guest Wi-Fi password","Missing weekly backups","No phishing reporting button","Unencrypted laptops"],
+    correct: [1, 3], why: "Top two are 50 and 16.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4082, rank: 2, role: "generalist", topic: "Fact Check: Allowed Downtime (3)", difficulty: "ADVANCED",
+    q: "A service promises 99.5% availability. Over 365 days, about how many minutes of downtime does that allow?",
+    options: ["43.8 minutes","2,628.0 minutes","157,680.0 minutes","522,972.0 minutes"],
+    correct: 1, why: "365×24×60 = 525,600 min; × 0.50% = 2,628.0 min. Remember: minutes in the period times the unavailable fraction.",
+    hint: "Minutes in the period times the unavailable fraction."
+  },
+  {
+    id: 4083, rank: 2, role: "generalist", topic: "Fact Check: Allowed Downtime (4)", difficulty: "ADVANCED",
+    q: "A service promises 99.99% availability. Over 30 days, about how many minutes of downtime does that allow?",
+    options: ["0.1 minutes","259.2 minutes","43,195.7 minutes","4.3 minutes"],
+    correct: 3, why: "30×24×60 = 43,200 min; × 0.01% = 4.3 min. Remember: minutes in the period times the unavailable fraction.",
+    hint: "Minutes in the period times the unavailable fraction."
+  },
+  {
+    id: 4084, rank: 2, role: "generalist", type: "multiple-select", topic: "Fact Check: Control Net Benefit", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Loss $300,000, cut 30%, cost $25,000: net benefit = $275,000","Loss $60,000, cut 70%, cost $15,000: net benefit = $27,000","Loss $200,000, cut 70%, cost $25,000: net benefit = $115,000","Loss $90,000, cut 30%, cost $20,000: net benefit = -$7,000","Loss $200,000, cut 60%, cost $55,000: net benefit = $25,000"],
+    correct: [1, 2], why: "Saving $42,000 minus cost $15,000 = $27,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4085, rank: 2, role: "generalist", topic: "Remediation: Stale Account Abuse", difficulty: "ADVANCED",
+    exhibit: "2025-04-12 23:41 LOGIN user=r.patel result=SUCCESS geo=BR\nHR status: terminated 2025-01-31\nAccount status: ENABLED",
+    q: "Problem: A departed employee's account was used from another country. Which remediation is best?",
+    options: ["Change the account name and keep it active, although the details differ between organisations and systems","Block only the country where the sign-in occurred and leave the account, although exceptions can occur","Automate offboarding with HR triggers and run regular reviews of dormant accounts, as most teams would do after a short internal review","Wait for the account to expire after a year"],
+    correct: 2, why: "Automation closes the timing gap. Correct: automate offboarding.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4086, rank: 2, role: "generalist", type: "true-false", topic: "Prioritise: Weighted by asset (pair)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnpatched office software | 4 | 5 | 2\nWeak guest Wi-Fi password | 5 | 5 | 2\nPrinter left on default login | 3 | 4 | 1\nMissing weekly backups | 5 | 2 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Weak guest Wi-Fi password\" should be addressed before \"Unpatched office software\".",
+    options: ["False","True"],
+    correct: 1, why: "50 versus 40: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4087, rank: 2, role: "generalist", topic: "Prioritise: Weighted by asset (Unencrypted laptops)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnencrypted laptops | 2 | 5 | 3\nOutdated antivirus agents | 2 | 3 | 3\nPrinter left on default login | 1 | 2 | 1\nMissing weekly backups | 4 | 1 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Unencrypted laptops","Missing weekly backups","Printer left on default login","Outdated antivirus agents"],
+    correct: 0, why: "Unencrypted laptops ranks first with 30 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4088, rank: 3, role: "generalist", type: "true-false", topic: "Red Flag: Fourteen failed backups with the ticket closed (3)", difficulty: "EXPERT",
+    exhibit: "Sign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nLarge upload 6 GB by user=media-team to approved cloud storage on campaign launch day\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nBackup report: Job FileServer FAILED x14 consecutive nights; ticket status Closed - no action",
+    q: "True or false: the entry described as \"fourteen failed backups with the ticket closed\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Repeated failures closed without action leave no recovery. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4089, rank: 3, role: "generalist", type: "multiple-select", topic: "Prioritise: Residual risk (Personal cloud file sharing)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nPrinter left on default login | 3 | 2 | 0%\nUnencrypted laptops | 4 | 4 | 50%\nMissing weekly backups | 2 | 4 | 75%\nOutdated antivirus agents | 2 | 2 | 75%\nPersonal cloud file sharing | 5 | 4 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Printer left on default login","Missing weekly backups","Personal cloud file sharing","Unencrypted laptops","Outdated antivirus agents"],
+    correct: [2, 3], why: "Top two are 15 and 8.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4090, rank: 3, role: "generalist", topic: "Red Flag: A print service account with Domain Admin rights", difficulty: "EXPERT",
+    exhibit: "Email gateway: 1,200 messages blocked as spam overnight\nAccount review: svc-print has Domain Admin; last used for printing 2 years ago\nHelp desk ticket: User forgot password, identity verified by manager callback\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A password reset after a manager call-back","A print service account with Domain Admin rights","A time-limited exception with recorded owner and controls","A large number of spam messages blocked overnight"],
+    correct: 1, why: "Excessive rights on service accounts are risky. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4091, rank: 3, role: "generalist", topic: "Prioritise: Residual risk (Missing weekly backups)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nMissing weekly backups | 5 | 2 | 0%\nPersonal cloud file sharing | 3 | 2 | 50%\nOutdated antivirus agents | 4 | 4 | 75%\nNo phishing reporting button | 3 | 4 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Personal cloud file sharing","Outdated antivirus agents","No phishing reporting button","Missing weekly backups"],
+    correct: 3, why: "Missing weekly backups ranks first with 10 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4092, rank: 3, role: "generalist", type: "multiple-select", topic: "Remediation: Awareness Metrics Gap", difficulty: "EXPERT",
+    q: "Problem: Phishing click rates remain high despite high training completion. Which TWO remediations are best?",
+    options: ["Make the annual training longer and keep the same content, which is how many teams approach this kind of problem","Punish everyone who clicks to teach a lesson","Stop running phishing tests to improve the numbers, under typical conditions in practice","Track reporting rates and time to report, not completion alone, as a general rule","Move to short, frequent, role-based coaching and reinforce reporting with fast feedback, under typical conditions"],
+    correct: [3, 4], why: "Measure what actually matters.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4093, rank: 3, role: "generalist", type: "multiple-select", topic: "Remediation: Incident Escalation Delay", difficulty: "EXPERT",
+    q: "Problem: A suspected incident was reported three days late. Which TWO remediations are best?",
+    options: ["Provide a simple, no-blame reporting route with clear examples and out-of-hours coverage, under typical conditions in practice","Remove the reporting route to reduce noise","Report only incidents confirmed by two managers, in most cases and in normal conditions","Run exercises that practise reporting and measure time to report","Tell staff to wait until they are sure before reporting, as most teams would do after a short internal review"],
+    correct: [0, 3], why: "Simple and blame-free encourages early reports.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4094, rank: 3, role: "generalist", type: "multiple-select", topic: "Prioritise: Residual risk (Missing weekly backups) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo phishing reporting button | 2 | 3 | 90%\nUnlocked server cabinet | 2 | 2 | 25%\nMissing weekly backups | 4 | 5 | 50%\nWeak guest Wi-Fi password | 4 | 3 | 90%\nPrinter left on default login | 3 | 2 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["No phishing reporting button","Unlocked server cabinet","Missing weekly backups","Weak guest Wi-Fi password","Printer left on default login"],
+    correct: [1, 2], why: "Top two are 10 and 3.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4095, rank: 3, role: "generalist", topic: "Fact Check: Control Net Benefit (2)", difficulty: "EXPERT",
+    q: "A control cuts a $300,000 annual expected loss by 30% and costs $20,000 a year to run. What is its net annual benefit?",
+    options: ["-$70,000","$280,000","$70,000","$90,000"],
+    correct: 2, why: "Saving $90,000 minus cost $20,000 = $70,000. Remember: saving minus running cost.",
+    hint: "Saving minus running cost."
+  },
+  {
+    id: 4096, rank: 3, role: "generalist", topic: "Prioritise: Residual risk (Shared admin password)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nShared admin password | 5 | 4 | 0%\nMissing weekly backups | 2 | 5 | 0%\nUnencrypted laptops | 3 | 5 | 0%\nWeak guest Wi-Fi password | 5 | 4 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Shared admin password","Missing weekly backups","Unencrypted laptops","Weak guest Wi-Fi password"],
+    correct: 0, why: "Shared admin password ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4097, rank: 3, role: "generalist", type: "true-false", topic: "Fact Check: Restore Time (3)", difficulty: "EXPERT",
+    q: "True or false: 8 TB restored at 200 MB/s: time = 11.1 hours.",
+    options: ["False","True"],
+    correct: 1, why: "8×1,000,000/200 = 40,000 s = 11.1 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4098, rank: 3, role: "generalist", topic: "Red Flag: A print service account with Domain Admin rights (2)", difficulty: "EXPERT",
+    exhibit: "Sign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nBadge log 08:57: door=MainEntrance user=staff-412 result=GRANTED\nAccount review: svc-print has Domain Admin; last used for printing 2 years ago\nLarge upload 6 GB by user=media-team to approved cloud storage on campaign launch day",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A print service account with Domain Admin rights","A big upload by the media team to approved storage","A staff badge opening the main entrance in the morning","An early sign-in matching an open incident on-call duty"],
+    correct: 0, why: "Excessive rights on service accounts are risky. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4099, rank: 3, role: "generalist", topic: "Prioritise: Residual risk (Missing weekly backups) (3)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnencrypted laptops | 3 | 3 | 25%\nMissing weekly backups | 4 | 2 | 0%\nShared admin password | 2 | 5 | 75%\nUnlocked server cabinet | 2 | 2 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unlocked server cabinet","Shared admin password","Missing weekly backups","Unencrypted laptops"],
+    correct: 2, why: "Missing weekly backups ranks first with 8 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4100, rank: 3, role: "generalist", topic: "Root Cause: Policy Exceptions Pile", difficulty: "EXPERT",
+    q: "The security policy has 140 open exceptions, 60 percent of them past expiry and with no owners recorded. What is the most likely root cause?",
+    options: ["Policies are impossible to follow in any company, under typical conditions","The policy document was written in the wrong format, in most cases and in normal conditions","Exceptions always lower risk by design","Exception governance lacks ownership, expiry enforcement and periodic review"],
+    correct: 3, why: "No owners, no expiry enforcement. Correct: exception governance lacks ownership.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4101, rank: 3, role: "generalist", topic: "Fact Check: Control Net Benefit (3)", difficulty: "EXPERT",
+    q: "A control cuts a $90,000 annual expected loss by 60% and costs $15,000 a year to run. What is its net annual benefit?",
+    options: ["-$39,000","$39,000","$54,000","$75,000"],
+    correct: 1, why: "Saving $54,000 minus cost $15,000 = $39,000. Remember: saving minus running cost.",
+    hint: "Saving minus running cost."
+  },
+  {
+    id: 4102, rank: 3, role: "generalist", topic: "Prioritise: Residual risk (Weak guest Wi-Fi password)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nWeak guest Wi-Fi password | 5 | 4 | 25%\nUnencrypted laptops | 2 | 5 | 0%\nVisitors left unescorted | 4 | 4 | 75%\nOutdated antivirus agents | 4 | 2 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Visitors left unescorted","Weak guest Wi-Fi password","Outdated antivirus agents","Unencrypted laptops"],
+    correct: 1, why: "Weak guest Wi-Fi password ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4103, rank: 3, role: "generalist", type: "true-false", topic: "Root Cause: Shadow IT Growth", difficulty: "EXPERT",
+    q: "Discovery tools find 220 unapproved cloud applications used across the company, holding customer data in several. True or false: the most likely root cause is that approved procurement is slow and there is no visibility or process for requesting tools.",
+    options: ["False","True"],
+    correct: 1, why: "Slow process and low visibility fuel shadow IT.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4104, rank: 3, role: "generalist", topic: "Root Cause: Awareness Metrics Gap", difficulty: "EXPERT",
+    q: "Click rates on phishing tests stay at 18 percent despite annual training that 97 percent of staff complete. What is the most likely root cause?",
+    options: ["Staff refuse to attend any training, which is how many teams approach this kind of problem","Phishing tests measure the wrong thing by definition","Training is infrequent and generic, so behaviour does not change","The training platform records completions incorrectly"],
+    correct: 2, why: "Completion is not behaviour change. Correct: training is infrequent and generic.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4105, rank: 3, role: "generalist", topic: "Remediation: Policy Exceptions Pile", difficulty: "EXPERT",
+    q: "Problem: Many policy exceptions are past expiry without owners. Which remediation is best?",
+    options: ["Delete the exception register and stop tracking, under typical conditions in practice","Allow exceptions without risk acceptance when requested by managers, although exceptions can occur","Extend all exceptions automatically for another year, in most cases and in normal conditions","Assign owners, expire or renew each exception with a review, in most organisations"],
+    correct: 3, why: "Fix recurring causes, not just paperwork. Correct: assign owners, expire or renew each exception.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4106, rank: 3, role: "generalist", topic: "Root Cause: Incident Escalation Delay", difficulty: "EXPERT",
+    q: "A staff member noticed odd file renames on Friday but only reported them on Monday, by which time ransomware had spread. What is the most likely root cause?",
+    options: ["Staff do not know how or when to report, and reporting feels risky or unclear, as is common in many organisations","Ransomware starts only on Mondays, in most cases and in normal conditions","The reporting hotline was disconnected permanently, under typical conditions in practice","Reports are not needed for file renames, as most teams would do after a short internal review"],
+    correct: 0, why: "Unclear, risky reporting delays response. Correct: staff do not know how or when to report.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4107, rank: 3, role: "generalist", type: "multiple-select", topic: "Fact Check: Control Net Benefit (4)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Loss $90,000, cut 50%, cost $55,000: net benefit = -$10,000","Loss $300,000, cut 50%, cost $20,000: net benefit = $150,000","Loss $90,000, cut 70%, cost $40,000: net benefit = $23,000","Loss $200,000, cut 70%, cost $55,000: net benefit = -$85,000","Loss $200,000, cut 30%, cost $20,000: net benefit = $60,000"],
+    correct: [0, 2], why: "Saving $45,000 minus cost $55,000 = $-10,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4108, rank: 3, role: "generalist", topic: "Red Flag: Many TXT queries to a random-looking domain (3)", difficulty: "EXPERT",
+    exhibit: "Patch report: 97% of laptops compliant, 3% pending reboot\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nDNS query log: 1,900 TXT queries to a1b2c3.tunnel-update.biz in one hour from a laptop\nLarge upload 6 GB by user=media-team to approved cloud storage on campaign launch day",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A time-limited exception with recorded owner and controls","A big upload by the media team to approved storage","Many TXT queries to a random-looking domain","Patch compliance at 97% with a few reboots pending"],
+    correct: 2, why: "This pattern is consistent with DNS tunnelling. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4109, rank: 3, role: "generalist", topic: "Remediation: Shadow IT Growth", difficulty: "EXPERT",
+    q: "Problem: Many unapproved cloud applications hold company data. Which remediation is best?",
+    options: ["Allow all applications and drop the review process","Block every cloud application at the firewall tomorrow","Ask staff to list apps in a spreadsheet once a year","Offer a faster approval route and approved catalogue"],
+    correct: 3, why: "Prioritise by risk and make the right path easy.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4110, rank: 3, role: "generalist", type: "multiple-select", topic: "Fact Check: Control Net Benefit (5)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Loss $300,000, cut 50%, cost $15,000: net benefit = $285,000","Loss $90,000, cut 70%, cost $55,000: net benefit = -$8,000","Loss $200,000, cut 40%, cost $15,000: net benefit = $65,000","Loss $90,000, cut 30%, cost $40,000: net benefit = $50,000","Loss $300,000, cut 50%, cost $40,000: net benefit = $110,000"],
+    correct: [2, 4], why: "Saving $80,000 minus cost $15,000 = $65,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4111, rank: 3, role: "generalist", topic: "Red Flag: A print service account with Domain Admin rights (3)", difficulty: "EXPERT",
+    exhibit: "Sign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nLarge upload 6 GB by user=media-team to approved cloud storage on campaign launch day\nAccount review: svc-print has Domain Admin; last used for printing 2 years ago",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Completed backups with a recent restore test","A print service account with Domain Admin rights","An early sign-in matching an open incident on-call duty","A big upload by the media team to approved storage"],
+    correct: 1, why: "Excessive rights on service accounts are risky. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4112, rank: 3, role: "generalist", topic: "Red Flag: A print service account with Domain Admin rights (4)", difficulty: "EXPERT",
+    exhibit: "Training log: 94% of staff completed phishing module this quarter\nAccount review: svc-print has Domain Admin; last used for printing 2 years ago\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A print service account with Domain Admin rights","An early sign-in matching an open incident on-call duty","High training completion this quarter","A time-limited exception with recorded owner and controls"],
+    correct: 0, why: "Excessive rights on service accounts are risky. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4113, rank: 3, role: "generalist", topic: "Fact Check: Restore Time (4)", difficulty: "EXPERT",
+    q: "Restoring 5 TB at a sustained 250 MB/s (1 TB = 1,000,000 MB) takes about how many hours?",
+    options: ["0.3 hours","0.7 hours","44.4 hours","5.6 hours"],
+    correct: 3, why: "5×1,000,000/250 = 20,000 s = 5.6 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4114, rank: 3, role: "generalist", topic: "Red Flag: A critical risk accepted below the required auth", difficulty: "EXPERT",
+    exhibit: "From: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nEmail gateway: 1,200 messages blocked as spam overnight\nRisk register: Critical risk R-17 accepted by team lead; appetite statement requires CRO approval\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["An early sign-in matching an open incident on-call duty","A large number of spam messages blocked overnight","A critical risk accepted below the required authority","A routine HR notice pointing to the intranet"],
+    correct: 2, why: "Acceptance outside delegated authority is a governance breach. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4115, rank: 3, role: "generalist", topic: "Fact Check: Restore Time (5)", difficulty: "EXPERT",
+    q: "Restoring 20 TB at a sustained 250 MB/s (1 TB = 1,000,000 MB) takes about how many hours?",
+    options: ["22.2 hours","1.3 hours","2.8 hours","177.8 hours"],
+    correct: 0, why: "20×1,000,000/250 = 80,000 s = 22.2 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4116, rank: 4, role: "generalist", topic: "Remediation: Control Rot After Merger", difficulty: "EXPERT",
+    q: "Problem: Merger integration left duplicate admins, flat networks and unknown data flows. Which remediation is best?",
+    options: ["Remove all of the acquired company's accounts immediately","Inventory accounts and data flows first, then consolidate identity and retire duplicates, in most cases and in normal conditions","Wait until the full integration is complete before reviewing security, although the details differ between organisations and systems","Connect the networks fully and rely on perimeter security, as a general rule"],
+    correct: 1, why: "Sequence inventory, segmentation and consolidation.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4117, rank: 4, role: "generalist", topic: "Root Cause: Vendor Concentration", difficulty: "EXPERT",
+    q: "One cloud provider outage halted finance, email and customer support simultaneously, and nobody had assessed concentration. What is the most likely root cause?",
+    options: ["Email and finance should always share one tool","Outages affect only customers who pay less, although exceptions can occur","Concentration and dependency risk across critical functions was not assessed","Cloud providers never fail, so the outage was fictional, under typical conditions"],
+    correct: 2, why: "Hidden dependencies caused the broad impact.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4118, rank: 4, role: "generalist", topic: "Prioritise: Loss per dollar (Outdated antivirus agents)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo phishing reporting button | 20% | $200,000 | $20,000\nUnlocked server cabinet | 20% | $200,000 | $150,000\nOutdated antivirus agents | 20% | $800,000 | $20,000\nPersonal cloud file sharing | 2% | $100,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Outdated antivirus agents","No phishing reporting button","Personal cloud file sharing","Unlocked server cabinet"],
+    correct: 0, why: "Outdated antivirus agents ranks first with 8 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4119, rank: 4, role: "generalist", topic: "Remediation: Risk Acceptance Drift", difficulty: "EXPERT",
+    q: "Problem: Critical risks above appetite were accepted at team lead level. Which remediation is best?",
+    options: ["Reclassify the findings as low severity, although exceptions can occur","Set authority levels by severity, escalate over-appetite items","Let team leads decide indefinitely but ask them to be careful","Remove the appetite statement, although the details differ between organisations and systems"],
+    correct: 1, why: "Escalation and expiry restore control. Correct: set authority levels by severity.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4120, rank: 4, role: "generalist", topic: "Remediation: Metric Gaming", difficulty: "EXPERT",
+    q: "Problem: Fast ticket closure coincides with more repeat incidents. Which remediation is best?",
+    options: ["Close tickets even faster by auto-closing after one day","Add a target of one day to increase pressure further, in most organisations","Remove all metrics so teams are free from pressure, in many situations","Balance speed measures with outcome measures and reopen rates"],
+    correct: 3, why: "Pair speed with outcome measures. Correct: balance speed measures.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4121, rank: 4, role: "generalist", type: "true-false", topic: "Red Flag: A critical risk accepted below the required auth (2)", difficulty: "EXPERT",
+    exhibit: "Risk register: Critical risk R-17 accepted by team lead; appetite statement requires CRO approval\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nVendor access: acme-support VPN 35 minutes, ticket INC-2231, 12 MB transferred",
+    q: "True or false: the entry described as \"a critical risk accepted below the required authority\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Acceptance outside delegated authority is a governance breach. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4122, rank: 4, role: "generalist", type: "multiple-select", topic: "Prioritise: Loss per dollar (Visitors left unescorted)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nPrinter left on default login | 20% | $800,000 | $300,000\nWeak guest Wi-Fi password | 10% | $800,000 | $40,000\nVisitors left unescorted | 10% | $800,000 | $20,000\nUnencrypted laptops | 20% | $100,000 | $150,000\nUnpatched office software | 5% | $1,500,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Unencrypted laptops","Unpatched office software","Printer left on default login","Weak guest Wi-Fi password","Visitors left unescorted"],
+    correct: [1, 4], why: "Top two are 4 and 3.75.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4123, rank: 4, role: "generalist", topic: "Remediation: Control Evidence Theatre", difficulty: "EXPERT",
+    q: "Problem: Documented controls lack supporting evidence in samples. Which remediation is best?",
+    options: ["Tell auditors to sample fewer records, although the details differ between organisations and systems","Remove the weak controls from the register, provided the owners agree and the decision is documented","Rewrite the control descriptions to match what happened, which is how many teams approach this kind of problem","Define evidence standards and test controls independently on a sample basis, in most cases and in normal conditions"],
+    correct: 3, why: "Standards, testing and automation. Correct: define evidence standards.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4124, rank: 4, role: "generalist", topic: "Fact Check: Annualised Loss Expectancy (4)", difficulty: "EXPERT",
+    q: "An asset is worth $250,000. One incident would destroy 10% of its value and is expected 2 times a year. What is the annualised loss expectancy (ALE)?",
+    options: ["$500,000","$50,000","$25,000","$12,500"],
+    correct: 1, why: "SLE = $250,000 × 10% = $25,000; ALE = SLE × ARO = $50,000.",
+    hint: "SLE times ARO."
+  },
+  {
+    id: 4125, rank: 4, role: "generalist", type: "true-false", topic: "Red Flag: An early sign-in matching an open incident on-ca", difficulty: "EXPERT",
+    exhibit: "Change record CR-8841: Firewall rule any->any allow, approved after the change was made\nSign-in 09:02 user=a.khan location=London device=managed laptop\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nBackup report: Job FileServer COMPLETED nightly; restore test passed last Friday",
+    q: "True or false: the entry described as \"an early sign-in matching an open incident on-call duty\" is a red flag. (Variant)",
+    options: ["False","True"],
+    correct: 0, why: "Context explains the odd hour. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4126, rank: 4, role: "generalist", type: "true-false", topic: "Prioritise: Loss per dollar (pair)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo phishing reporting button | 20% | $800,000 | $80,000\nMissing weekly backups | 10% | $800,000 | $20,000\nOld staff accounts still active | 30% | $400,000 | $20,000\nOutdated antivirus agents | 2% | $1,500,000 | $150,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"No phishing reporting button\" should be addressed before \"Missing weekly backups\".",
+    options: ["False","True"],
+    correct: 0, why: "2 versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4127, rank: 4, role: "generalist", type: "true-false", topic: "Root Cause: Single Point Expert", difficulty: "EXPERT",
+    q: "Only one engineer understands the legacy payment gateway; she is leaving in a month and no documentation exists. True or false: the most likely root cause is that key-person dependency was never identified or managed in resilience planning.",
+    options: ["False","True"],
+    correct: 1, why: "Unmanaged key-person risk. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4128, rank: 4, role: "generalist", type: "multiple-select", topic: "Fact Check: Password Entropy (3)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["10 random characters from 94 symbols: entropy = 65.5 bits","12 random characters from 26 symbols: entropy = 93.2 bits","14 random characters from 94 symbols: entropy = 20.6 bits","16 random characters from 62 symbols: entropy = 22.0 bits","16 random characters from 94 symbols: entropy = 104.9 bits"],
+    correct: [0, 4], why: "Entropy = 10 × log2(94) = 65.5 bits. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4129, rank: 4, role: "generalist", topic: "Fact Check: Password Entropy (4)", difficulty: "EXPERT",
+    q: "A password uses 14 characters chosen at random from a set of 36 symbols. About how many bits of entropy does it have?",
+    options: ["72.4 bits","19.2 bits","63.0 bits","137.1 bits"],
+    correct: 0, why: "Entropy = 14 × log2(36) = 72.4 bits. Remember: length times log2 of the set size.",
+    hint: "Length times log2 of the set size."
+  },
+  {
+    id: 4130, rank: 4, role: "generalist", type: "multiple-select", topic: "Prioritise: Loss per dollar (Old staff accounts still active)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOld staff accounts still active | 5% | $1,500,000 | $40,000\nShared admin password | 20% | $1,500,000 | $300,000\nWeak guest Wi-Fi password | 10% | $100,000 | $20,000\nUnpatched office software | 30% | $800,000 | $300,000\nNo phishing reporting button | 2% | $400,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Weak guest Wi-Fi password","Unpatched office software","No phishing reporting button","Shared admin password","Old staff accounts still active"],
+    correct: [3, 4], why: "Top two are 1.875 and 1.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4131, rank: 4, role: "generalist", topic: "Root Cause: Control Evidence Theatre", difficulty: "EXPERT",
+    q: "An audit found controls documented as operating, but sampling showed 30 percent of tested records had no supporting evidence. What is the most likely root cause?",
+    options: ["Evidence cannot exist for any control","Self-attestation is always the best assurance, provided the owners agree and the decision is documented","Control operation was self-attested without independent testing or evidence requirements","Auditors prefer fewer controls to more controls, as most teams would do after a short internal review"],
+    correct: 2, why: "Attestation without testing is weak assurance.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4132, rank: 4, role: "generalist", topic: "Red Flag: A vendor session of 41 hours with a large upload (2)", difficulty: "EXPERT",
+    exhibit: "Sign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nVendor access log: acme-support VPN session lasting 41 hours, 9 GB uploaded, no ticket\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nTraining log: 94% of staff completed phishing module this quarter",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["High training completion this quarter","A vendor session of 41 hours with a large upload","An early sign-in matching an open incident on-call duty","A time-limited exception with recorded owner and controls"],
+    correct: 1, why: "Long unticketed sessions with uploads suggest misuse. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4133, rank: 4, role: "generalist", type: "true-false", topic: "Root Cause: Metric Gaming", difficulty: "EXPERT",
+    q: "Mean time to close tickets improved from 9 to 2 days, but recurring incidents rose 30 percent in the same period. True or false: the most likely root cause is that closure time is unrelated to recurrence by definition.",
+    options: ["False","True"],
+    correct: 0, why: "People optimise what is measured. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4134, rank: 4, role: "generalist", topic: "Root Cause: Control Rot After Merger", difficulty: "EXPERT",
+    q: "Six months after acquiring a company, audits show the merged network has duplicate admin accounts, flat connectivity and unmapped data flows. What is the most likely root cause?",
+    options: ["Integration was planned for business continuity with no security integration gate or ownership, in most cases and in normal conditions","Network flatness improves security through simplicity, provided the owners agree and the decision is documented","Mergers always eliminate duplicate accounts, as most teams would do after a short internal review","The acquired company's staff are untrustworthy by default, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Security was not part of integration governance.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4135, rank: 4, role: "generalist", type: "multiple-select", topic: "Remediation: Single Point Expert", difficulty: "EXPERT",
+    q: "Problem: One departing engineer holds all knowledge of a critical system. Which TWO remediations are best?",
+    options: ["Plan succession, cross-train others and consider modernising or outsourcing the system, under typical conditions in practice","Capture knowledge now through documentation and shadowing, as a rule","Document the system only after she leaves, as is common in many organisations","Hope she stays by offering a small gift, in many situations","Turn the gateway off to remove the risk, under typical conditions"],
+    correct: [0, 1], why: "Capture, cross-train and plan. Correct includes: plan succession, cross-train others.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4136, rank: 4, role: "generalist", topic: "Remediation: Vendor Concentration", difficulty: "EXPERT",
+    q: "Problem: One provider outage disabled several critical functions at once. Which remediation is best?",
+    options: ["Accept the risk without recording it, under typical conditions in practice","Buy insurance and skip any technical measures, in normal use","Move everything to the same provider for consistency","Map critical dependencies, set tolerances"],
+    correct: 3, why: "Map, set tolerances, test fallbacks. Correct: map critical dependencies, set tolerances.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4137, rank: 4, role: "generalist", type: "true-false", topic: "Fact Check: Risk Score After Control (4)", difficulty: "EXPERT",
+    q: "True or false: Likelihood 4 reduced by 2, impact 4: new score = 14.",
+    options: ["False","True"],
+    correct: 0, why: "(4−2) × 4 = 8. Remember: recalculate with the new likelihood.",
+    hint: "Recalculate with the new likelihood."
+  },
+  {
+    id: 4138, rank: 4, role: "generalist", topic: "Prioritise: Loss per dollar (Unencrypted laptops)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nMissing weekly backups | 10% | $100,000 | $150,000\nUnencrypted laptops | 10% | $1,500,000 | $40,000\nPersonal cloud file sharing | 10% | $100,000 | $20,000\nUnpatched office software | 2% | $200,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Unpatched office software","Personal cloud file sharing","Unencrypted laptops","Missing weekly backups"],
+    correct: 2, why: "Unencrypted laptops ranks first with 3.75 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4139, rank: 4, role: "generalist", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnlocked server cabinet | 2% | $400,000 | $300,000\nUnpatched office software | 2% | $400,000 | $150,000\nUnencrypted laptops | 10% | $100,000 | $40,000\nVisitors left unescorted | 20% | $100,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unencrypted laptops\" should be addressed before \"Unpatched office software\".",
+    options: ["False","True"],
+    correct: 1, why: "0.053 versus 0.25: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4140, rank: 4, role: "generalist", topic: "Root Cause: Risk Acceptance Drift", difficulty: "EXPERT",
+    q: "Risk acceptances approved by team leads now cover two critical findings above the stated appetite, with no senior review. What is the most likely root cause?",
+    options: ["Team leads are always correct about risk, provided the owners agree and the decision is documented","Critical findings expire automatically after a quarter, although exceptions can occur","Appetite thresholds exist only for annual reports, under typical conditions in practice","Risk acceptance authority was not tied to severity and appetite thresholds, as is common in many organisations"],
+    correct: 3, why: "Authority was not matched to severity. Correct: risk acceptance authority was not tied.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4141, rank: 4, role: "generalist", topic: "Fact Check: Risk Score After Control (5)", difficulty: "EXPERT",
+    q: "A risk has likelihood 5 and impact 3 on 1–5 scales (score = likelihood × impact). A control lowers likelihood by 1 points. What is the new score?",
+    options: ["12","14","15","7"],
+    correct: 0, why: "(5−1) × 3 = 12. Remember: recalculate with the new likelihood.",
+    hint: "Recalculate with the new likelihood."
+  },
+  {
+    id: 4142, rank: 4, role: "generalist", type: "multiple-select", topic: "Red Flag: A critical risk accepted below the required auth (3)", difficulty: "EXPERT",
+    exhibit: "Training log: 94% of staff completed phishing module this quarter\nChange record CR-8841: Firewall rule any->any allow, approved after the change was made\nLarge upload 6 GB by user=media-team to approved cloud storage on campaign launch day\nEmail gateway: 1,200 messages blocked as spam overnight\nRisk register: Critical risk R-17 accepted by team lead; appetite statement requires CRO approval",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A big upload by the media team to approved storage","A critical risk accepted below the required authority","A large number of spam messages blocked overnight","A change approved after it had already been applied","High training completion this quarter"],
+    correct: [1, 3], why: "Acceptance outside delegated authority is a governance breach. Retrospective approval bypasses change control.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4143, rank: 4, role: "generalist", type: "true-false", topic: "Red Flag: An early sign-in matching an open incident on-ca (2)", difficulty: "EXPERT",
+    exhibit: "Vendor access log: acme-support VPN session lasting 41 hours, 9 GB uploaded, no ticket\nSign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nFirewall change CR-9012: open port 443 to web server, approved and tested\nVendor access: acme-support VPN 35 minutes, ticket INC-2231, 12 MB transferred",
+    q: "True or false: the entry described as \"an early sign-in matching an open incident on-call duty\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Context explains the odd hour. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4144, rank: 0, role: "soc", topic: "Prioritise: Likelihood × impact (Missing endpoint telemetry on servers)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nMissing endpoint telemetry on servers | 3 | 5\nNo DNS logging | 4 | 2\nUntuned noisy alert rule | 1 | 1\nEmail gateway logs not collected | 4 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["No DNS logging","Missing endpoint telemetry on servers","Untuned noisy alert rule","Email gateway logs not collected"],
+    correct: 1, why: "Missing endpoint telemetry on servers ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4145, rank: 0, role: "soc", topic: "Root Cause: Impossible Travel Alert", difficulty: "BEGINNER",
+    q: "An account signed in from London at 09:00 and from Singapore at 09:20 the same day. What is the most likely root cause?",
+    options: ["Time zones changed the recorded timestamps, in most cases and in normal conditions","The user travels faster than commercial flights can, as most teams would do after a short internal review","The credentials are probably in use by two parties, or the session was hijacked","The identity provider has deleted the user's location history, in most cases"],
+    correct: 2, why: "Distance and time cannot both be genuine. Correct: the credentials are probably in use by two parties.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4146, rank: 0, role: "soc", topic: "Red Flag: Success after failures from a never-seen address", difficulty: "BEGINNER",
+    exhibit: "Auth: 3 failed then success for user=ceo from IP 203.0.113.9 (first time seen)\nAuth: user=a.lee 2 failed then success from usual IP\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Success after failures from a never-seen address","Varied-size web traffic during working hours","One mistyped password then success from the usual address","A Run key added by the vendor installer"],
+    correct: 0, why: "Possible guessing followed by access. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4147, rank: 0, role: "soc", type: "multiple-select", topic: "Remediation: Impossible Travel Alert", difficulty: "BEGINNER",
+    q: "Problem: An account signed in from two distant countries twenty minutes apart. Which TWO remediations are best?",
+    options: ["Block only the Singapore address and take no further action, although the details differ between organisations and systems","Wait for a second alert before looking at it, as a rule","Check whether a VPN or proxy explains the second location before closing the case","Revoke the sessions, reset credentials, require MFA and review account activity, in most cases and in normal conditions","Close the alert as a normal business trip, in most cases"],
+    correct: [2, 3], why: "Confirm VPN use but treat as compromise first.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4148, rank: 0, role: "soc", topic: "Fact Check: Alert Precision", difficulty: "BEGINNER",
+    q: "A rule raised 400 alerts in a week and analysts confirmed 90 as true positives. What is its precision?",
+    options: ["18.4%","22.5%","77.5%","29.0%"],
+    correct: 1, why: "Precision = 90/400 = 22.5%. Remember: true positives over all alerts.",
+    hint: "True positives over all alerts."
+  },
+  {
+    id: 4149, rank: 0, role: "soc", topic: "Fact Check: Beacon Callback Count", difficulty: "BEGINNER",
+    q: "Malware contacts its server every 300 seconds, all day. How many connections occur in 24 hours?",
+    options: ["25,920,000","17,280","12","288"],
+    correct: 3, why: "86,400/300 = 288. Remember: seconds per day over the interval.",
+    hint: "Seconds per day over the interval."
+  },
+  {
+    id: 4150, rank: 0, role: "soc", topic: "Red Flag: A fixed-interval connection pattern with equal s", difficulty: "BEGINNER",
+    exhibit: "Vulnerability scan 02:00: 12,000 connection attempts from scanner 10.9.0.5 (approved window)\nAgent health: 3 laptops offline since Friday; users on leave\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\n10:00:01 10.1.4.22 -> 198.51.100.7:443 bytes=312 (repeats every 60s, 24h)",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Large scheduled backup to the approved vault","Scanner traffic during an approved window","A fixed-interval connection pattern with equal sizes","Laptops offline while users are away"],
+    correct: 2, why: "Regular beacons suggest malware callbacks. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4151, rank: 0, role: "soc", topic: "Red Flag: One failed logon per account across hundreds of ", difficulty: "BEGINNER",
+    exhibit: "Auth: user=a.lee 2 failed then success from usual IP\nAuth: 2,400 failed logons across 380 accounts, one attempt each, same source\nVulnerability scan 02:00: 12,000 connection attempts from scanner 10.9.0.5 (approved window)\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A Run key added by the vendor installer","One mistyped password then success from the usual address","Scanner traffic during an approved window","One failed logon per account across hundreds of accounts"],
+    correct: 3, why: "Spraying pattern. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4152, rank: 0, role: "soc", type: "true-false", topic: "Fact Check: Detection Time Statistics", difficulty: "BEGINNER",
+    q: "True or false: Detection times 68, 19, 45, 67, 34: median = 233 minutes.",
+    options: ["False","True"],
+    correct: 0, why: "Sorted: [19, 34, 45, 67, 68]; mean 46.6, median 45. Remember: sort before taking a median.",
+    hint: "Sort before taking a median."
+  },
+  {
+    id: 4153, rank: 0, role: "soc", type: "multiple-select", topic: "Fact Check: Beacon Callback Count (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Beacon every 300 s: connections per day = 288","Beacon every 120 s: connections per day = 43,200","Beacon every 30 s: connections per day = 120","Beacon every 45 s: connections per day = 3,888,000","Beacon every 60 s: connections per day = 1,440"],
+    correct: [0, 4], why: "86,400/60 = 1,440. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4154, rank: 0, role: "soc", topic: "Prioritise: Likelihood × impact (Stale threat intelligence feed)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nStale threat intelligence feed | 5 | 3\nAnalyst runbooks out of date | 5 | 2\nShort log retention on proxies | 1 | 4\nNo alert on admin group changes | 4 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Stale threat intelligence feed","Short log retention on proxies","Analyst runbooks out of date","No alert on admin group changes"],
+    correct: 0, why: "Stale threat intelligence feed ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4155, rank: 0, role: "soc", type: "true-false", topic: "Root Cause: Odd Hours Admin", difficulty: "BEGINNER",
+    q: "A system administrator account authenticated at 03:12 on a holiday and ran several commands to list users and groups. True or false: the most likely root cause is that administrators must list users every night at 03:00 as part of normal maintenance.",
+    options: ["False","True"],
+    correct: 0, why: "Out-of-hours discovery is a classic compromise sign.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4156, rank: 0, role: "soc", topic: "Remediation: Failed Logins Spike", difficulty: "BEGINNER",
+    q: "Problem: Many accounts each had one or two failed logins from a single source. Which remediation is best?",
+    options: ["Disable logging for failed attempts to reduce volume, provided the owners agree and the decision is documented","Lock the 300 accounts permanently pending HR approval","Add detection for low-and-slow spraying across accounts, under typical conditions in practice","Increase the lockout threshold so alerts stop"],
+    correct: 2, why: "Check successes after the failures.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4157, rank: 0, role: "soc", topic: "Root Cause: Quiet Endpoint Agent", difficulty: "BEGINNER",
+    q: "An endpoint stopped sending telemetry at 23:10, and five minutes before that its security agent service was stopped by a local administrator account. What is the most likely root cause?",
+    options: ["Telemetry stops whenever a laptop is plugged in to power, in most cases and in normal conditions","An attacker or insider with admin rights disabled the agent to avoid detection, under typical conditions in practice","The agent was upgraded without any service interruption, although exceptions can occur","Endpoint agents automatically stop themselves at night"],
+    correct: 1, why: "Defence evasion often begins by stopping tools.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4158, rank: 0, role: "soc", topic: "Root Cause: Failed Logins Spike", difficulty: "BEGINNER",
+    q: "Authentication logs show 4,000 failed logins for 300 accounts in ten minutes, each account tried only once or twice. What is the most likely root cause?",
+    options: ["A single user forgot their password and retried often, as most teams would do after a short internal review","A brute-force attack on one administrator account","The identity server failed and logged random errors, provided the owners agree and the decision is documented","A password spraying attack is trying a few common passwords against many accounts, in most organisations"],
+    correct: 3, why: "One or two tries per account is the spraying signature.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4159, rank: 0, role: "soc", type: "multiple-select", topic: "Remediation: Phishing Triage Pivot", difficulty: "BEGINNER",
+    q: "Problem: An email asked users to verify storage and one user entered credentials. Which TWO remediations are best?",
+    options: ["Reset the credentials, revoke sessions, find and remove all copies of the email, under typical conditions in practice","Tell the three users to delete the email and take no more action, in practice","Check for rules or forwarding set on the clicked mailbox","Wait for more reports before acting, although the details differ between organisations and systems","Block only the sender display name"],
+    correct: [0, 2], why: "Mailbox rules are a common persistence trick. Correct includes: reset the credentials.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4160, rank: 0, role: "soc", topic: "Remediation: Quiet Endpoint Agent", difficulty: "BEGINNER",
+    q: "Problem: A security agent was stopped just before telemetry ceased. Which remediation is best?",
+    options: ["Disable the alert for stopped services","Alert on agent stop events and enable tamper protection","Remove the agent from the host to prevent repeat alerts, as a general rule","Restart the agent and close the ticket as a fault"],
+    correct: 1, why: "Tamper protection prevents silent stops. Correct: alert on agent stop events.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4161, rank: 0, role: "soc", type: "multiple-select", topic: "Fact Check: Alert Precision (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["500 alerts, 50 true positives: precision = 11.1%","250 alerts, 90 true positives: precision = 64.0%","200 alerts, 60 true positives: precision = 30.0%","200 alerts, 40 true positives: precision = 20.0%","400 alerts, 50 true positives: precision = 14.3%"],
+    correct: [2, 3], why: "Precision = 40/200 = 20.0%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4162, rank: 0, role: "soc", topic: "Prioritise: Likelihood × impact (No DNS logging)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nMissing endpoint telemetry on servers | 3 | 4\nUnmonitored VPN logins | 4 | 4\nNo DNS logging | 4 | 5\nStale threat intelligence feed | 3 | 4",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Missing endpoint telemetry on servers","Stale threat intelligence feed","No DNS logging","Unmonitored VPN logins"],
+    correct: 2, why: "No DNS logging ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4163, rank: 0, role: "soc", topic: "Red Flag: One failed logon per account across hundreds of  (2)", difficulty: "BEGINNER",
+    exhibit: "Auth: 2,400 failed logons across 380 accounts, one attempt each, same source\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nAuth: user=ceo success from corporate VPN IP, MFA satisfied\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["One failed logon per account across hundreds of accounts","Large scheduled backup to the approved vault","A VPN sign-in with MFA completed","A Run key added by the vendor installer"],
+    correct: 0, why: "Spraying pattern. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4164, rank: 0, role: "soc", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (2)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnmonitored VPN logins | 4 | 3\nAnalyst runbooks out of date | 3 | 1\nEmail gateway logs not collected | 4 | 4\nMissing endpoint telemetry on servers | 4 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Analyst runbooks out of date\" should be addressed before \"Missing endpoint telemetry on servers\".",
+    options: ["False","True"],
+    correct: 0, why: "8 versus 3: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4165, rank: 0, role: "soc", topic: "Root Cause: Phishing Triage Pivot", difficulty: "BEGINNER",
+    q: "Three users report the same email asking to verify mailbox storage; one user clicked a link and entered credentials. What is the most likely root cause?",
+    options: ["The link was an advertisement that is harmless","A spam filter rule is misconfigured to flag all emails, as is common in many organisations","The mail system sent a legitimate quota warning, provided the owners agree and the decision is documented","A credential phishing campaign succeeded against at least one user, in most teams"],
+    correct: 3, why: "A user entered credentials, so assume exposure.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4166, rank: 0, role: "soc", type: "multiple-select", topic: "Red Flag: Eighteen GB sent from a database server overnigh", difficulty: "BEGINNER",
+    exhibit: "EventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files\nAuth: 3 failed then success for user=ceo from IP 203.0.113.9 (first time seen)\nNet: host=db01 uploaded 18 GB to 192.0.2.88:443 between 01:00 and 03:00\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Varied-size web traffic during working hours","Success after failures from a never-seen address","A Run key added by the vendor installer","Eighteen GB sent from a database server overnight","A service logon for the backup account at its schedule"],
+    correct: [1, 3], why: "A large overnight upload suggests exfiltration. Possible guessing followed by access.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4167, rank: 0, role: "soc", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (3)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nCloud audit logs in one region only | 4 | 1\nShort log retention on proxies | 2 | 1\nSensor blind spot in the data centre | 4 | 2\nDetection rules with no owner | 3 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Short log retention on proxies\".",
+    options: ["False","True"],
+    correct: 1, why: "6 versus 2: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4168, rank: 0, role: "soc", topic: "Remediation: Beaconing Pattern", difficulty: "BEGINNER",
+    exhibit: "10:00:00 10.1.4.22 -> 198.51.100.7:443 bytes=312\n10:01:00 10.1.4.22 -> 198.51.100.7:443 bytes=312\n10:02:00 10.1.4.22 -> 198.51.100.7:443 bytes=311",
+    q: "Problem: A workstation sends near-identical small packets to one external address every 60 seconds. Which remediation is best?",
+    options: ["Ask the user to restart the browser and observe again later, provided the owners agree and the decision is documented","Isolate the host, capture memory and traffic, and block the destination, in most environments","Add the address to the allowlist to reduce alert noise, under typical conditions in practice","Increase the monitoring interval so the alert occurs less often, which is how many teams approach this kind of problem"],
+    correct: 1, why: "Contain first, then hunt for the same indicator.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4169, rank: 0, role: "soc", type: "multiple-select", topic: "Red Flag: Eighteen GB sent from a database server overnigh (2)", difficulty: "BEGINNER",
+    exhibit: "Agent health: 3 laptops offline since Friday; users on leave\nDNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)\nNet: host=db01 uploaded 18 GB to 192.0.2.88:443 between 01:00 and 03:00\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nEventID 1102: The audit log was cleared by user=administrator at 03:05",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Eighteen GB sent from a database server overnight","The audit log cleared by an administrator at 03:05","Laptops offline while users are away","High DNS volume from the central forwarder","A service logon for the backup account at its schedule"],
+    correct: [0, 1], why: "A large overnight upload suggests exfiltration. Clearing logs hides activity.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4170, rank: 0, role: "soc", topic: "Root Cause: Beaconing Pattern", difficulty: "BEGINNER",
+    exhibit: "10:00:00 10.1.4.22 -> 198.51.100.7:443 bytes=312\n10:01:00 10.1.4.22 -> 198.51.100.7:443 bytes=312\n10:02:00 10.1.4.22 -> 198.51.100.7:443 bytes=311",
+    q: "A workstation contacts the same external address every 60 seconds around the clock, sending small packets of near-identical size. What is the most likely root cause?",
+    options: ["A user is browsing a news website that refreshes constantly, provided the owners agree and the decision is documented","The workstation is downloading a large operating system update, as is common in many organisations","Malware on the host is checking in with a command server at a fixed interval, as a general rule","The DNS server is forwarding legitimate queries in a loop, in most cases and in normal conditions"],
+    correct: 2, why: "Regular timing and uniform size suggest automation.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4171, rank: 0, role: "soc", type: "multiple-select", topic: "Remediation: Odd Hours Admin", difficulty: "BEGINNER",
+    q: "Problem: An admin account listed users and groups at 03:12 on a holiday. Which TWO remediations are best?",
+    options: ["Wait until the next business day before checking, under typical conditions in practice","Ignore it because the account is a known administrator, as most teams would do after a short internal review","Review the session timeline and surrounding activity from the same source","Disable only the commands that list groups, in most cases and in normal conditions","Verify with the owner by a known channel and contain the account if not confirmed"],
+    correct: [2, 4], why: "Confirm out-of-band before deciding. Correct includes: review the session timeline.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4172, rank: 0, role: "soc", topic: "Fact Check: Beacon Callback Count (3)", difficulty: "BEGINNER",
+    q: "Malware contacts its server every 45 seconds, all day. How many connections occur in 24 hours?",
+    options: ["1,920","115,200","3,888,000","80"],
+    correct: 0, why: "86,400/45 = 1,920. Remember: seconds per day over the interval.",
+    hint: "Seconds per day over the interval."
+  },
+  {
+    id: 4173, rank: 1, role: "soc", topic: "Remediation: Macro Execution Chain", difficulty: "INTERMEDIATE",
+    q: "Problem: A document opened by an accountant spawned a shell that downloaded a file. Which remediation is best?",
+    options: ["Isolate the host, remove the file, block the download source and check for persistence, in most cases and in normal conditions","Tell the accountant to avoid opening documents today, although exceptions can occur","Delete the document and leave the host connected, under typical conditions in practice","Update the antivirus signatures and take no other action, as most teams would do after a short internal review"],
+    correct: 0, why: "Prevent macros from untrusted sources.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4174, rank: 1, role: "soc", topic: "Fact Check: Alert Precision (3)", difficulty: "INTERMEDIATE",
+    q: "A rule raised 500 alerts in a week and analysts confirmed 50 as true positives. What is its precision?",
+    options: ["11.1%","10.0%","9.1%","90.0%"],
+    correct: 1, why: "Precision = 50/500 = 10.0%. Remember: true positives over all alerts.",
+    hint: "True positives over all alerts."
+  },
+  {
+    id: 4175, rank: 1, role: "soc", type: "true-false", topic: "Prioritise: Exploited first (pair) (3)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nDetection rules with no owner | 4 | 1 | No\nMissing endpoint telemetry on servers | 1 | 4 | Yes\nNo DNS logging | 2 | 5 | No\nStale threat intelligence feed | 2 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Missing endpoint telemetry on servers\".",
+    options: ["False","True"],
+    correct: 0, why: "4 (exploited) versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4176, rank: 1, role: "soc", type: "true-false", topic: "Root Cause: DNS Tunnelling Suspicion", difficulty: "INTERMEDIATE",
+    exhibit: "q=a1b9f3c0d7e2...x.badzone.example TXT\nq=77ac01ee9d4b...y.badzone.example TXT\nq=0cc41b7e55ad...z.badzone.example TXT",
+    q: "A host makes thousands of DNS queries to one domain, with long random-looking subdomains and TXT record requests. True or false: the most likely root cause is that data is being tunnelled through DNS to bypass network controls.",
+    options: ["False","True"],
+    correct: 1, why: "Long random labels are encoded payloads. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4177, rank: 1, role: "soc", type: "multiple-select", topic: "Remediation: Rule Change Before Alert", difficulty: "INTERMEDIATE",
+    q: "Problem: Large outbound transfers began shortly after an egress rule was removed. Which TWO remediations are best?",
+    options: ["Add the destination to the firewall allowlist, as most teams would do after a short internal review","Contain the transfer, verify the change with its owner and restore the rule","Require change approval and alert on egress rule modifications, although exceptions can occur","Let the transfer finish so logs are complete, provided the owners agree and the decision is documented","Wait for the next scheduled firewall audit, although the details differ between organisations and systems"],
+    correct: [1, 2], why: "Control changes need approval and alerting. Correct includes: contain the transfer.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4178, rank: 1, role: "soc", topic: "Fact Check: Spraying Attempts per Account", difficulty: "INTERMEDIATE",
+    q: "2,400 failed logins hit 500 different accounts over 15 minutes from one source. How many attempts per account, on average?",
+    options: ["0.32","160","1.2e+06","4.8"],
+    correct: 3, why: "2400/500 = 4.8; low per-account counts suggest spraying.",
+    hint: "Divide by accounts."
+  },
+  {
+    id: 4179, rank: 1, role: "soc", type: "multiple-select", topic: "Red Flag: The audit log cleared by an administrator at 03:", difficulty: "INTERMEDIATE",
+    exhibit: "Net: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nEventID 1102: The audit log was cleared by user=administrator at 03:05\nProcess: excel.exe -> splwow64.exe (printing)\nAuth: 2,400 failed logons across 380 accounts, one attempt each, same source\nDNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Excel launching the print helper","High DNS volume from the central forwarder","Large scheduled backup to the approved vault","One failed logon per account across hundreds of accounts","The audit log cleared by an administrator at 03:05"],
+    correct: [3, 4], why: "Clearing logs hides activity. Spraying pattern.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4180, rank: 1, role: "soc", type: "true-false", topic: "Fact Check: Daily Log Volume", difficulty: "INTERMEDIATE",
+    q: "True or false: 8,000 events/s at 800 bytes: daily volume = 552,960.0 GB/day.",
+    options: ["False","True"],
+    correct: 0, why: "8000×800×86,400 = 553.0 GB. Remember: multiply by seconds in a day.",
+    hint: "Multiply by seconds in a day."
+  },
+  {
+    id: 4181, rank: 1, role: "soc", topic: "Root Cause: Macro Execution Chain", difficulty: "INTERMEDIATE",
+    q: "An office document opened by an accountant spawned a command shell, which then launched a script that downloaded a file. What is the most likely root cause?",
+    options: ["Accountants routinely spawn shells to open spreadsheets","The document viewer updated itself normally, in most cases and in normal conditions","A malicious macro in the document executed commands to deliver malware","The download was done by the antivirus scanner, as is common in many organisations"],
+    correct: 2, why: "An office app launching a shell is unusual.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4182, rank: 1, role: "soc", type: "multiple-select", topic: "Prioritise: Exploited first (Unmonitored VPN logins)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nShort log retention on proxies | 3 | 1 | No\nUnmonitored VPN logins | 5 | 4 | No\nStale threat intelligence feed | 3 | 2 | No\nNo DNS logging | 1 | 3 | No\nUntuned noisy alert rule | 4 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["No DNS logging","Unmonitored VPN logins","Short log retention on proxies","Untuned noisy alert rule","Stale threat intelligence feed"],
+    correct: [1, 4], why: "Top two are 20 and 6.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4183, rank: 1, role: "soc", topic: "Root Cause: Rule Change Before Alert", difficulty: "INTERMEDIATE",
+    q: "A firewall change removing an egress restriction was made at 17:55 and, at 18:10, large outbound transfers began from a database server. What is the most likely root cause?",
+    options: ["A control was weakened to allow data to leave, possibly by an attacker with admin access, in most cases","The transfer was caused by a clock error in the log, which is how many teams approach this kind of problem","Database servers routinely transfer data every evening, provided the owners agree and the decision is documented","Firewall changes cannot affect traffic volume"],
+    correct: 0, why: "Timing links the rule change to the exfiltration.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4184, rank: 1, role: "soc", topic: "Remediation: Account Creation Chain", difficulty: "INTERMEDIATE",
+    q: "Problem: A new account was created, made a domain admin and used right away. Which remediation is best?",
+    options: ["Remove the account only from domain admins and keep it","Disable the account, find who created it and hunt for the access path used","Wait to see whether the account is used again, although exceptions can occur","Rename the new account to something less visible, in most cases and in normal conditions"],
+    correct: 1, why: "Find the originating compromise. Correct: disable the account.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4185, rank: 1, role: "soc", type: "true-false", topic: "Root Cause: Service Account Interactive Login", difficulty: "INTERMEDIATE",
+    exhibit: "2025-05-09 14:02 4624 acct=svc-backup type=2 (interactive) host=FS01\n2025-05-09 14:03 5140 share=\\\\FS01\\HR acct=svc-backup",
+    q: "A service account normally used by a scheduled job signed in interactively to a file server and browsed several shares. True or false: the most likely root cause is that the service account credentials were stolen and used by a person.",
+    options: ["False","True"],
+    correct: 1, why: "A non-human account behaving like a human is suspect.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4186, rank: 1, role: "soc", topic: "Root Cause: Account Creation Chain", difficulty: "INTERMEDIATE",
+    q: "At 02:00 a new account was created, added to the domain admins group and used to sign in remotely within minutes. What is the most likely root cause?",
+    options: ["The IT team regularly creates temporary domain admins at 02:00, under typical conditions in practice","Account creation always involves a follow-up reset, as most teams would do after a short internal review","An attacker with sufficient privileges created a backdoor administrator account","The group addition was caused by a synchronisation fault, in most environments"],
+    correct: 2, why: "Creation plus immediate privilege use is suspicious.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4187, rank: 1, role: "soc", type: "multiple-select", topic: "Red Flag: A fixed-interval connection pattern with equal s (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Vulnerability scan 02:00: 12,000 connection attempts from scanner 10.9.0.5 (approved window)\nDNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)\nEventID 1102: The audit log was cleared by user=administrator at 03:05\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing\n10:00:01 10.1.4.22 -> 198.51.100.7:443 bytes=312 (repeats every 60s, 24h)",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["The audit log cleared by an administrator at 03:05","High DNS volume from the central forwarder","Scanner traffic during an approved window","A fixed-interval connection pattern with equal sizes","Varied-size web traffic during working hours"],
+    correct: [0, 3], why: "Regular beacons suggest malware callbacks. Clearing logs hides activity.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4188, rank: 1, role: "soc", topic: "Prioritise: Exploited first (Stale threat intelligence feed)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nEmail gateway logs not collected | 2 | 3 | No\nNo DNS logging | 4 | 2 | Yes\nStale threat intelligence feed | 2 | 5 | Yes\nShort log retention on proxies | 2 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Email gateway logs not collected","Short log retention on proxies","No DNS logging","Stale threat intelligence feed"],
+    correct: 3, why: "Stale threat intelligence feed ranks first with 10 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4189, rank: 1, role: "soc", topic: "Red Flag: One user requesting service tickets for many SPN", difficulty: "INTERMEDIATE",
+    exhibit: "Kerberos: TGS requests for 140 SPNs by user=jdoe in 90 seconds\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nAuth: user=ceo success from corporate VPN IP, MFA satisfied\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Varied-size web traffic during working hours","A VPN sign-in with MFA completed","Large scheduled backup to the approved vault","One user requesting service tickets for many SPNs quickly"],
+    correct: 3, why: "Matches Kerberoasting behaviour. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4190, rank: 1, role: "soc", type: "multiple-select", topic: "Red Flag: A hidden rule moving password messages to an arc", difficulty: "INTERMEDIATE",
+    exhibit: "Net: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nNet: host=db01 uploaded 18 GB to 192.0.2.88:443 between 01:00 and 03:00\nEmail: rule 'RSS' created via API, moves messages containing 'password' to Archive\nAuth: user=a.lee 2 failed then success from usual IP",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A service logon for the backup account at its schedule","A hidden rule moving password messages to an archive","Large scheduled backup to the approved vault","Eighteen GB sent from a database server overnight","One mistyped password then success from the usual address"],
+    correct: [1, 3], why: "Rule hides security notices. A large overnight upload suggests exfiltration.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4191, rank: 1, role: "soc", type: "multiple-select", topic: "Prioritise: Exploited first (No alert on admin group changes)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nCloud audit logs in one region only | 3 | 4 | No\nNo alert on admin group changes | 1 | 5 | Yes\nDetection rules with no owner | 4 | 2 | No\nEmail gateway logs not collected | 3 | 5 | No\nMissing endpoint telemetry on servers | 1 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["No alert on admin group changes","Detection rules with no owner","Missing endpoint telemetry on servers","Cloud audit logs in one region only","Email gateway logs not collected"],
+    correct: [0, 4], why: "Top two are 5 (exploited) and 15.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4192, rank: 1, role: "soc", topic: "Prioritise: Exploited first (No DNS logging)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo DNS logging | 4 | 4 | Yes\nShort log retention on proxies | 4 | 5 | No\nUntuned noisy alert rule | 1 | 2 | No\nNo alert on admin group changes | 1 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No alert on admin group changes","No DNS logging","Untuned noisy alert rule","Short log retention on proxies"],
+    correct: 1, why: "No DNS logging ranks first with 16 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4193, rank: 1, role: "soc", topic: "Remediation: DNS Tunnelling Suspicion", difficulty: "INTERMEDIATE",
+    exhibit: "q=a1b9f3c0d7e2...x.badzone.example TXT\nq=77ac01ee9d4b...y.badzone.example TXT\nq=0cc41b7e55ad...z.badzone.example TXT",
+    q: "Problem: A host sends many DNS queries with long random subdomains to one domain. Which remediation is best?",
+    options: ["Block the domain, isolate the host and inspect for data exfiltration, under typical conditions","Stop DNS on the whole network for one hour, in most cases and in normal conditions","Allow the domain because DNS is always trusted, although exceptions can occur","Increase the DNS time-to-live value"],
+    correct: 0, why: "Block and hunt for the pattern elsewhere. Correct: block the domain, isolate the host.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4194, rank: 1, role: "soc", type: "multiple-select", topic: "Fact Check: Daily Log Volume (2)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["1,500 events/s at 800 bytes: daily volume = 103.7 GB/day","1,500 events/s at 300 bytes: daily volume = 1.6 GB/day","2,500 events/s at 800 bytes: daily volume = 172.8 GB/day","8,000 events/s at 300 bytes: daily volume = 0.0 GB/day","4,000 events/s at 800 bytes: daily volume = 276,480.0 GB/day"],
+    correct: [0, 2], why: "2500×800×86,400 = 172.8 GB. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4195, rank: 1, role: "soc", topic: "Red Flag: The audit log cleared by an administrator at 03: (2)", difficulty: "INTERMEDIATE",
+    exhibit: "EventID 1102: The audit log was cleared by user=administrator at 03:05\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nAuth: user=a.lee 2 failed then success from usual IP\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A service logon for the backup account at its schedule","One mistyped password then success from the usual address","The audit log cleared by an administrator at 03:05","Large scheduled backup to the approved vault"],
+    correct: 2, why: "Clearing logs hides activity. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4196, rank: 1, role: "soc", type: "multiple-select", topic: "Fact Check: Alert Precision (4)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["400 alerts, 50 true positives: precision = 11.1%","250 alerts, 30 true positives: precision = 12.0%","250 alerts, 90 true positives: precision = 64.0%","200 alerts, 90 true positives: precision = 81.8%","400 alerts, 60 true positives: precision = 15.0%"],
+    correct: [1, 4], why: "Precision = 60/400 = 15.0%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4197, rank: 1, role: "soc", topic: "Remediation: Mailbox Rule Persistence", difficulty: "INTERMEDIATE",
+    q: "Problem: A hidden inbox rule forwards invoice messages externally. Which remediation is best?",
+    options: ["Remove the rule, reset credentials, revoke sessions and review sent mail for exposure","Block the external address at the firewall only, although the details differ between organisations and systems","Leave the rule so the attacker does not notice, as most teams would do after a short internal review","Close the incident because credentials were reset, under typical conditions in practice"],
+    correct: 0, why: "Search all mailboxes for similar rules.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4198, rank: 1, role: "soc", topic: "Remediation: Service Account Interactive Login", difficulty: "INTERMEDIATE",
+    exhibit: "2025-05-09 14:02 4624 acct=svc-backup type=2 (interactive) host=FS01\n2025-05-09 14:03 5140 share=\\\\FS01\\HR acct=svc-backup",
+    q: "Problem: A service account performed interactive logons and browsed shares. Which remediation is best?",
+    options: ["Rename the account and leave its permissions unchanged, under typical conditions in practice","Reduce the account's password length to avoid lockouts, in most environments","Disable the account, rotate its credentials and review everything it touched, as is common in many organisations","Ignore it because the account has a known purpose, which is how many teams approach this kind of problem"],
+    correct: 2, why: "Deny interactive logon rights. Correct: disable the account.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4199, rank: 1, role: "soc", type: "true-false", topic: "Root Cause: Mailbox Rule Persistence", difficulty: "INTERMEDIATE",
+    q: "After a phishing incident was closed, a new inbox rule silently forwards all messages containing the word invoice to an external address. True or false: the most likely root cause is that the attacker kept access by creating a mailbox forwarding rule during the original compromise.",
+    options: ["False","True"],
+    correct: 1, why: "Closing too early missed persistence. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4200, rank: 1, role: "soc", topic: "Prioritise: Exploited first (Unmonitored VPN logins) (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nDetection rules with no owner | 3 | 3 | No\nUnmonitored VPN logins | 3 | 4 | Yes\nNo DNS logging | 2 | 3 | Yes\nSensor blind spot in the data centre | 5 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No DNS logging","Sensor blind spot in the data centre","Detection rules with no owner","Unmonitored VPN logins"],
+    correct: 3, why: "Unmonitored VPN logins ranks first with 12 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4201, rank: 1, role: "soc", type: "true-false", topic: "Red Flag: One mistyped password then success from the usua", difficulty: "INTERMEDIATE",
+    exhibit: "Agent health: 3 laptops offline since Friday; users on leave\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nAuth: user=a.lee 2 failed then success from usual IP\nEmail: rule 'RSS' created via API, moves messages containing 'password' to Archive",
+    q: "True or false: the entry described as \"one mistyped password then success from the usual address\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Ordinary behaviour. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4202, rank: 2, role: "soc", type: "multiple-select", topic: "Prioritise: Weighted by asset (Sensor blind spot in the data centre)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nSensor blind spot in the data centre | 3 | 5 | 3\nNo alert on admin group changes | 2 | 1 | 2\nDetection rules with no owner | 1 | 3 | 1\nUnmonitored VPN logins | 4 | 2 | 3\nCloud audit logs in one region only | 3 | 1 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["No alert on admin group changes","Unmonitored VPN logins","Sensor blind spot in the data centre","Detection rules with no owner","Cloud audit logs in one region only"],
+    correct: [1, 2], why: "Top two are 45 and 24.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4203, rank: 2, role: "soc", topic: "Remediation: Hunting Hypothesis Result", difficulty: "ADVANCED",
+    q: "Problem: A finance application spawned a script interpreter on a single host. Which remediation is best?",
+    options: ["Close the hunt as a failure due to few results, although the details differ between organisations and systems","Document the finding as a baseline or create a detection if it proves malicious, as a general rule","Delete the host record from the inventory","Escalate to a major incident immediately without any checks"],
+    correct: 1, why: "Convert findings into detections or baselines.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4204, rank: 2, role: "soc", topic: "Remediation: Detection Gap After Migration", difficulty: "ADVANCED",
+    q: "Problem: Alerts for PowerShell abuse stopped after a log platform migration. Which remediation is best?",
+    options: ["Restore ingestion and parsing, then test the rule with a safe simulated event, as a general rule","Increase the alert severity to critical","Switch off script logging to reduce volume, which is how many teams approach this kind of problem","Disable the rule until the next quarter, although the details differ between organisations and systems"],
+    correct: 0, why: "Test coverage after every change. Correct: restore ingestion and parsing.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4205, rank: 2, role: "soc", topic: "Fact Check: Alert Backlog Burn Down", difficulty: "ADVANCED",
+    q: "An alert backlog holds 600 items. 250 new alerts arrive each day and the team closes 350 a day. In how many days is the backlog cleared?",
+    options: ["1.0 days","1.7 days","2.4 days","6.0 days"],
+    correct: 3, why: "Net burn 100/day; 600/100 = 6.0 days. Remember: use the net closure rate.",
+    hint: "Use the net closure rate."
+  },
+  {
+    id: 4206, rank: 2, role: "soc", type: "true-false", topic: "Red Flag: Encoded PowerShell from the deployment account w", difficulty: "ADVANCED",
+    exhibit: "Process: excel.exe -> splwow64.exe (printing)\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nAD: Replication request (DRSUAPI) from non-domain-controller 10.2.5.60\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318",
+    q: "True or false: the entry described as \"encoded PowerShell from the deployment account with a change ticket\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Planned management activity. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4207, rank: 2, role: "soc", topic: "Fact Check: Spraying Attempts per Account (2)", difficulty: "ADVANCED",
+    q: "3,000 failed logins hit 300 different accounts over 10 minutes from one source. How many attempts per account, on average?",
+    options: ["300","10","1","900000"],
+    correct: 1, why: "3000/300 = 10; low per-account counts suggest spraying.",
+    hint: "Divide by accounts."
+  },
+  {
+    id: 4208, rank: 2, role: "soc", topic: "Remediation: Lateral Movement Fingerprint", difficulty: "ADVANCED",
+    exhibit: "10:41:02 WS-17 -> SRV-01 4624 type=3 acct=adm.lee\n10:41:05 WS-17 -> SRV-02 4624 type=3 acct=adm.lee\n10:41:07 WS-17 -> SRV-03 4624 type=3 acct=adm.lee",
+    q: "Problem: A workstation used one account across 40 servers in minutes. Which remediation is best?",
+    options: ["Force a password change on the servers only, under typical conditions","Wait for confirmation that data was copied","Restrict admin logons to jump hosts and alert on fan-out patterns, in normal use","Limit the logon alert to ten servers, as is common in many organisations"],
+    correct: 2, why: "Contain, then review each target. Correct: restrict admin logons.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4209, rank: 2, role: "soc", type: "multiple-select", topic: "Fact Check: Alert Backlog Burn Down (2)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Backlog 600, 200 in/day, 260 closed/day: days to clear = 36000.0 days","Backlog 600, 200 in/day, 400 closed/day: days to clear = 1.5 days","Backlog 1200, 200 in/day, 300 closed/day: days to clear = 12.0 days","Backlog 600, 200 in/day, 300 closed/day: days to clear = 6.0 days","Backlog 1200, 250 in/day, 400 closed/day: days to clear = 180000.0 days"],
+    correct: [2, 3], why: "Net burn 100/day; 1200/100 = 12.0 days. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4210, rank: 2, role: "soc", type: "true-false", topic: "Fact Check: Analyst Capacity", difficulty: "ADVANCED",
+    q: "True or false: 300 alerts × 12 min with 6 productive hours: analysts = 10 analysts.",
+    options: ["False","True"],
+    correct: 1, why: "300×12/60 = 60 h; ÷6 = 10.0, rounded up 10. Remember: round up to whole people.",
+    hint: "Round up to whole people."
+  },
+  {
+    id: 4211, rank: 2, role: "soc", type: "true-false", topic: "Root Cause: Hunting Hypothesis Result", difficulty: "ADVANCED",
+    q: "A hunt for unusual parent-child process pairs found a finance application spawning a script interpreter once, on a single host. True or false: the most likely root cause is that it is conclusive evidence of a breach.",
+    options: ["False","True"],
+    correct: 0, why: "One rare event needs context not panic. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4212, rank: 2, role: "soc", topic: "Root Cause: Over-tuned Allowlist", difficulty: "ADVANCED",
+    q: "A suppression rule for a legitimate scanner uses a wildcard source range; an attacker moved inside the range and no alerts fired. What is the most likely root cause?",
+    options: ["Allowlists never create blind spots","The allowlist was too broad and not time-bound, creating a blind spot, in normal use","The scanner generated the attacker's traffic, which is how many teams approach this kind of problem","The detection engine cannot process wildcard rules, in most cases and in normal conditions"],
+    correct: 1, why: "A wildcard hides everything within it. Correct: the allowlist was too broad and not time-bound.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4213, rank: 2, role: "soc", type: "multiple-select", topic: "Remediation: Time Skew Distortion", difficulty: "ADVANCED",
+    q: "Problem: Event correlation failed because log sources use different time conventions. Which TWO remediations are best?",
+    options: ["Delete the VPN logs and rely on endpoint data","Ask analysts to guess the offset each time, provided the owners agree and the decision is documented","Move all devices to different time zones, although the details differ between organisations and systems","Add timestamp checks to onboarding of log sources, in most environments","Normalise timestamps to UTC at ingestion and verify time synchronisation sources, in practice"],
+    correct: [3, 4], why: "Fix at ingestion, not by memory.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4214, rank: 2, role: "soc", topic: "Prioritise: Weighted by asset (Analyst runbooks out of date)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnmonitored VPN logins | 4 | 3 | 2\nMissing endpoint telemetry on servers | 1 | 4 | 1\nDetection rules with no owner | 2 | 2 | 3\nAnalyst runbooks out of date | 5 | 3 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Analyst runbooks out of date","Unmonitored VPN logins","Detection rules with no owner","Missing endpoint telemetry on servers"],
+    correct: 0, why: "Analyst runbooks out of date ranks first with 30 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4215, rank: 2, role: "soc", type: "multiple-select", topic: "Red Flag: Scripted requests to payroll at night", difficulty: "ADVANCED",
+    exhibit: "Net: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets\nAdmin sign-in 03:15 from jump host during approved maintenance window MW-204\nAuth: user=a.lee 2 failed then success from usual IP\nProxy: user-agent 'python-requests/2.28' to payroll portal at 02:40, 900 requests",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Scripted requests to payroll at night","One mistyped password then success from the usual address","Large scheduled backup to the approved vault","A role assumption followed by new key creation and listing","An admin sign-in at night within an approved maintenance window"],
+    correct: [0, 3], why: "Automation against a sensitive app. Typical post-compromise sequence.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4216, rank: 2, role: "soc", topic: "Red Flag: A role assumption followed by new key creation a", difficulty: "ADVANCED",
+    exhibit: "DNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nAgent health: 3 laptops offline since Friday; users on leave\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["The endpoint security sensor reading lsass","High DNS volume from the central forwarder","Laptops offline while users are away","A role assumption followed by new key creation and listing"],
+    correct: 3, why: "Typical post-compromise sequence. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4217, rank: 2, role: "soc", topic: "Fact Check: Analyst Capacity (2)", difficulty: "ADVANCED",
+    q: "A SOC receives 300 alerts a day, each needing 10 minutes of analyst time. An analyst has 5 productive hours a day. What is the minimum number of analysts needed?",
+    options: ["13 analysts","7 analysts","10 analysts","5 analysts"],
+    correct: 2, why: "300×10/60 = 50 h; ÷5 = 10.0, rounded up 10. Remember: round up to whole people.",
+    hint: "Round up to whole people."
+  },
+  {
+    id: 4218, rank: 2, role: "soc", type: "multiple-select", topic: "Remediation: Over-tuned Allowlist", difficulty: "ADVANCED",
+    q: "Problem: A broad suppression rule hid attacker activity inside an allowed range. Which TWO remediations are best?",
+    options: ["Narrow the rule to specific hosts, add expiry and review, in normal use","Monitor suppression volumes and require approval for new suppressions","Widen the range further to reduce all noise, as is common in many organisations","Leave the rule and ask the scanner team to behave, in many situations","Remove detection for that rule type, although the details differ between organisations and systems"],
+    correct: [0, 1], why: "Specific, expiring suppressions are safer. Correct includes: narrow the rule to specific hosts.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4219, rank: 2, role: "soc", type: "multiple-select", topic: "Red Flag: A role assumption followed by new key creation a (2)", difficulty: "ADVANCED",
+    exhibit: "EventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily\nVulnerability scan 02:00: 12,000 connection attempts from scanner 10.9.0.5 (approved window)\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nAuth: 2,400 failed logons across 380 accounts, one attempt each, same source",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A service logon for the backup account at its schedule","Encoded PowerShell from the deployment account with a change ticket","A role assumption followed by new key creation and listing","Scanner traffic during an approved window","One failed logon per account across hundreds of accounts"],
+    correct: [2, 4], why: "Typical post-compromise sequence. Spraying pattern.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4220, rank: 2, role: "soc", topic: "Prioritise: Weighted by asset (Untuned noisy alert rule)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nAnalyst runbooks out of date | 2 | 1 | 2\nEmail gateway logs not collected | 5 | 2 | 1\nUntuned noisy alert rule | 2 | 2 | 3\nNo DNS logging | 2 | 3 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["No DNS logging","Analyst runbooks out of date","Untuned noisy alert rule","Email gateway logs not collected"],
+    correct: 2, why: "Untuned noisy alert rule ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4221, rank: 2, role: "soc", topic: "Prioritise: Weighted by asset (Unmonitored VPN logins)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo DNS logging | 4 | 5 | 1\nDetection rules with no owner | 5 | 3 | 2\nUnmonitored VPN logins | 5 | 5 | 2\nSensor blind spot in the data centre | 2 | 4 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Unmonitored VPN logins","Detection rules with no owner","Sensor blind spot in the data centre","No DNS logging"],
+    correct: 0, why: "Unmonitored VPN logins ranks first with 50 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4222, rank: 2, role: "soc", topic: "Root Cause: Lateral Movement Fingerprint", difficulty: "ADVANCED",
+    exhibit: "10:41:02 WS-17 -> SRV-01 4624 type=3 acct=adm.lee\n10:41:05 WS-17 -> SRV-02 4624 type=3 acct=adm.lee\n10:41:07 WS-17 -> SRV-03 4624 type=3 acct=adm.lee",
+    q: "One workstation authenticates to 40 servers within three minutes using the same account with network logons, after a single prior failed attempt. What is the most likely root cause?",
+    options: ["A load balancer is spreading user sessions, as is common in many organisations","Network logons always involve many servers","The account is part of a nightly patch run, under typical conditions in practice","Compromised credentials are being used to move laterally across servers, in most cases"],
+    correct: 3, why: "Fast fan-out is not human behaviour. Correct: compromised credentials are being used.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4223, rank: 2, role: "soc", type: "multiple-select", topic: "Red Flag: A hidden rule moving password messages to an arc (2)", difficulty: "ADVANCED",
+    exhibit: "Admin sign-in 03:15 from jump host during approved maintenance window MW-204\nKerberos: TGS requests for 140 SPNs by user=jdoe in 90 seconds\nEmail: rule 'RSS' created via API, moves messages containing 'password' to Archive\nAuth: user=ceo success from corporate VPN IP, MFA satisfied\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An admin sign-in at night within an approved maintenance window","A service logon for the backup account at its schedule","One user requesting service tickets for many SPNs quickly","A VPN sign-in with MFA completed","A hidden rule moving password messages to an archive"],
+    correct: [2, 4], why: "Rule hides security notices. Matches Kerberoasting behaviour.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4224, rank: 2, role: "soc", topic: "Fact Check: Alert Backlog Burn Down (3)", difficulty: "ADVANCED",
+    q: "An alert backlog holds 900 items. 300 new alerts arrive each day and the team closes 350 a day. In how many days is the backlog cleared?",
+    options: ["3.0 days","18.0 days","1.4 days","2.6 days"],
+    correct: 1, why: "Net burn 50/day; 900/50 = 18.0 days. Remember: use the net closure rate.",
+    hint: "Use the net closure rate."
+  },
+  {
+    id: 4225, rank: 2, role: "soc", topic: "Remediation: Shadow Admin Discovery", difficulty: "ADVANCED",
+    q: "Problem: A standard user can reset passwords of privileged accounts through delegation. Which remediation is best?",
+    options: ["Hide the group name, as most teams would do after a short internal review","Add the user to the administrators group for transparency, provided the owners agree and the decision is documented","Ignore the issue because the user has not abused it, although the details differ between organisations and systems","Map privilege paths regularly and alert on changes to sensitive groups, under typical conditions in practice"],
+    correct: 3, why: "Review privilege paths, not just group names. Correct: map privilege paths regularly.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4226, rank: 2, role: "soc", topic: "Root Cause: Time Skew Distortion", difficulty: "ADVANCED",
+    q: "Correlation between VPN and endpoint events failed because VPN logs record local time without a zone, while endpoint logs use UTC. What is the most likely root cause?",
+    options: ["Endpoint logs are corrupted at the source","The VPN logs are encrypted, provided the owners agree and the decision is documented","Inconsistent timestamps and missing time zone data prevented accurate correlation","Correlation cannot work across different vendors, as most teams would do after a short internal review"],
+    correct: 2, why: "Time normalisation is basic to correlation. Correct: inconsistent timestamps.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4227, rank: 2, role: "soc", type: "multiple-select", topic: "Prioritise: Weighted by asset (Missing endpoint telemetry on servers)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nAnalyst runbooks out of date | 2 | 4 | 2\nUnmonitored VPN logins | 1 | 2 | 1\nNo DNS logging | 5 | 3 | 1\nMissing endpoint telemetry on servers | 3 | 3 | 3\nShort log retention on proxies | 1 | 5 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Unmonitored VPN logins","Missing endpoint telemetry on servers","Analyst runbooks out of date","Short log retention on proxies","No DNS logging"],
+    correct: [1, 2], why: "Top two are 27 and 16.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4228, rank: 2, role: "soc", topic: "Prioritise: Weighted by asset (Untuned noisy alert rule) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nShort log retention on proxies | 5 | 1 | 1\nDetection rules with no owner | 3 | 4 | 1\nUntuned noisy alert rule | 5 | 5 | 1\nMissing endpoint telemetry on servers | 3 | 2 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Missing endpoint telemetry on servers","Untuned noisy alert rule","Detection rules with no owner","Short log retention on proxies"],
+    correct: 1, why: "Untuned noisy alert rule ranks first with 25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4229, rank: 2, role: "soc", type: "true-false", topic: "Root Cause: Shadow Admin Discovery", difficulty: "ADVANCED",
+    q: "An audit finds a standard user with permission to reset passwords of domain admins through a delegated group. True or false: the most likely root cause is that the user is already a domain administrator.",
+    options: ["False","True"],
+    correct: 0, why: "Indirect rights equal administrator power. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4230, rank: 2, role: "soc", topic: "Root Cause: Detection Gap After Migration", difficulty: "ADVANCED",
+    q: "After migrating to a new log platform, alerts for PowerShell abuse stopped firing, although test commands still run on endpoints. What is the most likely root cause?",
+    options: ["The new platform does not ingest or parse the script logging source used by the rule, in most environments","The endpoints stopped executing scripts","The alert thresholds were lowered automatically, as most teams would do after a short internal review","Attackers no longer use PowerShell since the migration, in most cases and in normal conditions"],
+    correct: 0, why: "Silent data loss breaks detections.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4231, rank: 3, role: "soc", topic: "Remediation: Threat Intel Noise", difficulty: "EXPERT",
+    q: "Problem: Adding a large feed increased false positives without improving detection. Which remediation is best?",
+    options: ["Ignore indicators from now on, although the details differ between organisations and systems","Block every indicator automatically, as most teams would do after a short internal review","Add more feeds to increase coverage","Score and age indicators, filter for relevance and test the feed's value before blocking, as a rule"],
+    correct: 3, why: "Measure each source's precision. Correct: score and age indicators.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4232, rank: 3, role: "soc", topic: "Red Flag: A role assumption followed by new key creation a (3)", difficulty: "EXPERT",
+    exhibit: "Cloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nAgent health: 3 laptops offline since Friday; users on leave\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Encoded PowerShell from the deployment account with a change ticket","A role assumption by the pipeline during a release","A role assumption followed by new key creation and listing","Laptops offline while users are away"],
+    correct: 2, why: "Typical post-compromise sequence. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4233, rank: 3, role: "soc", topic: "Red Flag: An endpoint agent silent since late evening", difficulty: "EXPERT",
+    exhibit: "DNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nAgent health: server SRV-DB02 agent stopped 23:10; no heartbeat since",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["An endpoint agent silent since late evening","High DNS volume from the central forwarder","A role assumption by the pipeline during a release","The endpoint security sensor reading lsass"],
+    correct: 0, why: "Possible tampering. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4234, rank: 3, role: "soc", topic: "Root Cause: Threat Intel Noise", difficulty: "EXPERT",
+    q: "The team added a large public indicator feed and false positives rose sharply, while detections of actual incidents did not change. What is the most likely root cause?",
+    options: ["False positives are unavoidable and constant, provided the owners agree and the decision is documented","Indicators were ingested without quality scoring, expiry or relevance filtering, under typical conditions","The feed was too small, in most cases","Threat intelligence is always valueless, in most cases and in normal conditions"],
+    correct: 1, why: "Quantity is not quality in intelligence. Correct: indicators were ingested without quality scoring.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4235, rank: 3, role: "soc", type: "multiple-select", topic: "Prioritise: Residual risk (Untuned noisy alert rule)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo DNS logging | 3 | 3 | 90%\nUntuned noisy alert rule | 2 | 4 | 0%\nDetection rules with no owner | 5 | 3 | 75%\nSensor blind spot in the data centre | 2 | 3 | 90%\nStale threat intelligence feed | 2 | 5 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["No DNS logging","Stale threat intelligence feed","Detection rules with no owner","Untuned noisy alert rule","Sensor blind spot in the data centre"],
+    correct: [1, 3], why: "Top two are 8 and 7.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4236, rank: 3, role: "soc", topic: "Fact Check: Alert Backlog Burn Down (4)", difficulty: "EXPERT",
+    q: "An alert backlog holds 600 items. 300 new alerts arrive each day and the team closes 350 a day. In how many days is the backlog cleared?",
+    options: ["12.0 days","1.7 days","2.0 days","0.9 days"],
+    correct: 0, why: "Net burn 50/day; 600/50 = 12.0 days. Remember: use the net closure rate.",
+    hint: "Use the net closure rate."
+  },
+  {
+    id: 4237, rank: 3, role: "soc", type: "multiple-select", topic: "Remediation: Playbook Automation Misfire", difficulty: "EXPERT",
+    q: "Problem: An automated block caused a business outage after a false positive. Which TWO remediations are best?",
+    options: ["Add allowlist checks, impact thresholds and approval gates for blocks affecting critical services, in most organisations","Block faster to reduce the dwell time, as a rule","Disable all automation permanently","Let each analyst decide with no playbook","Test playbooks in staging and measure false positive impact before enabling blocking"],
+    correct: [0, 4], why: "Test and gate high-impact actions. Correct includes: add allowlist checks.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4238, rank: 3, role: "soc", topic: "Root Cause: Playbook Automation Misfire", difficulty: "EXPERT",
+    q: "An automated response blocked a partner's IP range after a false positive and stopped invoice processing for four hours. What is the most likely root cause?",
+    options: ["The partner caused the outage deliberately, under typical conditions in practice","Automation is always unsafe and should never be used","The false positive was impossible to prevent, in most cases and in normal conditions","Automation lacked guardrails such as asset criticality checks"],
+    correct: 3, why: "Guardrails keep automation safe.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4239, rank: 3, role: "soc", topic: "Prioritise: Residual risk (Missing endpoint telemetry on servers)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nStale threat intelligence feed | 2 | 5 | 75%\nEmail gateway logs not collected | 3 | 5 | 75%\nMissing endpoint telemetry on servers | 3 | 2 | 25%\nSensor blind spot in the data centre | 3 | 2 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Sensor blind spot in the data centre","Stale threat intelligence feed","Missing endpoint telemetry on servers","Email gateway logs not collected"],
+    correct: 2, why: "Missing endpoint telemetry on servers ranks first with 4.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4240, rank: 3, role: "soc", type: "multiple-select", topic: "Remediation: Containment Delay", difficulty: "EXPERT",
+    q: "Problem: Containment waited on a slow approval chain. Which TWO remediations are best?",
+    options: ["Contain only after the investigation is complete, in most cases and in normal conditions","Rehearse the process and measure time to contain","Hire more managers to share the approval, which is how many teams approach this kind of problem","Remove approvals for every action regardless of impact, in most organisations","Pre-approve containment actions for defined severities, in most teams"],
+    correct: [1, 4], why: "Delegate in advance and rehearse.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4241, rank: 3, role: "soc", topic: "Remediation: Coverage Illusion", difficulty: "EXPERT",
+    q: "Problem: Mapped coverage far exceeds tested detection results. Which remediation is best?",
+    options: ["Remove untested techniques from the map, although exceptions can occur","Run regular detection validation and report tested coverage with gaps","Buy a larger set of detection rules, provided the owners agree and the decision is documented","Report the mapped number to leadership and stop testing, in most organisations"],
+    correct: 1, why: "Report tested coverage. Correct: run regular detection validation.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4242, rank: 3, role: "soc", topic: "Remediation: Retention And Hunting", difficulty: "EXPERT",
+    q: "Problem: Investigation needs data older than hot storage retention. Which remediation is best?",
+    options: ["Reduce retention to cut costs further, in most environments","Align retention with threat dwell time and compliance needs","Retain only alerts and discard raw logs, in most organisations","Delete archives older than 30 days"],
+    correct: 1, why: "Keep high-value sources longer. Correct: align retention with threat dwell time.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4243, rank: 3, role: "soc", type: "multiple-select", topic: "Fact Check: Tested Detection Coverage", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["100/150 mapped, 30 firing in tests: tested coverage = 20.0%","80/120 mapped, 30 firing in tests: tested coverage = 25.0%","80/150 mapped, 30 firing in tests: tested coverage = 33.3%","100/100 mapped, 40 firing in tests: tested coverage = 100.0%","80/120 mapped, 55 firing in tests: tested coverage = 20.8%"],
+    correct: [0, 1], why: "Tested coverage = 30/150 = 20.0%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4244, rank: 3, role: "soc", topic: "Fact Check: Retention Storage Sizing", difficulty: "EXPERT",
+    q: "A SIEM ingests 900 GB per day and must keep 365 days. Storage compresses data 5:1. About how many TB of storage is needed (1 TB = 1,000 GB)?",
+    options: ["65,700.0 TB","1,642.5 TB","65.7 TB","328.5 TB"],
+    correct: 2, why: "900×365/5 = 65,700 GB = 65.7 TB. Remember: divide by the compression ratio.",
+    hint: "Divide by the compression ratio."
+  },
+  {
+    id: 4245, rank: 3, role: "soc", type: "true-false", topic: "Red Flag: Directory replication requested by a non-control", difficulty: "EXPERT",
+    exhibit: "Process: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nAD: Replication request (DRSUAPI) from non-domain-controller 10.2.5.60\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nDNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)",
+    q: "True or false: the entry described as \"directory replication requested by a non-controller host\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "DCSync-style credential theft. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4246, rank: 3, role: "soc", topic: "Red Flag: The same WMI subscription across twelve hosts in", difficulty: "EXPERT",
+    exhibit: "WMI event subscription 'Updater' created on 12 hosts within 4 minutes by one account\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nProcess: excel.exe -> splwow64.exe (printing)\nAdmin sign-in 03:15 from jump host during approved maintenance window MW-204",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Encoded PowerShell from the deployment account with a change ticket","Excel launching the print helper","An admin sign-in at night within an approved maintenance window","The same WMI subscription across twelve hosts in minutes"],
+    correct: 3, why: "Scripted persistence at scale. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4247, rank: 3, role: "soc", topic: "Prioritise: Residual risk (Untuned noisy alert rule) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnmonitored VPN logins | 2 | 4 | 90%\nAnalyst runbooks out of date | 4 | 5 | 75%\nUntuned noisy alert rule | 5 | 5 | 25%\nCloud audit logs in one region only | 5 | 2 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Untuned noisy alert rule","Cloud audit logs in one region only","Analyst runbooks out of date","Unmonitored VPN logins"],
+    correct: 0, why: "Untuned noisy alert rule ranks first with 18.75 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4248, rank: 3, role: "soc", topic: "Root Cause: Retention And Hunting", difficulty: "EXPERT",
+    q: "A hunt for activity from 120 days ago failed because hot storage keeps only 90 days, and archive search takes days. What is the most likely root cause?",
+    options: ["Attackers only act within 90 days, although the details differ between organisations and systems","Retention tiers were set by cost, not by how long adversaries typically stay undetected, as a general rule","Archived data cannot ever be searched, provided the owners agree and the decision is documented","Hot storage retains data indefinitely"],
+    correct: 1, why: "Dwell time can exceed retention. Correct: retention tiers were set by cost.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4249, rank: 3, role: "soc", topic: "Fact Check: Analyst Capacity (3)", difficulty: "EXPERT",
+    q: "A SOC receives 900 alerts a day, each needing 10 minutes of analyst time. An analyst has 6 productive hours a day. What is the minimum number of analysts needed?",
+    options: ["25 analysts","12 analysts","19 analysts","28 analysts"],
+    correct: 0, why: "900×10/60 = 150 h; ÷6 = 25.0, rounded up 25. Remember: round up to whole people.",
+    hint: "Round up to whole people."
+  },
+  {
+    id: 4250, rank: 3, role: "soc", topic: "Red Flag: A remote thread created in the lsass process", difficulty: "EXPERT",
+    exhibit: "Process: excel.exe -> splwow64.exe (printing)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nSysmon 8: svchost.exe created remote thread in lsass.exe\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["The endpoint security sensor reading lsass","Excel launching the print helper","Encoded PowerShell from the deployment account with a change ticket","A remote thread created in the lsass process"],
+    correct: 3, why: "Credential theft indicator. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4251, rank: 3, role: "soc", type: "true-false", topic: "Root Cause: Containment Delay", difficulty: "EXPERT",
+    q: "In a past incident, isolation of the compromised servers took six hours because approval needed three managers and one was on leave. True or false: the most likely root cause is that isolation never reduces damage.",
+    options: ["False","True"],
+    correct: 0, why: "Slow authority is a process flaw. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4252, rank: 3, role: "soc", type: "true-false", topic: "Fact Check: Alert Backlog Burn Down (5)", difficulty: "EXPERT",
+    q: "True or false: Backlog 900, 200 in/day, 260 closed/day: days to clear = 2.0 days.",
+    options: ["False","True"],
+    correct: 0, why: "Net burn 60/day; 900/60 = 15.0 days. Remember: use the net closure rate.",
+    hint: "Use the net closure rate."
+  },
+  {
+    id: 4253, rank: 3, role: "soc", topic: "Root Cause: Coverage Illusion", difficulty: "EXPERT",
+    q: "A mapping shows 90 percent coverage of attack techniques, but detection tests show only 40 percent actually fire. What is the most likely root cause?",
+    options: ["Tests always understate coverage, although the details differ between organisations and systems","Mapping is more reliable than testing","Coverage was assessed by rule existence rather than validated detection performance","Techniques cannot be tested safely"],
+    correct: 2, why: "Existence is not effectiveness. Correct: coverage was assessed.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4254, rank: 3, role: "soc", topic: "Prioritise: Residual risk (Unmonitored VPN logins)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud audit logs in one region only | 3 | 5 | 75%\nUnmonitored VPN logins | 3 | 4 | 0%\nMissing endpoint telemetry on servers | 5 | 2 | 0%\nNo alert on admin group changes | 4 | 2 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["No alert on admin group changes","Unmonitored VPN logins","Missing endpoint telemetry on servers","Cloud audit logs in one region only"],
+    correct: 1, why: "Unmonitored VPN logins ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4255, rank: 3, role: "soc", type: "true-false", topic: "Prioritise: Residual risk (pair)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo alert on admin group changes | 3 | 5 | 0%\nDetection rules with no owner | 4 | 5 | 75%\nEmail gateway logs not collected | 5 | 4 | 0%\nUnmonitored VPN logins | 4 | 4 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Unmonitored VPN logins\" should be addressed before \"Detection rules with no owner\".",
+    options: ["False","True"],
+    correct: 0, why: "1.6 versus 5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4256, rank: 3, role: "soc", type: "multiple-select", topic: "Red Flag: The same WMI subscription across twelve hosts in (2)", difficulty: "EXPERT",
+    exhibit: "AD: Replication request (DRSUAPI) from non-domain-controller 10.2.5.60\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nProcess: excel.exe -> splwow64.exe (printing)\nAdmin sign-in 03:15 from jump host during approved maintenance window MW-204\nWMI event subscription 'Updater' created on 12 hosts within 4 minutes by one account",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An admin sign-in at night within an approved maintenance window","Excel launching the print helper","Directory replication requested by a non-controller host","The same WMI subscription across twelve hosts in minutes","The endpoint security sensor reading lsass"],
+    correct: [2, 3], why: "Scripted persistence at scale. DCSync-style credential theft.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4257, rank: 3, role: "soc", type: "multiple-select", topic: "Fact Check: Tested Detection Coverage (2)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["100/150 mapped, 30 firing in tests: tested coverage = 86.7%","80/100 mapped, 30 firing in tests: tested coverage = 50.0%","95/150 mapped, 60 firing in tests: tested coverage = 103.3%","100/150 mapped, 55 firing in tests: tested coverage = 36.7%","95/120 mapped, 40 firing in tests: tested coverage = 33.3%"],
+    correct: [3, 4], why: "Tested coverage = 55/150 = 36.7%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4258, rank: 3, role: "soc", topic: "Prioritise: Residual risk (Cloud audit logs in one region only)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud audit logs in one region only | 5 | 3 | 0%\nMissing endpoint telemetry on servers | 2 | 3 | 75%\nStale threat intelligence feed | 4 | 3 | 50%\nAnalyst runbooks out of date | 3 | 2 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Stale threat intelligence feed","Missing endpoint telemetry on servers","Analyst runbooks out of date","Cloud audit logs in one region only"],
+    correct: 3, why: "Cloud audit logs in one region only ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4259, rank: 4, role: "soc", topic: "Root Cause: Cloud Log Blind Spot", difficulty: "EXPERT",
+    q: "An investigation found attacker actions in a cloud tenant that were never visible because audit logging for a region was never enabled. What is the most likely root cause?",
+    options: ["Logging coverage was not verified across all regions and accounts, as is common in many organisations","Cloud providers disable logs automatically, although the details differ between organisations and systems","Logging in cloud has no value, in most environments","Attackers cannot operate in unused regions, as a rule"],
+    correct: 0, why: "Unlogged regions are blind spots.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4260, rank: 4, role: "soc", topic: "Root Cause: Alert Metrics Perversity", difficulty: "EXPERT",
+    q: "Analysts are rated by alerts closed per hour; recently, mean time to close dropped but missed true positives increased. What is the most likely root cause?",
+    options: ["Analysts are lazy by nature, under typical conditions","Faster closure always improves detection","Incentives favour speed over triage quality","True positives cannot be measured, as a general rule"],
+    correct: 2, why: "Speed targets drive shortcuts. Correct: incentives favour speed over triage quality.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4261, rank: 4, role: "soc", topic: "Red Flag: A rule marked covered despite never firing in te", difficulty: "EXPERT",
+    exhibit: "Detection tests: rule T1003 not fired in 5 of 5 exercises; marked 'covered'\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A Run key added by the vendor installer","A rule marked covered despite never firing in tests","Encoded PowerShell from the deployment account with a change ticket","A role assumption by the pipeline during a release"],
+    correct: 1, why: "Coverage claim unsupported by evidence. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4262, rank: 4, role: "soc", type: "multiple-select", topic: "Prioritise: Loss per dollar (Cloud audit logs in one region only)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo DNS logging | 10% | $100,000 | $40,000\nStale threat intelligence feed | 20% | $1,500,000 | $40,000\nDetection rules with no owner | 30% | $1,500,000 | $150,000\nCloud audit logs in one region only | 20% | $800,000 | $20,000\nNo alert on admin group changes | 10% | $200,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Stale threat intelligence feed","No alert on admin group changes","No DNS logging","Cloud audit logs in one region only","Detection rules with no owner"],
+    correct: [0, 3], why: "Top two are 8 and 7.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4263, rank: 4, role: "soc", topic: "Red Flag: The same WMI subscription across twelve hosts in (3)", difficulty: "EXPERT",
+    exhibit: "WMI event subscription 'Updater' created on 12 hosts within 4 minutes by one account\nProcess: excel.exe -> splwow64.exe (printing)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["The same WMI subscription across twelve hosts in minutes","Excel launching the print helper","A role assumption by the pipeline during a release","The endpoint security sensor reading lsass"],
+    correct: 0, why: "Scripted persistence at scale. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4264, rank: 4, role: "soc", topic: "Prioritise: Loss per dollar (Short log retention on proxies)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nShort log retention on proxies | 30% | $800,000 | $80,000\nStale threat intelligence feed | 20% | $200,000 | $80,000\nUnmonitored VPN logins | 10% | $100,000 | $80,000\nNo DNS logging | 5% | $100,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Stale threat intelligence feed","Unmonitored VPN logins","Short log retention on proxies","No DNS logging"],
+    correct: 2, why: "Short log retention on proxies ranks first with 3 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4265, rank: 4, role: "soc", topic: "Remediation: Alert Metrics Perversity", difficulty: "EXPERT",
+    q: "Problem: Closing speed rose while missed true positives increased. Which remediation is best?",
+    options: ["Penalise any analyst who escalates alerts, which is how many teams approach this kind of problem","Remove metrics entirely, although the details differ between organisations and systems","Increase the closing target to push for more speed","Use feedback loops that include missed detection and escalation accuracy, although exceptions can occur"],
+    correct: 3, why: "Balance speed with quality review. Correct: use feedback loops that include missed detection.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4266, rank: 4, role: "soc", topic: "Fact Check: Tested Detection Coverage (3)", difficulty: "EXPERT",
+    q: "A detection map shows 90 of 120 priority techniques covered by rules. Validation tests show only 48 of those rules fire on real data. What is the tested coverage?",
+    options: ["40.0%","35.0%","53.3%","75.0%"],
+    correct: 0, why: "Tested coverage = 48/120 = 40.0%. Remember: use tested, not mapped.",
+    hint: "Use tested, not mapped."
+  },
+  {
+    id: 4267, rank: 4, role: "soc", topic: "Root Cause: Purple Team Finding", difficulty: "EXPERT",
+    q: "During an exercise, an emulated technique went undetected even though the rule exists, because the sensor did not log the needed event. What is the most likely root cause?",
+    options: ["The rule logic is always the cause when detections fail, in most environments","A data collection gap meant the detection logic had nothing to evaluate, as is common in many organisations","The exercise team used techniques that cannot be seen, under typical conditions in practice","Logging is only needed for compliance, as most teams would do after a short internal review"],
+    correct: 1, why: "Detection needs data first. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4268, rank: 4, role: "soc", topic: "Prioritise: Loss per dollar (Detection rules with no owner)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nDetection rules with no owner | 10% | $100,000 | $20,000\nMissing endpoint telemetry on servers | 5% | $800,000 | $150,000\nNo DNS logging | 2% | $200,000 | $150,000\nSensor blind spot in the data centre | 5% | $100,000 | $150,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Missing endpoint telemetry on servers","Sensor blind spot in the data centre","No DNS logging","Detection rules with no owner"],
+    correct: 3, why: "Detection rules with no owner ranks first with 0.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4269, rank: 4, role: "soc", topic: "Prioritise: Loss per dollar (Stale threat intelligence feed)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUntuned noisy alert rule | 2% | $1,500,000 | $300,000\nSensor blind spot in the data centre | 5% | $800,000 | $40,000\nEmail gateway logs not collected | 2% | $200,000 | $20,000\nStale threat intelligence feed | 30% | $200,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Email gateway logs not collected","Sensor blind spot in the data centre","Stale threat intelligence feed","Untuned noisy alert rule"],
+    correct: 2, why: "Stale threat intelligence feed ranks first with 1.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4270, rank: 4, role: "soc", topic: "Remediation: Detection Engineering Debt", difficulty: "EXPERT",
+    q: "Problem: A large rule set has no owners, tests or documented purpose. Which remediation is best?",
+    options: ["Introduce rule ownership, testing and review, then retire or fix unowned rules by risk, as is common in many organisations","Disable all rules without owners without review, in most cases and in normal conditions","Add more rules to cover the gaps, provided the owners agree and the decision is documented","Delete every rule and rebuild from scratch overnight"],
+    correct: 0, why: "Govern the life cycle. Correct: introduce rule ownership.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4271, rank: 4, role: "soc", topic: "Red Flag: A rule marked covered despite never firing in te (2)", difficulty: "EXPERT",
+    exhibit: "Detection tests: rule T1003 not fired in 5 of 5 exercises; marked 'covered'\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["The endpoint security sensor reading lsass","Large scheduled backup to the approved vault","A role assumption by the pipeline during a release","A rule marked covered despite never firing in tests"],
+    correct: 3, why: "Coverage claim unsupported by evidence. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4272, rank: 4, role: "soc", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (3)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo DNS logging | 2% | $400,000 | $300,000\nStale threat intelligence feed | 30% | $400,000 | $80,000\nUnmonitored VPN logins | 30% | $400,000 | $300,000\nUntuned noisy alert rule | 5% | $800,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unmonitored VPN logins\" should be addressed before \"Stale threat intelligence feed\".",
+    options: ["False","True"],
+    correct: 0, why: "0.4 versus 1.5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4273, rank: 4, role: "soc", type: "multiple-select", topic: "Fact Check: Tested Detection Coverage (4)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["80/120 mapped, 60 firing in tests: tested coverage = 50.0%","90/120 mapped, 55 firing in tests: tested coverage = 29.2%","100/100 mapped, 48 firing in tests: tested coverage = 48.0%","80/100 mapped, 30 firing in tests: tested coverage = 110.0%","80/100 mapped, 55 firing in tests: tested coverage = 135.0%"],
+    correct: [0, 2], why: "Tested coverage = 60/120 = 50.0%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4274, rank: 4, role: "soc", type: "multiple-select", topic: "Remediation: Purple Team Finding", difficulty: "EXPERT",
+    q: "Problem: A rule existed but did not fire because the sensor lacked the needed event. Which TWO remediations are best?",
+    options: ["Enable the required telemetry, retest and add a data-availability check to the detection","Rewrite the rule syntax and skip retesting, provided the owners agree and the decision is documented","Track data source coverage per technique alongside rule coverage, in many situations","Remove the technique from the framework mapping, which is how many teams approach this kind of problem","Ask the exercise team to avoid that technique"],
+    correct: [0, 2], why: "Telemetry gaps must be fixed first. Correct includes: enable the required telemetry.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4275, rank: 4, role: "soc", topic: "Remediation: Cloud Log Blind Spot", difficulty: "EXPERT",
+    q: "Problem: Attacker actions were invisible because audit logging was off in one region. Which remediation is best?",
+    options: ["Turn on logging after incidents occur, under typical conditions","Alert on disabled or gap logging and test log completeness regularly, in most environments","Enable logging only in the region used most often, in most cases and in normal conditions","Rely on the provider to alert on suspicious activity, in many situations"],
+    correct: 1, why: "Verify logging on every region. Correct: alert on disabled or gap logging.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4276, rank: 4, role: "soc", type: "true-false", topic: "Fact Check: Tested Detection Coverage (5)", difficulty: "EXPERT",
+    q: "True or false: 80/120 mapped, 55 firing in tests: tested coverage = 112.5%.",
+    options: ["False","True"],
+    correct: 0, why: "Tested coverage = 55/120 = 45.8%. Remember: use tested, not mapped.",
+    hint: "Use tested, not mapped."
+  },
+  {
+    id: 4277, rank: 4, role: "soc", topic: "Red Flag: Directory replication requested by a non-control (2)", difficulty: "EXPERT",
+    exhibit: "PowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nAD: Replication request (DRSUAPI) from non-domain-controller 10.2.5.60\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nDNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Encoded PowerShell from the deployment account with a change ticket","A role assumption by the pipeline during a release","Directory replication requested by a non-controller host","High DNS volume from the central forwarder"],
+    correct: 2, why: "DCSync-style credential theft. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4278, rank: 4, role: "soc", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (4)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nStale threat intelligence feed | 30% | $100,000 | $40,000\nSensor blind spot in the data centre | 2% | $800,000 | $80,000\nAnalyst runbooks out of date | 30% | $800,000 | $150,000\nDetection rules with no owner | 30% | $400,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Analyst runbooks out of date\".",
+    options: ["False","True"],
+    correct: 1, why: "3 versus 1.6: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4279, rank: 4, role: "soc", type: "true-false", topic: "Fact Check: Tested Detection Coverage (6)", difficulty: "EXPERT",
+    q: "True or false: 100/150 mapped, 40 firing in tests: tested coverage = 40.0%.",
+    options: ["False","True"],
+    correct: 0, why: "Tested coverage = 40/150 = 26.7%. Remember: use tested, not mapped.",
+    hint: "Use tested, not mapped."
+  },
+  {
+    id: 4280, rank: 4, role: "soc", topic: "Red Flag: The same WMI subscription across twelve hosts in (4)", difficulty: "EXPERT",
+    exhibit: "PowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nWMI event subscription 'Updater' created on 12 hosts within 4 minutes by one account\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nEventID 4624: user=svc-backup logon type 5 (service) at 02:00 daily",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["The same WMI subscription across twelve hosts in minutes","A service logon for the backup account at its schedule","Encoded PowerShell from the deployment account with a change ticket","A role assumption by the pipeline during a release"],
+    correct: 0, why: "Scripted persistence at scale. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4281, rank: 4, role: "soc", type: "true-false", topic: "Red Flag: An admin sign-in at night within an approved mai", difficulty: "EXPERT",
+    exhibit: "09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing\nAdmin sign-in 03:15 from jump host during approved maintenance window MW-204\nVulnerability scan 02:00: 12,000 connection attempts from scanner 10.9.0.5 (approved window)\nAD: Replication request (DRSUAPI) from non-domain-controller 10.2.5.60",
+    q: "True or false: the entry described as \"an admin sign-in at night within an approved maintenance window\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Authorised. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4282, rank: 4, role: "soc", topic: "Fact Check: Tested Detection Coverage (7)", difficulty: "EXPERT",
+    q: "A detection map shows 95 of 150 priority techniques covered by rules. Validation tests show only 60 of those rules fire on real data. What is the tested coverage?",
+    options: ["23.3%","63.2%","40.0%","63.3%"],
+    correct: 2, why: "Tested coverage = 60/150 = 40.0%. Remember: use tested, not mapped.",
+    hint: "Use tested, not mapped."
+  },
+  {
+    id: 4283, rank: 4, role: "soc", topic: "Root Cause: Detection Engineering Debt", difficulty: "EXPERT",
+    q: "Over three years the SIEM accumulated 1,800 rules; 60 percent have no owner, no test and no documented purpose. What is the most likely root cause?",
+    options: ["The SIEM generates rules automatically with owners, as is common in many organisations","Rules were added without lifecycle governance, so quality and relevance decayed","Large rule sets are always stronger, in most cases and in normal conditions","Documentation prevents rules from firing, as most teams would do after a short internal review"],
+    correct: 1, why: "Unmanaged growth decays quality. Correct: rules were added without lifecycle governance.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4284, rank: 4, role: "soc", topic: "Remediation: Insider Misuse Baseline", difficulty: "EXPERT",
+    q: "Problem: A departing engineer downloaded far above their normal volume from a repository. Which remediation is best?",
+    options: ["Ignore it because he was authorised, although the details differ between organisations and systems","Delete the repository to prevent further loss, as is common in many organisations","Accuse the engineer publicly, provided the owners agree and the decision is documented","Build user baselines and alert on departing-employee data spikes, as a rule"],
+    correct: 3, why: "Combine HR signals with baselines. Correct: build user baselines.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4285, rank: 4, role: "soc", topic: "Fact Check: Tested Detection Coverage (8)", difficulty: "EXPERT",
+    q: "A detection map shows 80 of 120 priority techniques covered by rules. Validation tests show only 55 of those rules fire on real data. What is the tested coverage?",
+    options: ["45.8%","66.7%","20.8%","68.8%"],
+    correct: 0, why: "Tested coverage = 55/120 = 45.8%. Remember: use tested, not mapped.",
+    hint: "Use tested, not mapped."
+  },
+  {
+    id: 4286, rank: 4, role: "soc", topic: "Root Cause: Insider Misuse Baseline", difficulty: "EXPERT",
+    q: "An engineer downloaded 25 GB from a design repository the week before resigning, which is within technical permissions but 40 times his normal volume. What is the most likely root cause?",
+    options: ["Resignation never affects data risk, although the details differ between organisations and systems","Normal-behaviour baselines were missing, so permitted access was not flagged, as a general rule","Large downloads are always malicious","Permissions mean every download is normal, as most teams would do after a short internal review"],
+    correct: 1, why: "Authorised is not the same as appropriate. Correct: normal-behaviour baselines were missing.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4287, rank: 0, role: "pentest", topic: "Remediation: Emergency Contact Gap", difficulty: "BEGINNER",
+    q: "Problem: A test affected production and the emergency contact was unreachable. Which remediation is best?",
+    options: ["Continue because the test is authorised, in most cases and in normal conditions","Increase the testing speed to finish sooner","Verify contacts, escalation and stop conditions before every engagement, in normal use","Hide the slowdown from the final report, as is common in many organisations"],
+    correct: 2, why: "Verified contacts are mandatory. Correct: verify contacts, escalation.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4288, rank: 0, role: "pentest", topic: "Prioritise: Likelihood × impact (Unreviewed report before delivery)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnreviewed report before delivery | 4 | 3\nSeverity method inconsistent between testers | 4 | 2\nScope document missing third parties | 2 | 1\nReused tester credentials on engagements | 5 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Reused tester credentials on engagements","Severity method inconsistent between testers","Scope document missing third parties","Unreviewed report before delivery"],
+    correct: 3, why: "Unreviewed report before delivery ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4289, rank: 0, role: "pentest", topic: "Root Cause: Report Ambiguity", difficulty: "BEGINNER",
+    q: "A client complains that a report finding says only 'weak password policy' and they cannot tell what to fix. What is the most likely root cause?",
+    options: ["The report was written in the wrong format, provided the owners agree and the decision is documented","Clients prefer vague findings, as a rule","Password policies cannot be fixed, although the details differ between organisations and systems","The finding lacked specific evidence, affected assets and clear recommended actions, under typical conditions"],
+    correct: 3, why: "A finding must be actionable. Correct: the finding lacked specific evidence.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4290, rank: 0, role: "pentest", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (4)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nExercise rules allow customer data access | 1 | 5\nRetest of critical fixes overdue | 4 | 1\nScope document missing third parties | 5 | 3\nEvidence retained past the agreed period | 5 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Evidence retained past the agreed period\" should be addressed before \"Scope document missing third parties\".",
+    options: ["False","True"],
+    correct: 1, why: "25 versus 15: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4291, rank: 0, role: "pentest", type: "multiple-select", topic: "Remediation: Report Ambiguity", difficulty: "BEGINNER",
+    q: "Problem: A finding is too vague for the client to act on. Which TWO remediations are best?",
+    options: ["Add a template that requires evidence, impact and recommendation for each finding","Add more technical jargon to show expertise, in most cases and in normal conditions","Remove the finding to avoid confusion, which is how many teams approach this kind of problem","Rewrite with the affected systems, observed settings, impact and specific steps","Send the tool output without comment"],
+    correct: [0, 3], why: "Standardise finding structure. Correct includes: add a template that requires evidence.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4292, rank: 0, role: "pentest", type: "multiple-select", topic: "Remediation: Scope Creep Discovery", difficulty: "BEGINNER",
+    q: "Problem: A tester finds a client-looking server outside the agreed scope. Which TWO remediations are best?",
+    options: ["Ask a colleague to test it instead, as most teams would do after a short internal review","Record the discovery and recommend that scope definitions be reviewed","Test it quickly to avoid delaying the project, in most organisations","Stop, do not test it and ask the client for written scope confirmation, although exceptions can occur","Include it in the report as tested, which is how many teams approach this kind of problem"],
+    correct: [1, 3], why: "Written confirmation protects both sides. Correct includes: record the discovery.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4293, rank: 0, role: "pentest", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Severity method inconsistent between testers)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nSeverity method inconsistent between testers | 3 | 5\nUnreviewed report before delivery | 2 | 4\nReused tester credentials on engagements | 4 | 3\nEvidence retained past the agreed period | 2 | 4\nShared test accounts across clients | 3 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["Evidence retained past the agreed period","Reused tester credentials on engagements","Severity method inconsistent between testers","Unreviewed report before delivery","Shared test accounts across clients"],
+    correct: [1, 2], why: "Top two are 15 and 12.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4294, rank: 0, role: "pentest", topic: "Fact Check: High Severity Share", difficulty: "BEGINNER",
+    q: "A report has 2 critical, 8 high, 25 medium and 12 low findings. What percentage are critical or high?",
+    options: ["21.3%","27.0%","17.0%","4.3%"],
+    correct: 0, why: "(2+8)/47 = 21.3%. Remember: add them, then divide by total.",
+    hint: "Add them, then divide by total."
+  },
+  {
+    id: 4295, rank: 0, role: "pentest", topic: "Prioritise: Likelihood × impact (Findings stored unencrypted on laptops)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnreviewed report before delivery | 3 | 2\nShared test accounts across clients | 1 | 5\nEvidence retained past the agreed period | 2 | 1\nFindings stored unencrypted on laptops | 4 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unreviewed report before delivery","Evidence retained past the agreed period","Findings stored unencrypted on laptops","Shared test accounts across clients"],
+    correct: 2, why: "Findings stored unencrypted on laptops ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4296, rank: 0, role: "pentest", topic: "Root Cause: Out Of Date Findings", difficulty: "BEGINNER",
+    q: "A retest shows that three previously reported issues remain open, but the client says they were fixed. What is the most likely root cause?",
+    options: ["Findings cannot be retested, which is how many teams approach this kind of problem","Fixes may have been applied to the wrong environment or not verified, as a general rule","The retest tool is always wrong","Clients never fix issues, provided the owners agree and the decision is documented"],
+    correct: 1, why: "Closing needs verification. Correct: fixes may have been applied.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4297, rank: 0, role: "pentest", topic: "Prioritise: Likelihood × impact (Retest of critical fixes overdue)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo deconfliction with the SOC | 5 | 3\nScope document missing third parties | 2 | 3\nExercise rules allow customer data access | 3 | 4\nRetest of critical fixes overdue | 5 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Scope document missing third parties","Retest of critical fixes overdue","No deconfliction with the SOC","Exercise rules allow customer data access"],
+    correct: 1, why: "Retest of critical fixes overdue ranks first with 25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4298, rank: 0, role: "pentest", topic: "Fact Check: High Severity Share (2)", difficulty: "BEGINNER",
+    q: "A report has 4 critical, 8 high, 20 medium and 10 low findings. What percentage are critical or high?",
+    options: ["28.6%","9.5%","19.0%","40.0%"],
+    correct: 0, why: "(4+8)/42 = 28.6%. Remember: add them, then divide by total.",
+    hint: "Add them, then divide by total."
+  },
+  {
+    id: 4299, rank: 0, role: "pentest", topic: "Red Flag: Client credentials sent to personal email", difficulty: "BEGINNER",
+    exhibit: "Authorisation letter: signed by CISO, dated, scope appendix attached\nEvidence folder: 'client_passwords.txt' emailed to personal webmail\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nDeconfliction: SOC informed of test window and source IPs; marked as exercise",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A signed, dated letter with scope appendix","A rating adjusted with documented context","Client credentials sent to personal email","SOC informed of test window and IPs"],
+    correct: 2, why: "Poor evidence handling. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4300, rank: 0, role: "pentest", topic: "Red Flag: A fix confirmed only from a banner", difficulty: "BEGINNER",
+    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTest log 10:20: latency noticed, tester paused, client contact called, resumed at 10:50\nRetest result: 'Fixed' based on a version banner; no functional check recorded\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A well evidenced finding naming the asset","Scanning only the agreed range","A pause and call when latency appeared","A fix confirmed only from a banner"],
+    correct: 3, why: "Banners can mislead. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4301, rank: 0, role: "pentest", type: "multiple-select", topic: "Red Flag: A critical finding with no evidence or asset nam", difficulty: "BEGINNER",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24. Tester log: scanned 10.0.5.0/24 (not in scope)\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A critical finding with no evidence or asset named","A summary matching the findings","Scanning only the agreed range","A fix verified by inspection and retry","Scanning a network outside the agreed scope"],
+    correct: [0, 4], why: "Vague findings cannot be verified or fixed. Out-of-scope testing breaches authorisation.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4302, rank: 0, role: "pentest", topic: "Remediation: Credential Found In Notes", difficulty: "BEGINNER",
+    q: "Problem: A shared document lists administrator passwords. Which remediation is best?",
+    options: ["Do not use the credentials beyond what the rules of engagement allow, in many situations","Post the document on the internal wiki as evidence","Delete the document before reporting, although exceptions can occur","Use the passwords to test every system listed, under typical conditions in practice"],
+    correct: 0, why: "Stay within authorised use. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4303, rank: 0, role: "pentest", topic: "Fact Check: High Severity Share (3)", difficulty: "BEGINNER",
+    q: "A report has 4 critical, 8 high, 15 medium and 12 low findings. What percentage are critical or high?",
+    options: ["44.4%","10.3%","20.5%","30.8%"],
+    correct: 3, why: "(4+8)/39 = 30.8%. Remember: add them, then divide by total.",
+    hint: "Add them, then divide by total."
+  },
+  {
+    id: 4304, rank: 0, role: "pentest", type: "true-false", topic: "Root Cause: Emergency Contact Gap", difficulty: "BEGINNER",
+    q: "A test causes a production service to slow, but nobody on the tester's team can reach the client's emergency contact. True or false: the most likely root cause is that rules of engagement lacked verified emergency contacts and stop conditions.",
+    options: ["False","True"],
+    correct: 1, why: "Planning failed, not just execution. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4305, rank: 0, role: "pentest", topic: "Remediation: Out Of Date Findings", difficulty: "BEGINNER",
+    q: "Problem: Previously fixed issues still appear in the retest. Which remediation is best?",
+    options: ["Remove them from the next report, as most teams would do after a short internal review","Close the findings as accepted, although the details differ between organisations and systems","Compare evidence, confirm the exact asset and conditions and share reproduction details","Assume the client is lying, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Evidence-based retesting. Correct: compare evidence, confirm the exact asset.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4306, rank: 0, role: "pentest", type: "true-false", topic: "Red Flag: Provider permission obtained before testing", difficulty: "BEGINNER",
+    exhibit: "Scoping notes: provider permission obtained and attached for SaaS testing\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully\nReport draft: Finding rated High; client note says 'internal only, no data'; no rationale changed",
+    q: "True or false: the entry described as \"provider permission obtained before testing\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Authorised. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4307, rank: 0, role: "pentest", type: "multiple-select", topic: "Fact Check: High Severity Share (4)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["2 critical, 10 high, 20 medium, 10 low: share critical/high = 23.8%","2 critical, 6 high, 15 medium, 20 low: share critical/high = 81.4%","2 critical, 12 high, 20 medium, 20 low: share critical/high = 25.9%","4 critical, 6 high, 20 medium, 20 low: share critical/high = 80.0%","3 critical, 6 high, 20 medium, 15 low: share critical/high = 20.5%"],
+    correct: [2, 4], why: "(3+6)/44 = 20.5%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4308, rank: 0, role: "pentest", topic: "Prioritise: Likelihood × impact (Production testing without a backup plan)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nFindings stored unencrypted on laptops | 3 | 1\nNo emergency contact verified | 1 | 5\nSeverity method inconsistent between testers | 1 | 1\nProduction testing without a backup plan | 5 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["No emergency contact verified","Production testing without a backup plan","Severity method inconsistent between testers","Findings stored unencrypted on laptops"],
+    correct: 1, why: "Production testing without a backup plan ranks first with 10 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4309, rank: 0, role: "pentest", topic: "Fact Check: High Severity Share (5)", difficulty: "BEGINNER",
+    q: "A report has 4 critical, 8 high, 15 medium and 12 low findings. What percentage are critical or high?",
+    options: ["10.3%","44.4%","30.8%","20.5%"],
+    correct: 2, why: "(4+8)/39 = 30.8%. Remember: add them, then divide by total.",
+    hint: "Add them, then divide by total."
+  },
+  {
+    id: 4310, rank: 0, role: "pentest", topic: "Red Flag: Continuing after production slowed without telli", difficulty: "BEGINNER",
+    exhibit: "Test log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nScoping notes: provider permission obtained and attached for SaaS testing\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A well evidenced finding naming the asset","Scanning only the agreed range","Provider permission obtained before testing","Continuing after production slowed without telling the client"],
+    correct: 3, why: "Safety stop conditions ignored. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4311, rank: 0, role: "pentest", topic: "Red Flag: A fix confirmed only from a banner (2)", difficulty: "BEGINNER",
+    exhibit: "Scoping notes: provider permission obtained and attached for SaaS testing\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nRetest result: 'Fixed' based on a version banner; no functional check recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A fix confirmed only from a banner","A rating adjusted with documented context","Provider permission obtained before testing","Scanning only the agreed range"],
+    correct: 0, why: "Banners can mislead. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4312, rank: 0, role: "pentest", topic: "Root Cause: Credential Found In Notes", difficulty: "BEGINNER",
+    q: "While testing, a tester finds a document on a shared drive that lists administrator passwords for several systems. What is the most likely root cause?",
+    options: ["Documents can never contain credentials, although the details differ between organisations and systems","Staff store credentials in an unprotected location because no approved secret storage exists, under typical conditions in practice","Shared drives are encrypted for credential storage, as most teams would do after a short internal review","The tester planted the document, in most teams"],
+    correct: 1, why: "Poor secret storage is the underlying cause.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4313, rank: 0, role: "pentest", type: "true-false", topic: "Red Flag: A well evidenced finding naming the asset", difficulty: "BEGINNER",
+    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nEngagement: tester reused credentials found on a share to access HR system (not in scope)\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nScoping notes: provider permission obtained and attached for SaaS testing",
+    q: "True or false: the entry described as \"a well evidenced finding naming the asset\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Actionable. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4314, rank: 0, role: "pentest", type: "true-false", topic: "Root Cause: Scope Creep Discovery", difficulty: "BEGINNER",
+    q: "During an authorised test, the tester finds a server outside the agreed address range that appears to belong to the client. True or false: the most likely root cause is that scope boundaries only apply to external attackers.",
+    options: ["False","True"],
+    correct: 0, why: "Authorisation defines the limits. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4315, rank: 0, role: "pentest", topic: "Fact Check: Risk Matrix Rating", difficulty: "BEGINNER",
+    q: "A matrix scores likelihood × impact (1–5 each) and rates 1–5 Low, 6–12 Medium and 13–25 High. A finding has likelihood 5 and impact 4. What is its rating?",
+    options: ["Medium","Low","Critical","High"],
+    correct: 3, why: "5×4 = 20, which is High. Remember: multiply, then use the bands.",
+    hint: "Multiply, then use the bands."
+  },
+  {
+    id: 4316, rank: 1, role: "pentest", topic: "Remediation: Testing Window Conflict", difficulty: "INTERMEDIATE",
+    q: "Problem: Testing overlapped with a critical business window and alerted the client's team. Which remediation is best?",
+    options: ["Agree windows and notification arrangements in the rules of engagement, in normal use","Continue and ignore the alerts","Tell the operations team to disable monitoring, as most teams would do after a short internal review","Cancel all testing indefinitely, provided the owners agree and the decision is documented"],
+    correct: 0, why: "Deconfliction avoids false incidents.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4317, rank: 1, role: "pentest", topic: "Prioritise: Exploited first (Evidence retained past the agreed period)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nEvidence retained past the agreed period | 3 | 3 | Yes\nNo deconfliction with the SOC | 5 | 2 | No\nProduction testing without a backup plan | 1 | 2 | Yes\nShared test accounts across clients | 4 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No deconfliction with the SOC","Production testing without a backup plan","Evidence retained past the agreed period","Shared test accounts across clients"],
+    correct: 2, why: "Evidence retained past the agreed period ranks first with 9 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4318, rank: 1, role: "pentest", topic: "Red Flag: Testing a third-party service with no provider p", difficulty: "INTERMEDIATE",
+    exhibit: "Authorisation letter: signed by CISO, dated, scope appendix attached\nDeconfliction: SOC informed of test window and source IPs; marked as exercise\nScoping call notes: third-party SaaS in scope; no permission from the provider recorded\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A signed, dated letter with scope appendix","Testing a third-party service with no provider permission","SOC informed of test window and IPs","A fix verified by inspection and retry"],
+    correct: 1, why: "Third parties may need their own authorisation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4319, rank: 1, role: "pentest", topic: "Fact Check: Remediation Overdue Days", difficulty: "INTERMEDIATE",
+    q: "A finding was reported on 17 February 2025 with a 45-day fix deadline. Today is 26 April 2025. By how many days is it overdue?",
+    options: ["23 days","20 days","68 days","45 days"],
+    correct: 0, why: "Elapsed 68 days minus 45 = 23. Remember: subtract the deadline length.",
+    hint: "Subtract the deadline length."
+  },
+  {
+    id: 4320, rank: 1, role: "pentest", type: "multiple-select", topic: "Fact Check: High Severity Share (6)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["3 critical, 6 high, 20 medium, 12 low: share critical/high = 28.1%","3 critical, 10 high, 25 medium, 10 low: share critical/high = 20.8%","2 critical, 10 high, 20 medium, 12 low: share critical/high = 27.3%","3 critical, 10 high, 20 medium, 10 low: share critical/high = 30.2%","4 critical, 6 high, 15 medium, 20 low: share critical/high = 28.6%"],
+    correct: [2, 3], why: "(3+10)/43 = 30.2%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4321, rank: 1, role: "pentest", topic: "Red Flag: Related low findings not assessed as a chain", difficulty: "INTERMEDIATE",
+    exhibit: "Findings: 6 separate Low items on same missing control in one chain, no combined rating\nAuthorisation letter: signed by CISO, dated, scope appendix attached\nDeconfliction: SOC informed of test window and source IPs; marked as exercise\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A well evidenced finding naming the asset","A signed, dated letter with scope appendix","SOC informed of test window and IPs","Related low findings not assessed as a chain"],
+    correct: 3, why: "Combined effect is understated. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4322, rank: 1, role: "pentest", type: "multiple-select", topic: "Fact Check: Engagement Effort", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["150 hosts × 5 h, team of 2: working days = 92 days","120 hosts × 5 h, team of 4: working days = 19 days","120 hosts × 3 h, team of 2: working days = 46 days","120 hosts × 4 h, team of 3: working days = 57 days","60 hosts × 3 h, team of 4: working days = 6 days"],
+    correct: [1, 4], why: "180 h ÷ (4×8) = 5.6, rounded up. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4323, rank: 1, role: "pentest", topic: "Remediation: Evidence Mishandling", difficulty: "INTERMEDIATE",
+    q: "Problem: A tester's unencrypted laptop with client data was stolen. Which remediation is best?",
+    options: ["Delete the screenshots remotely and assume completion","Replace the laptop and say nothing, although exceptions can occur","Review data retention and handling controls for engagement data","Keep the loss confidential from the client, as is common in many organisations"],
+    correct: 2, why: "Notify and enforce controls. Correct: review data retention.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4324, rank: 1, role: "pentest", type: "true-false", topic: "Fact Check: High Severity Share (7)", difficulty: "INTERMEDIATE",
+    q: "True or false: 2 critical, 8 high, 25 medium, 10 low: share critical/high = 77.8%.",
+    options: ["False","True"],
+    correct: 0, why: "(2+8)/45 = 22.2%. Remember: add them, then divide by total.",
+    hint: "Add them, then divide by total."
+  },
+  {
+    id: 4325, rank: 1, role: "pentest", type: "true-false", topic: "Fact Check: Risk Matrix Rating (2)", difficulty: "INTERMEDIATE",
+    q: "True or false: Likelihood 3, impact 3: rating = Medium.",
+    options: ["False","True"],
+    correct: 1, why: "3×3 = 9, which is Medium. Remember: multiply, then use the bands.",
+    hint: "Multiply, then use the bands."
+  },
+  {
+    id: 4326, rank: 1, role: "pentest", type: "true-false", topic: "Red Flag: Scanning only the agreed range", difficulty: "INTERMEDIATE",
+    exhibit: "Evidence handling: files stored in encrypted container, client retention 90 days\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)",
+    q: "True or false: the entry described as \"scanning only the agreed range\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Within scope. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4327, rank: 1, role: "pentest", type: "true-false", topic: "Root Cause: Misread Scanner Output", difficulty: "INTERMEDIATE",
+    q: "A report listed a critical remote code issue based on a scanner banner, but the client's patch level was in fact fixed. True or false: the most likely root cause is that the result was not validated and relied on banner version information.",
+    options: ["False","True"],
+    correct: 1, why: "Unvalidated scanner results mislead. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4328, rank: 1, role: "pentest", topic: "Red Flag: Scanning a network outside the agreed scope", difficulty: "INTERMEDIATE",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24. Tester log: scanned 10.0.5.0/24 (not in scope)\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A fix verified by inspection and retry","Scanning a network outside the agreed scope","A summary matching the findings","A well evidenced finding naming the asset"],
+    correct: 1, why: "Out-of-scope testing breaches authorisation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4329, rank: 1, role: "pentest", topic: "Fact Check: Remediation Overdue Days (2)", difficulty: "INTERMEDIATE",
+    q: "A finding was reported on 08 March 2025 with a 45-day fix deadline. Today is 15 May 2025. By how many days is it overdue?",
+    options: ["23 days","45 days","68 days","20 days"],
+    correct: 0, why: "Elapsed 68 days minus 45 = 23. Remember: subtract the deadline length.",
+    hint: "Subtract the deadline length."
+  },
+  {
+    id: 4330, rank: 1, role: "pentest", type: "true-false", topic: "Prioritise: Exploited first (pair) (4)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo deconfliction with the SOC | 2 | 2 | No\nExercise rules allow customer data access | 2 | 4 | No\nFindings stored unencrypted on laptops | 3 | 4 | No\nRetest of critical fixes overdue | 3 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"No deconfliction with the SOC\" should be addressed before \"Retest of critical fixes overdue\".",
+    options: ["False","True"],
+    correct: 0, why: "15 versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4331, rank: 1, role: "pentest", topic: "Prioritise: Exploited first (Scope document missing third parties)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nRetest of critical fixes overdue | 2 | 3 | No\nExercise rules allow customer data access | 5 | 2 | No\nScope document missing third parties | 4 | 5 | No\nProduction testing without a backup plan | 4 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Retest of critical fixes overdue","Scope document missing third parties","Exercise rules allow customer data access","Production testing without a backup plan"],
+    correct: 1, why: "Scope document missing third parties ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4332, rank: 1, role: "pentest", topic: "Prioritise: Exploited first (Production testing without a backup plan)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnreviewed report before delivery | 3 | 1 | No\nEvidence retained past the agreed period | 5 | 5 | No\nProduction testing without a backup plan | 4 | 5 | Yes\nNo deconfliction with the SOC | 2 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Evidence retained past the agreed period","No deconfliction with the SOC","Unreviewed report before delivery","Production testing without a backup plan"],
+    correct: 3, why: "Production testing without a backup plan ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4333, rank: 1, role: "pentest", topic: "Remediation: Retest Scope Mismatch", difficulty: "INTERMEDIATE",
+    q: "Problem: The same weakness appeared elsewhere after a retest passed. Which remediation is best?",
+    options: ["Tell the client the retest was wrong, which is how many teams approach this kind of problem","Re-run only the first test, as most teams would do after a short internal review","Fix the shared component and search for other uses of it, in most environments","Accept the new issue as low priority, although the details differ between organisations and systems"],
+    correct: 2, why: "Look for the same pattern. Correct: fix the shared component.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4334, rank: 1, role: "pentest", topic: "Red Flag: A summary that contradicts its own findings", difficulty: "INTERMEDIATE",
+    exhibit: "Executive summary: 'No significant risk' although 3 High findings in body\nScoping notes: provider permission obtained and attached for SaaS testing\nTest log 10:20: latency noticed, tester paused, client contact called, resumed at 10:50\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A pause and call when latency appeared","A summary that contradicts its own findings","Provider permission obtained before testing","A fix verified by inspection and retry"],
+    correct: 1, why: "Misleading summary. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4335, rank: 1, role: "pentest", type: "multiple-select", topic: "Prioritise: Exploited first (Severity method inconsistent between testers)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nProduction testing without a backup plan | 2 | 1 | No\nSeverity method inconsistent between testers | 2 | 4 | Yes\nReused tester credentials on engagements | 3 | 1 | Yes\nExercise rules allow customer data access | 3 | 5 | No\nRetest of critical fixes overdue | 2 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["Exercise rules allow customer data access","Retest of critical fixes overdue","Production testing without a backup plan","Severity method inconsistent between testers","Reused tester credentials on engagements"],
+    correct: [3, 4], why: "Top two are 8 (exploited) and 3 (exploited).",
+    hint: "Rank all five."
+  },
+  {
+    id: 4336, rank: 1, role: "pentest", type: "true-false", topic: "Fact Check: Retest Closure Rate", difficulty: "INTERMEDIATE",
+    q: "True or false: 30 findings, 10 fixed, 2 partly: closure rate = 33.3%.",
+    options: ["False","True"],
+    correct: 1, why: "10/30 = 33.3%; partial fixes are not counted. Remember: count only full fixes.",
+    hint: "Count only full fixes."
+  },
+  {
+    id: 4337, rank: 1, role: "pentest", topic: "Root Cause: Testing Window Conflict", difficulty: "INTERMEDIATE",
+    q: "A test begins during the client's quarter-end processing and triggers monitoring alerts that wake the security operations team. What is the most likely root cause?",
+    options: ["Scheduling and communication did not consider business-critical periods, in most teams","Alerts must never occur during tests, provided the owners agree and the decision is documented","Operations teams are not informed in tests, which is how many teams approach this kind of problem","Testing windows never matter, although the details differ between organisations and systems"],
+    correct: 0, why: "Plan around critical periods. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4338, rank: 1, role: "pentest", topic: "Root Cause: Severity Dispute", difficulty: "INTERMEDIATE",
+    q: "A client disputes a high rating for an issue on an internal system with no sensitive data, accessible only from a segmented network. What is the most likely root cause?",
+    options: ["The client's disagreement proves the rating wrong","Severity ratings are never negotiable, although the details differ between organisations and systems","Ratings ignored environmental context such as exposure and data sensitivity","Internal systems cannot be risky"],
+    correct: 2, why: "Context changes risk. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4339, rank: 1, role: "pentest", type: "true-false", topic: "Prioritise: Exploited first (pair) (5)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nReused tester credentials on engagements | 4 | 5 | Yes\nRetest of critical fixes overdue | 2 | 4 | No\nSeverity method inconsistent between testers | 2 | 3 | Yes\nShared test accounts across clients | 3 | 5 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Retest of critical fixes overdue\" should be addressed before \"Reused tester credentials on engagements\".",
+    options: ["False","True"],
+    correct: 0, why: "20 (exploited) versus 8: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4340, rank: 1, role: "pentest", topic: "Root Cause: Evidence Mishandling", difficulty: "INTERMEDIATE",
+    q: "A tester's laptop with client screenshots and findings was left unencrypted and was stolen. What is the most likely root cause?",
+    options: ["Client data is not sensitive, provided the owners agree and the decision is documented","Encryption affects test results, as is common in many organisations","Laptops are always safe in public places, in most environments","The testing firm did not enforce encryption, in normal use"],
+    correct: 3, why: "Testers must protect client data. Correct: the testing firm did not enforce encryption.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4341, rank: 1, role: "pentest", topic: "Remediation: Misread Scanner Output", difficulty: "INTERMEDIATE",
+    q: "Problem: A finding relied on a version banner but the system was patched. Which remediation is best?",
+    options: ["Withdraw or correct the finding after validation and note the limitation, in most cases","Rate it medium without further checks, as is common in many organisations","Add a note that the client may be lying, in most cases and in normal conditions","Keep the finding to be safe, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Validate before reporting. Correct: withdraw or correct the finding after validation.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4342, rank: 1, role: "pentest", type: "multiple-select", topic: "Prioritise: Exploited first (Reused tester credentials on engagements)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo emergency contact verified | 2 | 3 | No\nScope document missing third parties | 2 | 1 | Yes\nReused tester credentials on engagements | 4 | 2 | Yes\nUnreviewed report before delivery | 5 | 1 | No\nNo deconfliction with the SOC | 2 | 2 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["No deconfliction with the SOC","Reused tester credentials on engagements","Unreviewed report before delivery","Scope document missing third parties","No emergency contact verified"],
+    correct: [0, 1], why: "Top two are 8 (exploited) and 4 (exploited).",
+    hint: "Rank all five."
+  },
+  {
+    id: 4343, rank: 1, role: "pentest", type: "true-false", topic: "Root Cause: Retest Scope Mismatch", difficulty: "INTERMEDIATE",
+    q: "A retest passed, but a different issue later appeared on the same application, built from the same vulnerable component elsewhere. True or false: the most likely root cause is that retests cannot find weaknesses.",
+    options: ["False","True"],
+    correct: 0, why: "A symptom fix leaves the root cause. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4344, rank: 1, role: "pentest", topic: "Remediation: Severity Dispute", difficulty: "INTERMEDIATE",
+    q: "Problem: A client disputes the severity rating for an internal finding. Which remediation is best?",
+    options: ["Lower the rating just to avoid argument, although the details differ between organisations and systems","Remove the finding, in most teams","Show the rating method in the report and note factors that raise or lower it, as a rule","Raise it to critical to emphasise, which is how many teams approach this kind of problem"],
+    correct: 2, why: "Transparent method reduces disputes. Correct: show the rating method in the report.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4345, rank: 2, role: "pentest", topic: "Red Flag: Client data held unencrypted with no retention p", difficulty: "ADVANCED",
+    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nReport: client disputes rating; both views recorded, method explained\nTester VM: client data stored on unencrypted laptop, no retention plan\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A disputed rating handled openly","A fix verified by inspection and retry","A well evidenced finding naming the asset","Client data held unencrypted with no retention plan"],
+    correct: 3, why: "Data handling failure. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4346, rank: 2, role: "pentest", topic: "Root Cause: Credential Reuse Pattern", difficulty: "ADVANCED",
+    q: "A test finds that the same local administrator password works on 85 percent of workstations. What is the most likely root cause?",
+    options: ["Local administrators always have unique passwords, although the details differ between organisations and systems","Images or provisioning reused one local administrator credential without unique management, under typical conditions in practice","Workstations cannot share passwords, which is how many teams approach this kind of problem","The attack was impossible, in practice"],
+    correct: 1, why: "Reused credentials enable lateral movement.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4347, rank: 2, role: "pentest", type: "multiple-select", topic: "Red Flag: Client data held unencrypted with no retention p (2)", difficulty: "ADVANCED",
+    exhibit: "Scan volume: 9,000 requests in 30 minutes against test environment\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTester VM: client data stored on unencrypted laptop, no retention plan\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nScoping call notes: third-party SaaS in scope; no permission from the provider recorded",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["High request volume against a test environment","Testing a third-party service with no provider permission","A well evidenced finding naming the asset","Client data held unencrypted with no retention plan","Scanning only the agreed range"],
+    correct: [1, 3], why: "Data handling failure. Third parties may need their own authorisation.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4348, rank: 2, role: "pentest", topic: "Red Flag: Continuing after production slowed without telli (2)", difficulty: "ADVANCED",
+    exhibit: "Evidence handling: files stored in encrypted container, client retention 90 days\nTest log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nScan volume: 9,000 requests in 30 minutes against test environment\nExecutive summary: 3 High findings with themes and recommended priorities",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Encrypted evidence with agreed retention","A summary matching the findings","Continuing after production slowed without telling the client","High request volume against a test environment"],
+    correct: 2, why: "Safety stop conditions ignored. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4349, rank: 2, role: "pentest", topic: "Prioritise: Weighted by asset (Production testing without a backup plan)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nReused tester credentials on engagements | 2 | 5 | 2\nProduction testing without a backup plan | 2 | 5 | 3\nEvidence retained past the agreed period | 4 | 1 | 2\nScope document missing third parties | 1 | 3 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Scope document missing third parties","Production testing without a backup plan","Evidence retained past the agreed period","Reused tester credentials on engagements"],
+    correct: 1, why: "Production testing without a backup plan ranks first with 30 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4350, rank: 2, role: "pentest", topic: "Root Cause: Disclosure Timeline Conflict", difficulty: "ADVANCED",
+    q: "A researcher reported a flaw to a vendor, and 120 days later the vendor still has not responded or fixed it. What is the most likely root cause?",
+    options: ["Vendors always respond within days, in most teams","Flaws cannot be fixed, in practice","Researchers must publish immediately, in normal use","The vendor lacks an effective vulnerability intake or response process, as is common in many organisations"],
+    correct: 3, why: "Process gaps prolong exposure.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4351, rank: 2, role: "pentest", topic: "Prioritise: Weighted by asset (Shared test accounts across clients)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo emergency contact verified | 1 | 3 | 1\nSeverity method inconsistent between testers | 5 | 1 | 3\nShared test accounts across clients | 3 | 4 | 2\nUnreviewed report before delivery | 2 | 2 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Shared test accounts across clients","Unreviewed report before delivery","Severity method inconsistent between testers","No emergency contact verified"],
+    correct: 0, why: "Shared test accounts across clients ranks first with 24 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4352, rank: 2, role: "pentest", topic: "Fact Check: Retest Closure Rate (2)", difficulty: "ADVANCED",
+    q: "A retest examined 40 reported findings: 15 were fully fixed, 5 partly fixed and the rest unchanged. If closure counts only fully fixed items, what is the closure rate?",
+    options: ["62.5%","42.9%","37.5%","50.0%"],
+    correct: 2, why: "15/40 = 37.5%; partial fixes are not counted. Remember: count only full fixes.",
+    hint: "Count only full fixes."
+  },
+  {
+    id: 4353, rank: 2, role: "pentest", type: "multiple-select", topic: "Fact Check: Retest Closure Rate (3)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["20 findings, 10 fixed, 3 partly: closure rate = 50.0%","25 findings, 15 fixed, 5 partly: closure rate = 75.0%","30 findings, 24 fixed, 5 partly: closure rate = 96.0%","40 findings, 10 fixed, 5 partly: closure rate = 75.0%","40 findings, 15 fixed, 5 partly: closure rate = 37.5%"],
+    correct: [0, 4], why: "10/20 = 50.0%; partial fixes are not counted. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4354, rank: 2, role: "pentest", topic: "Root Cause: Chained Weaknesses", difficulty: "ADVANCED",
+    q: "Three findings individually rated low combine to allow a user to reach a sensitive system, but the report lists them separately. What is the most likely root cause?",
+    options: ["Chain analysis is outside testing","Findings were rated individually and the combined attack path was not assessed, in most cases and in normal conditions","The client would not understand chains, which is how many teams approach this kind of problem","Low findings can never combine, although the details differ between organisations and systems"],
+    correct: 1, why: "Combined effect exceeds individual ratings. Correct: findings were rated individually.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4355, rank: 2, role: "pentest", type: "multiple-select", topic: "Fact Check: Retest Closure Rate (4)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["40 findings, 24 fixed, 4 partly: closure rate = 60.0%","25 findings, 18 fixed, 4 partly: closure rate = 72.0%","40 findings, 10 fixed, 3 partly: closure rate = 75.0%","25 findings, 10 fixed, 2 partly: closure rate = 43.5%","20 findings, 14 fixed, 4 partly: closure rate = 87.5%"],
+    correct: [0, 1], why: "24/40 = 60.0%; partial fixes are not counted. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4356, rank: 2, role: "pentest", topic: "Prioritise: Weighted by asset (Reused tester credentials on engagements)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nRetest of critical fixes overdue | 4 | 5 | 2\nSeverity method inconsistent between testers | 4 | 2 | 3\nReused tester credentials on engagements | 5 | 5 | 3\nNo emergency contact verified | 5 | 1 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Reused tester credentials on engagements","No emergency contact verified","Severity method inconsistent between testers","Retest of critical fixes overdue"],
+    correct: 0, why: "Reused tester credentials on engagements ranks first with 75 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4357, rank: 2, role: "pentest", topic: "Fact Check: Remediation Overdue Days (3)", difficulty: "ADVANCED",
+    q: "A finding was reported on 06 February 2025 with a 14-day fix deadline. Today is 03 March 2025. By how many days is it overdue?",
+    options: ["8 days","18 days","25 days","11 days"],
+    correct: 3, why: "Elapsed 25 days minus 14 = 11. Remember: subtract the deadline length.",
+    hint: "Subtract the deadline length."
+  },
+  {
+    id: 4358, rank: 2, role: "pentest", type: "multiple-select", topic: "Remediation: Credential Reuse Pattern", difficulty: "ADVANCED",
+    q: "Problem: A shared local administrator password works across most workstations. Which TWO remediations are best?",
+    options: ["Deploy unique, managed local admin passwords and remove unnecessary local admin use, as a rule","Disable password complexity, although the details differ between organisations and systems","Hide the workstation names, provided the owners agree and the decision is documented","Detect lateral use of local accounts and restrict network logon","Change the shared password quarterly but keep it shared"],
+    correct: [0, 3], why: "Unique passwords limit spread.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4359, rank: 2, role: "pentest", topic: "Fact Check: Retest Closure Rate (5)", difficulty: "ADVANCED",
+    q: "A retest examined 40 reported findings: 24 were fully fixed, 5 partly fixed and the rest unchanged. If closure counts only fully fixed items, what is the closure rate?",
+    options: ["40.0%","68.6%","60.0%","72.5%"],
+    correct: 2, why: "24/40 = 60.0%; partial fixes are not counted. Remember: count only full fixes.",
+    hint: "Count only full fixes."
+  },
+  {
+    id: 4360, rank: 2, role: "pentest", topic: "Remediation: Chained Weaknesses", difficulty: "ADVANCED",
+    q: "Problem: Several low findings combine into serious exposure. Which remediation is best?",
+    options: ["Delete the lowest ones, which is how many teams approach this kind of problem","Review ratings of related findings for combined risk, in most environments","Leave them as low to keep the report simple, although exceptions can occur","Merge all findings into one critical, under typical conditions in practice"],
+    correct: 1, why: "Fix the path, not only parts. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4361, rank: 2, role: "pentest", type: "multiple-select", topic: "Remediation: Findings Fatigue", difficulty: "ADVANCED",
+    q: "Problem: A large backlog of findings is mostly unresolved. Which TWO remediations are best?",
+    options: ["Track ageing and closure rates and report them to leadership","Hide low findings, provided the owners agree and the decision is documented","Prioritise by risk, assign owners and groups root causes into programmes, under typical conditions in practice","Close findings after a year, although the details differ between organisations and systems","Ask the testers to produce fewer findings"],
+    correct: [0, 2], why: "Group root causes to reduce work. Correct includes: track ageing and closure rates.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4362, rank: 2, role: "pentest", type: "true-false", topic: "Root Cause: Findings Fatigue", difficulty: "ADVANCED",
+    q: "A client with 600 open findings from past tests has closed only 30 percent after two years. True or false: the most likely root cause is that testing is the root cause.",
+    options: ["False","True"],
+    correct: 0, why: "A list without ownership stalls. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4363, rank: 2, role: "pentest", topic: "Remediation: Over-reliance On Tools", difficulty: "ADVANCED",
+    q: "Problem: Reports are near-identical across different environments. Which remediation is best?",
+    options: ["Run the tool twice for confidence, although the details differ between organisations and systems","Use fewer tools, in most organisations","Copy the previous report and change names, which is how many teams approach this kind of problem","Tailor methodology to each environment and include manual verification, as a general rule"],
+    correct: 3, why: "Adapt scope and method. Correct: tailor methodology to each environment.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4364, rank: 2, role: "pentest", topic: "Remediation: Defensive Detection Gap", difficulty: "ADVANCED",
+    q: "Problem: Monitoring did not detect simulated activity it supposedly covers. Which remediation is best?",
+    options: ["Add detection tests to the control validation process, under typical conditions","Tell the defenders to add more rules at random","Remove the technique from the scope, although exceptions can occur","Report it as the testers' success only, as is common in many organisations"],
+    correct: 0, why: "Shared learning improves detection.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4365, rank: 2, role: "pentest", type: "multiple-select", topic: "Red Flag: Continuing after production slowed without telli (3)", difficulty: "ADVANCED",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nTest log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nAuthorisation letter: signed by CISO, dated, scope appendix attached\nReport draft: Finding rated High; client note says 'internal only, no data'; no rationale changed\nLate-night test activity from tester IP 203.0.113.8, listed in notified window",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Night activity from a pre-notified tester IP","Continuing after production slowed without telling the client","A rating left unchanged despite context","A summary matching the findings","A signed, dated letter with scope appendix"],
+    correct: [1, 2], why: "Safety stop conditions ignored. Ratings should consider context.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4366, rank: 2, role: "pentest", topic: "Remediation: Disclosure Timeline Conflict", difficulty: "ADVANCED",
+    q: "Problem: A vendor has not responded to a reported flaw for 120 days. Which remediation is best?",
+    options: ["Follow a coordinated disclosure policy, try other contacts, provided the owners agree and the decision is documented","Demand payment before disclosure, as most teams would do after a short internal review","Abandon the report, which is how many teams approach this kind of problem","Publish exploit details at once"],
+    correct: 0, why: "Coordination bodies can help. Correct: follow a coordinated disclosure policy.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4367, rank: 2, role: "pentest", type: "multiple-select", topic: "Prioritise: Weighted by asset (Retest of critical fixes overdue)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo deconfliction with the SOC | 1 | 2 | 3\nRetest of critical fixes overdue | 4 | 5 | 2\nUnreviewed report before delivery | 4 | 1 | 2\nProduction testing without a backup plan | 5 | 5 | 1\nShared test accounts across clients | 4 | 3 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Shared test accounts across clients","Unreviewed report before delivery","Production testing without a backup plan","No deconfliction with the SOC","Retest of critical fixes overdue"],
+    correct: [2, 4], why: "Top two are 40 and 25.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4368, rank: 2, role: "pentest", topic: "Root Cause: Defensive Detection Gap", difficulty: "ADVANCED",
+    q: "The client's monitoring missed a tester's simulated activity entirely, although the rules claim to cover the technique. What is the most likely root cause?",
+    options: ["Simulated activity cannot be detected, in most organisations","Test activity is excluded by design, in many situations","Monitoring teams ignore alerts always, in most teams","Detection logic or data sources were not validated against realistic activity, as is common in many organisations"],
+    correct: 3, why: "Coverage claims need validation.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4369, rank: 2, role: "pentest", topic: "Prioritise: Weighted by asset (Exercise rules allow customer data access)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nShared test accounts across clients | 2 | 5 | 2\nSeverity method inconsistent between testers | 3 | 2 | 1\nNo deconfliction with the SOC | 2 | 2 | 3\nExercise rules allow customer data access | 4 | 3 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["No deconfliction with the SOC","Exercise rules allow customer data access","Shared test accounts across clients","Severity method inconsistent between testers"],
+    correct: 1, why: "Exercise rules allow customer data access ranks first with 36 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4370, rank: 2, role: "pentest", type: "multiple-select", topic: "Red Flag: Client data held unencrypted with no retention p (3)", difficulty: "ADVANCED",
+    exhibit: "Tester VM: client data stored on unencrypted laptop, no retention plan\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully\nLate-night test activity from tester IP 203.0.113.8, listed in notified window\nExecutive summary: 'No significant risk' although 3 High findings in body\nDeconfliction: SOC informed of test window and source IPs; marked as exercise",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["SOC informed of test window and IPs","A summary that contradicts its own findings","A fix verified by inspection and retry","Night activity from a pre-notified tester IP","Client data held unencrypted with no retention plan"],
+    correct: [1, 4], why: "Data handling failure. Misleading summary.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4371, rank: 2, role: "pentest", type: "multiple-select", topic: "Prioritise: Weighted by asset (No emergency contact verified)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nProduction testing without a backup plan | 5 | 1 | 3\nNo emergency contact verified | 3 | 5 | 3\nScope document missing third parties | 3 | 4 | 1\nNo deconfliction with the SOC | 4 | 3 | 3\nExercise rules allow customer data access | 4 | 1 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Exercise rules allow customer data access","Production testing without a backup plan","Scope document missing third parties","No emergency contact verified","No deconfliction with the SOC"],
+    correct: [3, 4], why: "Top two are 45 and 36.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4372, rank: 2, role: "pentest", topic: "Red Flag: A rating left unchanged despite context", difficulty: "ADVANCED",
+    exhibit: "Report draft: Finding rated High; client note says 'internal only, no data'; no rationale changed\nLate-night test activity from tester IP 203.0.113.8, listed in notified window\nScoping notes: provider permission obtained and attached for SaaS testing\nTest log 10:20: latency noticed, tester paused, client contact called, resumed at 10:50",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A pause and call when latency appeared","Night activity from a pre-notified tester IP","A rating left unchanged despite context","Provider permission obtained before testing"],
+    correct: 2, why: "Ratings should consider context. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4373, rank: 2, role: "pentest", topic: "Root Cause: Over-reliance On Tools", difficulty: "ADVANCED",
+    q: "Two engagements produced near-identical reports despite very different environments; interviews reveal the team ran the same tool profile. What is the most likely root cause?",
+    options: ["Clients prefer identical reports","Environments are always the same, which is how many teams approach this kind of problem","Tools provide full coverage","Methodology relied on automation without adaptation to each environment, under typical conditions in practice"],
+    correct: 3, why: "One-size testing misses context.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4374, rank: 3, role: "pentest", topic: "Fact Check: Sample Extrapolation", difficulty: "EXPERT",
+    q: "A random sample of 100 of 2,000 hosts found 10 with a given weakness. Assuming the sample is representative, about how many hosts overall are affected?",
+    options: ["0 hosts","200 hosts","20,000 hosts","1,800 hosts"],
+    correct: 1, why: "10/100 = 10%; × 2,000 = 200. Remember: scale the sample rate up.",
+    hint: "Scale the sample rate up."
+  },
+  {
+    id: 4375, rank: 3, role: "pentest", type: "true-false", topic: "Red Flag: A disputed rating handled openly", difficulty: "EXPERT",
+    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nReport: client disputes rating; both views recorded, method explained",
+    q: "True or false: the entry described as \"a disputed rating handled openly\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Process works. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4376, rank: 3, role: "pentest", topic: "Fact Check: Adjusted Severity Score", difficulty: "EXPERT",
+    q: "A team adjusts a base severity score of 9.0 by exposure factor 0.8 and asset weight 1.0 (adjusted = base × exposure × weight). What is the adjusted score?",
+    options: ["7.20","3.60","10.80","9.00"],
+    correct: 0, why: "9.0×0.8×1.0 = 7.20. Remember: multiply all three.",
+    hint: "Multiply all three."
+  },
+  {
+    id: 4377, rank: 3, role: "pentest", topic: "Fact Check: Sample Extrapolation (2)", difficulty: "EXPERT",
+    q: "A random sample of 40 of 2,000 hosts found 4 with a given weakness. Assuming the sample is representative, about how many hosts overall are affected?",
+    options: ["0 hosts","8,000 hosts","200 hosts","1,800 hosts"],
+    correct: 2, why: "4/40 = 10%; × 2,000 = 200. Remember: scale the sample rate up.",
+    hint: "Scale the sample rate up."
+  },
+  {
+    id: 4378, rank: 3, role: "pentest", topic: "Red Flag: A real incident triggered by undeclared test act", difficulty: "EXPERT",
+    exhibit: "Rules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nScan volume: 9,000 requests in 30 minutes against test environment\nLate-night test activity from tester IP 203.0.113.8, listed in notified window",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Scanning only the agreed range","High request volume against a test environment","Night activity from a pre-notified tester IP","A real incident triggered by undeclared test activity"],
+    correct: 3, why: "Deconfliction failed. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4379, rank: 3, role: "pentest", type: "multiple-select", topic: "Prioritise: Residual risk (Findings stored unencrypted on laptops)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExercise rules allow customer data access | 3 | 2 | 50%\nRetest of critical fixes overdue | 4 | 4 | 75%\nFindings stored unencrypted on laptops | 3 | 4 | 25%\nSeverity method inconsistent between testers | 3 | 4 | 50%\nProduction testing without a backup plan | 2 | 3 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Exercise rules allow customer data access","Retest of critical fixes overdue","Severity method inconsistent between testers","Findings stored unencrypted on laptops","Production testing without a backup plan"],
+    correct: [2, 3], why: "Top two are 9 and 6.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4380, rank: 3, role: "pentest", type: "true-false", topic: "Prioritise: Residual risk (pair) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nShared test accounts across clients | 3 | 4 | 0%\nNo emergency contact verified | 2 | 2 | 90%\nNo deconfliction with the SOC | 4 | 3 | 50%\nUnreviewed report before delivery | 3 | 2 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Shared test accounts across clients\" should be addressed before \"No deconfliction with the SOC\".",
+    options: ["False","True"],
+    correct: 1, why: "6 versus 12: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4381, rank: 3, role: "pentest", topic: "Root Cause: Purple Team Value", difficulty: "EXPERT",
+    q: "After a purple team exercise, the client closed only 20 percent of identified detection gaps within six months. What is the most likely root cause?",
+    options: ["Defenders disliked the exercise, although the details differ between organisations and systems","Detection gaps cannot be closed, in practice","Actions were not prioritised, owned or tracked after the exercise, under typical conditions","The exercise was too realistic, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Value comes from closing gaps. Correct: actions were not prioritised.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4382, rank: 3, role: "pentest", type: "multiple-select", topic: "Red Flag: One team testing and verifying its own fixes", difficulty: "EXPERT",
+    exhibit: "Credentials found on share were reported, not used; screenshot redacted\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully\nReport: client disputes rating; both views recorded, method explained\nSponsor email: 'Please downgrade the three criticals before the board meeting.' No supporting evidence offered\nProvider contract: same team tests and fixes the systems, and signs off remediation",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A request to downgrade findings without evidence","One team testing and verifying its own fixes","A fix verified by inspection and retry","Found credentials reported but not used","A disputed rating handled openly"],
+    correct: [0, 1], why: "Lack of independence. Independence pressure.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4383, rank: 3, role: "pentest", type: "multiple-select", topic: "Remediation: Red Team Rules Breach", difficulty: "EXPERT",
+    q: "Problem: A simulated phishing email reached an out-of-scope customer. Which TWO remediations are best?",
+    options: ["Continue as planned, in most teams","Hope the customer does not notice, provided the owners agree and the decision is documented","Add explicit exclusions, review gates and training for team members","Delete the email logs, although the details differ between organisations and systems","Stop, notify the control group, assist the customer and review the rules and approvals"],
+    correct: [2, 4], why: "Clear exclusions and gates. Correct includes: add explicit exclusions.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4384, rank: 3, role: "pentest", topic: "Root Cause: Crown Jewels Misalignment", difficulty: "EXPERT",
+    q: "An exercise focused on the corporate network, but the client's real critical asset, a payments platform, was never in scope. What is the most likely root cause?",
+    options: ["The corporate network is always the most critical, provided the owners agree and the decision is documented","Scope was set by convenience, not by business impact analysis, in most cases and in normal conditions","Payments platforms cannot be tested, under typical conditions","Scope must never include critical systems, although the details differ between organisations and systems"],
+    correct: 1, why: "Scope should follow business impact. Correct: scope was set by convenience.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4385, rank: 3, role: "pentest", type: "multiple-select", topic: "Prioritise: Residual risk (No emergency contact verified)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExercise rules allow customer data access | 4 | 5 | 90%\nShared test accounts across clients | 5 | 3 | 75%\nNo deconfliction with the SOC | 3 | 2 | 75%\nEvidence retained past the agreed period | 3 | 4 | 75%\nNo emergency contact verified | 4 | 5 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["No deconfliction with the SOC","No emergency contact verified","Exercise rules allow customer data access","Evidence retained past the agreed period","Shared test accounts across clients"],
+    correct: [1, 4], why: "Top two are 15 and 3.75.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4386, rank: 3, role: "pentest", topic: "Red Flag: A request to downgrade findings without evidence", difficulty: "EXPERT",
+    exhibit: "Report: client disputes rating; both views recorded, method explained\nScan volume: 9,000 requests in 30 minutes against test environment\nSponsor email: 'Please downgrade the three criticals before the board meeting.' No supporting evidence offered\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A request to downgrade findings without evidence","A fix verified by inspection and retry","High request volume against a test environment","A disputed rating handled openly"],
+    correct: 0, why: "Independence pressure. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4387, rank: 3, role: "pentest", topic: "Root Cause: Safety Event In OT", difficulty: "EXPERT",
+    q: "A test of a plant network triggered an unexpected stop of a conveyor line due to a non-intrusive scan reaching a fragile controller. What is the most likely root cause?",
+    options: ["Industrial devices are robust against all scans, which is how many teams approach this kind of problem","The line was due for a shutdown, as most teams would do after a short internal review","Industrial devices were not handled with an OT-specific approach and safety review","Scanning cannot affect controllers, although the details differ between organisations and systems"],
+    correct: 2, why: "Safety outranks coverage. Correct: industrial devices were not handled.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4388, rank: 3, role: "pentest", topic: "Remediation: Purple Team Value", difficulty: "EXPERT",
+    q: "Problem: Few detection gaps from an exercise were closed. Which remediation is best?",
+    options: ["Hide the results from management, in most organisations","Reduce the number of reported gaps, although exceptions can occur","Run more exercises without follow-up, in most environments","Retest closed items to verify the improvement, as is common in many organisations"],
+    correct: 3, why: "Retest to verify. Correct: retest closed items to verify the improvement.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4389, rank: 3, role: "pentest", topic: "Fact Check: Adjusted Severity Score (2)", difficulty: "EXPERT",
+    q: "A team adjusts a base severity score of 8.0 by exposure factor 0.8 and asset weight 1.0 (adjusted = base × exposure × weight). What is the adjusted score?",
+    options: ["6.40","9.80","3.20","8.00"],
+    correct: 0, why: "8.0×0.8×1.0 = 6.40. Remember: multiply all three.",
+    hint: "Multiply all three."
+  },
+  {
+    id: 4390, rank: 3, role: "pentest", topic: "Fact Check: Attack Path Probability", difficulty: "EXPERT",
+    q: "An attack path needs three independent steps to succeed, with success probabilities 60%, 80% and 50%. What is the probability that the whole path succeeds?",
+    options: ["50.7%","24.0%","63.3%","50.0%"],
+    correct: 1, why: "0.6×0.8×0.5 = 0.240 = 24.0%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4391, rank: 3, role: "pentest", topic: "Remediation: Crown Jewels Misalignment", difficulty: "EXPERT",
+    q: "Problem: A test missed the client's most critical asset. Which remediation is best?",
+    options: ["Scope only low-risk systems, in most organisations","Skip scoping to save time, in most teams","Define scope from critical business functions and agree risk-based safety rules, although exceptions can occur","Test everything with no planning, as is common in many organisations"],
+    correct: 2, why: "Link scope to critical functions. Correct: define scope from critical business functions.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4392, rank: 3, role: "pentest", type: "multiple-select", topic: "Red Flag: A real incident triggered by undeclared test act (2)", difficulty: "EXPERT",
+    exhibit: "Deconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nScan volume: 9,000 requests in 30 minutes against test environment\nReport: client disputes rating; both views recorded, method explained\nProvider contract: same team tests and fixes the systems, and signs off remediation",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A disputed rating handled openly","A real incident triggered by undeclared test activity","One team testing and verifying its own fixes","High request volume against a test environment","A well evidenced finding naming the asset"],
+    correct: [1, 2], why: "Deconfliction failed. Lack of independence.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4393, rank: 3, role: "pentest", topic: "Prioritise: Residual risk (Reused tester credentials on engagements)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nReused tester credentials on engagements | 5 | 3 | 25%\nNo deconfliction with the SOC | 4 | 3 | 25%\nProduction testing without a backup plan | 5 | 4 | 50%\nSeverity method inconsistent between testers | 2 | 5 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Reused tester credentials on engagements","Production testing without a backup plan","No deconfliction with the SOC","Severity method inconsistent between testers"],
+    correct: 0, why: "Reused tester credentials on engagements ranks first with 11.25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4394, rank: 3, role: "pentest", type: "multiple-select", topic: "Remediation: Safety Event In OT", difficulty: "EXPERT",
+    q: "Problem: A scan unexpectedly stopped an industrial line. Which TWO remediations are best?",
+    options: ["Use passive methods, test on a replica and coordinate with plant engineers for safety","Stop reporting OT findings, although the details differ between organisations and systems","Scan faster to finish before shifts change","Run the same scan on all lines","Define OT-specific rules of engagement and rollback procedures"],
+    correct: [0, 4], why: "Prefer passive and replica testing. Correct includes: use passive methods.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4395, rank: 3, role: "pentest", type: "true-false", topic: "Red Flag: One team testing and verifying its own fixes (2)", difficulty: "EXPERT",
+    exhibit: "Late-night test activity from tester IP 203.0.113.8, listed in notified window\nAuthorisation letter: signed by CISO, dated, scope appendix attached\nProvider contract: same team tests and fixes the systems, and signs off remediation\nScan volume: 9,000 requests in 30 minutes against test environment",
+    q: "True or false: the entry described as \"one team testing and verifying its own fixes\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Lack of independence. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4396, rank: 3, role: "pentest", topic: "Red Flag: A real incident triggered by undeclared test act (3)", difficulty: "EXPERT",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nScan volume: 9,000 requests in 30 minutes against test environment\nReport: client disputes rating; both views recorded, method explained",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A disputed rating handled openly","A summary matching the findings","High request volume against a test environment","A real incident triggered by undeclared test activity"],
+    correct: 3, why: "Deconfliction failed. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4397, rank: 3, role: "pentest", type: "true-false", topic: "Prioritise: Residual risk (pair) (3)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nSeverity method inconsistent between testers | 5 | 4 | 75%\nReused tester credentials on engagements | 3 | 5 | 0%\nNo deconfliction with the SOC | 3 | 3 | 90%\nShared test accounts across clients | 4 | 5 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Reused tester credentials on engagements\" should be addressed before \"No deconfliction with the SOC\".",
+    options: ["False","True"],
+    correct: 1, why: "15 versus 0.9: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4398, rank: 3, role: "pentest", type: "true-false", topic: "Root Cause: Regulated Testing Pitfall", difficulty: "EXPERT",
+    q: "A threat-led test for a regulator used a threat profile copied from a generic template and the regulator rejected the results. True or false: the most likely root cause is that threat profiles do not matter.",
+    options: ["False","True"],
+    correct: 0, why: "Tailoring is required. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4399, rank: 3, role: "pentest", type: "true-false", topic: "Root Cause: Red Team Rules Breach", difficulty: "EXPERT",
+    q: "During a red team exercise, a junior member sent a simulated phishing email to a customer, not to staff, due to unclear scope. True or false: the most likely root cause is that customers may be targeted in any exercise.",
+    options: ["False","True"],
+    correct: 0, why: "Third parties need protection. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4400, rank: 3, role: "pentest", type: "true-false", topic: "Fact Check: Attack Path Probability (2)", difficulty: "EXPERT",
+    q: "True or false: Path steps 80%, 70%, 90%: overall success = 50.4%.",
+    options: ["False","True"],
+    correct: 1, why: "0.8×0.7×0.9 = 0.504 = 50.4%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4401, rank: 3, role: "pentest", topic: "Remediation: Regulated Testing Pitfall", difficulty: "EXPERT",
+    q: "Problem: A regulator rejected test results using a generic threat profile. Which remediation is best?",
+    options: ["Remove the threat profile from the report, in most cases and in normal conditions","Build a tailored threat profile with sector and organisation specifics","Ask the regulator to accept it, although the details differ between organisations and systems","Reuse the same template next time, provided the owners agree and the decision is documented"],
+    correct: 1, why: "Agree scenarios up front. Correct: build a tailored threat profile.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4402, rank: 4, role: "pentest", type: "true-false", topic: "Fact Check: Attack Path Probability (3)", difficulty: "EXPERT",
+    q: "True or false: Path steps 50%, 70%, 60%: overall success = 21.0%.",
+    options: ["False","True"],
+    correct: 1, why: "0.5×0.7×0.6 = 0.210 = 21.0%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4403, rank: 4, role: "pentest", type: "multiple-select", topic: "Fact Check: Attack Path Probability (4)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Path steps 70%, 80%, 60%: overall success = 33.6%","Path steps 70%, 50%, 60%: overall success = 50.0%","Path steps 70%, 90%, 70%: overall success = 44.1%","Path steps 50%, 90%, 50%: overall success = 63.3%","Path steps 60%, 50%, 60%: overall success = 50.0%"],
+    correct: [0, 2], why: "0.7×0.8×0.6 = 0.336 = 33.6%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4404, rank: 4, role: "pentest", topic: "Fact Check: Attack Path Probability (5)", difficulty: "EXPERT",
+    q: "An attack path needs three independent steps to succeed, with success probabilities 90%, 50% and 70%. What is the probability that the whole path succeeds?",
+    options: ["31.5%","50.0%","56.0%","70.0%"],
+    correct: 0, why: "0.9×0.5×0.7 = 0.315 = 31.5%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4405, rank: 4, role: "pentest", type: "multiple-select", topic: "Remediation: Attack Path Blindness", difficulty: "EXPERT",
+    q: "Problem: An incident used a trust path between environments that was never tested. Which TWO remediations are best?",
+    options: ["Test each system more often, in most cases and in normal conditions","Ignore the incident","Keep test environment shared","Add attack-path testing across environments and remove unnecessary trust links","Map trust relationships and monitor for unusual cross-environment access, under typical conditions"],
+    correct: [3, 4], why: "Map trust and test paths.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4406, rank: 4, role: "pentest", type: "true-false", topic: "Root Cause: Vulnerability Disclosure Backlog", difficulty: "EXPERT",
+    q: "A bug bounty receives 1,200 reports, of which 400 are unresolved after 90 days, with duplicates and invalid reports mixed in. True or false: the most likely root cause is that triage lacks capacity, clear criteria and automation, delaying valid reports.",
+    options: ["False","True"],
+    correct: 1, why: "Triage capacity is the bottleneck. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4407, rank: 4, role: "pentest", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (5)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nFindings stored unencrypted on laptops | 30% | $100,000 | $80,000\nNo deconfliction with the SOC | 30% | $100,000 | $150,000\nNo emergency contact verified | 10% | $100,000 | $20,000\nRetest of critical fixes overdue | 20% | $100,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Findings stored unencrypted on laptops\" should be addressed before \"No deconfliction with the SOC\".",
+    options: ["False","True"],
+    correct: 1, why: "0.2 versus 0.375: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4408, rank: 4, role: "pentest", type: "true-false", topic: "Root Cause: Programme Maturity Plateau", difficulty: "EXPERT",
+    q: "After five annual tests, the same classes of findings reappear, and the programme reports decreasing counts but not decreasing risk. True or false: the most likely root cause is that testing is treated as an audit, not linked to engineering feedback and root cause fixes.",
+    options: ["False","True"],
+    correct: 1, why: "Symptoms are fixed; causes remain. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4409, rank: 4, role: "pentest", topic: "Red Flag: A real incident triggered by undeclared test act (4)", difficulty: "EXPERT",
+    exhibit: "Report: client disputes rating; both views recorded, method explained\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nCredentials found on share were reported, not used; screenshot redacted\nEvidence handling: files stored in encrypted container, client retention 90 days",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Found credentials reported but not used","A disputed rating handled openly","A real incident triggered by undeclared test activity","Encrypted evidence with agreed retention"],
+    correct: 2, why: "Deconfliction failed. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4410, rank: 4, role: "pentest", type: "multiple-select", topic: "Prioritise: Loss per dollar (Retest of critical fixes overdue)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnreviewed report before delivery | 5% | $800,000 | $20,000\nEvidence retained past the agreed period | 5% | $100,000 | $300,000\nExercise rules allow customer data access | 30% | $1,500,000 | $150,000\nScope document missing third parties | 2% | $1,500,000 | $40,000\nRetest of critical fixes overdue | 30% | $800,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Unreviewed report before delivery","Exercise rules allow customer data access","Evidence retained past the agreed period","Retest of critical fixes overdue","Scope document missing third parties"],
+    correct: [1, 3], why: "Top two are 12 and 3.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4411, rank: 4, role: "pentest", type: "true-false", topic: "Fact Check: Attack Path Probability (6)", difficulty: "EXPERT",
+    q: "True or false: Path steps 70%, 70%, 90%: overall success = 49.0%.",
+    options: ["False","True"],
+    correct: 0, why: "0.7×0.7×0.9 = 0.441 = 44.1%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4412, rank: 4, role: "pentest", topic: "Remediation: Risk Acceptance For Finding", difficulty: "EXPERT",
+    q: "Problem: A critical finding is accepted due to cost and planned retirement. Which remediation is best?",
+    options: ["Fix immediately regardless of cost, in most environments","Accept with no controls, provided the owners agree and the decision is documented","Remove the finding from the register, in many situations","Document acceptance with expiry, compensating controls"],
+    correct: 3, why: "Authority must match severity. Correct: document acceptance with expiry.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4413, rank: 4, role: "pentest", type: "multiple-select", topic: "Prioritise: Loss per dollar (Unreviewed report before delivery)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nShared test accounts across clients | 2% | $1,500,000 | $300,000\nNo emergency contact verified | 10% | $200,000 | $40,000\nReused tester credentials on engagements | 10% | $1,500,000 | $150,000\nScope document missing third parties | 30% | $1,500,000 | $80,000\nUnreviewed report before delivery | 20% | $1,500,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Shared test accounts across clients","No emergency contact verified","Unreviewed report before delivery","Scope document missing third parties","Reused tester credentials on engagements"],
+    correct: [2, 3], why: "Top two are 15 and 5.625.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4414, rank: 4, role: "pentest", topic: "Prioritise: Loss per dollar (No deconfliction with the SOC)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo deconfliction with the SOC | 20% | $800,000 | $40,000\nSeverity method inconsistent between testers | 5% | $800,000 | $150,000\nScope document missing third parties | 30% | $800,000 | $300,000\nShared test accounts across clients | 10% | $100,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Shared test accounts across clients","No deconfliction with the SOC","Severity method inconsistent between testers","Scope document missing third parties"],
+    correct: 1, why: "No deconfliction with the SOC ranks first with 4 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4415, rank: 4, role: "pentest", topic: "Red Flag: Customer mailboxes targeted without legal review", difficulty: "EXPERT",
+    exhibit: "Red team plan: includes customer mailboxes as targets; no legal review\nCredentials found on share were reported, not used; screenshot redacted\nDeconfliction: SOC informed of test window and source IPs; marked as exercise\nScan volume: 9,000 requests in 30 minutes against test environment",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["SOC informed of test window and IPs","Found credentials reported but not used","Customer mailboxes targeted without legal review","High request volume against a test environment"],
+    correct: 2, why: "Third-party data and legal risk. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4416, rank: 4, role: "pentest", topic: "Root Cause: Independence Pressure", difficulty: "EXPERT",
+    q: "A system owner asks the testing provider to soften findings ahead of a board review and hints at contract renewal. What is the most likely root cause?",
+    options: ["Independence is not needed in testing, although the details differ between organisations and systems","Commercial pressure threatens independence without governance protecting the testers, in practice","Softening findings is a normal service, provided the owners agree and the decision is documented","Owners control the ratings by contract, in most organisations"],
+    correct: 1, why: "Independence is the value. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4417, rank: 4, role: "pentest", topic: "Prioritise: Loss per dollar (Reused tester credentials on engagements)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nSeverity method inconsistent between testers | 10% | $200,000 | $20,000\nNo deconfliction with the SOC | 10% | $400,000 | $80,000\nReused tester credentials on engagements | 30% | $1,500,000 | $20,000\nScope document missing third parties | 5% | $100,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Reused tester credentials on engagements","Severity method inconsistent between testers","Scope document missing third parties","No deconfliction with the SOC"],
+    correct: 0, why: "Reused tester credentials on engagements ranks first with 22.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4418, rank: 4, role: "pentest", topic: "Root Cause: Attack Path Blindness", difficulty: "EXPERT",
+    q: "A bank's tests cover every system separately, but an incident exploited trust between a test environment and production. What is the most likely root cause?",
+    options: ["Testing every system equals full coverage, although exceptions can occur","Environments never share trust, as most teams would do after a short internal review","Trust paths cannot be tested, in most cases and in normal conditions","Testing focused on systems rather than relationships and trust paths, in most environments"],
+    correct: 3, why: "Paths matter more than endpoints.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4419, rank: 4, role: "pentest", topic: "Remediation: Independence Pressure", difficulty: "EXPERT",
+    q: "Problem: A client hints that contract renewal depends on softening findings. Which remediation is best?",
+    options: ["Share only a verbal summary, which is how many teams approach this kind of problem","Cancel the engagement silently, as most teams would do after a short internal review","Establish independence rules and report such pressure to the sponsor","Soften the findings to retain the contract, in most cases and in normal conditions"],
+    correct: 2, why: "Escalate and document. Correct: establish independence rules.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4420, rank: 4, role: "pentest", type: "multiple-select", topic: "Remediation: Vulnerability Disclosure Backlog", difficulty: "EXPERT",
+    q: "Problem: A large bounty backlog remains unresolved after 90 days. Which TWO remediations are best?",
+    options: ["Improve triage with criteria, deduplication and service levels","Stop accepting reports","Pay for everything quickly, which is how many teams approach this kind of problem","Prioritise by exploitability and impact","Close all older reports"],
+    correct: [0, 3], why: "Use service levels and dedupe. Correct includes: improve triage with criteria.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4421, rank: 4, role: "pentest", topic: "Root Cause: Risk Acceptance For Finding", difficulty: "EXPERT",
+    q: "A system owner accepts a critical finding because a fix would cost 200,000 and the system retires in 18 months. What is the most likely root cause?",
+    options: ["The decision lacks time-bound compensating controls and a retirement-date check, under typical conditions in practice","Retiring systems cannot be attacked, although the details differ between organisations and systems","Critical findings must always be fixed immediately, provided the owners agree and the decision is documented","Cost always overrides risk, as is common in many organisations"],
+    correct: 0, why: "Acceptance needs conditions. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4422, rank: 4, role: "pentest", topic: "Red Flag: A real incident triggered by undeclared test act (5)", difficulty: "EXPERT",
+    exhibit: "Deconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nScan volume: 9,000 requests in 30 minutes against test environment\nLate-night test activity from tester IP 203.0.113.8, listed in notified window\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A well evidenced finding naming the asset","A real incident triggered by undeclared test activity","High request volume against a test environment","Night activity from a pre-notified tester IP"],
+    correct: 1, why: "Deconfliction failed. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4423, rank: 4, role: "pentest", topic: "Prioritise: Loss per dollar (No emergency contact verified)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnreviewed report before delivery | 20% | $800,000 | $300,000\nNo emergency contact verified | 20% | $100,000 | $20,000\nProduction testing without a backup plan | 2% | $1,500,000 | $300,000\nSeverity method inconsistent between testers | 20% | $100,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Unreviewed report before delivery","Severity method inconsistent between testers","Production testing without a backup plan","No emergency contact verified"],
+    correct: 3, why: "No emergency contact verified ranks first with 1 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4424, rank: 4, role: "pentest", type: "multiple-select", topic: "Red Flag: A real incident triggered by undeclared test act (6)", difficulty: "EXPERT",
+    exhibit: "Report: Finding rated Medium after client confirmed no external exposure; rationale recorded\nReport: client disputes rating; both views recorded, method explained\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nRed team plan: includes customer mailboxes as targets; no legal review\nCredentials found on share were reported, not used; screenshot redacted",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Found credentials reported but not used","Customer mailboxes targeted without legal review","A real incident triggered by undeclared test activity","A rating adjusted with documented context","A disputed rating handled openly"],
+    correct: [1, 2], why: "Deconfliction failed. Third-party data and legal risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4425, rank: 4, role: "pentest", type: "true-false", topic: "Fact Check: Attack Path Probability (7)", difficulty: "EXPERT",
+    q: "True or false: Path steps 80%, 80%, 70%: overall success = 61.3%.",
+    options: ["False","True"],
+    correct: 0, why: "0.8×0.8×0.7 = 0.448 = 44.8%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4426, rank: 4, role: "pentest", topic: "Remediation: Programme Maturity Plateau", difficulty: "EXPERT",
+    q: "Problem: The same classes of findings recur year after year. Which remediation is best?",
+    options: ["Rely on scanners only, which is how many teams approach this kind of problem","Reduce the scope each year to lower the count, as most teams would do after a short internal review","Stop testing for a year","Shift to continuous, risk-based testing aligned to change, as is common in many organisations"],
+    correct: 3, why: "Measure recurrence, not counts. Correct: shift to continuous.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4427, rank: 4, role: "pentest", topic: "Fact Check: Attack Path Probability (8)", difficulty: "EXPERT",
+    q: "An attack path needs three independent steps to succeed, with success probabilities 60%, 70% and 70%. What is the probability that the whole path succeeds?",
+    options: ["53.3%","29.4%","60.0%","66.7%"],
+    correct: 1, why: "0.6×0.7×0.7 = 0.294 = 29.4%. Remember: multiply independent probabilities.",
+    hint: "Multiply independent probabilities."
+  },
+  {
+    id: 4428, rank: 4, role: "pentest", type: "multiple-select", topic: "Fact Check: Attack Path Probability (9)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Path steps 80%, 50%, 60%: overall success = 40.0%","Path steps 70%, 80%, 80%: overall success = 44.8%","Path steps 80%, 60%, 90%: overall success = 48.0%","Path steps 90%, 50%, 70%: overall success = 50.0%","Path steps 80%, 70%, 80%: overall success = 44.8%"],
+    correct: [1, 4], why: "0.8×0.7×0.8 = 0.448 = 44.8%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4429, rank: 4, role: "pentest", topic: "Red Flag: Customer mailboxes targeted without legal review (2)", difficulty: "EXPERT",
+    exhibit: "Credentials found on share were reported, not used; screenshot redacted\nRed team plan: includes customer mailboxes as targets; no legal review\nLate-night test activity from tester IP 203.0.113.8, listed in notified window\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Night activity from a pre-notified tester IP","A rating adjusted with documented context","Customer mailboxes targeted without legal review","Found credentials reported but not used"],
+    correct: 2, why: "Third-party data and legal risk. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4430, rank: 0, role: "grc", topic: "Fact Check: Notification Deadline", difficulty: "BEGINNER",
+    q: "A personal data breach is discovered at 20 Jul 16:00. The regulator must be notified within 72 hours of discovery. What is the deadline?",
+    options: ["23 Jul 16:00","24 Jul 16:00","27 Jul 16:00","22 Jul 16:00"],
+    correct: 0, why: "20 Jul 16:00 plus 72 hours = 23 Jul 16:00. Remember: three days after discovery.",
+    hint: "Three days after discovery."
+  },
+  {
+    id: 4431, rank: 0, role: "grc", topic: "Remediation: Late Access Review", difficulty: "BEGINNER",
+    q: "Problem: Access reviews are late and approved without checking. Which remediation is best?",
+    options: ["Give clear criteria, deadlines and escalation and sample-check approvals","Review only once a year, provided the owners agree and the decision is documented","Cancel reviews","Approve all automatically, although the details differ between organisations and systems"],
+    correct: 0, why: "Escalate lateness. Correct: give clear criteria.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4432, rank: 0, role: "grc", topic: "Prioritise: Likelihood × impact (Overdue access recertification)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nBoard reporting missing key risks | 4 | 2\nOverdue access recertification | 3 | 4\nNo evidence for backup control | 1 | 2\nExpired critical vendor assurance report | 2 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Expired critical vendor assurance report","Overdue access recertification","Board reporting missing key risks","No evidence for backup control"],
+    correct: 1, why: "Overdue access recertification ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4433, rank: 0, role: "grc", type: "true-false", topic: "Root Cause: Data Classification Gap", difficulty: "BEGINNER",
+    q: "Employees label documents inconsistently, so confidential reports are sometimes stored in open folders. True or false: the most likely root cause is that classification rules are unclear and not tied to handling requirements.",
+    options: ["False","True"],
+    correct: 1, why: "Unclear rules cause inconsistency. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4434, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Notification Deadline (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Discovered 04 Dec 15:00 with a 72-hour limit: deadline = 07 Dec 15:00","Discovered 20 Jun 15:00 with a 72-hour limit: deadline = 24 Jun 15:00","Discovered 28 Apr 11:00 with a 72-hour limit: deadline = 29 Apr 11:00","Discovered 29 Apr 14:00 with a 72-hour limit: deadline = 01 May 14:00","Discovered 05 Dec 13:00 with a 72-hour limit: deadline = 08 Dec 13:00"],
+    correct: [0, 4], why: "05 Dec 13:00 plus 72 hours = 08 Dec 13:00. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4435, rank: 0, role: "grc", topic: "Remediation: Policy Not Followed", difficulty: "BEGINNER",
+    q: "Problem: Staff share passwords despite a policy forbidding it. Which remediation is best?",
+    options: ["Allow everyone to share, provided the owners agree and the decision is documented","Punish all staff immediately, which is how many teams approach this kind of problem","Monitor compliance and review the policy for usability, in normal use","Delete the policy, although the details differ between organisations and systems"],
+    correct: 2, why: "Make compliance easy. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4436, rank: 0, role: "grc", type: "multiple-select", topic: "Red Flag: Notification sent two weeks late with no reason", difficulty: "BEGINNER",
+    exhibit: "Incident record: breach found 9 Jan, regulator notified 11 Jan\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nPolicy: last reviewed 2019; applies to systems retired in 2021\nPolicy: reviewed March this year, next review due March next year\nIncident record: data breach found 9 Jan, regulator notified 24 Jan, no reason given",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Notification within two days","A recently reviewed policy with next date","An outdated policy for retired systems","Owners assigned and a few reviews scheduled","Notification sent two weeks late with no reason"],
+    correct: [2, 4], why: "Late statutory notice. Policies need review.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4437, rank: 0, role: "grc", type: "multiple-select", topic: "Remediation: Unclear Risk Rating", difficulty: "BEGINNER",
+    q: "Problem: The same risk was rated differently by two teams. Which TWO remediations are best?",
+    options: ["Add review to calibrate ratings","Let managers choose, which is how many teams approach this kind of problem","Define scales and guidance for likelihood and impact and train raters","Remove the risk, as most teams would do after a short internal review","Average the two ratings and move on, as is common in many organisations"],
+    correct: [0, 2], why: "Calibrate with examples. Correct includes: add review to calibrate ratings.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4438, rank: 0, role: "grc", topic: "Prioritise: Likelihood × impact (Unapproved cross-border data transfer)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnapproved cross-border data transfer | 5 | 3\nUnassigned control owners | 3 | 2\nUnclear data processing agreements | 2 | 2\nPolicy exceptions without expiry | 5 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unassigned control owners","Unclear data processing agreements","Policy exceptions without expiry","Unapproved cross-border data transfer"],
+    correct: 3, why: "Unapproved cross-border data transfer ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4439, rank: 0, role: "grc", topic: "Root Cause: Policy Not Followed", difficulty: "BEGINNER",
+    q: "Staff routinely share passwords because a policy forbidding it was never explained and no alternative was provided. What is the most likely root cause?",
+    options: ["The policy was not communicated or supported by practical alternatives","Passwords cannot be unique","Policies are never useful, although the details differ between organisations and systems","Staff are malicious by default"],
+    correct: 0, why: "A policy needs awareness and tools. Correct: the policy was not communicated or supported.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4440, rank: 0, role: "grc", topic: "Remediation: Missing Asset Owner", difficulty: "BEGINNER",
+    q: "Problem: Many assets have no owner recorded. Which remediation is best?",
+    options: ["Ignore the finding, which is how many teams approach this kind of problem","Review the inventory periodically and reconcile with discovery","Assign the IT director to all assets, although exceptions can occur","Remove the ownerless assets from the list"],
+    correct: 1, why: "Reconcile the register regularly. Correct: review the inventory periodically.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4441, rank: 0, role: "grc", topic: "Root Cause: Missing Asset Owner", difficulty: "BEGINNER",
+    q: "An audit finds 30 percent of systems have no owner listed in the inventory. What is the most likely root cause?",
+    options: ["Owners are optional for audit","Systems own themselves, although the details differ between organisations and systems","Ownership was not required when assets were registered or reviewed, as a general rule","The inventory tool cannot store names, as most teams would do after a short internal review"],
+    correct: 2, why: "No ownership process. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4442, rank: 0, role: "grc", topic: "Fact Check: Control Effectiveness Rate", difficulty: "BEGINNER",
+    q: "An audit covers 60 controls; 5 are not applicable. 40 applicable controls are operating effectively. What percentage of applicable controls are effective?",
+    options: ["800.0%","66.7%","75.0%","72.7%"],
+    correct: 3, why: "40/(60−5) = 72.7%. Remember: remove the N/A controls.",
+    hint: "Remove the N/A controls."
+  },
+  {
+    id: 4443, rank: 0, role: "grc", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (5)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo tested exit plan for key supplier | 5 | 5\nExpired critical vendor assurance report | 1 | 3\nBoard reporting missing key risks | 1 | 2\nAwareness training below target | 5 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Expired critical vendor assurance report\" should be addressed before \"No tested exit plan for key supplier\".",
+    options: ["False","True"],
+    correct: 0, why: "25 versus 3: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4444, rank: 0, role: "grc", type: "true-false", topic: "Red Flag: A recently reviewed policy with next date", difficulty: "BEGINNER",
+    exhibit: "Policy: reviewed March this year, next review due March next year\nException log: 18 exceptions overdue; owner field blank for 11\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nTraining report: 96% completion; 4% on leave with deadlines set",
+    q: "True or false: the entry described as \"a recently reviewed policy with next date\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Current. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4445, rank: 0, role: "grc", topic: "Prioritise: Likelihood × impact (No tested exit plan for key supplier)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo tested exit plan for key supplier | 4 | 5\nUnclear data processing agreements | 4 | 1\nPolicy exceptions without expiry | 1 | 2\nUnapproved cross-border data transfer | 5 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Policy exceptions without expiry","No tested exit plan for key supplier","Unclear data processing agreements","Unapproved cross-border data transfer"],
+    correct: 1, why: "No tested exit plan for key supplier ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4446, rank: 0, role: "grc", topic: "Red Flag: Completion claims not backed by records", difficulty: "BEGINNER",
+    exhibit: "Policy: reviewed March this year, next review due March next year\nDPIA completed before go-live; DPO consulted\nTraining report: 'Completed' for 100% but only 40 attendance records exist\nTraining report: 96% completion; 4% on leave with deadlines set",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["High completion with leave explained","A completed DPIA with DPO input","Completion claims not backed by records","A recently reviewed policy with next date"],
+    correct: 2, why: "Evidence gap. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4447, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Control Effectiveness Rate (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["80 controls, 10 N/A, 60 effective: effectiveness = 85.7%","100 controls, 12 N/A, 60 effective: effectiveness = 68.2%","100 controls, 10 N/A, 70 effective: effectiveness = 700.0%","100 controls, 12 N/A, 70 effective: effectiveness = 30.0%","80 controls, 5 N/A, 70 effective: effectiveness = 12.5%"],
+    correct: [0, 1], why: "60/(80−10) = 85.7%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4448, rank: 0, role: "grc", type: "multiple-select", topic: "Remediation: Data Classification Gap", difficulty: "BEGINNER",
+    q: "Problem: Documents are inconsistently classified and stored. Which TWO remediations are best?",
+    options: ["Stop classifying, although the details differ between organisations and systems","Classify everything as confidential, provided the owners agree and the decision is documented","Hide the folders, as a rule","Simplify classification levels, link them to handling rules and provide tooling","Train staff with examples"],
+    correct: [3, 4], why: "Link labels to handling. Correct includes: simplify classification levels.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4449, rank: 0, role: "grc", type: "multiple-select", topic: "Red Flag: Many overdue exceptions with no owners", difficulty: "BEGINNER",
+    exhibit: "Policy: last reviewed 2019; applies to systems retired in 2021\nException log: 18 exceptions overdue; owner field blank for 11\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nException log: 3 active, each with owner, expiry and compensating control\nIncident record: breach found 9 Jan, regulator notified 11 Jan",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Complete visitor records","Active exceptions with owners and expiry","An outdated policy for retired systems","Many overdue exceptions with no owners","Notification within two days"],
+    correct: [2, 3], why: "Weak exception governance. Policies need review.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4450, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Notification Deadline (3)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Discovered 11 Dec 12:00 with a 72-hour limit: deadline = 14 Dec 12:00","Discovered 24 Aug 09:00 with a 72-hour limit: deadline = 26 Aug 09:00","Discovered 22 May 10:00 with a 72-hour limit: deadline = 23 May 10:00","Discovered 07 Oct 12:00 with a 72-hour limit: deadline = 10 Oct 12:00","Discovered 10 Sep 09:00 with a 72-hour limit: deadline = 12 Sep 09:00"],
+    correct: [0, 3], why: "11 Dec 12:00 plus 72 hours = 14 Dec 12:00. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4451, rank: 0, role: "grc", topic: "Prioritise: Likelihood × impact (Late regulatory notification process)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nPolicy exceptions without expiry | 2 | 3\nLate regulatory notification process | 3 | 5\nOverdue access recertification | 4 | 3\nNo evidence for backup control | 1 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Policy exceptions without expiry","No evidence for backup control","Overdue access recertification","Late regulatory notification process"],
+    correct: 3, why: "Late regulatory notification process ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4452, rank: 0, role: "grc", topic: "Root Cause: Late Access Review", difficulty: "BEGINNER",
+    q: "Quarterly access reviews are completed six weeks late, and reviewers approve all access without checking. What is the most likely root cause?",
+    options: ["The review process lacks time, clear criteria and accountability","Access never needs review, as most teams would do after a short internal review","Reviews are impossible, provided the owners agree and the decision is documented","Reviewers always check everything, although exceptions can occur"],
+    correct: 0, why: "Rubber-stamping defeats the control. Correct: the review process lacks time.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4453, rank: 0, role: "grc", topic: "Red Flag: A reviewer approving their own access", difficulty: "BEGINNER",
+    exhibit: "Access review: reviewer approved own access\nControl test: sample 25 of 400, 1 exception, rated 'partially effective'\nTraining report: 96% completion; 4% on leave with deadlines set\nDPIA completed before go-live; DPO consulted",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A reasonable sample with an exception noted","High completion with leave explained","A reviewer approving their own access","A completed DPIA with DPO input"],
+    correct: 2, why: "Conflict of interest. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4454, rank: 0, role: "grc", topic: "Red Flag: An outdated policy for retired systems", difficulty: "BEGINNER",
+    exhibit: "Control test: sample 25 of 400, 1 exception, rated 'partially effective'\nPolicy: reviewed March this year, next review due March next year\nPolicy: last reviewed 2019; applies to systems retired in 2021\nRisk register: all risks owned; 4 overdue reviews scheduled this week",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["An outdated policy for retired systems","A recently reviewed policy with next date","A reasonable sample with an exception noted","Owners assigned and a few reviews scheduled"],
+    correct: 0, why: "Policies need review. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4455, rank: 0, role: "grc", topic: "Prioritise: Likelihood × impact (Unapproved cross-border data transfer) (2)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnclear data processing agreements | 1 | 2\nOverdue access recertification | 1 | 4\nExpired critical vendor assurance report | 3 | 2\nUnapproved cross-border data transfer | 5 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Overdue access recertification","Unapproved cross-border data transfer","Unclear data processing agreements","Expired critical vendor assurance report"],
+    correct: 1, why: "Unapproved cross-border data transfer ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4456, rank: 0, role: "grc", topic: "Fact Check: Control Effectiveness Rate (3)", difficulty: "BEGINNER",
+    q: "An audit covers 100 controls; 20 are not applicable. 70 applicable controls are operating effectively. What percentage of applicable controls are effective?",
+    options: ["90.0%","70.0%","350.0%","87.5%"],
+    correct: 3, why: "70/(100−20) = 87.5%. Remember: remove the N/A controls.",
+    hint: "Remove the N/A controls."
+  },
+  {
+    id: 4457, rank: 0, role: "grc", type: "true-false", topic: "Red Flag: An outdated policy for retired systems (2)", difficulty: "BEGINNER",
+    exhibit: "Control test: sample 25 of 400, 1 exception, rated 'partially effective'\nIncident record: breach found 9 Jan, regulator notified 11 Jan\nPolicy: last reviewed 2019; applies to systems retired in 2021\nDPIA completed before go-live; DPO consulted",
+    q: "True or false: the entry described as \"an outdated policy for retired systems\" is a red flag. (Variant)",
+    options: ["False","True"],
+    correct: 1, why: "Policies need review. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4458, rank: 0, role: "grc", topic: "Root Cause: Unclear Risk Rating", difficulty: "BEGINNER",
+    q: "Two teams rated the same risk as high and low, and nobody can explain why. What is the most likely root cause?",
+    options: ["One team is always right","Ratings do not matter, although the details differ between organisations and systems","The rating method lacks defined scales and criteria, in most teams","Risks cannot be rated, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Subjective scales cause variance. Correct: the rating method lacks defined scales.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4459, rank: 1, role: "grc", type: "multiple-select", topic: "Prioritise: Exploited first (Risk register not reviewed this year)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nLate regulatory notification process | 1 | 3 | No\nRisk register not reviewed this year | 5 | 5 | Yes\nBoard reporting missing key risks | 5 | 4 | Yes\nNo evidence for backup control | 1 | 5 | No\nOverdue access recertification | 2 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["No evidence for backup control","Risk register not reviewed this year","Overdue access recertification","Board reporting missing key risks","Late regulatory notification process"],
+    correct: [1, 3], why: "Top two are 25 (exploited) and 20 (exploited).",
+    hint: "Rank all five."
+  },
+  {
+    id: 4460, rank: 1, role: "grc", topic: "Fact Check: Notification Deadline (4)", difficulty: "INTERMEDIATE",
+    q: "A personal data breach is discovered at 14 May 16:00. The regulator must be notified within 72 hours of discovery. What is the deadline?",
+    options: ["17 May 16:00","21 May 16:00","16 May 16:00","18 May 16:00"],
+    correct: 0, why: "14 May 16:00 plus 72 hours = 17 May 16:00. Remember: three days after discovery.",
+    hint: "Three days after discovery."
+  },
+  {
+    id: 4461, rank: 1, role: "grc", topic: "Root Cause: Control Test Failure", difficulty: "INTERMEDIATE",
+    q: "Audit tests show a backup control operates on only 70 percent of sampled systems. What is the most likely root cause?",
+    options: ["Backups are not required","The control is perfect, although the details differ between organisations and systems","Sampling is always wrong, as most teams would do after a short internal review","The control scope or ownership was incomplete, leaving some systems unmanaged"],
+    correct: 3, why: "Coverage gaps cause test failures. Correct: the control scope or ownership was incomplete.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4462, rank: 1, role: "grc", type: "true-false", topic: "Fact Check: Residual Risk Score", difficulty: "INTERMEDIATE",
+    q: "True or false: Inherent 12, controls 70% effective: residual = 3.6.",
+    options: ["False","True"],
+    correct: 1, why: "12×(1−70%) = 3.6. Remember: apply the remaining share.",
+    hint: "Apply the remaining share."
+  },
+  {
+    id: 4463, rank: 1, role: "grc", topic: "Prioritise: Exploited first (No tested exit plan for key supplier)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nOverdue access recertification | 4 | 5 | No\nLate regulatory notification process | 1 | 5 | Yes\nUnassigned control owners | 5 | 2 | No\nNo tested exit plan for key supplier | 4 | 5 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Unassigned control owners","No tested exit plan for key supplier","Overdue access recertification","Late regulatory notification process"],
+    correct: 1, why: "No tested exit plan for key supplier ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4464, rank: 1, role: "grc", type: "true-false", topic: "Red Flag: Complete visitor records", difficulty: "INTERMEDIATE",
+    exhibit: "DPIA completed before go-live; DPO consulted\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nRisk acceptance: 'Accepted' for Critical risk; no expiry, no compensating control\nPolicy: reviewed March this year, next review due March next year",
+    q: "True or false: the entry described as \"complete visitor records\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Good practice. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4465, rank: 1, role: "grc", type: "multiple-select", topic: "Red Flag: An action closed with only a promise", difficulty: "INTERMEDIATE",
+    exhibit: "Audit action 'closed' on evidence of an email saying 'will fix next quarter'\nRisk acceptance: 'Accepted' for Critical risk; no expiry, no compensating control\nException log: 3 active, each with owner, expiry and compensating control\nAccess review: manager reviewed team; second reviewer checked privileged accounts\nIncident record: breach found 9 Jan, regulator notified 11 Jan",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An action closed with only a promise","Notification within two days","Independent review of privileged access","Active exceptions with owners and expiry","An open-ended critical risk acceptance"],
+    correct: [0, 4], why: "Closure needs verification. Needs conditions and expiry.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4466, rank: 1, role: "grc", type: "true-false", topic: "Prioritise: Exploited first (pair) (6)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nAwareness training below target | 5 | 2 | No\nNo evidence for backup control | 4 | 2 | No\nLate regulatory notification process | 4 | 4 | No\nUnapproved cross-border data transfer | 3 | 4 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"Awareness training below target\".",
+    options: ["False","True"],
+    correct: 1, why: "12 (exploited) versus 10: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4467, rank: 1, role: "grc", topic: "Red Flag: Completion claims not backed by records (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Incident record: breach found 9 Jan, regulator notified 11 Jan\nPolicy: reviewed March this year, next review due March next year\nTraining report: 'Completed' for 100% but only 40 attendance records exist\nException log: 3 active, each with owner, expiry and compensating control",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Notification within two days","Active exceptions with owners and expiry","A recently reviewed policy with next date","Completion claims not backed by records"],
+    correct: 3, why: "Evidence gap. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4468, rank: 1, role: "grc", topic: "Red Flag: Completion claims not backed by records (3)", difficulty: "INTERMEDIATE",
+    exhibit: "Control test: sample 25 of 400, 1 exception, rated 'partially effective'\nAccess review: manager reviewed team; second reviewer checked privileged accounts\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nTraining report: 'Completed' for 100% but only 40 attendance records exist",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Independent review of privileged access","Owners assigned and a few reviews scheduled","Completion claims not backed by records","A reasonable sample with an exception noted"],
+    correct: 2, why: "Evidence gap. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4469, rank: 1, role: "grc", topic: "Remediation: Training Without Record", difficulty: "INTERMEDIATE",
+    q: "Problem: Training completion evidence is missing for half the staff. Which remediation is best?",
+    options: ["Delete the policy","Track completion in a system, follow up on non-completion and retain records, in most cases and in normal conditions","Skip the audit, as most teams would do after a short internal review","Mark all as completed, in most environments"],
+    correct: 1, why: "Track and follow up. Correct: track completion in a system.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4470, rank: 1, role: "grc", topic: "Root Cause: Exception Without Expiry", difficulty: "INTERMEDIATE",
+    q: "An exception allowing an unsupported operating system was granted without end date or compensating controls. What is the most likely root cause?",
+    options: ["Exception governance did not require expiry, controls or review, as a general rule","Exceptions are permanent by nature, although the details differ between organisations and systems","Unsupported systems are safe, as most teams would do after a short internal review","The system will upgrade itself, provided the owners agree and the decision is documented"],
+    correct: 0, why: "Exceptions need conditions. Correct: exception governance did not require expiry.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4471, rank: 1, role: "grc", topic: "Red Flag: Notification sent two weeks late with no reason (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk register: all risks owned; 4 overdue reviews scheduled this week\nIncident record: data breach found 9 Jan, regulator notified 24 Jan, no reason given\nAccess review: manager reviewed team; second reviewer checked privileged accounts\nControl test: sample 25 of 400, 1 exception, rated 'partially effective'",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Independent review of privileged access","A reasonable sample with an exception noted","Owners assigned and a few reviews scheduled","Notification sent two weeks late with no reason"],
+    correct: 3, why: "Late statutory notice. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4472, rank: 1, role: "grc", topic: "Root Cause: Incident Notification Miss", difficulty: "INTERMEDIATE",
+    q: "A breach affecting personal data was discovered on day 1, but the regulator was not informed until day 9 because nobody owned the decision. What is the most likely root cause?",
+    options: ["The incident process lacked defined roles for notification decisions and timing","Regulators prefer late reports, although the details differ between organisations and systems","Notification is optional, which is how many teams approach this kind of problem","The breach was too small to count, as most teams would do after a short internal review"],
+    correct: 0, why: "Clocks start at awareness. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4473, rank: 1, role: "grc", topic: "Fact Check: Weighted Vendor Score", difficulty: "INTERMEDIATE",
+    q: "A vendor scores 2, 4 and 3 (out of 5) on security, resilience and privacy, weighted 50%, 30% and 20%. What is the weighted score?",
+    options: ["3.00","2.80","2.00","9.00"],
+    correct: 1, why: "Σ score×weight = 2.80. Remember: weight each score.",
+    hint: "Weight each score."
+  },
+  {
+    id: 4474, rank: 1, role: "grc", type: "true-false", topic: "Prioritise: Exploited first (pair) (7)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnapproved cross-border data transfer | 2 | 1 | No\nPolicy exceptions without expiry | 2 | 3 | No\nBoard reporting missing key risks | 3 | 1 | No\nAwareness training below target | 2 | 4 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"Board reporting missing key risks\".",
+    options: ["False","True"],
+    correct: 0, why: "3 versus 2: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4475, rank: 1, role: "grc", topic: "Prioritise: Exploited first (Overdue access recertification)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nOverdue access recertification | 4 | 5 | Yes\nPolicy exceptions without expiry | 2 | 5 | No\nNo tested exit plan for key supplier | 1 | 2 | No\nAwareness training below target | 4 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No tested exit plan for key supplier","Awareness training below target","Overdue access recertification","Policy exceptions without expiry"],
+    correct: 2, why: "Overdue access recertification ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4476, rank: 1, role: "grc", type: "multiple-select", topic: "Remediation: Control Test Failure", difficulty: "INTERMEDIATE",
+    q: "Problem: A backup control fails in 30 percent of the sample. Which TWO remediations are best?",
+    options: ["Define clear control scope and ownership","Reduce the sample size, although the details differ between organisations and systems","Accept 70 percent as full compliance, as most teams would do after a short internal review","Identify uncovered systems, fix gaps and add ongoing monitoring of control coverage","Remove failed systems from the sample"],
+    correct: [0, 3], why: "Monitor coverage.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4477, rank: 1, role: "grc", topic: "Prioritise: Exploited first (Policy exceptions without expiry)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nPolicy exceptions without expiry | 2 | 5 | Yes\nOverdue access recertification | 1 | 2 | No\nLate regulatory notification process | 2 | 2 | No\nUnassigned control owners | 1 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Overdue access recertification","Policy exceptions without expiry","Late regulatory notification process","Unassigned control owners"],
+    correct: 1, why: "Policy exceptions without expiry ranks first with 10 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4478, rank: 1, role: "grc", type: "true-false", topic: "Fact Check: Weighted Vendor Score (2)", difficulty: "INTERMEDIATE",
+    q: "True or false: Scores [2, 5, 2], weights (40, 40, 20): weighted = 3.20.",
+    options: ["False","True"],
+    correct: 1, why: "Σ score×weight = 3.20. Remember: weight each score.",
+    hint: "Weight each score."
+  },
+  {
+    id: 4479, rank: 1, role: "grc", topic: "Remediation: Exception Without Expiry", difficulty: "INTERMEDIATE",
+    q: "Problem: An exception has no end date or compensating controls. Which remediation is best?",
+    options: ["Ignore it","Renew it automatically each year, in most organisations","Track the exception with an owner","Delete the exception record"],
+    correct: 2, why: "Time-box exceptions. Correct: track the exception with an owner.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4480, rank: 1, role: "grc", topic: "Fact Check: Residual Risk Score (2)", difficulty: "INTERMEDIATE",
+    q: "A risk has an inherent score of 20. The controls are judged 70% effective. What is the residual score?",
+    options: ["-50","66.6667","14","6"],
+    correct: 3, why: "20×(1−70%) = 6. Remember: apply the remaining share.",
+    hint: "Apply the remaining share."
+  },
+  {
+    id: 4481, rank: 1, role: "grc", topic: "Prioritise: Exploited first (No tested exit plan for key supplier) (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo tested exit plan for key supplier | 4 | 2 | No\nUnapproved cross-border data transfer | 1 | 3 | No\nUnclear data processing agreements | 3 | 2 | No\nUnassigned control owners | 5 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No tested exit plan for key supplier","Unassigned control owners","Unapproved cross-border data transfer","Unclear data processing agreements"],
+    correct: 0, why: "No tested exit plan for key supplier ranks first with 8 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4482, rank: 1, role: "grc", type: "true-false", topic: "Root Cause: Vendor Questionnaire Reliance", difficulty: "INTERMEDIATE",
+    q: "A vendor's questionnaire says all controls exist, but the vendor suffered a breach caused by a missing control. True or false: the most likely root cause is that vendors cannot be assessed.",
+    options: ["False","True"],
+    correct: 0, why: "Self-reporting is weak. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4483, rank: 1, role: "grc", topic: "Fact Check: Weighted Vendor Score (3)", difficulty: "INTERMEDIATE",
+    q: "A vendor scores 4, 4 and 2 (out of 5) on security, resilience and privacy, weighted 50%, 30% and 20%. What is the weighted score?",
+    options: ["10.00","3.33","3.60","2.00"],
+    correct: 2, why: "Σ score×weight = 3.60. Remember: weight each score.",
+    hint: "Weight each score."
+  },
+  {
+    id: 4484, rank: 1, role: "grc", topic: "Root Cause: Training Without Record", difficulty: "INTERMEDIATE",
+    q: "An audit asks for proof of mandatory security training, but completion records exist for only half the staff. What is the most likely root cause?",
+    options: ["Training is unnecessary, although the details differ between organisations and systems","Training was delivered but not tracked consistently, in normal use","Auditors dislike records, which is how many teams approach this kind of problem","Records are always lost, provided the owners agree and the decision is documented"],
+    correct: 1, why: "No evidence equals no compliance.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4485, rank: 1, role: "grc", topic: "Remediation: Vendor Questionnaire Reliance", difficulty: "INTERMEDIATE",
+    q: "Problem: A vendor breach occurred despite a clean questionnaire. Which remediation is best?",
+    options: ["Request evidence and independent assurance for critical vendors and verify key controls","Send more questions, as a rule","Trust the next questionnaire","End all vendor use, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Tier assurance. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4486, rank: 1, role: "grc", type: "true-false", topic: "Red Flag: An outdated policy for retired systems (3)", difficulty: "INTERMEDIATE",
+    exhibit: "DPIA completed before go-live; DPO consulted\nPolicy: last reviewed 2019; applies to systems retired in 2021\nPolicy: reviewed March this year, next review due March next year\nAccess review: manager reviewed team; second reviewer checked privileged accounts",
+    q: "True or false: the entry described as \"an outdated policy for retired systems\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Policies need review. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4487, rank: 1, role: "grc", topic: "Remediation: Incident Notification Miss", difficulty: "INTERMEDIATE",
+    q: "Problem: Regulatory notification was late because ownership was unclear. Which remediation is best?",
+    options: ["Wait for full forensic results, under typical conditions in practice","Delay to avoid attention, provided the owners agree and the decision is documented","Notify only if customers complain, as most teams would do after a short internal review","Add legal and privacy contacts to the incident plan, in most teams"],
+    correct: 3, why: "Decide roles early. Correct: add legal and privacy contacts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4488, rank: 2, role: "grc", topic: "Red Flag: A reviewer approving their own access (2)", difficulty: "ADVANCED",
+    exhibit: "Risk register: risk above appetite flagged, mitigations and review date set\nDPIA completed before go-live; DPO consulted\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nAccess review: reviewer approved own access",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A reviewer approving their own access","A completed DPIA with DPO input","An above-appetite risk escalated with actions","Owners assigned and a few reviews scheduled"],
+    correct: 0, why: "Conflict of interest. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4489, rank: 2, role: "grc", type: "true-false", topic: "Red Flag: An action closed with only a promise (2)", difficulty: "ADVANCED",
+    exhibit: "Policy statement: 'Exceptions are rare and approved by the CISO' recorded in log\nVendor report: current SOC 2 Type II for in-scope product, exceptions noted and tracked\nAudit action 'closed' on evidence of an email saying 'will fix next quarter'\nControl test: sample 25 of 400, 1 exception, rated 'partially effective'",
+    q: "True or false: the entry described as \"an action closed with only a promise\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Closure needs verification. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4490, rank: 2, role: "grc", topic: "Fact Check: Residual Risk Score (3)", difficulty: "ADVANCED",
+    q: "A risk has an inherent score of 15. The controls are judged 80% effective. What is the residual score?",
+    options: ["12","75","-65","3"],
+    correct: 3, why: "15×(1−80%) = 3. Remember: apply the remaining share.",
+    hint: "Apply the remaining share."
+  },
+  {
+    id: 4491, rank: 2, role: "grc", topic: "Fact Check: Weighted Vendor Score (4)", difficulty: "ADVANCED",
+    q: "A vendor scores 3, 2 and 5 (out of 5) on security, resilience and privacy, weighted 40%, 40% and 20%. What is the weighted score?",
+    options: ["3.33","3.00","10.00","2.00"],
+    correct: 1, why: "Σ score×weight = 3.00. Remember: weight each score.",
+    hint: "Weight each score."
+  },
+  {
+    id: 4492, rank: 2, role: "grc", topic: "Remediation: Risk Register Staleness", difficulty: "ADVANCED",
+    q: "Problem: Most risk register entries are stale. Which remediation is best?",
+    options: ["Add more risks, in normal use","Delete old entries, in most teams","Set review cycles with reminders and escalate overdue reviews, as is common in many organisations","Review once every five years, under typical conditions in practice"],
+    correct: 2, why: "Cycle and escalate. Correct: set review cycles with reminders.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4493, rank: 2, role: "grc", type: "true-false", topic: "Fact Check: ALE from Frequency in Years", difficulty: "ADVANCED",
+    q: "True or false: 50% of $800,000 once every 10 years: ALE = $40,000.",
+    options: ["False","True"],
+    correct: 1, why: "SLE $400,000 × ARO (1/10) = $40,000. Remember: ARO is one divided by years.",
+    hint: "ARO is one divided by years."
+  },
+  {
+    id: 4494, rank: 2, role: "grc", topic: "Red Flag: Many overdue exceptions with no owners (2)", difficulty: "ADVANCED",
+    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nException log: 18 exceptions overdue; owner field blank for 11\nRisk register: all risks owned; 4 overdue reviews scheduled this week",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Many overdue exceptions with no owners","Complete visitor records","Owners assigned and a few reviews scheduled","A time-limited exception with segmentation"],
+    correct: 0, why: "Weak exception governance. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4495, rank: 2, role: "grc", topic: "Remediation: Compliance Versus Risk", difficulty: "ADVANCED",
+    q: "Problem: Compliant controls failed in practice. Which remediation is best?",
+    options: ["Blame the auditors, in most environments","Add more checklist items only, in practice","Use incident lessons to refine controls, in normal use","Stop auditing, under typical conditions"],
+    correct: 2, why: "Test effectiveness. Correct: use incident lessons to refine controls.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4496, rank: 2, role: "grc", topic: "Red Flag: Many above-appetite risks not escalated", difficulty: "ADVANCED",
+    exhibit: "Board paper: risk appetite 'low', but 12 risks above appetite not escalated\nException: older system allowed until migration on 30 Sep with segmentation\nException log: 3 active, each with owner, expiry and compensating control\nVisitor log: entries with sign-in, sign-out, host, ID check noted",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A time-limited exception with segmentation","Many above-appetite risks not escalated","Complete visitor records","Active exceptions with owners and expiry"],
+    correct: 1, why: "Appetite not enforced. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4497, rank: 2, role: "grc", type: "multiple-select", topic: "Prioritise: Weighted by asset (No evidence for backup control)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnapproved cross-border data transfer | 3 | 3 | 2\nNo evidence for backup control | 5 | 5 | 3\nOverdue access recertification | 2 | 4 | 2\nLate regulatory notification process | 1 | 5 | 2\nNo tested exit plan for key supplier | 4 | 5 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Unapproved cross-border data transfer","No tested exit plan for key supplier","Overdue access recertification","No evidence for backup control","Late regulatory notification process"],
+    correct: [1, 3], why: "Top two are 75 and 60.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4498, rank: 2, role: "grc", topic: "Fact Check: ALE from Frequency in Years (2)", difficulty: "ADVANCED",
+    q: "A breach costing 50% of a $800,000 asset is expected once every 2 years. What is the annualised loss expectancy?",
+    options: ["$800,000","$400,000","$100,000","$200,000"],
+    correct: 3, why: "SLE $400,000 × ARO (1/2) = $200,000. Remember: ARO is one divided by years.",
+    hint: "ARO is one divided by years."
+  },
+  {
+    id: 4499, rank: 2, role: "grc", type: "true-false", topic: "Root Cause: Risk Register Staleness", difficulty: "ADVANCED",
+    q: "The risk register has 200 entries, and 70 percent have not been updated in over a year. True or false: the most likely root cause is that risk owners are not prompted or held accountable to review their risks.",
+    options: ["False","True"],
+    correct: 1, why: "Unreviewed risks mislead. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4500, rank: 2, role: "grc", type: "true-false", topic: "Fact Check: ALE from Frequency in Years (3)", difficulty: "ADVANCED",
+    q: "True or false: 10% of $800,000 once every 4 years: ALE = $320,000.",
+    options: ["False","True"],
+    correct: 0, why: "SLE $80,000 × ARO (1/4) = $20,000. Remember: ARO is one divided by years.",
+    hint: "ARO is one divided by years."
+  },
+  {
+    id: 4501, rank: 2, role: "grc", topic: "Remediation: Appetite Misalignment", difficulty: "ADVANCED",
+    q: "Problem: Stated appetite conflicts with the funded recovery capability. Which remediation is best?",
+    options: ["Change the appetite silently, which is how many teams approach this kind of problem","Hide the gap, although the details differ between organisations and systems","Quantify tolerances, compare with capability and escalate the gap for a decision, in most environments","Lower the requirement on paper, as most teams would do after a short internal review"],
+    correct: 2, why: "Escalate gaps. Correct: quantify tolerances.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4502, rank: 2, role: "grc", topic: "Prioritise: Weighted by asset (Awareness training below target)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nAwareness training below target | 5 | 5 | 2\nBoard reporting missing key risks | 3 | 1 | 2\nPolicy exceptions without expiry | 5 | 1 | 3\nNo tested exit plan for key supplier | 2 | 1 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Awareness training below target","Policy exceptions without expiry","No tested exit plan for key supplier","Board reporting missing key risks"],
+    correct: 0, why: "Awareness training below target ranks first with 50 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4503, rank: 2, role: "grc", type: "multiple-select", topic: "Remediation: Privacy Impact Skipped", difficulty: "ADVANCED",
+    q: "Problem: A project processed personal data without a privacy impact assessment. Which TWO remediations are best?",
+    options: ["Ban analytics, although the details differ between organisations and systems","Train project managers on triggers","Add an assessment gate to project governance and assess the live processing now, in practice","Continue without changes, in many situations","Delete the complaint, as a general rule"],
+    correct: [1, 2], why: "Gate projects. Correct includes: train project managers on triggers.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4504, rank: 2, role: "grc", topic: "Prioritise: Weighted by asset (Overdue access recertification)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nOverdue access recertification | 3 | 5 | 3\nLate regulatory notification process | 2 | 3 | 3\nNo tested exit plan for key supplier | 2 | 1 | 1\nExpired critical vendor assurance report | 3 | 2 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Late regulatory notification process","No tested exit plan for key supplier","Expired critical vendor assurance report","Overdue access recertification"],
+    correct: 3, why: "Overdue access recertification ranks first with 45 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4505, rank: 2, role: "grc", topic: "Root Cause: Third Party Concentration", difficulty: "ADVANCED",
+    q: "Five critical processes depend on a single small supplier with no exit plan, discovered only during an outage. What is the most likely root cause?",
+    options: ["Small suppliers never fail","Dependency mapping and concentration assessment were not part of supplier governance, under typical conditions in practice","Exit plans are illegal, in most environments","One supplier is safest, in most organisations"],
+    correct: 1, why: "Hidden dependency risk. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4506, rank: 2, role: "grc", topic: "Prioritise: Weighted by asset (Overdue access recertification) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nOverdue access recertification | 4 | 5 | 2\nLate regulatory notification process | 4 | 3 | 3\nBoard reporting missing key risks | 3 | 1 | 3\nAwareness training below target | 3 | 3 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Awareness training below target","Overdue access recertification","Board reporting missing key risks","Late regulatory notification process"],
+    correct: 1, why: "Overdue access recertification ranks first with 40 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4507, rank: 2, role: "grc", topic: "Remediation: Audit Finding Recurrence", difficulty: "ADVANCED",
+    q: "Problem: The same finding recurs after one-off clean-ups. Which remediation is best?",
+    options: ["Argue with auditors, in most environments","Do bigger one-off clean-ups, in most organisations","Verify effectiveness over time before closing","Close faster each time, as is common in many organisations"],
+    correct: 2, why: "Verify sustainably. Correct: verify effectiveness over time before closing.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4508, rank: 2, role: "grc", topic: "Red Flag: A live profiling project with no impact assessme", difficulty: "ADVANCED",
+    exhibit: "DPIA: not performed; new profiling project went live on 1 March\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A policy stating rare exceptions","Owners assigned and a few reviews scheduled","Complete visitor records","A live profiling project with no impact assessment"],
+    correct: 3, why: "Privacy gate missed. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4509, rank: 2, role: "grc", topic: "Root Cause: Compliance Versus Risk", difficulty: "ADVANCED",
+    q: "A team treats passing an audit as proof of security, while recent incidents show exploited controls that were compliant on paper. What is the most likely root cause?",
+    options: ["Compliance checks tested design on paper rather than operating effectiveness against threats, in most environments","Controls cannot be tested, under typical conditions in practice","Incidents prove audits are useless, as a general rule","Compliance guarantees security, in most organisations"],
+    correct: 0, why: "Compliance is a floor. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4510, rank: 2, role: "grc", topic: "Root Cause: Privacy Impact Skipped", difficulty: "ADVANCED",
+    q: "A new analytics project launched processing personal data without an impact assessment, and a complaint followed. What is the most likely root cause?",
+    options: ["Analytics never use personal data, in normal use","Projects were not required to pass a privacy review gate before launch, under typical conditions in practice","Assessments are optional, although the details differ between organisations and systems","Complaints are unavoidable, in practice"],
+    correct: 1, why: "No gate, no assessment. Correct: projects were not required.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4511, rank: 2, role: "grc", type: "multiple-select", topic: "Remediation: Third Party Concentration", difficulty: "ADVANCED",
+    q: "Problem: Several critical processes depend on a single supplier. Which TWO remediations are best?",
+    options: ["Ignore small suppliers, as most teams would do after a short internal review","Add more processes to the supplier, which is how many teams approach this kind of problem","Wait for the next outage, provided the owners agree and the decision is documented","Add critical supplier review to risk reporting, as a general rule","Map dependencies, assess concentration and require exit and continuity plans"],
+    correct: [3, 4], why: "Map and plan exits.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4512, rank: 2, role: "grc", type: "multiple-select", topic: "Fact Check: Residual Risk Score (4)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Inherent 12, controls 80% effective: residual = 9.6","Inherent 10, controls 60% effective: residual = 4","Inherent 10, controls 50% effective: residual = 15","Inherent 20, controls 80% effective: residual = 100","Inherent 25, controls 80% effective: residual = 5"],
+    correct: [1, 4], why: "25×(1−80%) = 5. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4513, rank: 2, role: "grc", topic: "Root Cause: Appetite Misalignment", difficulty: "ADVANCED",
+    q: "Executives state low risk appetite for downtime, yet the budget allows only a four-hour recovery for a system needing one hour. What is the most likely root cause?",
+    options: ["Appetite was not translated into measurable tolerances and funding decisions, in most cases","Budget is unrelated to risk, as a rule","Appetite statements have no effect","Four hours equals one hour, provided the owners agree and the decision is documented"],
+    correct: 0, why: "Words without metrics fail. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4514, rank: 2, role: "grc", topic: "Root Cause: Audit Finding Recurrence", difficulty: "ADVANCED",
+    q: "The same access review finding has appeared in three consecutive audits, each time closed after a one-off clean-up. What is the most likely root cause?",
+    options: ["Audits cause findings","Clean-ups are always permanent, although the details differ between organisations and systems","Findings expire after one year","Remediation fixed the symptom without changing the process or control owner"],
+    correct: 3, why: "Symptom fixes do not last. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4515, rank: 2, role: "grc", topic: "Prioritise: Weighted by asset (Board reporting missing key risks)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nBoard reporting missing key risks | 4 | 2 | 3\nPolicy exceptions without expiry | 1 | 4 | 3\nNo evidence for backup control | 2 | 3 | 1\nUnclear data processing agreements | 5 | 2 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Policy exceptions without expiry","No evidence for backup control","Board reporting missing key risks","Unclear data processing agreements"],
+    correct: 2, why: "Board reporting missing key risks ranks first with 24 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4516, rank: 2, role: "grc", type: "true-false", topic: "Red Flag: A live profiling project with no impact assessme (2)", difficulty: "ADVANCED",
+    exhibit: "DPIA: not performed; new profiling project went live on 1 March\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nAudit finding rated High; management response disagrees; auditor keeps rating",
+    q: "True or false: the entry described as \"a live profiling project with no impact assessment\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Privacy gate missed. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4517, rank: 3, role: "grc", type: "true-false", topic: "Fact Check: Scenario Expected Loss", difficulty: "EXPERT",
+    q: "True or false: Probabilities [0.02, 0.1, 0.05], losses [250000, 400000, 100000]: expected loss = $75,000.",
+    options: ["False","True"],
+    correct: 0, why: "Σ p×loss = $50,000. Remember: weigh each loss by its probability.",
+    hint: "Weigh each loss by its probability."
+  },
+  {
+    id: 4518, rank: 3, role: "grc", topic: "Fact Check: Return on Security Investment", difficulty: "EXPERT",
+    q: "A control costs $40,000 per year and reduces a $800,000 annual expected loss by 50%. What is the return on security investment, (loss reduced − cost) ÷ cost?",
+    options: ["900%","$1,900","90%","$1,000"],
+    correct: 0, why: "($400,000 − $40,000) ÷ $40,000 = 900%. Remember: net benefit over cost.",
+    hint: "Net benefit over cost."
+  },
+  {
+    id: 4519, rank: 3, role: "grc", topic: "Prioritise: Residual risk (Unassigned control owners)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnapproved cross-border data transfer | 4 | 4 | 90%\nUnclear data processing agreements | 2 | 3 | 50%\nExpired critical vendor assurance report | 4 | 3 | 90%\nUnassigned control owners | 3 | 5 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unclear data processing agreements","Expired critical vendor assurance report","Unapproved cross-border data transfer","Unassigned control owners"],
+    correct: 3, why: "Unassigned control owners ranks first with 11.25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4520, rank: 3, role: "grc", topic: "Red Flag: An action closed with only a promise (3)", difficulty: "EXPERT",
+    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nTraining report: 96% completion; 4% on leave with deadlines set\nAudit action 'closed' on evidence of an email saying 'will fix next quarter'\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A time-limited exception with segmentation","An action closed with only a promise","High completion with leave explained","A policy stating rare exceptions"],
+    correct: 1, why: "Closure needs verification. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4521, rank: 3, role: "grc", topic: "Red Flag: An open-ended critical risk acceptance", difficulty: "EXPERT",
+    exhibit: "Audit finding rated High; management response disagrees; auditor keeps rating\nException: older system allowed until migration on 30 Sep with segmentation\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nRisk acceptance: 'Accepted' for Critical risk; no expiry, no compensating control",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Owners assigned and a few reviews scheduled","Management disagreement with the rating retained","An open-ended critical risk acceptance","A time-limited exception with segmentation"],
+    correct: 2, why: "Needs conditions and expiry. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4522, rank: 3, role: "grc", type: "multiple-select", topic: "Red Flag: No flow-down or audit rights for a fourth party", difficulty: "EXPERT",
+    exhibit: "Control test: sample 25 of 400, 1 exception, rated 'partially effective'\nDashboard: 100% 'green' for controls; none tested in the last 18 months\nContract: critical supplier subcontracts to fourth party; no flow-down or audit rights\nRisk register: risk above appetite flagged, mitigations and review date set\nAudit finding rated High; management response disagrees; auditor keeps rating",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["No flow-down or audit rights for a fourth party","A reasonable sample with an exception noted","All-green status with no recent testing","An above-appetite risk escalated with actions","Management disagreement with the rating retained"],
+    correct: [0, 2], why: "Concentration and visibility gap. Status without testing.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4523, rank: 3, role: "grc", type: "true-false", topic: "Prioritise: Residual risk (pair) (4)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExpired critical vendor assurance report | 2 | 3 | 90%\nOverdue access recertification | 5 | 2 | 25%\nUnapproved cross-border data transfer | 5 | 5 | 90%\nPolicy exceptions without expiry | 4 | 4 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Overdue access recertification\" should be addressed before \"Expired critical vendor assurance report\".",
+    options: ["False","True"],
+    correct: 1, why: "7.5 versus 0.6: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4524, rank: 3, role: "grc", type: "true-false", topic: "Root Cause: Insurance Reliance", difficulty: "EXPERT",
+    q: "Leadership plans to cover cyber risk largely through insurance, but exclusions apply to unpatched systems, which are common. True or false: the most likely root cause is that insurance was treated as a substitute for controls without reading conditions.",
+    options: ["False","True"],
+    correct: 1, why: "Transfer does not remove risk. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4525, rank: 3, role: "grc", type: "true-false", topic: "Red Flag: An above-appetite risk escalated with actions", difficulty: "EXPERT",
+    exhibit: "Board paper: risk appetite 'low', but 12 risks above appetite not escalated\nRisk register: risk above appetite flagged, mitigations and review date set\nAccess review: manager reviewed team; second reviewer checked privileged accounts\nVendor report: current SOC 2 Type II for in-scope product, exceptions noted and tracked",
+    q: "True or false: the entry described as \"an above-appetite risk escalated with actions\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Escalated properly. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4526, rank: 3, role: "grc", type: "multiple-select", topic: "Prioritise: Residual risk (Unassigned control owners) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnassigned control owners | 5 | 4 | 25%\nOverdue access recertification | 4 | 4 | 75%\nNo evidence for backup control | 4 | 2 | 90%\nPolicy exceptions without expiry | 2 | 5 | 25%\nRisk register not reviewed this year | 3 | 5 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Policy exceptions without expiry","Unassigned control owners","Overdue access recertification","Risk register not reviewed this year","No evidence for backup control"],
+    correct: [0, 1], why: "Top two are 15 and 7.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4527, rank: 3, role: "grc", type: "multiple-select", topic: "Red Flag: An open-ended critical risk acceptance (2)", difficulty: "EXPERT",
+    exhibit: "Incident record: breach found 9 Jan, regulator notified 11 Jan\nAudit finding rated High; management response disagrees; auditor keeps rating\nRisk acceptance: 'Accepted' for Critical risk; no expiry, no compensating control\nRisk register: risk above appetite flagged, mitigations and review date set\nDPIA: not performed; new profiling project went live on 1 March",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Notification within two days","An above-appetite risk escalated with actions","An open-ended critical risk acceptance","A live profiling project with no impact assessment","Management disagreement with the rating retained"],
+    correct: [2, 3], why: "Needs conditions and expiry. Privacy gate missed.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4528, rank: 3, role: "grc", type: "multiple-select", topic: "Prioritise: Residual risk (Overdue access recertification)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nRisk register not reviewed this year | 4 | 2 | 0%\nOverdue access recertification | 4 | 4 | 0%\nUnassigned control owners | 3 | 2 | 50%\nNo evidence for backup control | 4 | 5 | 75%\nExpired critical vendor assurance report | 4 | 2 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Expired critical vendor assurance report","No evidence for backup control","Overdue access recertification","Unassigned control owners","Risk register not reviewed this year"],
+    correct: [2, 4], why: "Top two are 16 and 8.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4529, rank: 3, role: "grc", type: "true-false", topic: "Root Cause: Regulatory Overlap Conflict", difficulty: "EXPERT",
+    q: "Two regulators require different breach notification timelines, and the incident plan only mentions one. True or false: the most likely root cause is that one regulator overrides all others.",
+    options: ["False","True"],
+    correct: 0, why: "Obligations must be mapped. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4530, rank: 3, role: "grc", topic: "Remediation: Insurance Reliance", difficulty: "EXPERT",
+    q: "Problem: Insurance reliance conflicts with policy exclusions. Which remediation is best?",
+    options: ["Cancel insurance, as a rule","Ignore exclusions, under typical conditions","Increase coverage and stop patching, although the details differ between organisations and systems","Review conditions, align controls to them and treat insurance as transfer, in most environments"],
+    correct: 3, why: "Read the conditions. Correct: review conditions, align controls.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4531, rank: 3, role: "grc", topic: "Root Cause: Control Framework Overlap", difficulty: "EXPERT",
+    q: "The firm maintains separate control sets for three frameworks, causing triplicate testing and inconsistent evidence. What is the most likely root cause?",
+    options: ["Frameworks cannot be mapped, provided the owners agree and the decision is documented","Triplicate testing improves quality, in most cases and in normal conditions","Controls were not harmonised into a single control set mapped to each framework, as is common in many organisations","Evidence must differ, although the details differ between organisations and systems"],
+    correct: 2, why: "Duplication wastes effort. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4532, rank: 3, role: "grc", type: "multiple-select", topic: "Red Flag: An action closed with only a promise (4)", difficulty: "EXPERT",
+    exhibit: "Board paper: risk appetite 'low', but 12 risks above appetite not escalated\nAudit action 'closed' on evidence of an email saying 'will fix next quarter'\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log\nRisk register: risk above appetite flagged, mitigations and review date set\nDPIA completed before go-live; DPO consulted",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An action closed with only a promise","An above-appetite risk escalated with actions","A policy stating rare exceptions","Many above-appetite risks not escalated","A completed DPIA with DPO input"],
+    correct: [0, 3], why: "Closure needs verification. Appetite not enforced.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4533, rank: 3, role: "grc", topic: "Remediation: Metrics Without Decisions", difficulty: "EXPERT",
+    q: "Problem: A security report has many metrics and no decisions. Which remediation is best?",
+    options: ["Add more metrics, under typical conditions in practice","Present trends and required actions, as most teams would do after a short internal review","Remove the report, which is how many teams approach this kind of problem","Make it longer, as is common in many organisations"],
+    correct: 1, why: "Tie to thresholds. Correct: present trends and required actions.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4534, rank: 3, role: "grc", type: "multiple-select", topic: "Fact Check: Insurance Payout", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Loss $2,000,000, deductible $500,000, limit $2,000,000: payout = $2,000,000","Loss $3,000,000, deductible $100,000, limit $2,000,000: payout = $2,000,000","Loss $5,000,000, deductible $100,000, limit $1,000,000: payout = $1,000,000","Loss $3,000,000, deductible $500,000, limit $2,000,000: payout = $2,500,000","Loss $2,000,000, deductible $100,000, limit $2,000,000: payout = $2,000,000"],
+    correct: [1, 2], why: "min($5,000,000−$100,000, $1,000,000) = $1,000,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4535, rank: 3, role: "grc", type: "true-false", topic: "Root Cause: Quantification Resistance", difficulty: "EXPERT",
+    q: "Executives dismiss risk reports because heat map colours are not linked to financial impact. True or false: the most likely root cause is that risk reporting lacks quantification and decision-useful ranges.",
+    options: ["False","True"],
+    correct: 1, why: "Decisions need magnitude. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4536, rank: 3, role: "grc", topic: "Remediation: Regulatory Overlap Conflict", difficulty: "EXPERT",
+    q: "Problem: Conflicting notification timelines are not reflected in the plan. Which remediation is best?",
+    options: ["Assign legal ownership of obligations","Notify nobody, as most teams would do after a short internal review","Wait for guidance","Follow the later timeline, although exceptions can occur"],
+    correct: 0, why: "Strictest timeline as baseline. Correct: assign legal ownership of obligations.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4537, rank: 3, role: "grc", type: "true-false", topic: "Prioritise: Residual risk (pair) (5)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnapproved cross-border data transfer | 5 | 5 | 50%\nBoard reporting missing key risks | 2 | 2 | 25%\nNo tested exit plan for key supplier | 5 | 2 | 25%\nRisk register not reviewed this year | 2 | 4 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"No tested exit plan for key supplier\".",
+    options: ["False","True"],
+    correct: 1, why: "12.5 versus 7.5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4538, rank: 3, role: "grc", type: "multiple-select", topic: "Remediation: Quantification Resistance", difficulty: "EXPERT",
+    q: "Problem: Executives distrust qualitative risk reports. Which TWO remediations are best?",
+    options: ["Make the heat map bigger, as most teams would do after a short internal review","Pilot quantification on the top risks","Add more colours, which is how many teams approach this kind of problem","Remove numbers, although the details differ between organisations and systems","Add ranges of loss, scenarios and assumptions to support decisions"],
+    correct: [1, 4], why: "Pilot on top risks. Correct includes: pilot quantification on the top risks.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4539, rank: 3, role: "grc", topic: "Root Cause: Metrics Without Decisions", difficulty: "EXPERT",
+    q: "The monthly security report has 40 metrics, but no decisions have come from it in a year. What is the most likely root cause?",
+    options: ["More metrics always help","Metrics were selected for availability and not linked to decisions or thresholds","Reports cause decisions automatically, although the details differ between organisations and systems","Executives dislike data"],
+    correct: 1, why: "Measures must inform choices. Correct: metrics were selected for availability.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4540, rank: 3, role: "grc", topic: "Remediation: Control Framework Overlap", difficulty: "EXPERT",
+    q: "Problem: Three frameworks produce duplicate controls and testing. Which remediation is best?",
+    options: ["Drop two frameworks, in normal use","Test less often, as a rule","Create more controls, in most cases","Build a unified control library with mappings and test once for multiple needs, in most cases and in normal conditions"],
+    correct: 3, why: "Harmonise and map. Correct: build a unified control library.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4541, rank: 3, role: "grc", type: "multiple-select", topic: "Fact Check: Scenario Expected Loss (2)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Probabilities [0.02, 0.02, 0.02], losses [100000, 100000, 100000]: expected loss = $6,000","Probabilities [0.02, 0.05, 0.1], losses [100000, 250000, 250000]: expected loss = $42,500","Probabilities [0.1, 0.1, 0.1], losses [400000, 800000, 800000]: expected loss = $200,000","Probabilities [0.1, 0.02, 0.05], losses [250000, 800000, 800000]: expected loss = $616,667","Probabilities [0.05, 0.02, 0.05], losses [250000, 400000, 400000]: expected loss = $48,000"],
+    correct: [0, 2], why: "Σ p×loss = $6,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4542, rank: 3, role: "grc", topic: "Prioritise: Residual risk (Board reporting missing key risks)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nLate regulatory notification process | 2 | 5 | 0%\nNo tested exit plan for key supplier | 3 | 3 | 25%\nNo evidence for backup control | 3 | 4 | 75%\nBoard reporting missing key risks | 4 | 3 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Board reporting missing key risks","No evidence for backup control","No tested exit plan for key supplier","Late regulatory notification process"],
+    correct: 0, why: "Board reporting missing key risks ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4543, rank: 3, role: "grc", topic: "Prioritise: Residual risk (Unclear data processing agreements)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo tested exit plan for key supplier | 2 | 5 | 90%\nOverdue access recertification | 3 | 2 | 90%\nNo evidence for backup control | 4 | 2 | 25%\nUnclear data processing agreements | 4 | 4 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["No evidence for backup control","No tested exit plan for key supplier","Unclear data processing agreements","Overdue access recertification"],
+    correct: 2, why: "Unclear data processing agreements ranks first with 8 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4544, rank: 3, role: "grc", topic: "Fact Check: Scenario Expected Loss (3)", difficulty: "EXPERT",
+    q: "Three independent scenarios have annual probabilities 2%, 5%, 5% and losses $800,000, $400,000, $400,000 respectively. What is the total expected annual loss?",
+    options: ["$96,000","$56,000","$80,000","$533,333"],
+    correct: 1, why: "Σ p×loss = $56,000. Remember: weigh each loss by its probability.",
+    hint: "Weigh each loss by its probability."
+  },
+  {
+    id: 4545, rank: 4, role: "grc", type: "multiple-select", topic: "Prioritise: Loss per dollar (Risk register not reviewed this year)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nPolicy exceptions without expiry | 5% | $1,500,000 | $300,000\nUnapproved cross-border data transfer | 5% | $100,000 | $150,000\nAwareness training below target | 30% | $100,000 | $300,000\nExpired critical vendor assurance report | 5% | $400,000 | $20,000\nRisk register not reviewed this year | 30% | $200,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Policy exceptions without expiry","Unapproved cross-border data transfer","Expired critical vendor assurance report","Risk register not reviewed this year","Awareness training below target"],
+    correct: [2, 3], why: "Top two are 3 and 1.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4546, rank: 4, role: "grc", topic: "Fact Check: Insurance Payout (2)", difficulty: "EXPERT",
+    q: "A policy pays losses above a $500,000 deductible up to a $1,000,000 limit. A breach causes $3,000,000 of covered loss. How much does the insurer pay?",
+    options: ["$3,000,000","$500,000","$1,000,000","$2,500,000"],
+    correct: 2, why: "min($3,000,000−$500,000, $1,000,000) = $1,000,000. Remember: deductible first, then the limit.",
+    hint: "Deductible first, then the limit."
+  },
+  {
+    id: 4547, rank: 4, role: "grc", topic: "Red Flag: No flow-down or audit rights for a fourth party (2)", difficulty: "EXPERT",
+    exhibit: "Contract: critical supplier subcontracts to fourth party; no flow-down or audit rights\nAudit finding rated High; management response disagrees; auditor keeps rating\nException: older system allowed until migration on 30 Sep with segmentation\nAccess review: manager reviewed team; second reviewer checked privileged accounts",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["No flow-down or audit rights for a fourth party","A time-limited exception with segmentation","Independent review of privileged access","Management disagreement with the rating retained"],
+    correct: 0, why: "Concentration and visibility gap. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4548, rank: 4, role: "grc", topic: "Fact Check: Scenario Expected Loss (4)", difficulty: "EXPERT",
+    q: "Three independent scenarios have annual probabilities 5%, 10%, 5% and losses $800,000, $800,000, $400,000 respectively. What is the total expected annual loss?",
+    options: ["$200,000","$666,667","$160,000","$140,000"],
+    correct: 3, why: "Σ p×loss = $140,000. Remember: weigh each loss by its probability.",
+    hint: "Weigh each loss by its probability."
+  },
+  {
+    id: 4549, rank: 4, role: "grc", topic: "Prioritise: Loss per dollar (Unassigned control owners)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBoard reporting missing key risks | 20% | $400,000 | $150,000\nNo tested exit plan for key supplier | 10% | $200,000 | $20,000\nPolicy exceptions without expiry | 20% | $400,000 | $300,000\nUnassigned control owners | 10% | $1,500,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Policy exceptions without expiry","No tested exit plan for key supplier","Board reporting missing key risks","Unassigned control owners"],
+    correct: 3, why: "Unassigned control owners ranks first with 7.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4550, rank: 4, role: "grc", type: "true-false", topic: "Root Cause: Risk Transfer Illusion", difficulty: "EXPERT",
+    q: "Outsourcing a function was assumed to transfer risk, but a supplier breach still led to regulatory fines and customer loss. True or false: the most likely root cause is that customers do not care.",
+    options: ["False","True"],
+    correct: 0, why: "Accountability cannot be outsourced. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4551, rank: 4, role: "grc", topic: "Remediation: Three Lines Collapse", difficulty: "EXPERT",
+    q: "Problem: The second line operates controls it also oversees. Which remediation is best?",
+    options: ["Restore separation: first line operates, second line challenges, third line assures","Keep the arrangement, provided the owners agree and the decision is documented","Add more reviewers from the second line, in most cases and in normal conditions","Remove audit, in many situations"],
+    correct: 0, why: "Define roles clearly. Correct: restore separation: first line operates.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4552, rank: 4, role: "grc", topic: "Remediation: Risk Transfer Illusion", difficulty: "EXPERT",
+    q: "Problem: Outsourcing did not remove regulatory and reputational accountability. Which remediation is best?",
+    options: ["Remove the function, as is common in many organisations","Include supplier risk in the risk register, in most environments","Delegate to the supplier fully, in most cases","Stop oversight after signing, in many situations"],
+    correct: 1, why: "Oversee suppliers. Correct: include supplier risk in the risk register.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4553, rank: 4, role: "grc", topic: "Root Cause: Three Lines Collapse", difficulty: "EXPERT",
+    q: "The second-line risk team now performs control operation tasks, then reviews them as independent oversight. What is the most likely root cause?",
+    options: ["Oversight can be self-review, in most cases and in normal conditions","The first line cannot operate controls","Roles blurred, removing independence between operation and oversight","Independence is optional, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Independence needs separation.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4554, rank: 4, role: "grc", type: "multiple-select", topic: "Prioritise: Loss per dollar (No tested exit plan for key supplier)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOverdue access recertification | 30% | $200,000 | $300,000\nNo evidence for backup control | 5% | $800,000 | $150,000\nUnclear data processing agreements | 20% | $200,000 | $80,000\nLate regulatory notification process | 10% | $400,000 | $150,000\nNo tested exit plan for key supplier | 10% | $1,500,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["No evidence for backup control","Overdue access recertification","No tested exit plan for key supplier","Late regulatory notification process","Unclear data processing agreements"],
+    correct: [2, 4], why: "Top two are 1.875 and 0.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4555, rank: 4, role: "grc", topic: "Remediation: Board Reporting Gap", difficulty: "EXPERT",
+    q: "Problem: The board lacks visibility of top strategic risks. Which remediation is best?",
+    options: ["Hide uncertain risks, as is common in many organisations","Review top risks with the executive each quarter, as a general rule","Report less often","Send everything to the board, although exceptions can occur"],
+    correct: 1, why: "Report on critical risks. Correct: review top risks with the executive each quarter.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4556, rank: 4, role: "grc", topic: "Remediation: Control Cost Justification", difficulty: "EXPERT",
+    q: "Problem: A control costs more than the expected loss it prevents. Which remediation is best?",
+    options: ["Keep it without review, as a general rule","Double the budget, as a rule","Consider non-financial drivers such as obligations, as is common in many organisations","Remove all controls, as most teams would do after a short internal review"],
+    correct: 2, why: "Consider legal duties. Correct: consider non-financial drivers such as obligations.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4557, rank: 4, role: "grc", type: "multiple-select", topic: "Fact Check: Loss Reduction per Dollar", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["A: $100,000 for $500,000; B: $500,000 for $900,000: better ratio = Option B","A: $150,000 for $400,000; B: $300,000 for $900,000: better ratio = Option B","A: $150,000 for $300,000; B: $500,000 for $1,100,000: better ratio = Both are equal","A: $200,000 for $500,000; B: $300,000 for $900,000: better ratio = Option B","A: $200,000 for $300,000; B: $400,000 for $1,100,000: better ratio = Neither reduces loss"],
+    correct: [1, 3], why: "A gives 2.50, B gives 3.00 per dollar. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4558, rank: 4, role: "grc", type: "multiple-select", topic: "Fact Check: Scenario Expected Loss (5)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Probabilities [0.05, 0.1, 0.1], losses [800000, 400000, 400000]: expected loss = $120,000","Probabilities [0.02, 0.1, 0.1], losses [800000, 100000, 250000]: expected loss = $176,000","Probabilities [0.02, 0.02, 0.02], losses [400000, 250000, 100000]: expected loss = $250,000","Probabilities [0.02, 0.02, 0.02], losses [400000, 800000, 400000]: expected loss = $533,333","Probabilities [0.02, 0.1, 0.02], losses [800000, 800000, 100000]: expected loss = $98,000"],
+    correct: [0, 4], why: "Σ p×loss = $120,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4559, rank: 4, role: "grc", topic: "Root Cause: Control Cost Justification", difficulty: "EXPERT",
+    q: "A control costing 400,000 a year is challenged because it reduces annual expected loss by only 150,000. What is the most likely root cause?",
+    options: ["Cost is irrelevant","All controls are worth any cost, in most cases and in normal conditions","Loss cannot be estimated, which is how many teams approach this kind of problem","The control's value was not compared with its risk reduction or alternatives"],
+    correct: 3, why: "Cost-benefit informs choices. Correct: the control's value was not compared.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4560, rank: 4, role: "grc", topic: "Remediation: Culture Versus Controls", difficulty: "EXPERT",
+    q: "Problem: Policy breaches persist because of incentives. Which remediation is best?",
+    options: ["Align incentives and leadership messaging with security","Stop reporting, provided the owners agree and the decision is documented","Add more controls only, under typical conditions in practice","Punish quietly, although the details differ between organisations and systems"],
+    correct: 0, why: "Leaders set the tone. Correct: align incentives and leadership messaging.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4561, rank: 4, role: "grc", topic: "Fact Check: Scenario Expected Loss (6)", difficulty: "EXPERT",
+    q: "Three independent scenarios have annual probabilities 2%, 10%, 10% and losses $800,000, $800,000, $400,000 respectively. What is the total expected annual loss?",
+    options: ["$200,000","$666,667","$136,000","$176,000"],
+    correct: 2, why: "Σ p×loss = $136,000. Remember: weigh each loss by its probability.",
+    hint: "Weigh each loss by its probability."
+  },
+  {
+    id: 4562, rank: 4, role: "grc", type: "multiple-select", topic: "Red Flag: Oversight team operating the control it reviews", difficulty: "EXPERT",
+    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nSecond-line team operates the vulnerability scanner and reports on its effectiveness\nBoard paper: risk appetite 'low', but 12 risks above appetite not escalated\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log\nControl test: sample 25 of 400, 1 exception, rated 'partially effective'",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Oversight team operating the control it reviews","Many above-appetite risks not escalated","A policy stating rare exceptions","A time-limited exception with segmentation","A reasonable sample with an exception noted"],
+    correct: [0, 1], why: "Independence lost. Appetite not enforced.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4563, rank: 4, role: "grc", topic: "Prioritise: Loss per dollar (Expired critical vendor assurance report)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo evidence for backup control | 5% | $1,500,000 | $150,000\nExpired critical vendor assurance report | 30% | $1,500,000 | $40,000\nLate regulatory notification process | 2% | $1,500,000 | $80,000\nRisk register not reviewed this year | 2% | $200,000 | $150,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["No evidence for backup control","Expired critical vendor assurance report","Late regulatory notification process","Risk register not reviewed this year"],
+    correct: 1, why: "Expired critical vendor assurance report ranks first with 11.25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4564, rank: 4, role: "grc", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (6)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nExpired critical vendor assurance report | 5% | $800,000 | $40,000\nPolicy exceptions without expiry | 2% | $1,500,000 | $300,000\nUnassigned control owners | 5% | $100,000 | $40,000\nUnclear data processing agreements | 2% | $1,500,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unclear data processing agreements\" should be addressed before \"Expired critical vendor assurance report\".",
+    options: ["False","True"],
+    correct: 0, why: "1 versus 0.375: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4565, rank: 4, role: "grc", topic: "Fact Check: Insurance Payout (3)", difficulty: "EXPERT",
+    q: "A policy pays losses above a $100,000 deductible up to a $3,000,000 limit. A breach causes $2,000,000 of covered loss. How much does the insurer pay?",
+    options: ["$1,900,000","$2,900,000","$2,000,000","$950,000"],
+    correct: 0, why: "min($2,000,000−$100,000, $3,000,000) = $1,900,000. Remember: deductible first, then the limit.",
+    hint: "Deductible first, then the limit."
+  },
+  {
+    id: 4566, rank: 4, role: "grc", topic: "Red Flag: No flow-down or audit rights for a fourth party (3)", difficulty: "EXPERT",
+    exhibit: "Contract: critical supplier subcontracts to fourth party; no flow-down or audit rights\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log\nDPIA completed before go-live; DPO consulted\nAudit finding rated High; management response disagrees; auditor keeps rating",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Management disagreement with the rating retained","A policy stating rare exceptions","A completed DPIA with DPO input","No flow-down or audit rights for a fourth party"],
+    correct: 3, why: "Concentration and visibility gap. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4567, rank: 4, role: "grc", topic: "Red Flag: Oversight team operating the control it reviews (2)", difficulty: "EXPERT",
+    exhibit: "DPIA completed before go-live; DPO consulted\nSecond-line team operates the vulnerability scanner and reports on its effectiveness\nAudit finding rated High; management response disagrees; auditor keeps rating\nException: older system allowed until migration on 30 Sep with segmentation",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Management disagreement with the rating retained","A completed DPIA with DPO input","A time-limited exception with segmentation","Oversight team operating the control it reviews"],
+    correct: 3, why: "Independence lost. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4568, rank: 4, role: "grc", topic: "Root Cause: Culture Versus Controls", difficulty: "EXPERT",
+    q: "Despite strong controls, repeated policy breaches persist because managers reward speed and overlook security. What is the most likely root cause?",
+    options: ["Controls guarantee behaviour, as is common in many organisations","Leadership incentives and culture undermine controls, under typical conditions in practice","Staff ignore all rules, provided the owners agree and the decision is documented","Incentives are irrelevant, although exceptions can occur"],
+    correct: 1, why: "Culture beats paperwork. Correct: leadership incentives.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4569, rank: 4, role: "grc", topic: "Root Cause: Board Reporting Gap", difficulty: "EXPERT",
+    q: "The board receives monthly detail on vulnerabilities but nothing about the most important dependency risk, discovered by chance. What is the most likely root cause?",
+    options: ["Reporting follows available data rather than the organisation's critical risks","Reports should be longer, although the details differ between organisations and systems","The board wants more vulnerabilities, as most teams would do after a short internal review","Dependencies are not risks, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Data availability drives reports.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4570, rank: 4, role: "grc", topic: "Fact Check: Insurance Payout (4)", difficulty: "EXPERT",
+    q: "A policy pays losses above a $500,000 deductible up to a $1,000,000 limit. A breach causes $2,000,000 of covered loss. How much does the insurer pay?",
+    options: ["$500,000","$1,500,000","$1,000,000","$2,000,000"],
+    correct: 2, why: "min($2,000,000−$500,000, $1,000,000) = $1,000,000. Remember: deductible first, then the limit.",
+    hint: "Deductible first, then the limit."
+  },
+  {
+    id: 4571, rank: 4, role: "grc", topic: "Red Flag: Oversight team operating the control it reviews (3)", difficulty: "EXPERT",
+    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nRisk register: risk above appetite flagged, mitigations and review date set\nTraining report: 96% completion; 4% on leave with deadlines set\nSecond-line team operates the vulnerability scanner and reports on its effectiveness",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["High completion with leave explained","A time-limited exception with segmentation","An above-appetite risk escalated with actions","Oversight team operating the control it reviews"],
+    correct: 3, why: "Independence lost. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4572, rank: 4, role: "grc", type: "multiple-select", topic: "Red Flag: No flow-down or audit rights for a fourth party (4)", difficulty: "EXPERT",
+    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nContract: critical supplier subcontracts to fourth party; no flow-down or audit rights\nVendor report: current SOC 2 Type II for in-scope product, exceptions noted and tracked\nDashboard: 100% 'green' for controls; none tested in the last 18 months\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A time-limited exception with segmentation","A policy stating rare exceptions","A current in-scope report with tracked exceptions","No flow-down or audit rights for a fourth party","All-green status with no recent testing"],
+    correct: [3, 4], why: "Concentration and visibility gap. Status without testing.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4573, rank: 0, role: "security-engineering", topic: "Root Cause: Hardcoded Key Found", difficulty: "BEGINNER",
+    exhibit: "commit a1b2c3 (3 weeks ago): + API_KEY=\"sk_live_9f8e...\"\ncommit d4e5f6 (yesterday): - API_KEY=\"sk_live_9f8e...\"",
+    q: "A code scan finds a live API key committed in a public repository's history, although the current file no longer contains it. What is the most likely root cause?",
+    options: ["Git automatically deletes secrets on commit, provided the owners agree and the decision is documented","Deleting the line from the latest commit does not remove it from earlier history, as is common in many organisations","The scanner invented the key","Public repositories encrypt old history, under typical conditions in practice"],
+    correct: 1, why: "History keeps what once was committed.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4574, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Remediation: Default Credentials Left", difficulty: "BEGINNER",
+    q: "Problem: A camera system is internet-reachable with factory credentials. Which TWO remediations are best?",
+    options: ["Add a deployment checklist and scan for default credentials","Leave the password and add a sign, which is how many teams approach this kind of problem","Change defaults, remove internet exposure and place devices on a segmented network","Hide the camera device name, as most teams would do after a short internal review","Disable the camera's log files, although the details differ between organisations and systems"],
+    correct: [0, 2], why: "Checklist and scanning prevent repeats. Correct includes: add a deployment checklist.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4575, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Base64 Output Size", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Base64 of 45 bytes: output characters = 60","Base64 of 100 bytes: output characters = 100","Base64 of 90 bytes: output characters = 90","Base64 of 30 bytes: output characters = 40","Base64 of 300 bytes: output characters = 225"],
+    correct: [0, 3], why: "ceil(30/3)×4 = 40. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4576, rank: 0, role: "security-engineering", topic: "Prioritise: Likelihood × impact (Secrets in source repositories)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nExcessive service permissions | 2 | 2\nNo dependency vulnerability scanning | 2 | 2\nSecrets in source repositories | 5 | 3\nOutdated TLS configuration | 2 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Outdated TLS configuration","No dependency vulnerability scanning","Secrets in source repositories","Excessive service permissions"],
+    correct: 2, why: "Secrets in source repositories ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4577, rank: 0, role: "security-engineering", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (6)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo dependency vulnerability scanning | 4 | 1\nDebug endpoint enabled in production | 4 | 2\nFlat network between environments | 1 | 2\nUnpinned dependencies | 5 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Unpinned dependencies\" should be addressed before \"Flat network between environments\".",
+    options: ["False","True"],
+    correct: 1, why: "2 versus 10: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4578, rank: 0, role: "security-engineering", topic: "Prioritise: Likelihood × impact (Debug endpoint enabled in production)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nDebug endpoint enabled in production | 4 | 3\nOutdated TLS configuration | 1 | 4\nContainer images run as root | 2 | 5\nSecrets in source repositories | 3 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Debug endpoint enabled in production","Outdated TLS configuration","Container images run as root","Secrets in source repositories"],
+    correct: 0, why: "Debug endpoint enabled in production ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4579, rank: 0, role: "security-engineering", topic: "Fact Check: Subnet Host Count", difficulty: "BEGINNER",
+    q: "How many usable host addresses does a /28 IPv4 subnet provide (excluding network and broadcast)?",
+    options: ["16","15","30","14"],
+    correct: 3, why: "2^(32−28) − 2 = 14. Remember: subtract two addresses.",
+    hint: "Subtract two addresses."
+  },
+  {
+    id: 4580, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Outdated TLS configuration)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo rate limiting on login | 1 | 4\nSecrets in source repositories | 2 | 2\nDebug endpoint enabled in production | 2 | 1\nOutdated TLS configuration | 3 | 4\nFlat network between environments | 5 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["No rate limiting on login","Outdated TLS configuration","Secrets in source repositories","Debug endpoint enabled in production","Flat network between environments"],
+    correct: [1, 4], why: "Top two are 12 and 10.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4581, rank: 0, role: "security-engineering", topic: "Fact Check: Base64 Output Size (2)", difficulty: "BEGINNER",
+    q: "How many characters does Base64 encoding produce for 30 bytes of input (including any padding)?",
+    options: ["40","39","60","30"],
+    correct: 0, why: "ceil(30/3)×4 = 40. Remember: groups of three bytes become four characters.",
+    hint: "Groups of three bytes become four characters."
+  },
+  {
+    id: 4582, rank: 0, role: "security-engineering", topic: "Fact Check: Base64 Output Size (3)", difficulty: "BEGINNER",
+    q: "How many characters does Base64 encoding produce for 100 bytes of input (including any padding)?",
+    options: ["200","132","136","100"],
+    correct: 2, why: "ceil(100/3)×4 = 136. Remember: groups of three bytes become four characters.",
+    hint: "Groups of three bytes become four characters."
+  },
+  {
+    id: 4583, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Red Flag: Passwords stored as unsalted MD5", difficulty: "BEGINNER",
+    exhibit: "Network policy: dev can reach dev DB only; prod blocked\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days\nRegistry: image pinned by digest, signed, scanned, from internal registry\nAuth log: user table dump shows passwords stored as unsalted MD5\nAuth: passwords hashed with Argon2id, per-user salt",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Dev restricted to dev DB","A long-lived session cookie without protection flags","Passwords stored as unsalted MD5","Passwords hashed with Argon2id and salt","A signed, digest-pinned internal image"],
+    correct: [1, 2], why: "Weak hashing. Session theft risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4584, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Remediation: Hardcoded Key Found", difficulty: "BEGINNER",
+    exhibit: "commit a1b2c3 (3 weeks ago): + API_KEY=\"sk_live_9f8e...\"\ncommit d4e5f6 (yesterday): - API_KEY=\"sk_live_9f8e...\"",
+    q: "Problem: An API key remains in repository history after being removed from the file. Which TWO remediations are best?",
+    options: ["Make the repository private and keep the key active","Remove the key from the latest file only and keep using it, under typical conditions","Move secrets to a managed store and block commits containing them, in normal use","Rename the key variable to hide it, as most teams would do after a short internal review","Revoke and rotate the key, then clean history and add secret scanning before commit"],
+    correct: [2, 4], why: "Rotate first, clean after. Correct includes: move secrets to a managed store.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4585, rank: 0, role: "security-engineering", topic: "Fact Check: Subnet Host Count (2)", difficulty: "BEGINNER",
+    q: "How many usable host addresses does a /27 IPv4 subnet provide (excluding network and broadcast)?",
+    options: ["6","30","31","32"],
+    correct: 1, why: "2^(32−27) − 2 = 30. Remember: subtract two addresses.",
+    hint: "Subtract two addresses."
+  },
+  {
+    id: 4586, rank: 0, role: "security-engineering", topic: "Root Cause: Default Credentials Left", difficulty: "BEGINNER",
+    q: "A newly installed network camera system is reachable from the internet and answers to its factory username and password. What is the most likely root cause?",
+    options: ["Cameras need no credentials to function, although the details differ between organisations and systems","Factory passwords are unique per device and cannot be guessed, as most teams would do after a short internal review","Default credentials were not changed and exposure was not restricted during deployment, in most teams","The firewall requires default credentials, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Unchanged defaults are widely known. Correct: default credentials were not changed.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4587, rank: 0, role: "security-engineering", type: "true-false", topic: "Red Flag: A long-lived session cookie without protection f", difficulty: "BEGINNER",
+    exhibit: "Scan: SSH key-only, bastion allowlist, MFA enforced\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nnginx access: GET /health 200 from load balancer every 10s",
+    q: "True or false: the entry described as \"a long-lived session cookie without protection flags\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Session theft risk. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4588, rank: 0, role: "security-engineering", type: "true-false", topic: "Fact Check: Base64 Output Size (4)", difficulty: "BEGINNER",
+    q: "True or false: Base64 of 100 bytes: output characters = 200.",
+    options: ["False","True"],
+    correct: 0, why: "ceil(100/3)×4 = 136. Remember: groups of three bytes become four characters.",
+    hint: "Groups of three bytes become four characters."
+  },
+  {
+    id: 4589, rank: 0, role: "security-engineering", topic: "Prioritise: Likelihood × impact (Unpinned dependencies)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nOutdated TLS configuration | 3 | 1\nUnsigned build artifacts | 1 | 4\nDebug endpoint enabled in production | 4 | 1\nUnpinned dependencies | 5 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Outdated TLS configuration","Debug endpoint enabled in production","Unsigned build artifacts"],
+    correct: 0, why: "Unpinned dependencies ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4590, rank: 0, role: "security-engineering", topic: "Remediation: Mixed Content Warning", difficulty: "BEGINNER",
+    q: "Problem: A secure page loads a script over plain HTTP. Which remediation is best?",
+    options: ["Tell visitors to ignore the warning","Switch the page to HTTP","Hide the browser's address bar, provided the owners agree and the decision is documented","Serve all resources over HTTPS and enforce it with a content security policy, as is common in many organisations"],
+    correct: 3, why: "Fix URLs, enforce HTTPS. Correct: serve all resources over HTTPS.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4591, rank: 0, role: "security-engineering", topic: "Prioritise: Likelihood × impact (Flat network between environments)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo dependency vulnerability scanning | 1 | 5\nUnsigned build artifacts | 3 | 2\nNo rate limiting on login | 5 | 3\nFlat network between environments | 4 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unsigned build artifacts","Flat network between environments","No dependency vulnerability scanning","No rate limiting on login"],
+    correct: 1, why: "Flat network between environments ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4592, rank: 0, role: "security-engineering", type: "true-false", topic: "Root Cause: Mixed Content Warning", difficulty: "BEGINNER",
+    q: "Visitors see browser warnings that a secure page loads a script over plain HTTP. True or false: the most likely root cause is that the page references an insecure resource URL, allowing tampering in transit.",
+    options: ["False","True"],
+    correct: 1, why: "One insecure script breaks the page. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4593, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Remediation: Weak Session Handling", difficulty: "BEGINNER",
+    q: "Problem: Sessions persist on shared machines and cookies lack flags. Which TWO remediations are best?",
+    options: ["Store sessions in the page text, in practice","Offer idle timeout and re-authentication for sensitive actions","Increase cookie size, as a general rule","Set short expiry, Secure and HttpOnly flags and invalidate server sessions on logout, as a rule","Ask users to use a stronger password"],
+    correct: [1, 3], why: "Invalidate on the server.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4594, rank: 0, role: "security-engineering", type: "true-false", topic: "Red Flag: Dev restricted to dev DB", difficulty: "BEGINNER",
+    exhibit: "TLS scan: TLS 1.2/1.3 only, modern ciphers, HSTS enabled\nNetwork policy: dev can reach dev DB only; prod blocked\nRegistry: image pinned by digest, signed, scanned, from internal registry\ngit log: commit 'remove test key'; diff shows AWS_SECRET=AKIA... still in config.yml",
+    q: "True or false: the entry described as \"dev restricted to dev DB\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Good. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4595, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Red Flag: Passwords stored as unsalted MD5 (2)", difficulty: "BEGINNER",
+    exhibit: "Auth log: user table dump shows passwords stored as unsalted MD5\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days\nIAM: payments-service role scoped to one bucket prefix, read only\nnginx access: GET /health 200 from load balancer every 10s\nPipeline log: token masked as ***; short-lived credential via OIDC",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A narrowly scoped role","Health checks from the load balancer","Masked short-lived credentials","A long-lived session cookie without protection flags","Passwords stored as unsalted MD5"],
+    correct: [3, 4], why: "Weak hashing. Session theft risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4596, rank: 0, role: "security-engineering", topic: "Red Flag: A login accepting a boolean injection and listin", difficulty: "BEGINNER",
+    exhibit: "git log: commit 'rotate key'; secret now loaded from vault at runtime\nScan: SSH key-only, bastion allowlist, MFA enforced\nWAF: ' OR 1=1 -- in login field returned HTTP 200 with a list of users\nAuth: passwords hashed with Argon2id, per-user salt",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Passwords hashed with Argon2id and salt","Key-only SSH behind a bastion with MFA","A login accepting a boolean injection and listing users","A secret moved to a vault at runtime"],
+    correct: 2, why: "Injection flaw. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4597, rank: 0, role: "security-engineering", topic: "Prioritise: Likelihood × impact (Excessive service permissions)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nUnpinned dependencies | 2 | 1\nFlat network between environments | 3 | 1\nExcessive service permissions | 3 | 5\nNo input validation on a public API | 1 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Excessive service permissions","No input validation on a public API","Flat network between environments"],
+    correct: 1, why: "Excessive service permissions ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4598, rank: 0, role: "security-engineering", topic: "Root Cause: Weak Session Handling", difficulty: "BEGINNER",
+    q: "Users remain signed in on a public computer after closing the browser, and session cookies lack expiry and security flags. What is the most likely root cause?",
+    options: ["Cookies cannot have flags","Browsers always keep sessions forever, although the details differ between organisations and systems","Users must remember to delete cookies, in most organisations","Session management used long-lived cookies without secure attributes or logout invalidation, in practice"],
+    correct: 3, why: "Cookies need lifetime and flags.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4599, rank: 0, role: "security-engineering", topic: "Red Flag: A deploy token printed in a pipeline log", difficulty: "BEGINNER",
+    exhibit: "git log: commit 'rotate key'; secret now loaded from vault at runtime\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nTLS scan: TLS 1.2/1.3 only, modern ciphers, HSTS enabled\nPipeline log: echo $DEPLOY_TOKEN printed in step 'debug env'",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A deploy token printed in a pipeline log","Modern TLS only with HSTS","A blocked injection attempt","A secret moved to a vault at runtime"],
+    correct: 0, why: "Secret exposure. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4600, rank: 0, role: "security-engineering", topic: "Remediation: Open Debug Endpoint", difficulty: "BEGINNER",
+    q: "Problem: A debug page exposes environment variables in production. Which remediation is best?",
+    options: ["Keep the page behind an obscure name","Print less data but keep it, under typical conditions","Add pre-release checks for debug features","Rename the page to /debug2, under typical conditions in practice"],
+    correct: 2, why: "Rotate exposed secrets. Correct: add pre-release checks for debug features.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4601, rank: 0, role: "security-engineering", type: "true-false", topic: "Root Cause: Open Debug Endpoint", difficulty: "BEGINNER",
+    q: "A production application exposes a /debug page that prints environment variables, including database passwords. True or false: the most likely root cause is that environment variables are public by design.",
+    options: ["False","True"],
+    correct: 0, why: "Dev features leaked to production. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4602, rank: 1, role: "security-engineering", topic: "Remediation: CI Secret Exposure", difficulty: "INTERMEDIATE",
+    q: "Problem: A token appeared in a build log. Which remediation is best?",
+    options: ["Revoke the token, mask secrets in logs and use short-lived credentials from a vault, in most teams","Delete the log and keep the token, as is common in many organisations","Rename the variable","Disable build logs completely, in many situations"],
+    correct: 0, why: "Use short-lived credentials. Correct: revoke the token, mask secrets in logs.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4603, rank: 1, role: "security-engineering", type: "true-false", topic: "Red Flag: A secret moved to a vault at runtime", difficulty: "INTERMEDIATE",
+    exhibit: "git log: commit 'rotate key'; secret now loaded from vault at runtime\nTLS scan: load balancer accepts TLS 1.0 and RC4\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nnginx access: GET /health 200 from load balancer every 10s",
+    q: "True or false: the entry described as \"a secret moved to a vault at runtime\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Good practice. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4604, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Rate Limit Throughput", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["60 req/min × 200 clients: requests per second = 0","300 req/min × 50 clients: requests per second = 15,000","600 req/min × 100 clients: requests per second = 1,000","120 req/min × 500 clients: requests per second = 1,000","600 req/min × 500 clients: requests per second = 0"],
+    correct: [2, 3], why: "600×100/60 = 1,000. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4605, rank: 1, role: "security-engineering", topic: "Remediation: Orphaned Cloud Resource", difficulty: "INTERMEDIATE",
+    q: "Problem: An unowned test volume holds production data copies. Which remediation is best?",
+    options: ["Leave it because it costs little, in practice","Rename the volume, as a general rule","Encrypt it and keep forever","Identify and remove or secure the volume and enforce tags and expiry on resources, in normal use"],
+    correct: 3, why: "Mask test data. Correct: identify and remove or secure the volume.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4606, rank: 1, role: "security-engineering", type: "true-false", topic: "Red Flag: A load balancer accepting TLS 1.0 and RC4", difficulty: "INTERMEDIATE",
+    exhibit: "Network policy: dev can reach dev DB only; prod blocked\nTLS scan: load balancer accepts TLS 1.0 and RC4\nnginx access: GET /health 200 from load balancer every 10s\nRegistry: image pinned by digest, signed, scanned, from internal registry",
+    q: "True or false: the entry described as \"a load balancer accepting TLS 1.0 and RC4\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Outdated crypto. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4607, rank: 1, role: "security-engineering", topic: "Prioritise: Exploited first (Container images run as root)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nContainer images run as root | 5 | 1 | Yes\nNo rate limiting on login | 4 | 1 | No\nUnpinned dependencies | 5 | 4 | No\nNo input validation on a public API | 1 | 2 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Container images run as root","No rate limiting on login","No input validation on a public API"],
+    correct: 1, why: "Container images run as root ranks first with 5 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4608, rank: 1, role: "security-engineering", topic: "Root Cause: Weak TLS Configuration", difficulty: "INTERMEDIATE",
+    q: "A scan shows the load balancer accepting TLS 1.0 and weak ciphers because a legacy client needed them years ago. What is the most likely root cause?",
+    options: ["Old protocols are more secure","Legacy compatibility settings were never revisited after the client was retired, in most environments","Scanners cannot detect ciphers, provided the owners agree and the decision is documented","TLS versions do not matter, which is how many teams approach this kind of problem"],
+    correct: 1, why: "Compatibility settings outlived their need.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4609, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Base64 Output Size (5)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Base64 of 45 bytes: output characters = 60","Base64 of 30 bytes: output characters = 24","Base64 of 100 bytes: output characters = 75","Base64 of 300 bytes: output characters = 225","Base64 of 90 bytes: output characters = 120"],
+    correct: [0, 4], why: "ceil(90/3)×4 = 120. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4610, rank: 1, role: "security-engineering", type: "true-false", topic: "Prioritise: Exploited first (pair) (8)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo dependency vulnerability scanning | 1 | 1 | No\nDebug endpoint enabled in production | 5 | 2 | No\nNo rate limiting on login | 5 | 5 | No\nUnpinned dependencies | 4 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"No rate limiting on login\" should be addressed before \"Unpinned dependencies\".",
+    options: ["False","True"],
+    correct: 1, why: "25 versus 16: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4611, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Red Flag: A public package outranking the internal one", difficulty: "INTERMEDIATE",
+    exhibit: "npm install resolved 'acme-utils' 99.0.0 from public registry; internal package is 1.4.2\nIAM: payments-service role scoped to one bucket prefix, read only\nNetwork policy: dev can reach dev DB only; prod blocked\nWAF: ' OR 1=1 -- in login field returned HTTP 200 with a list of users\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A public package outranking the internal one","A login accepting a boolean injection and listing users","A narrowly scoped role","Dev restricted to dev DB","A blocked injection attempt"],
+    correct: [0, 1], why: "Dependency confusion. Injection flaw.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4612, rank: 1, role: "security-engineering", topic: "Prioritise: Exploited first (Outdated TLS configuration)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nOutdated TLS configuration | 4 | 2 | Yes\nNo input validation on a public API | 4 | 2 | No\nUnsigned build artifacts | 1 | 5 | No\nUnpinned dependencies | 5 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No input validation on a public API","Unpinned dependencies","Outdated TLS configuration","Unsigned build artifacts"],
+    correct: 2, why: "Outdated TLS configuration ranks first with 8 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4613, rank: 1, role: "security-engineering", topic: "Remediation: Unvalidated Redirect", difficulty: "INTERMEDIATE",
+    q: "Problem: A login page redirects to any supplied return URL. Which remediation is best?",
+    options: ["Allow only relative or allowlisted redirect targets and warn on external links, although exceptions can occur","Shorten the URL, in practice","Encode the URL but accept any value, in most cases and in normal conditions","Hide the parameter name, under typical conditions in practice"],
+    correct: 0, why: "Validate against allowlist. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4614, rank: 1, role: "security-engineering", topic: "Prioritise: Exploited first (Unpinned dependencies)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nFlat network between environments | 5 | 4 | No\nUnpinned dependencies | 1 | 1 | Yes\nNo rate limiting on login | 3 | 5 | No\nNo input validation on a public API | 2 | 4 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["No rate limiting on login","No input validation on a public API","Flat network between environments","Unpinned dependencies"],
+    correct: 3, why: "Unpinned dependencies ranks first with 1 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4615, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Exploited first (No input validation on a public API)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nFlat network between environments | 1 | 3 | Yes\nUnsigned build artifacts | 3 | 3 | No\nNo input validation on a public API | 4 | 1 | Yes\nUnpinned dependencies | 1 | 2 | No\nExcessive service permissions | 5 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["Flat network between environments","Unpinned dependencies","No input validation on a public API","Unsigned build artifacts","Excessive service permissions"],
+    correct: [0, 2], why: "Top two are 4 (exploited) and 3 (exploited).",
+    hint: "Rank all five."
+  },
+  {
+    id: 4616, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Remediation: SQL Injection Pattern", difficulty: "INTERMEDIATE",
+    exhibit: "ERROR: syntax error near \"' OR 1=1 --\" in query: SELECT * FROM customers WHERE name='...'",
+    q: "Problem: Input with quotes triggers database errors revealing table names. Which TWO remediations are best?",
+    options: ["Use parameterised queries, validate input and return generic errors, as most teams would do after a short internal review","Hide the table names but keep concatenation, under typical conditions in practice","Strip quote characters only, although the details differ between organisations and systems","Restrict database account privileges and monitor for error spikes","Increase database timeouts, which is how many teams approach this kind of problem"],
+    correct: [0, 3], why: "Parameterise queries. Correct includes: use parameterised queries.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4617, rank: 1, role: "security-engineering", topic: "Red Flag: A service role with wildcard storage and PassRol", difficulty: "INTERMEDIATE",
+    exhibit: "TLS scan: TLS 1.2/1.3 only, modern ciphers, HSTS enabled\ngit log: commit 'rotate key'; secret now loaded from vault at runtime\nAuth: passwords hashed with Argon2id, per-user salt\nIAM: payments-service role has s3:* on * and iam:PassRole",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Passwords hashed with Argon2id and salt","A secret moved to a vault at runtime","A service role with wildcard storage and PassRole","Modern TLS only with HSTS"],
+    correct: 2, why: "Over-privileged. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4618, rank: 1, role: "security-engineering", type: "true-false", topic: "Fact Check: Rate Limit Throughput (2)", difficulty: "INTERMEDIATE",
+    q: "True or false: 300 req/min × 200 clients: requests per second = 60,000.",
+    options: ["False","True"],
+    correct: 0, why: "300×200/60 = 1,000. Remember: divide minutes into seconds.",
+    hint: "Divide minutes into seconds."
+  },
+  {
+    id: 4619, rank: 1, role: "security-engineering", topic: "Fact Check: Subnet Host Count (3)", difficulty: "INTERMEDIATE",
+    q: "How many usable host addresses does a /26 IPv4 subnet provide (excluding network and broadcast)?",
+    options: ["2","62","64","63"],
+    correct: 1, why: "2^(32−26) − 2 = 62. Remember: subtract two addresses.",
+    hint: "Subtract two addresses."
+  },
+  {
+    id: 4620, rank: 1, role: "security-engineering", topic: "Fact Check: Base64 Output Size (6)", difficulty: "INTERMEDIATE",
+    q: "How many characters does Base64 encoding produce for 300 bytes of input (including any padding)?",
+    options: ["400","600","399","300"],
+    correct: 0, why: "ceil(300/3)×4 = 400. Remember: groups of three bytes become four characters.",
+    hint: "Groups of three bytes become four characters."
+  },
+  {
+    id: 4621, rank: 1, role: "security-engineering", topic: "Root Cause: SQL Injection Pattern", difficulty: "INTERMEDIATE",
+    exhibit: "ERROR: syntax error near \"' OR 1=1 --\" in query: SELECT * FROM customers WHERE name='...'",
+    q: "Application logs show user input containing quote characters causing database errors that include table names. What is the most likely root cause?",
+    options: ["Users are typing normal text only, which is how many teams approach this kind of problem","Database errors are always harmless, as is common in many organisations","Tables are public by design, under typical conditions in practice","Queries concatenate user input and error details are shown to users"],
+    correct: 3, why: "Concatenation plus verbose errors. Correct: queries concatenate user input.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4622, rank: 1, role: "security-engineering", topic: "Remediation: Weak TLS Configuration", difficulty: "INTERMEDIATE",
+    q: "Problem: A load balancer accepts old TLS versions and weak ciphers. Which remediation is best?",
+    options: ["Keep old protocols but add a warning, which is how many teams approach this kind of problem","Disable old protocols and weak ciphers after confirming client usage and test the change, in most organisations","Hide the version number, in many situations","Disable TLS entirely, as a general rule"],
+    correct: 1, why: "Verify usage then disable. Correct: disable old protocols.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4623, rank: 1, role: "security-engineering", type: "true-false", topic: "Root Cause: CI Secret Exposure", difficulty: "INTERMEDIATE",
+    q: "A pipeline log printed an access token because a debug flag echoed environment variables during the build. True or false: the most likely root cause is that secrets were available as plain environment variables and debug output was not controlled.",
+    options: ["False","True"],
+    correct: 1, why: "Debug output exposed secrets. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4624, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Exploited first (Long-lived access tokens)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nSecrets in source repositories | 4 | 4 | No\nLong-lived access tokens | 5 | 2 | Yes\nNo input validation on a public API | 3 | 3 | No\nUnpinned dependencies | 2 | 2 | No\nOutdated TLS configuration | 3 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["Unpinned dependencies","Secrets in source repositories","Outdated TLS configuration","No input validation on a public API","Long-lived access tokens"],
+    correct: [1, 4], why: "Top two are 10 (exploited) and 16.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4625, rank: 1, role: "security-engineering", type: "true-false", topic: "Root Cause: Unvalidated Redirect", difficulty: "INTERMEDIATE",
+    q: "A login page accepts a return URL parameter and redirects users to any domain after sign-in, which was used in phishing emails. True or false: the most likely root cause is that the domain is trusted so any target is safe.",
+    options: ["False","True"],
+    correct: 0, why: "Trusted domain, attacker destination. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4626, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Red Flag: An unreviewed latest tag from a public source", difficulty: "INTERMEDIATE",
+    exhibit: "Network policy: dev can reach dev DB only; prod blocked\nPipeline log: token masked as ***; short-lived credential via OIDC\nAuth log: user table dump shows passwords stored as unsalted MD5\nScan: SSH key-only, bastion allowlist, MFA enforced\nRegistry: image 'internal/app:latest' pulled from public hub, pushed by unknown user",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Key-only SSH behind a bastion with MFA","Passwords stored as unsalted MD5","An unreviewed latest tag from a public source","Dev restricted to dev DB","Masked short-lived credentials"],
+    correct: [1, 2], why: "Supply chain risk. Weak hashing.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4627, rank: 1, role: "security-engineering", topic: "Red Flag: A long-lived session cookie without protection f (2)", difficulty: "INTERMEDIATE",
+    exhibit: "nginx access: GET /health 200 from load balancer every 10s\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nScan: SSH key-only, bastion allowlist, MFA enforced\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A long-lived session cookie without protection flags","A blocked injection attempt","Health checks from the load balancer","Key-only SSH behind a bastion with MFA"],
+    correct: 0, why: "Session theft risk. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4628, rank: 1, role: "security-engineering", topic: "Fact Check: Certificate Renewal Date", difficulty: "INTERMEDIATE",
+    q: "A certificate issued on 14 Jul 2025 lasts 45 days. Policy says to renew once two thirds of its life has passed. On what date should it be renewed?",
+    options: ["29 Jul 2025","05 Aug 2025","13 Aug 2025","28 Aug 2025"],
+    correct: 2, why: "Two thirds of 45 = 30 days after issue. Remember: two thirds of the lifetime.",
+    hint: "Two thirds of the lifetime."
+  },
+  {
+    id: 4629, rank: 1, role: "security-engineering", topic: "Red Flag: A development namespace reaching production data", difficulty: "INTERMEDIATE",
+    exhibit: "TLS scan: TLS 1.2/1.3 only, modern ciphers, HSTS enabled\nIAM: payments-service role scoped to one bucket prefix, read only\nnginx access: GET /health 200 from load balancer every 10s\nNetwork policy: namespace dev can reach prod database on 5432",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Modern TLS only with HSTS","A narrowly scoped role","Health checks from the load balancer","A development namespace reaching production data"],
+    correct: 3, why: "No segmentation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4630, rank: 1, role: "security-engineering", topic: "Root Cause: Orphaned Cloud Resource", difficulty: "INTERMEDIATE",
+    q: "A test storage volume created for a project two years ago still holds production data copies and has no owner tag. What is the most likely root cause?",
+    options: ["Volumes delete themselves, in most cases and in normal conditions","Test resources are always empty, as is common in many organisations","Resources lack lifecycle controls, tagging requirements and cleanup","Owner tags have no use, which is how many teams approach this kind of problem"],
+    correct: 2, why: "Untagged resources linger. Correct: resources lack lifecycle controls.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4631, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Password Search Space", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["9 chars from 26 symbols at 1e+11 guesses/s: days to exhaust = 0.00 days","10 chars from 62 symbols at 1e+11 guesses/s: days to exhaust = 97.14 days","8 chars from 36 symbols at 1e+09 guesses/s: days to exhaust = 11.92 days","9 chars from 26 symbols at 1e+09 guesses/s: days to exhaust = 22.94 days","9 chars from 36 symbols at 1e+09 guesses/s: days to exhaust = 0.05 days"],
+    correct: [0, 1], why: "62^10 = 8.39e+17; ÷ rate ÷ 86,400 = 97.14 days. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4632, rank: 2, role: "security-engineering", topic: "Fact Check: Password Search Space (2)", difficulty: "ADVANCED",
+    q: "An offline attacker could test 1e+09 guesses per second against a random 10-character password from 62 symbols. Roughly how many days to try the whole space?",
+    options: ["9,714.11 days","0.00 days","233,138.71 days","404.75 days"],
+    correct: 0, why: "62^10 = 8.39e+17; ÷ rate ÷ 86,400 = 9,714.11 days. Remember: space divided by rate, converted to days.",
+    hint: "Space divided by rate, converted to days."
+  },
+  {
+    id: 4633, rank: 2, role: "security-engineering", type: "true-false", topic: "Fact Check: Certificate Renewal Date (2)", difficulty: "ADVANCED",
+    q: "True or false: Issued 20 May 2025, 60 days, renew at two thirds: date = 19 Jul 2025.",
+    options: ["False","True"],
+    correct: 0, why: "Two thirds of 60 = 40 days after issue. Remember: two thirds of the lifetime.",
+    hint: "Two thirds of the lifetime."
+  },
+  {
+    id: 4634, rank: 2, role: "security-engineering", topic: "Fact Check: Certificate Renewal Date (3)", difficulty: "ADVANCED",
+    q: "A certificate issued on 27 Aug 2025 lasts 90 days. Policy says to renew once two thirds of its life has passed. On what date should it be renewed?",
+    options: ["26 Sep 2025","11 Oct 2025","25 Nov 2025","26 Oct 2025"],
+    correct: 3, why: "Two thirds of 90 = 60 days after issue. Remember: two thirds of the lifetime.",
+    hint: "Two thirds of the lifetime."
+  },
+  {
+    id: 4635, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Remediation: Excessive Service Permissions", difficulty: "ADVANCED",
+    q: "Problem: A service role has broad storage read access. Which TWO remediations are best?",
+    options: ["Use infrastructure as code reviews for permission changes, as a rule","Rename the role","Add more roles for backup, which is how many teams approach this kind of problem","Make buckets public to simplify, as most teams would do after a short internal review","Scope the role to the needed prefix with conditions, in practice"],
+    correct: [0, 4], why: "Access analysis finds gaps.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4636, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Password Search Space (3)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["10 chars from 36 symbols at 1e+10 guesses/s: days to exhaust = 0.00 days","8 chars from 36 symbols at 1e+09 guesses/s: days to exhaust = 11.92 days","8 chars from 62 symbols at 1e+10 guesses/s: days to exhaust = 0.25 days","9 chars from 62 symbols at 1e+10 guesses/s: days to exhaust = 376.03 days","10 chars from 26 symbols at 1e+10 guesses/s: days to exhaust = 0.16 days"],
+    correct: [2, 4], why: "26^10 = 1.41e+14; ÷ rate ÷ 86,400 = 0.16 days. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4637, rank: 2, role: "security-engineering", topic: "Root Cause: Container Drift", difficulty: "ADVANCED",
+    q: "Containers in production run as root with a writable filesystem, and an attacker modified binaries inside one running container. What is the most likely root cause?",
+    options: ["Writable filesystems are safer, under typical conditions in practice","Images were not hardened and runtime restrictions were not enforced","Root is required for all containers","Containers cannot be changed at runtime, in most cases and in normal conditions"],
+    correct: 1, why: "Hardening was absent. Correct: images were not hardened.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4638, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Weighted by asset (Long-lived access tokens)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nUnsigned build artifacts | 2 | 4 | 1\nUnpinned dependencies | 2 | 2 | 3\nOutdated TLS configuration | 5 | 2 | 2\nLong-lived access tokens | 4 | 2 | 3\nNo rate limiting on login | 5 | 1 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Unpinned dependencies","Outdated TLS configuration","Unsigned build artifacts","Long-lived access tokens","No rate limiting on login"],
+    correct: [1, 3], why: "Top two are 24 and 20.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4639, rank: 2, role: "security-engineering", topic: "Red Flag: An unreviewed latest tag from a public source (2)", difficulty: "ADVANCED",
+    exhibit: "Pipeline log: token masked as ***; short-lived credential via OIDC\nScan: SSH key-only, bastion allowlist, MFA enforced\nRegistry: image 'internal/app:latest' pulled from public hub, pushed by unknown user\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["An unreviewed latest tag from a public source","Masked short-lived credentials","Internal package from scoped registry","Key-only SSH behind a bastion with MFA"],
+    correct: 0, why: "Supply chain risk. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4640, rank: 2, role: "security-engineering", topic: "Remediation: Container Drift", difficulty: "ADVANCED",
+    q: "Problem: A running container was modified because it ran as root with a writable filesystem. Which remediation is best?",
+    options: ["Rename the user to admin","Restart containers more slowly","Add a comment in the image file, which is how many teams approach this kind of problem","Run as non-root with a read-only filesystem and drop capabilities, enforced by policy, in most teams"],
+    correct: 3, why: "Policy enforces baseline. Correct: run as non-root with a read-only filesystem.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4641, rank: 2, role: "security-engineering", topic: "Prioritise: Weighted by asset (Unpinned dependencies)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nSecrets in source repositories | 2 | 3 | 2\nNo rate limiting on login | 1 | 1 | 1\nNo dependency vulnerability scanning | 5 | 1 | 3\nUnpinned dependencies | 3 | 4 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Secrets in source repositories","Unpinned dependencies","No rate limiting on login","No dependency vulnerability scanning"],
+    correct: 1, why: "Unpinned dependencies ranks first with 24 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4642, rank: 2, role: "security-engineering", type: "true-false", topic: "Prioritise: Weighted by asset (pair) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nOutdated TLS configuration | 3 | 3 | 1\nDebug endpoint enabled in production | 1 | 1 | 2\nSecrets in source repositories | 2 | 4 | 2\nNo rate limiting on login | 4 | 1 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Secrets in source repositories\".",
+    options: ["False","True"],
+    correct: 0, why: "16 versus 2: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4643, rank: 2, role: "security-engineering", topic: "Red Flag: An unreviewed latest tag from a public source (3)", difficulty: "ADVANCED",
+    exhibit: "Registry: image 'internal/app:latest' pulled from public hub, pushed by unknown user\nRegistry: image pinned by digest, signed, scanned, from internal registry\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nAuth: passwords hashed with Argon2id, per-user salt",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A signed, digest-pinned internal image","Repeated failures stopped by rate limiting","An unreviewed latest tag from a public source","Passwords hashed with Argon2id and salt"],
+    correct: 2, why: "Supply chain risk. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4644, rank: 2, role: "security-engineering", type: "true-false", topic: "Root Cause: Excessive Service Permissions", difficulty: "ADVANCED",
+    q: "A microservice's role can read all storage buckets, though it needs only one prefix, discovered after an unexpected data read. True or false: the most likely root cause is that permissions were granted broadly during development and never narrowed.",
+    options: ["False","True"],
+    correct: 1, why: "Dev permissions persisted. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4645, rank: 2, role: "security-engineering", topic: "Red Flag: JWTs accepted with no signature", difficulty: "ADVANCED",
+    exhibit: "WAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nScan: SSH key-only, bastion allowlist, MFA enforced\nJWT: 'alg':'none' accepted in staging and production configuration\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["JWTs accepted with no signature","Key-only SSH behind a bastion with MFA","A blocked injection attempt","Repeated failures stopped by rate limiting"],
+    correct: 0, why: "Auth bypass. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4646, rank: 2, role: "security-engineering", topic: "Remediation: Token Replay Risk", difficulty: "ADVANCED",
+    q: "Problem: Long-lived tokens in local storage are not bound to a client. Which remediation is best?",
+    options: ["Encode tokens in base64","Store tokens in the URL, as is common in many organisations","Use short-lived tokens with refresh rotation and safer storage, plus detection of reuse","Extend tokens to a year, in most environments"],
+    correct: 2, why: "Short life and rotation. Correct: use short-lived tokens.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4647, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Weighted by asset (Outdated TLS configuration)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nDebug endpoint enabled in production | 5 | 1 | 1\nExcessive service permissions | 3 | 5 | 2\nOutdated TLS configuration | 3 | 5 | 3\nUnpinned dependencies | 1 | 2 | 1\nNo rate limiting on login | 1 | 5 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Debug endpoint enabled in production","Unpinned dependencies","No rate limiting on login","Outdated TLS configuration","Excessive service permissions"],
+    correct: [3, 4], why: "Top two are 45 and 30.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4648, rank: 2, role: "security-engineering", topic: "Red Flag: A load balancer accepting TLS 1.0 and RC4 (2)", difficulty: "ADVANCED",
+    exhibit: "git log: commit 'rotate key'; secret now loaded from vault at runtime\nNetwork policy: dev can reach dev DB only; prod blocked\nTLS scan: load balancer accepts TLS 1.0 and RC4\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A secret moved to a vault at runtime","A load balancer accepting TLS 1.0 and RC4","Dev restricted to dev DB","Signed short-lived tokens with rotation"],
+    correct: 1, why: "Outdated crypto. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4649, rank: 2, role: "security-engineering", type: "true-false", topic: "Prioritise: Weighted by asset (pair) (3)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nDebug endpoint enabled in production | 5 | 1 | 2\nNo rate limiting on login | 2 | 3 | 3\nFlat network between environments | 2 | 4 | 2\nUnpinned dependencies | 3 | 3 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Flat network between environments\".",
+    options: ["False","True"],
+    correct: 0, why: "16 versus 10: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4650, rank: 2, role: "security-engineering", topic: "Red Flag: A login accepting a boolean injection and listin (2)", difficulty: "ADVANCED",
+    exhibit: "Terraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nScan: SSH key-only, bastion allowlist, MFA enforced\nRegistry: image pinned by digest, signed, scanned, from internal registry\nWAF: ' OR 1=1 -- in login field returned HTTP 200 with a list of users",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A signed, digest-pinned internal image","Key-only SSH behind a bastion with MFA","Public 443 for a load balancer after review","A login accepting a boolean injection and listing users"],
+    correct: 3, why: "Injection flaw. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4651, rank: 2, role: "security-engineering", type: "true-false", topic: "Fact Check: Password Search Space (4)", difficulty: "ADVANCED",
+    q: "True or false: 10 chars from 36 symbols at 1e+10 guesses/s: days to exhaust = 1,544.56 days.",
+    options: ["False","True"],
+    correct: 0, why: "36^10 = 3.66e+15; ÷ rate ÷ 86,400 = 4.23 days. Remember: space divided by rate, converted to days.",
+    hint: "Space divided by rate, converted to days."
+  },
+  {
+    id: 4652, rank: 2, role: "security-engineering", topic: "Remediation: Dependency Confusion", difficulty: "ADVANCED",
+    q: "Problem: A build installed a public package instead of the internal one. Which remediation is best?",
+    options: ["Disable package checks, in practice","Increase the package version number only, as a rule","Use scoped or namespaced packages, pin versions and configure registry priority, as is common in many organisations","Download packages manually, in many situations"],
+    correct: 2, why: "Scope private registries. Correct: use scoped or namespaced packages.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4653, rank: 2, role: "security-engineering", topic: "Prioritise: Weighted by asset (Long-lived access tokens) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo input validation on a public API | 1 | 4 | 1\nLong-lived access tokens | 5 | 1 | 3\nDebug endpoint enabled in production | 1 | 5 | 1\nNo dependency vulnerability scanning | 1 | 5 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Long-lived access tokens","Debug endpoint enabled in production","No dependency vulnerability scanning","No input validation on a public API"],
+    correct: 0, why: "Long-lived access tokens ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4654, rank: 2, role: "security-engineering", topic: "Root Cause: Token Replay Risk", difficulty: "ADVANCED",
+    q: "API access tokens last 30 days, are stored in browser local storage and are not bound to a device. What is the most likely root cause?",
+    options: ["Long tokens are more secure","Local storage is protected from scripts, although exceptions can occur","Tokens cannot be replayed, provided the owners agree and the decision is documented","Token design favours convenience and exposes tokens to theft and replay"],
+    correct: 3, why: "Theft yields long access. Correct: token design favours convenience.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4655, rank: 2, role: "security-engineering", topic: "Root Cause: Alert On Missing Telemetry", difficulty: "ADVANCED",
+    q: "A service stopped sending logs for six hours before anyone noticed, because alerts only fire on events, not on absence. What is the most likely root cause?",
+    options: ["Silence is always a good sign, in most cases and in normal conditions","Monitoring lacked heartbeat and expected-volume checks","Alerts fire on absence by default, as a general rule","Services cannot stop logging"],
+    correct: 1, why: "Absence needs detection too. Correct: monitoring lacked heartbeat.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4656, rank: 2, role: "security-engineering", topic: "Fact Check: Certificate Renewal Date (4)", difficulty: "ADVANCED",
+    q: "A certificate issued on 16 Aug 2025 lasts 90 days. Policy says to renew once two thirds of its life has passed. On what date should it be renewed?",
+    options: ["15 Sep 2025","14 Nov 2025","15 Oct 2025","30 Sep 2025"],
+    correct: 2, why: "Two thirds of 90 = 60 days after issue. Remember: two thirds of the lifetime.",
+    hint: "Two thirds of the lifetime."
+  },
+  {
+    id: 4657, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Remediation: Alert On Missing Telemetry", difficulty: "ADVANCED",
+    q: "Problem: A log source went silent without any alert. Which TWO remediations are best?",
+    options: ["Delete the service, which is how many teams approach this kind of problem","Mute alerts","Add heartbeat alerts and expected-volume thresholds for each source, in most organisations","Track log source health in a dashboard","Increase log levels"],
+    correct: [2, 3], why: "Heartbeats catch silent failure. Correct includes: add heartbeat alerts.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4658, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Red Flag: A service role with wildcard storage and PassRol (2)", difficulty: "ADVANCED",
+    exhibit: "Terraform plan: security group ingress 0.0.0.0/0 on 22 added by hotfix branch, no review\nIAM: payments-service role has s3:* on * and iam:PassRole\nNetwork policy: dev can reach dev DB only; prod blocked\nnginx access: GET /health 200 from load balancer every 10s\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Health checks from the load balancer","An open ingress added by an unreviewed hotfix","Dev restricted to dev DB","Signed short-lived tokens with rotation","A service role with wildcard storage and PassRole"],
+    correct: [1, 4], why: "Over-privileged. Review bypass.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4659, rank: 2, role: "security-engineering", topic: "Root Cause: Dependency Confusion", difficulty: "ADVANCED",
+    q: "A build pulled an internal package name from the public registry, where an attacker had published a higher version. What is the most likely root cause?",
+    options: ["Public packages are always safe, although the details differ between organisations and systems","Version numbers do not matter, as most teams would do after a short internal review","Private packages cannot be named, which is how many teams approach this kind of problem","The package manager resolved names across public and private sources without scoping"],
+    correct: 3, why: "Resolution rules were unsafe. Correct: the package manager resolved names across public.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4660, rank: 3, role: "security-engineering", topic: "Root Cause: Zero Trust Partial Rollout", difficulty: "EXPERT",
+    q: "After deploying identity-aware proxies, the team kept a legacy flat network path so old systems work, and attackers used it. What is the most likely root cause?",
+    options: ["Legacy paths are secure by age, as most teams would do after a short internal review","The legacy path was not inventoried, segmented or retired within the design","Proxies protect all paths automatically, as is common in many organisations","Zero trust makes networks flat, which is how many teams approach this kind of problem"],
+    correct: 1, why: "Bypass paths undermine design. Correct: the legacy path was not inventoried.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4661, rank: 3, role: "security-engineering", topic: "Root Cause: Privileged Path Sprawl", difficulty: "EXPERT",
+    q: "Engineers reach production through five different paths: VPN, bastion, cloud console, shared jump box and direct SSH, with inconsistent logging. What is the most likely root cause?",
+    options: ["Access paths grew organically without a single controlled, logged approach","Logging is not needed for admins, although the details differ between organisations and systems","All paths are equal","More paths mean more safety, provided the owners agree and the decision is documented"],
+    correct: 0, why: "Sprawl hides activity. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4662, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Password Search Space (5)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["8 chars from 62 symbols at 1e+10 guesses/s: days to exhaust = 0.25 days","9 chars from 26 symbols at 1e+09 guesses/s: days to exhaust = 1.51 days","10 chars from 62 symbols at 1e+09 guesses/s: days to exhaust = 3,545,651.26 days","8 chars from 36 symbols at 1e+10 guesses/s: days to exhaust = 0.01 days","9 chars from 62 symbols at 1e+09 guesses/s: days to exhaust = 156.68 days"],
+    correct: [0, 4], why: "62^9 = 1.35e+16; ÷ rate ÷ 86,400 = 156.68 days. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4663, rank: 3, role: "security-engineering", topic: "Remediation: Security Debt Interest", difficulty: "EXPERT",
+    q: "Problem: A security backlog includes issues exploited in incidents. Which remediation is best?",
+    options: ["Close old tickets to reduce count, as most teams would do after a short internal review","Raise all to critical, which is how many teams approach this kind of problem","Ignore the backlog, provided the owners agree and the decision is documented","Reprioritise using exploitation and exposure data and set service levels"],
+    correct: 3, why: "Use exploit data. Correct: reprioritise using exploitation.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4664, rank: 3, role: "security-engineering", topic: "Remediation: Environment Parity Gap", difficulty: "EXPERT",
+    q: "Problem: A control passed staging but failed in production. Which remediation is best?",
+    options: ["Use configuration-as-code to prevent drift, in normal use","Disable the control, in most environments","Test only in production blindly, as a rule","Skip staging, as is common in many organisations"],
+    correct: 0, why: "Codify configuration. Correct: use configuration-as-code to prevent drift.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4665, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Remediation: Key Rotation Outage", difficulty: "EXPERT",
+    q: "Problem: Key rotation caused an outage because services cached old keys. Which TWO remediations are best?",
+    options: ["Support overlapping key validity, test dependent services and roll out in stages","Add observability for rotation events, as a general rule","Disable caching entirely, which is how many teams approach this kind of problem","Rotate faster, as a rule","Stop rotating keys, although the details differ between organisations and systems"],
+    correct: [0, 1], why: "Stage and test. Correct includes: support overlapping key validity.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4666, rank: 3, role: "security-engineering", topic: "Prioritise: Residual risk (Unsigned build artifacts)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nContainer images run as root | 4 | 2 | 50%\nOutdated TLS configuration | 2 | 2 | 75%\nUnpinned dependencies | 4 | 2 | 0%\nUnsigned build artifacts | 5 | 3 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Unsigned build artifacts","Container images run as root","Outdated TLS configuration"],
+    correct: 1, why: "Unsigned build artifacts ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4667, rank: 3, role: "security-engineering", type: "true-false", topic: "Fact Check: Password Search Space (6)", difficulty: "EXPERT",
+    q: "True or false: 10 chars from 36 symbols at 1e+09 guesses/s: days to exhaust = 1,015.60 days.",
+    options: ["False","True"],
+    correct: 0, why: "36^10 = 3.66e+15; ÷ rate ÷ 86,400 = 42.32 days. Remember: space divided by rate, converted to days.",
+    hint: "Space divided by rate, converted to days."
+  },
+  {
+    id: 4668, rank: 3, role: "security-engineering", topic: "Prioritise: Residual risk (Container images run as root)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nLong-lived access tokens | 4 | 3 | 75%\nDebug endpoint enabled in production | 3 | 5 | 25%\nOutdated TLS configuration | 4 | 2 | 75%\nContainer images run as root | 3 | 5 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Debug endpoint enabled in production","Long-lived access tokens","Container images run as root","Outdated TLS configuration"],
+    correct: 2, why: "Container images run as root ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4669, rank: 3, role: "security-engineering", topic: "Fact Check: Password Search Space (7)", difficulty: "EXPERT",
+    q: "An offline attacker could test 1e+10 guesses per second against a random 9-character password from 62 symbols. Roughly how many days to try the whole space?",
+    options: ["0.00 days","0.65 days","15.67 days","376.03 days"],
+    correct: 2, why: "62^9 = 1.35e+16; ÷ rate ÷ 86,400 = 15.67 days. Remember: space divided by rate, converted to days.",
+    hint: "Space divided by rate, converted to days."
+  },
+  {
+    id: 4670, rank: 3, role: "security-engineering", type: "true-false", topic: "Prioritise: Residual risk (pair) (6)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo dependency vulnerability scanning | 5 | 3 | 90%\nUnsigned build artifacts | 5 | 4 | 90%\nExcessive service permissions | 3 | 3 | 0%\nLong-lived access tokens | 4 | 4 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Long-lived access tokens\" should be addressed before \"No dependency vulnerability scanning\".",
+    options: ["False","True"],
+    correct: 1, why: "1.5 versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4671, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Red Flag: JWTs accepted with no signature (2)", difficulty: "EXPERT",
+    exhibit: "JWT: 'alg':'none' accepted in staging and production configuration\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled\nTerraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nThreat model: assumes internal network is trusted; services call each other with no authentication\nIAM: payments-service role scoped to one bucket prefix, read only",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A narrowly scoped role","Internal services with no authentication","Public 443 for a load balancer after review","JWTs accepted with no signature","Signed short-lived tokens with rotation"],
+    correct: [1, 3], why: "Auth bypass. Trust assumption.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4672, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Error Budget Remaining", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["99.5% over 30 days, 15 min used: remaining budget = 216.0 minutes","99.95% over 30 days, 25 min used: remaining budget = 21.6 minutes","99.9% over 30 days, 10 min used: remaining budget = 10.0 minutes","99.5% over 30 days, 10 min used: remaining budget = 206.0 minutes","99.95% over 30 days, 15 min used: remaining budget = 6.6 minutes"],
+    correct: [3, 4], why: "Budget 21.6 − 15 = 6.6 min. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4673, rank: 3, role: "security-engineering", topic: "Root Cause: Environment Parity Gap", difficulty: "EXPERT",
+    q: "A security control that passed testing failed in production because staging lacked the real load balancer and identity provider. What is the most likely root cause?",
+    options: ["Staging always equals production, in many situations","Controls cannot fail in production, under typical conditions","Testing is pointless, as a rule","Staging did not mirror production components that affected the control, under typical conditions in practice"],
+    correct: 3, why: "Parity gaps hide failures. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4674, rank: 3, role: "security-engineering", type: "true-false", topic: "Root Cause: Key Rotation Outage", difficulty: "EXPERT",
+    q: "An automated key rotation caused a four-hour payment outage because some services cached the old key. True or false: the most likely root cause is that rotation design lacked overlap periods and dependency testing.",
+    options: ["False","True"],
+    correct: 1, why: "Rotations need a transition. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4675, rank: 3, role: "security-engineering", topic: "Red Flag: A development namespace reaching production data (2)", difficulty: "EXPERT",
+    exhibit: "JWT: 'alg':'RS256', short expiry; refresh rotation enabled\nNetwork policy: namespace dev can reach prod database on 5432\ngit log: commit 'rotate key'; secret now loaded from vault at runtime\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Signed short-lived tokens with rotation","A development namespace reaching production data","Internal package from scoped registry","A secret moved to a vault at runtime"],
+    correct: 1, why: "No segmentation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4676, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Composite Availability", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["A 99.9% and B 99.0% in series with two 98.0% replicas: availability = 98.00%","A 99.5% and B 99.9% in series with two 90.0% replicas: availability = 89.46%","A 99.9% and B 99.5% in series with two 95.0% replicas: availability = 99.15%","A 99.9% and B 99.9% in series with two 95.0% replicas: availability = 99.55%","A 99.5% and B 99.5% in series with two 90.0% replicas: availability = 99.00%"],
+    correct: [2, 3], why: "0.999×0.995×(1−0.05²) = 99.15%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4677, rank: 3, role: "security-engineering", topic: "Root Cause: Security Debt Interest", difficulty: "EXPERT",
+    q: "Teams defer security fixes by logging them as low-priority tickets, and the backlog of 900 items includes issues used in recent incidents. What is the most likely root cause?",
+    options: ["Prioritisation ignored exploitation data and business context","Incidents are unrelated to backlog, in most cases and in normal conditions","Backlogs shrink by themselves, under typical conditions in practice","Low-priority tickets are always low risk, although exceptions can occur"],
+    correct: 0, why: "Risk-blind prioritisation. Correct: prioritisation ignored exploitation data.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4678, rank: 3, role: "security-engineering", type: "true-false", topic: "Prioritise: Residual risk (pair) (7)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nContainer images run as root | 4 | 2 | 25%\nUnsigned build artifacts | 4 | 3 | 50%\nDebug endpoint enabled in production | 2 | 3 | 25%\nFlat network between environments | 5 | 5 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Flat network between environments\".",
+    options: ["False","True"],
+    correct: 0, why: "12.5 versus 4.5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4679, rank: 3, role: "security-engineering", type: "true-false", topic: "Red Flag: An open ingress added by an unreviewed hotfix", difficulty: "EXPERT",
+    exhibit: "Auth log: 40 failed logins from one IP, then IP blocked by rate limiter\nAuth: passwords hashed with Argon2id, per-user salt\nTerraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nTerraform plan: security group ingress 0.0.0.0/0 on 22 added by hotfix branch, no review",
+    q: "True or false: the entry described as \"an open ingress added by an unreviewed hotfix\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Review bypass. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4680, rank: 3, role: "security-engineering", topic: "Prioritise: Residual risk (Excessive service permissions)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsigned build artifacts | 5 | 2 | 90%\nExcessive service permissions | 4 | 5 | 0%\nNo rate limiting on login | 5 | 2 | 50%\nSecrets in source repositories | 5 | 2 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Excessive service permissions","Secrets in source repositories","No rate limiting on login","Unsigned build artifacts"],
+    correct: 0, why: "Excessive service permissions ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4681, rank: 3, role: "security-engineering", topic: "Fact Check: Password Search Space (8)", difficulty: "EXPERT",
+    q: "An offline attacker could test 1e+10 guesses per second against a random 10-character password from 26 symbols. Roughly how many days to try the whole space?",
+    options: ["0.00 days","0.01 days","0.16 days","3.92 days"],
+    correct: 2, why: "26^10 = 1.41e+14; ÷ rate ÷ 86,400 = 0.16 days. Remember: space divided by rate, converted to days.",
+    hint: "Space divided by rate, converted to days."
+  },
+  {
+    id: 4682, rank: 3, role: "security-engineering", topic: "Red Flag: JWTs accepted with no signature (3)", difficulty: "EXPERT",
+    exhibit: "JWT: 'alg':'none' accepted in staging and production configuration\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified\nPipeline log: token masked as ***; short-lived credential via OIDC",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Internal package from scoped registry","JWTs accepted with no signature","Signed short-lived tokens with rotation","Masked short-lived credentials"],
+    correct: 1, why: "Auth bypass. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4683, rank: 3, role: "security-engineering", topic: "Red Flag: Internal services with no authentication", difficulty: "EXPERT",
+    exhibit: "JWT: 'alg':'RS256', short expiry; refresh rotation enabled\nTerraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nScan: SSH key-only, bastion allowlist, MFA enforced\nThreat model: assumes internal network is trusted; services call each other with no authentication",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Signed short-lived tokens with rotation","Public 443 for a load balancer after review","Key-only SSH behind a bastion with MFA","Internal services with no authentication"],
+    correct: 3, why: "Trust assumption. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4684, rank: 3, role: "security-engineering", topic: "Remediation: Privileged Path Sprawl", difficulty: "EXPERT",
+    q: "Problem: Many inconsistent privileged access paths exist. Which remediation is best?",
+    options: ["Remove logging for speed, although the details differ between organisations and systems","Consolidate to a single audited path with just-in-time access and session recording","Keep all with passwords, provided the owners agree and the decision is documented","Add a sixth path, as a rule"],
+    correct: 1, why: "Consolidate and record. Correct: consolidate to a single audited path.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4685, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Residual risk (Unpinned dependencies)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsigned build artifacts | 2 | 5 | 90%\nExcessive service permissions | 5 | 4 | 75%\nNo input validation on a public API | 5 | 4 | 90%\nSecrets in source repositories | 4 | 2 | 25%\nUnpinned dependencies | 5 | 4 | 0%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Unpinned dependencies","Excessive service permissions","Secrets in source repositories","No input validation on a public API","Unsigned build artifacts"],
+    correct: [0, 2], why: "Top two are 20 and 6.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4686, rank: 3, role: "security-engineering", topic: "Remediation: Zero Trust Partial Rollout", difficulty: "EXPERT",
+    q: "Problem: A legacy flat path bypassed zero trust controls. Which remediation is best?",
+    options: ["Measure the share of traffic that is inside policy","Add a second flat network, under typical conditions","Add exceptions for all systems, in most cases and in normal conditions","Remove the proxies, as is common in many organisations"],
+    correct: 0, why: "Retire or contain legacy. Correct: measure the share of traffic that is inside policy.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4687, rank: 3, role: "security-engineering", topic: "Prioritise: Residual risk (No dependency vulnerability scanning)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nSecrets in source repositories | 3 | 3 | 90%\nUnpinned dependencies | 4 | 3 | 75%\nNo dependency vulnerability scanning | 5 | 5 | 75%\nDebug endpoint enabled in production | 3 | 3 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Debug endpoint enabled in production","No dependency vulnerability scanning","Secrets in source repositories"],
+    correct: 2, why: "No dependency vulnerability scanning ranks first with 6.25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4688, rank: 4, role: "security-engineering", type: "true-false", topic: "Red Flag: Internal services with no authentication (2)", difficulty: "EXPERT",
+    exhibit: "Threat model: assumes internal network is trusted; services call each other with no authentication\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled\nRegistry: image pinned by digest, signed, scanned, from internal registry",
+    q: "True or false: the entry described as \"internal services with no authentication\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Trust assumption. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4689, rank: 4, role: "security-engineering", topic: "Fact Check: Composite Availability (2)", difficulty: "EXPERT",
+    q: "A request needs service A (99.9%) and service B (99.5%) in series, and a database pair of two independent replicas, each 98.0% available, where either suffices. What is the overall availability?",
+    options: ["97.41%","95.46%","99.40%","99.36%"],
+    correct: 3, why: "0.999×0.995×(1−0.02²) = 99.36%. Remember: series multiply; parallel use failure product.",
+    hint: "Series multiply; parallel use failure product."
+  },
+  {
+    id: 4690, rank: 4, role: "security-engineering", topic: "Red Flag: One key for all services with no admin/user sepa", difficulty: "EXPERT",
+    exhibit: "Terraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nKMS: one key used for all 60 services; key admin and key user are the same role\nScan: SSH key-only, bastion allowlist, MFA enforced",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["One key for all services with no admin/user separation","Repeated failures stopped by rate limiting","Public 443 for a load balancer after review","Key-only SSH behind a bastion with MFA"],
+    correct: 0, why: "Blast radius. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4691, rank: 4, role: "security-engineering", topic: "Root Cause: Platform Guardrail Bypass", difficulty: "EXPERT",
+    q: "Teams bypass the platform's security guardrails because approved templates lack features, creating inconsistent, unreviewed deployments. What is the most likely root cause?",
+    options: ["Guardrails should be removed, although exceptions can occur","Teams intend to be insecure, in most cases and in normal conditions","Templates cannot be extended, under typical conditions in practice","The secure path is less usable than alternatives, in most organisations"],
+    correct: 3, why: "Secure by default needs usability. Correct: the secure path is less usable than alternatives.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4692, rank: 4, role: "security-engineering", type: "true-false", topic: "Fact Check: Error Budget Remaining (2)", difficulty: "EXPERT",
+    q: "True or false: 99.95% over 30 days, 20 min used: remaining budget = 1.6 minutes.",
+    options: ["False","True"],
+    correct: 1, why: "Budget 21.6 − 20 = 1.6 min. Remember: total budget minus consumption.",
+    hint: "Total budget minus consumption."
+  },
+  {
+    id: 4693, rank: 4, role: "security-engineering", topic: "Red Flag: Internal services with no authentication (3)", difficulty: "EXPERT",
+    exhibit: "Scan: SSH key-only, bastion allowlist, MFA enforced\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nThreat model: assumes internal network is trusted; services call each other with no authentication\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Signed short-lived tokens with rotation","Repeated failures stopped by rate limiting","Internal services with no authentication","Key-only SSH behind a bastion with MFA"],
+    correct: 2, why: "Trust assumption. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4694, rank: 4, role: "security-engineering", topic: "Prioritise: Loss per dollar (Unsigned build artifacts)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo input validation on a public API | 5% | $200,000 | $80,000\nUnsigned build artifacts | 2% | $1,500,000 | $20,000\nOutdated TLS configuration | 2% | $200,000 | $80,000\nFlat network between environments | 30% | $100,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Flat network between environments","Unsigned build artifacts","Outdated TLS configuration","No input validation on a public API"],
+    correct: 1, why: "Unsigned build artifacts ranks first with 1.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4695, rank: 4, role: "security-engineering", topic: "Root Cause: Cryptographic Agility Gap", difficulty: "EXPERT",
+    q: "A planned algorithm retirement requires changing encryption in 120 services, but algorithms are hard-coded in each service. What is the most likely root cause?",
+    options: ["Hard-coding is best practice, although the details differ between organisations and systems","Services cannot share libraries","No central cryptographic abstraction or inventory existed for change management","Algorithms never need changing, as most teams would do after a short internal review"],
+    correct: 2, why: "No abstraction layer. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4696, rank: 4, role: "security-engineering", topic: "Remediation: Observability Cost Cutting", difficulty: "EXPERT",
+    q: "Problem: Reduced observability prevented incident reconstruction. Which remediation is best?",
+    options: ["Cut more logs","Rely on memory, as is common in many organisations","Keep logs only for a day, although exceptions can occur","Define observability requirements by risk"],
+    correct: 3, why: "Tier storage. Correct: define observability requirements by risk.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4697, rank: 4, role: "security-engineering", topic: "Red Flag: JWTs accepted with no signature (4)", difficulty: "EXPERT",
+    exhibit: "Terraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nJWT: 'alg':'none' accepted in staging and production configuration",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A blocked injection attempt","JWTs accepted with no signature","Public 443 for a load balancer after review","Repeated failures stopped by rate limiting"],
+    correct: 1, why: "Auth bypass. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4698, rank: 4, role: "security-engineering", topic: "Prioritise: Loss per dollar (Unpinned dependencies)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nSecrets in source repositories | 20% | $400,000 | $20,000\nNo input validation on a public API | 30% | $800,000 | $80,000\nNo dependency vulnerability scanning | 20% | $200,000 | $20,000\nUnpinned dependencies | 30% | $1,500,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Unpinned dependencies","Secrets in source repositories","No input validation on a public API","No dependency vulnerability scanning"],
+    correct: 0, why: "Unpinned dependencies ranks first with 5.625 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4699, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Red Flag: One key for all services with no admin/user sepa (2)", difficulty: "EXPERT",
+    exhibit: "JWT: 'alg':'none' accepted in staging and production configuration\nKMS: one key used for all 60 services; key admin and key user are the same role\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nAuth: passwords hashed with Argon2id, per-user salt\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["One key for all services with no admin/user separation","Repeated failures stopped by rate limiting","Internal package from scoped registry","JWTs accepted with no signature","Passwords hashed with Argon2id and salt"],
+    correct: [0, 3], why: "Blast radius. Auth bypass.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4700, rank: 4, role: "security-engineering", topic: "Root Cause: Architecture Review Theatre", difficulty: "EXPERT",
+    q: "Architecture reviews approve designs from diagrams alone, and later audits find implemented controls differ from the approved designs. What is the most likely root cause?",
+    options: ["Diagrams guarantee outcomes","Reviews never fail","Reviews were one-off documents without verification against implementation","Implementation always matches the design, although the details differ between organisations and systems"],
+    correct: 2, why: "Design is not implementation. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4701, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Red Flag: An open ingress added by an unreviewed hotfix (2)", difficulty: "EXPERT",
+    exhibit: "npm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified\nTerraform plan: security group ingress 0.0.0.0/0 on 22 added by hotfix branch, no review\nThreat model: assumes internal network is trusted; services call each other with no authentication\nTerraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nnginx access: GET /health 200 from load balancer every 10s",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Health checks from the load balancer","Internal package from scoped registry","Internal services with no authentication","Public 443 for a load balancer after review","An open ingress added by an unreviewed hotfix"],
+    correct: [2, 4], why: "Review bypass. Trust assumption.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4702, rank: 4, role: "security-engineering", type: "true-false", topic: "Root Cause: Observability Cost Cutting", difficulty: "EXPERT",
+    q: "Cost reduction cut log retention and sampling, and a later incident could not be reconstructed. True or false: the most likely root cause is that logs are optional.",
+    options: ["False","True"],
+    correct: 0, why: "Cuts without risk input. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4703, rank: 4, role: "security-engineering", type: "true-false", topic: "Root Cause: Blast Radius Underestimated", difficulty: "EXPERT",
+    q: "A compromise of a CI runner gave access to production because runners shared credentials across environments. True or false: the most likely root cause is that sharing credentials simplifies security.",
+    options: ["False","True"],
+    correct: 0, why: "Shared credentials enlarged the blast radius. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4704, rank: 4, role: "security-engineering", type: "true-false", topic: "Red Flag: Repeated failures stopped by rate limiting", difficulty: "EXPERT",
+    exhibit: "Auth: passwords hashed with Argon2id, per-user salt\nThreat model: assumes internal network is trusted; services call each other with no authentication\nnginx access: GET /health 200 from load balancer every 10s\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter",
+    q: "True or false: the entry described as \"repeated failures stopped by rate limiting\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Control working. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4705, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Composite Availability (3)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["A 99.5% and B 99.5% in series with two 98.0% replicas: availability = 97.02%","A 99.9% and B 99.0% in series with two 95.0% replicas: availability = 98.65%","A 99.5% and B 99.0% in series with two 90.0% replicas: availability = 97.52%","A 99.9% and B 99.0% in series with two 98.0% replicas: availability = 98.90%","A 99.0% and B 99.5% in series with two 90.0% replicas: availability = 88.65%"],
+    correct: [1, 2], why: "0.999×0.99×(1−0.05²) = 98.65%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4706, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Loss per dollar (Unpinned dependencies) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnsigned build artifacts | 10% | $400,000 | $40,000\nOutdated TLS configuration | 10% | $100,000 | $40,000\nUnpinned dependencies | 10% | $800,000 | $20,000\nNo rate limiting on login | 10% | $100,000 | $20,000\nSecrets in source repositories | 5% | $400,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Unsigned build artifacts","No rate limiting on login","Secrets in source repositories","Unpinned dependencies","Outdated TLS configuration"],
+    correct: [0, 3], why: "Top two are 4 and 1.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4707, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Remediation: Platform Guardrail Bypass", difficulty: "EXPERT",
+    q: "Problem: Teams bypass platform guardrails because templates lack features. Which TWO remediations are best?",
+    options: ["Block deployments, in normal use","Ignore the bypass, as a general rule","Improve templates through user feedback and make deviations visible and reviewed, in most environments","Measure adoption and time to deploy, under typical conditions in practice","Remove the guardrails"],
+    correct: [2, 3], why: "Measure adoption.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4708, rank: 4, role: "security-engineering", topic: "Fact Check: Composite Availability (4)", difficulty: "EXPERT",
+    q: "A request needs service A (99.5%) and service B (99.5%) in series, and a database pair of two independent replicas, each 95.0% available, where either suffices. What is the overall availability?",
+    options: ["94.05%","89.35%","99.00%","98.75%"],
+    correct: 3, why: "0.995×0.995×(1−0.05²) = 98.75%. Remember: series multiply; parallel use failure product.",
+    hint: "Series multiply; parallel use failure product."
+  },
+  {
+    id: 4709, rank: 4, role: "security-engineering", topic: "Remediation: Cryptographic Agility Gap", difficulty: "EXPERT",
+    q: "Problem: Algorithms are hard-coded across many services. Which remediation is best?",
+    options: ["Plan migration in phases by risk","Delay indefinitely, in most cases","Ignore the retirement, in most organisations","Change all at once, as a rule"],
+    correct: 0, why: "Inventory and abstract. Correct: plan migration in phases by risk.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4710, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Loss per dollar (No dependency vulnerability scanning)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo input validation on a public API | 5% | $100,000 | $80,000\nNo rate limiting on login | 20% | $800,000 | $300,000\nFlat network between environments | 5% | $100,000 | $150,000\nExcessive service permissions | 5% | $100,000 | $150,000\nNo dependency vulnerability scanning | 20% | $1,500,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Excessive service permissions","No rate limiting on login","No dependency vulnerability scanning","Flat network between environments","No input validation on a public API"],
+    correct: [1, 2], why: "Top two are 15 and 0.533.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4711, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Remediation: Architecture Review Theatre", difficulty: "EXPERT",
+    q: "Problem: Implemented systems differ from approved security designs. Which TWO remediations are best?",
+    options: ["Review less often, in most organisations","Skip review, although exceptions can occur","Make diagrams more detailed, in most teams","Treat design assumptions as testable requirements","Add verification via infrastructure as code checks and post-implementation validation, in most cases and in normal conditions"],
+    correct: [3, 4], why: "Verify continuously.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4712, rank: 4, role: "security-engineering", topic: "Fact Check: Composite Availability (5)", difficulty: "EXPERT",
+    q: "A request needs service A (99.9%) and service B (99.5%) in series, and a database pair of two independent replicas, each 95.0% available, where either suffices. What is the overall availability?",
+    options: ["99.40%","99.15%","89.71%","94.43%"],
+    correct: 1, why: "0.999×0.995×(1−0.05²) = 99.15%. Remember: series multiply; parallel use failure product.",
+    hint: "Series multiply; parallel use failure product."
+  },
+  {
+    id: 4713, rank: 4, role: "security-engineering", topic: "Fact Check: Composite Availability (6)", difficulty: "EXPERT",
+    q: "A request needs service A (99.9%) and service B (99.5%) in series, and a database pair of two independent replicas, each 95.0% available, where either suffices. What is the overall availability?",
+    options: ["99.15%","99.40%","89.71%","94.43%"],
+    correct: 0, why: "0.999×0.995×(1−0.05²) = 99.15%. Remember: series multiply; parallel use failure product.",
+    hint: "Series multiply; parallel use failure product."
+  },
+  {
+    id: 4714, rank: 4, role: "security-engineering", topic: "Remediation: Blast Radius Underestimated", difficulty: "EXPERT",
+    q: "Problem: A CI runner compromise reached production. Which remediation is best?",
+    options: ["Increase runner count, although exceptions can occur","Separate runners and credentials per environment with short-lived scoped access, in normal use","Remove the pipeline, as a rule","Rename credentials, in practice"],
+    correct: 1, why: "Isolate trust levels. Correct: separate runners and credentials per environment.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4715, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Loss per dollar (Unsigned build artifacts) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nContainer images run as root | 5% | $400,000 | $150,000\nExcessive service permissions | 20% | $200,000 | $300,000\nUnsigned build artifacts | 10% | $1,500,000 | $80,000\nLong-lived access tokens | 20% | $200,000 | $80,000\nFlat network between environments | 30% | $100,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Unsigned build artifacts","Excessive service permissions","Long-lived access tokens","Container images run as root","Flat network between environments"],
+    correct: [0, 2], why: "Top two are 1.875 and 0.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4716, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Over-privileged function role)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nBackups in the production account | 2 | 5\nUnencrypted database snapshots | 5 | 4\nOver-privileged function role | 5 | 5\nDangling DNS record | 2 | 4",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unencrypted database snapshots","Dangling DNS record","Backups in the production account","Over-privileged function role"],
+    correct: 3, why: "Over-privileged function role ranks first with 25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4717, rank: 0, role: "cloud-security", topic: "Red Flag: A user stopping audit logging at night", difficulty: "BEGINNER",
+    exhibit: "CloudTrail: StopLogging by user=dev-lee at 02:10\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition\nRDS snapshot shared with organisation account 111111111111 for DR\nInstance metadata v2 required; hop limit 1",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Metadata v2 enforced","A role trusting one named principal with conditions","A user stopping audit logging at night","A snapshot shared with an own account"],
+    correct: 2, why: "Defence evasion. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4718, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Backups in the production account)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nAudit logging disabled in a region | 2 | 3\nOrphaned snapshots shared publicly | 3 | 5\nBackups in the production account | 4 | 5\nAccess keys older than a year | 1 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Backups in the production account","Orphaned snapshots shared publicly","Access keys older than a year","Audit logging disabled in a region"],
+    correct: 0, why: "Backups in the production account ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4719, rank: 0, role: "cloud-security", topic: "Remediation: Leaked Access Key", difficulty: "BEGINNER",
+    q: "Problem: A leaked key is used to launch large machines. Which remediation is best?",
+    options: ["Ignore the billing","Make the repository private only, although the details differ between organisations and systems","Revoke the key, terminate the rogue machines and review activity and billing, under typical conditions","Rotate it in six months, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Use roles instead. Correct: revoke the key, terminate the rogue machines.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4720, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Orphaned snapshots shared publicly)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo guardrail on public IP assignment | 1 | 1\nCross-account trust too broad | 2 | 1\nOrphaned snapshots shared publicly | 1 | 4\nUnencrypted database snapshots | 1 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Cross-account trust too broad","Unencrypted database snapshots","No guardrail on public IP assignment","Orphaned snapshots shared publicly"],
+    correct: 3, why: "Orphaned snapshots shared publicly ranks first with 4 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4721, rank: 0, role: "cloud-security", type: "true-false", topic: "Root Cause: Open Management Port", difficulty: "BEGINNER",
+    q: "A virtual machine's remote administration port is open to the entire internet, and brute-force attempts fill the logs. True or false: the most likely root cause is that the logs are simulated.",
+    options: ["False","True"],
+    correct: 0, why: "Any-source rule exposed the service. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4722, rank: 0, role: "cloud-security", type: "true-false", topic: "Root Cause: Unencrypted Database", difficulty: "BEGINNER",
+    q: "A database snapshot copy was found unencrypted in a secondary region. True or false: the most likely root cause is that copies cannot hold data.",
+    options: ["False","True"],
+    correct: 0, why: "Defaults did not cover copies. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4723, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Dangling DNS record)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo guardrail on public IP assignment | 5 | 1\nUnencrypted database snapshots | 1 | 3\nOrphaned snapshots shared publicly | 3 | 1\nDangling DNS record | 4 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Unencrypted database snapshots","Dangling DNS record","No guardrail on public IP assignment","Orphaned snapshots shared publicly"],
+    correct: 1, why: "Dangling DNS record ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4724, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Cross-account trust too broad)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nAccess keys older than a year | 1 | 2\nOver-privileged function role | 2 | 1\nRoot account without MFA | 1 | 1\nCross-account trust too broad | 4 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Over-privileged function role","Root account without MFA","Cross-account trust too broad","Access keys older than a year"],
+    correct: 2, why: "Cross-account trust too broad ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4725, rank: 0, role: "cloud-security", topic: "Red Flag: A bucket policy allowing anyone to read objects", difficulty: "BEGINNER",
+    exhibit: "Console sign-in: user=root MFA=hardware key; first use in 400 days; alert raised\nBucket acme-invoices: Block Public Access OFF; policy Principal=* GetObject\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A bucket policy allowing anyone to read objects","A rare root sign-in with hardware MFA that alerted","Public HTTPS on a load balancer","A role trusting one named principal with conditions"],
+    correct: 0, why: "Public exposure. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4726, rank: 0, role: "cloud-security", topic: "Fact Check: Credential Lifetime Conversion", difficulty: "BEGINNER",
+    q: "Temporary credentials are valid for 43,200 seconds. How many hours is that?",
+    options: ["0.5 hours","12 hours","720 hours","2.592e+06 hours"],
+    correct: 1, why: "43200/3,600 = 12 h. Remember: divide by 3,600.",
+    hint: "Divide by 3,600."
+  },
+  {
+    id: 4727, rank: 0, role: "cloud-security", topic: "Prioritise: Likelihood × impact (Unencrypted database snapshots)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nAccess keys older than a year | 2 | 4\nUnencrypted database snapshots | 5 | 4\nCross-account trust too broad | 4 | 2\nNo guardrail on public IP assignment | 5 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["No guardrail on public IP assignment","Access keys older than a year","Cross-account trust too broad","Unencrypted database snapshots"],
+    correct: 3, why: "Unencrypted database snapshots ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4728, rank: 0, role: "cloud-security", type: "true-false", topic: "Fact Check: Log Volume Sizing", difficulty: "BEGINNER",
+    q: "True or false: 40 instances at 0.5 GB/day over 30 days: TB = 0.6 TB.",
+    options: ["False","True"],
+    correct: 1, why: "40×0.5×30/1000 = 0.6 TB. Remember: daily total times thirty.",
+    hint: "Daily total times thirty."
+  },
+  {
+    id: 4729, rank: 0, role: "cloud-security", topic: "Remediation: Unencrypted Database", difficulty: "BEGINNER",
+    q: "Problem: An unencrypted snapshot copy exists in another region. Which remediation is best?",
+    options: ["Make the snapshot public, provided the owners agree and the decision is documented","Move it to another region again, as most teams would do after a short internal review","Enable default encryption, re-encrypt existing copies and enforce via policy","Delete the logs, although the details differ between organisations and systems"],
+    correct: 2, why: "Enforce by policy. Correct: enable default encryption.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4730, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Red Flag: A database snapshot shared with an unknown accou", difficulty: "BEGINNER",
+    exhibit: "Key report: access keys rotated within 90 days, owners recorded\nCloudTrail: logging enabled in all regions; log bucket immutable\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition\nConsole sign-in: user=root MFA=false from 203.0.113.50\nRDS snapshot rds:prod-copy shared with account 999999999999 (not in organisation)",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A database snapshot shared with an unknown account","A role trusting one named principal with conditions","Organisation-wide immutable logs","Rotated keys with owners","A root sign-in without MFA from an outside address"],
+    correct: [0, 4], why: "Data exfiltration route. Weak protection for the most powerful account.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4731, rank: 0, role: "cloud-security", topic: "Fact Check: Cloud Subnet Usable Addresses", difficulty: "BEGINNER",
+    q: "A cloud provider reserves five addresses in every subnet. How many addresses are usable in a /22 subnet?",
+    options: ["1,024","1,021","1,022","1,019"],
+    correct: 3, why: "2^(32−22) − 5 = 1,019. Remember: subtract the reserved five.",
+    hint: "Subtract the reserved five."
+  },
+  {
+    id: 4732, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Over-privileged function role) (2)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nOrphaned snapshots shared publicly | 5 | 3\nDangling DNS record | 1 | 4\nManagement port open to the internet | 5 | 2\nOver-privileged function role | 5 | 4\nNo guardrail on public IP assignment | 5 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["No guardrail on public IP assignment","Orphaned snapshots shared publicly","Management port open to the internet","Dangling DNS record","Over-privileged function role"],
+    correct: [1, 4], why: "Top two are 20 and 15.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4733, rank: 0, role: "cloud-security", topic: "Root Cause: Leaked Access Key", difficulty: "BEGINNER",
+    q: "An access key for a cloud account appears on a public code site and is used to launch many large virtual machines. What is the most likely root cause?",
+    options: ["A long-lived access key was committed to code and not rotated","Large machines are free, although the details differ between organisations and systems","Cloud keys cannot be abused, provided the owners agree and the decision is documented","The cloud provider leaked it, which is how many teams approach this kind of problem"],
+    correct: 0, why: "Long-lived keys leak. Correct: a long-lived access key was committed.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4734, rank: 0, role: "cloud-security", topic: "Fact Check: Cloud Subnet Usable Addresses (2)", difficulty: "BEGINNER",
+    q: "A cloud provider reserves five addresses in every subnet. How many addresses are usable in a /28 subnet?",
+    options: ["13","11","14","16"],
+    correct: 1, why: "2^(32−28) − 5 = 11. Remember: subtract the reserved five.",
+    hint: "Subtract the reserved five."
+  },
+  {
+    id: 4735, rank: 0, role: "cloud-security", type: "true-false", topic: "Fact Check: Cloud Subnet Usable Addresses (3)", difficulty: "BEGINNER",
+    q: "True or false: /27 subnet with 5 reserved: usable = 32.",
+    options: ["False","True"],
+    correct: 0, why: "2^(32−27) − 5 = 27. Remember: subtract the reserved five.",
+    hint: "Subtract the reserved five."
+  },
+  {
+    id: 4736, rank: 0, role: "cloud-security", topic: "Root Cause: Public Bucket Exposure", difficulty: "BEGINNER",
+    exhibit: "Bucket: acme-invoices-prod\nBlock Public Access: OFF\nPolicy: Principal=*, Action=s3:GetObject",
+    q: "A storage bucket holding customer invoices is readable by anyone with the link, discovered by a security researcher. What is the most likely root cause?",
+    options: ["Buckets are always private by law, although the details differ between organisations and systems","Invoices cannot be stored in buckets, provided the owners agree and the decision is documented","The bucket's public access setting was enabled and no guardrail prevented it, as is common in many organisations","Researchers made the bucket public, although exceptions can occur"],
+    correct: 2, why: "A single setting exposed data. Correct: the bucket's public access setting was enabled.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4737, rank: 0, role: "cloud-security", topic: "Root Cause: Root Account Use", difficulty: "BEGINNER",
+    q: "The cloud root account, with no MFA, was used to sign in daily for routine tasks. What is the most likely root cause?",
+    options: ["Account hygiene was ignored and administrators lacked proper roles","Root accounts are designed for daily use, under typical conditions in practice","MFA is unnecessary for root, provided the owners agree and the decision is documented","Roles do not exist in the cloud"],
+    correct: 0, why: "Root is too powerful for routine use. Correct: account hygiene was ignored.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4738, rank: 0, role: "cloud-security", type: "true-false", topic: "Red Flag: A spend spike in an unused region", difficulty: "BEGINNER",
+    exhibit: "Billing alert: compute spend 1.2x baseline during load test\nBilling alert: compute spend 14x baseline in ap-southeast-3, region never used\nConsole sign-in: user=root MFA=hardware key; first use in 400 days; alert raised\nCloudTrail: logging enabled in all regions; log bucket immutable",
+    q: "True or false: the entry described as \"a spend spike in an unused region\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Possible compromise. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4739, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Red Flag: A bucket policy allowing anyone to read objects (2)", difficulty: "BEGINNER",
+    exhibit: "Function role: lambda-orders can read queue orders-q only\nConsole sign-in: user=root MFA=hardware key; first use in 400 days; alert raised\nConsole sign-in: user=root MFA=false from 203.0.113.50\nBucket acme-invoices: Block Public Access OFF; policy Principal=* GetObject\nBucket acme-assets: public read for static website; no sensitive data; reviewed",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A bucket policy allowing anyone to read objects","A root sign-in without MFA from an outside address","A rare root sign-in with hardware MFA that alerted","A function limited to one queue","A public bucket for approved static content"],
+    correct: [0, 1], why: "Public exposure. Weak protection for the most powerful account.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4740, rank: 0, role: "cloud-security", topic: "Remediation: Root Account Use", difficulty: "BEGINNER",
+    q: "Problem: The root account is used daily without MFA. Which remediation is best?",
+    options: ["Disable logging, in many situations","Alert on any root sign-in","Share root credentials with the team","Change the root name, in most cases"],
+    correct: 1, why: "Alert on root use. Correct: alert on any root sign-in.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4741, rank: 0, role: "cloud-security", topic: "Red Flag: A user stopping audit logging at night (2)", difficulty: "BEGINNER",
+    exhibit: "CloudTrail: StopLogging by user=dev-lee at 02:10\nBucket acme-assets: public read for static website; no sensitive data; reviewed\nBilling alert: compute spend 1.2x baseline during load test\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Public HTTPS on a load balancer","A modest spend rise during a load test","A public bucket for approved static content","A user stopping audit logging at night"],
+    correct: 3, why: "Defence evasion. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4742, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Credential Lifetime Conversion (2)", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["7,200 seconds: hours = 432000 hours","3,600 seconds: hours = 0.0416667 hours","900 seconds: hours = 0.25 hours","43,200 seconds: hours = 720 hours","86,400 seconds: hours = 24 hours"],
+    correct: [2, 4], why: "900/3,600 = 0.25 h. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4743, rank: 0, role: "cloud-security", topic: "Remediation: Public Bucket Exposure", difficulty: "BEGINNER",
+    exhibit: "Bucket: acme-invoices-prod\nBlock Public Access: OFF\nPolicy: Principal=*, Action=s3:GetObject",
+    q: "Problem: A customer invoice bucket is publicly readable. Which remediation is best?",
+    options: ["Wait for customers to complain, although the details differ between organisations and systems","Rename the bucket","Scan for public buckets continuously and alert on changes, under typical conditions","Add a notice in the bucket name, which is how many teams approach this kind of problem"],
+    correct: 2, why: "Guardrails prevent repeats. Correct: scan for public buckets continuously.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4744, rank: 0, role: "cloud-security", topic: "Remediation: Open Management Port", difficulty: "BEGINNER",
+    q: "Problem: A management port is exposed to the internet. Which remediation is best?",
+    options: ["Disable the logs, although the details differ between organisations and systems","Alert on exposed management ports, as most teams would do after a short internal review","Change the port number only, which is how many teams approach this kind of problem","Allow the whole internet but use long passwords only, although exceptions can occur"],
+    correct: 1, why: "Reduce exposure first. Correct: alert on exposed management ports.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4745, rank: 1, role: "cloud-security", topic: "Prioritise: Exploited first (Cross-account trust too broad)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nManagement port open to the internet | 2 | 1 | No\nNo guardrail on public IP assignment | 2 | 2 | No\nCross-account trust too broad | 5 | 5 | Yes\nBackups in the production account | 5 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Cross-account trust too broad","No guardrail on public IP assignment","Backups in the production account","Management port open to the internet"],
+    correct: 0, why: "Cross-account trust too broad ranks first with 25 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4746, rank: 1, role: "cloud-security", type: "true-false", topic: "Prioritise: Exploited first (pair) (9)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 3 | 2 | No\nManagement port open to the internet | 1 | 4 | No\nAudit logging disabled in a region | 5 | 1 | No\nCross-account trust too broad | 3 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Access keys older than a year\" should be addressed before \"Cross-account trust too broad\".",
+    options: ["False","True"],
+    correct: 0, why: "6 versus 9: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4747, rank: 1, role: "cloud-security", topic: "Root Cause: Log Gap", difficulty: "INTERMEDIATE",
+    q: "API activity logging was enabled in only one region, and an attacker acted in another region unseen. What is the most likely root cause?",
+    options: ["Logs are only needed in one region, in most organisations","Attackers must use the main region, although exceptions can occur","Other regions are monitored by the provider","Logging was not enabled organisation-wide"],
+    correct: 3, why: "Coverage gaps hide actions. Correct: logging was not enabled organisation-wide.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4748, rank: 1, role: "cloud-security", topic: "Remediation: Orphaned DNS Record", difficulty: "INTERMEDIATE",
+    q: "Problem: A dangling DNS record allowed resource takeover. Which remediation is best?",
+    options: ["Block the attacker's name only, in most cases and in normal conditions","Rename the domain, as most teams would do after a short internal review","Keep the record, provided the owners agree and the decision is documented","Inventory DNS entries with owners, as a general rule"],
+    correct: 3, why: "Link DNS to lifecycle. Correct: inventory DNS entries with owners.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4749, rank: 1, role: "cloud-security", type: "true-false", topic: "Root Cause: Public Snapshot Sharing", difficulty: "INTERMEDIATE",
+    q: "An engineer shared a disk snapshot with all accounts to troubleshoot, and forgot to revert it. True or false: the most likely root cause is that temporary sharing had no expiry or review control.",
+    options: ["False","True"],
+    correct: 1, why: "Temporary became permanent. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4750, rank: 1, role: "cloud-security", topic: "Fact Check: Cloud Subnet Usable Addresses (4)", difficulty: "INTERMEDIATE",
+    q: "A cloud provider reserves five addresses in every subnet. How many addresses are usable in a /22 subnet?",
+    options: ["1,024","1,019","1,022","1,021"],
+    correct: 1, why: "2^(32−22) − 5 = 1,019. Remember: subtract the reserved five.",
+    hint: "Subtract the reserved five."
+  },
+  {
+    id: 4751, rank: 1, role: "cloud-security", topic: "Prioritise: Exploited first (Management port open to the internet)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nDangling DNS record | 2 | 4 | No\nOrphaned snapshots shared publicly | 1 | 2 | No\nAccess keys older than a year | 4 | 4 | No\nManagement port open to the internet | 1 | 4 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Dangling DNS record","Access keys older than a year","Management port open to the internet","Orphaned snapshots shared publicly"],
+    correct: 2, why: "Management port open to the internet ranks first with 4 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4752, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Exploited first (Access keys older than a year)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted database snapshots | 2 | 4 | No\nNo guardrail on public IP assignment | 5 | 3 | No\nDangling DNS record | 1 | 5 | No\nAccess keys older than a year | 5 | 2 | Yes\nCross-account trust too broad | 2 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["Dangling DNS record","Access keys older than a year","Unencrypted database snapshots","No guardrail on public IP assignment","Cross-account trust too broad"],
+    correct: [1, 3], why: "Top two are 10 (exploited) and 15.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4753, rank: 1, role: "cloud-security", topic: "Red Flag: An old access key never rotated with no owner", difficulty: "INTERMEDIATE",
+    exhibit: "Function role: lambda-orders can read queue orders-q only\nKey report: access key AKIA... created 2022, last rotated never, owner unknown\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer\nInstance metadata v2 required; hop limit 1",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["An old access key never rotated with no owner","Public HTTPS on a load balancer","A function limited to one queue","Metadata v2 enforced"],
+    correct: 0, why: "Stale credentials. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4754, rank: 1, role: "cloud-security", topic: "Fact Check: Credential Lifetime Conversion (3)", difficulty: "INTERMEDIATE",
+    q: "Temporary credentials are valid for 86,400 seconds. How many hours is that?",
+    options: ["24 hours","5.184e+06 hours","1 hours","1440 hours"],
+    correct: 0, why: "86400/3,600 = 24 h. Remember: divide by 3,600.",
+    hint: "Divide by 3,600."
+  },
+  {
+    id: 4755, rank: 1, role: "cloud-security", type: "true-false", topic: "Fact Check: Storage Cost", difficulty: "INTERMEDIATE",
+    q: "True or false: 5,000 GB at $0.023/GB-month for 12 months: cost = $1,380.00.",
+    options: ["False","True"],
+    correct: 1, why: "5000×0.023×12 = $1,380.00. Remember: rate times size times months.",
+    hint: "Rate times size times months."
+  },
+  {
+    id: 4756, rank: 1, role: "cloud-security", type: "true-false", topic: "Prioritise: Exploited first (pair) (10)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 2 | 3 | Yes\nNo guardrail on public IP assignment | 5 | 4 | No\nOver-privileged function role | 1 | 5 | No\nAudit logging disabled in a region | 3 | 2 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Audit logging disabled in a region\" should be addressed before \"Over-privileged function role\".",
+    options: ["False","True"],
+    correct: 1, why: "6 versus 5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4757, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Subnet Usable Addresses (5)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["/26 subnet with 5 reserved: usable = 61","/24 subnet with 5 reserved: usable = 251","/22 subnet with 5 reserved: usable = 1,019","/28 subnet with 5 reserved: usable = 6","/20 subnet with 5 reserved: usable = 4,094"],
+    correct: [1, 2], why: "2^(32−22) − 5 = 1,019. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4758, rank: 1, role: "cloud-security", type: "true-false", topic: "Prioritise: Exploited first (pair) (11)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo guardrail on public IP assignment | 4 | 3 | No\nOver-privileged function role | 3 | 1 | Yes\nAudit logging disabled in a region | 1 | 5 | No\nPublic storage bucket with customer data | 2 | 5 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Public storage bucket with customer data\" should be addressed before \"Over-privileged function role\".",
+    options: ["False","True"],
+    correct: 0, why: "3 (exploited) versus 10: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4759, rank: 1, role: "cloud-security", topic: "Prioritise: Exploited first (Access keys older than a year) (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 5 | 1 | Yes\nAudit logging disabled in a region | 3 | 2 | No\nRoot account without MFA | 4 | 3 | No\nOver-privileged function role | 5 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Audit logging disabled in a region","Access keys older than a year","Root account without MFA","Over-privileged function role"],
+    correct: 1, why: "Access keys older than a year ranks first with 5 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4760, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Remediation: Log Gap", difficulty: "INTERMEDIATE",
+    q: "Problem: Attacker activity in another region was not logged. Which TWO remediations are best?",
+    options: ["Check logs after incidents only, provided the owners agree and the decision is documented","Alert if logging is disabled","Disable regions not in use without a policy, although exceptions can occur","Enable logging in the busiest region only, in most cases and in normal conditions","Enable multi-region organisation logging with centralised, protected storage, in most cases"],
+    correct: [1, 4], why: "Detect logging changes. Correct includes: alert if logging is disabled.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4761, rank: 1, role: "cloud-security", topic: "Fact Check: Cloud Subnet Usable Addresses (6)", difficulty: "INTERMEDIATE",
+    q: "A cloud provider reserves five addresses in every subnet. How many addresses are usable in a /22 subnet?",
+    options: ["1,021","1,024","1,022","1,019"],
+    correct: 3, why: "2^(32−22) − 5 = 1,019. Remember: subtract the reserved five.",
+    hint: "Subtract the reserved five."
+  },
+  {
+    id: 4762, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Remediation: Shared Responsibility Gap", difficulty: "INTERMEDIATE",
+    q: "Problem: A team assumed the provider patches their virtual machines. Which TWO remediations are best?",
+    options: ["Wait for the provider, although the details differ between organisations and systems","Rename the machines, as most teams would do after a short internal review","Patch the machines, define responsibility matrices, in many situations","Disable the operating system, provided the owners agree and the decision is documented","Automate patching with baselines"],
+    correct: [2, 4], why: "Automate patching. Correct includes: patch the machines.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4763, rank: 1, role: "cloud-security", topic: "Root Cause: Orphaned DNS Record", difficulty: "INTERMEDIATE",
+    q: "A DNS record still points to a deleted cloud service, and an attacker claimed the resource name to host content. What is the most likely root cause?",
+    options: ["Attackers cannot host content, in most organisations","DNS records fix themselves, as a general rule","Decommissioning did not remove DNS references, as a rule","Resource names cannot be claimed, in many situations"],
+    correct: 2, why: "Cleanup order was wrong. Correct: decommissioning did not remove DNS references.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4764, rank: 1, role: "cloud-security", topic: "Remediation: Overprivileged Role", difficulty: "INTERMEDIATE",
+    q: "Problem: An over-privileged function enabled user creation after a flaw. Which remediation is best?",
+    options: ["Scope the role to the queue and review permissions with analysis tooling, under typical conditions in practice","Give it read-only admin, which is how many teams approach this kind of problem","Restrict the queue size","Make users unable to log in, although the details differ between organisations and systems"],
+    correct: 0, why: "Permission boundaries limit damage. Correct: scope the role to the queue.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4765, rank: 1, role: "cloud-security", topic: "Red Flag: Old metadata service enabled beside a fetch feat", difficulty: "INTERMEDIATE",
+    exhibit: "Security group: tcp/443 source 0.0.0.0/0 on public load balancer\nInstance metadata v1 enabled; app has SSRF-prone URL fetch\nConsole sign-in: user=root MFA=hardware key; first use in 400 days; alert raised\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A role trusting one named principal with conditions","Public HTTPS on a load balancer","Old metadata service enabled beside a fetch feature","A rare root sign-in with hardware MFA that alerted"],
+    correct: 2, why: "Credential theft path. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4766, rank: 1, role: "cloud-security", topic: "Root Cause: Shared Responsibility Gap", difficulty: "INTERMEDIATE",
+    q: "A team assumed the provider patches the operating system on their virtual machines, and an old flaw was exploited. What is the most likely root cause?",
+    options: ["Virtual machines never need patches, in practice","Customers manage only the building, in most environments","Providers patch every layer, which is how many teams approach this kind of problem","Responsibility for guest operating system patching was misunderstood, as is common in many organisations"],
+    correct: 3, why: "Customer owns the guest OS. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4767, rank: 1, role: "cloud-security", topic: "Red Flag: A role trust policy open to any principal", difficulty: "INTERMEDIATE",
+    exhibit: "Key report: access keys rotated within 90 days, owners recorded\nTrust policy: Principal AWS:* with no external ID condition\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition\nFunction role: lambda-orders can read queue orders-q only",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Rotated keys with owners","A role trust policy open to any principal","A role trusting one named principal with conditions","A function limited to one queue"],
+    correct: 1, why: "Open assumption. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4768, rank: 1, role: "cloud-security", topic: "Root Cause: Overprivileged Role", difficulty: "INTERMEDIATE",
+    q: "A function that reads one queue was given administrator access, and an injection flaw in it let an attacker create new users. What is the most likely root cause?",
+    options: ["Least privilege was not applied to the function's role","Functions need admin to run","Roles cannot be scoped, which is how many teams approach this kind of problem","Injection flaws are harmless, in most cases and in normal conditions"],
+    correct: 0, why: "Permissions amplified the flaw. Correct: least privilege was not applied.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4769, rank: 1, role: "cloud-security", type: "true-false", topic: "Fact Check: Storage Cost (2)", difficulty: "INTERMEDIATE",
+    q: "True or false: 12,000 GB at $0.02/GB-month for 6 months: cost = $1,200.00.",
+    options: ["False","True"],
+    correct: 0, why: "12000×0.02×6 = $1,440.00. Remember: rate times size times months.",
+    hint: "Rate times size times months."
+  },
+  {
+    id: 4770, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Red Flag: An external image auto-deployed to production", difficulty: "INTERMEDIATE",
+    exhibit: "Function role: lambda-orders has AdministratorAccess\nInstance metadata v2 required; hop limit 1\nKey report: access keys rotated within 90 days, owners recorded\nRegistry: image pushed by external collaborator and deployed to prod automatically\nConsole sign-in: user=root MFA=hardware key; first use in 400 days; alert raised",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Rotated keys with owners","Metadata v2 enforced","A rare root sign-in with hardware MFA that alerted","A small function with administrator access","An external image auto-deployed to production"],
+    correct: [3, 4], why: "No gate. Over-privilege.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4771, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Red Flag: Remote desktop open to the whole internet", difficulty: "INTERMEDIATE",
+    exhibit: "Console sign-in: user=root MFA=false from 203.0.113.50\nSecurity group: tcp/3389 source 0.0.0.0/0 on instance i-0f3a\nFunction role: lambda-orders can read queue orders-q only\nBucket acme-assets: public read for static website; no sensitive data; reviewed\nInstance metadata v2 required; hop limit 1",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A root sign-in without MFA from an outside address","A public bucket for approved static content","A function limited to one queue","Metadata v2 enforced","Remote desktop open to the whole internet"],
+    correct: [0, 4], why: "Excess exposure. Weak protection for the most powerful account.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4772, rank: 1, role: "cloud-security", topic: "Red Flag: Old metadata service enabled beside a fetch feat (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Instance metadata v1 enabled; app has SSRF-prone URL fetch\nBilling alert: compute spend 1.2x baseline during load test\nCloudTrail: logging enabled in all regions; log bucket immutable\nFunction role: lambda-orders can read queue orders-q only",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Organisation-wide immutable logs","Old metadata service enabled beside a fetch feature","A function limited to one queue","A modest spend rise during a load test"],
+    correct: 1, why: "Credential theft path. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4773, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Remediation: Public Snapshot Sharing", difficulty: "INTERMEDIATE",
+    q: "Problem: A snapshot was shared with all accounts and not reverted. Which TWO remediations are best?",
+    options: ["Ignore it, as a general rule","Unshare, review who accessed it and enforce policy blocking public sharing, in most environments","Rename the snapshot, in most cases","Use approval and expiry for sharing","Delete the engineer, under typical conditions in practice"],
+    correct: [1, 3], why: "Block public sharing. Correct includes: unshare, review who accessed it.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4774, rank: 2, role: "cloud-security", type: "true-false", topic: "Prioritise: Weighted by asset (pair) (4)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo guardrail on public IP assignment | 1 | 5 | 1\nRoot account without MFA | 1 | 4 | 2\nManagement port open to the internet | 3 | 4 | 2\nBackups in the production account | 4 | 2 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Backups in the production account\" should be addressed before \"Root account without MFA\".",
+    options: ["False","True"],
+    correct: 1, why: "8 versus 16: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4775, rank: 2, role: "cloud-security", topic: "Fact Check: Storage Cost (3)", difficulty: "ADVANCED",
+    q: "Storing 12,000 GB costs $0.023 per GB per month. What is the cost over 6 months?",
+    options: ["$3,130.43","$1,656,000.00","$1,656.00","$276.00"],
+    correct: 2, why: "12000×0.023×6 = $1,656.00. Remember: rate times size times months.",
+    hint: "Rate times size times months."
+  },
+  {
+    id: 4776, rank: 2, role: "cloud-security", topic: "Remediation: Container Registry Trust", difficulty: "ADVANCED",
+    q: "Problem: An unreviewed image with a cryptominer reached production. Which remediation is best?",
+    options: ["Allow all pushes, in practice","Rename the image, under typical conditions","Delete the registry, as a general rule","Restrict push rights, scan and sign images and enforce admission policies, in many situations"],
+    correct: 3, why: "Sign and verify. Correct: restrict push rights.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4777, rank: 2, role: "cloud-security", topic: "Root Cause: Cross Account Trust Too Broad", difficulty: "ADVANCED",
+    q: "A role trusts the whole partner account, so any identity in it can assume the role and read production data. What is the most likely root cause?",
+    options: ["Partners are always trusted, as most teams would do after a short internal review","Roles cannot be assumed, provided the owners agree and the decision is documented","Account trust is safe, although the details differ between organisations and systems","The trust policy did not narrow principals or require conditions, under typical conditions"],
+    correct: 3, why: "Trust was too broad. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4778, rank: 2, role: "cloud-security", type: "true-false", topic: "Root Cause: Secrets In Variables", difficulty: "ADVANCED",
+    q: "Application secrets are in plain environment variables visible in the console to everyone with read access. True or false: the most likely root cause is that secrets were stored as plain configuration rather than in a secrets service.",
+    options: ["False","True"],
+    correct: 1, why: "Config is not a vault. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4779, rank: 2, role: "cloud-security", type: "true-false", topic: "Fact Check: Worst-Case Data Loss", difficulty: "ADVANCED",
+    q: "True or false: Backup every 6 h plus 5 min replication lag: worst-case loss = 5 minutes.",
+    options: ["False","True"],
+    correct: 0, why: "6×60 + 5 = 365 minutes. Remember: interval plus lag.",
+    hint: "Interval plus lag."
+  },
+  {
+    id: 4780, rank: 2, role: "cloud-security", topic: "Root Cause: Container Registry Trust", difficulty: "ADVANCED",
+    q: "Production pulls images from a registry where any developer can push, and an unreviewed image contained a cryptominer. What is the most likely root cause?",
+    options: ["Registry access and image verification controls were too permissive, in most cases and in normal conditions","Developers should push to production, which is how many teams approach this kind of problem","Miners are harmless, although the details differ between organisations and systems","Images are always safe, as most teams would do after a short internal review"],
+    correct: 0, why: "No gate between push and run. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4781, rank: 2, role: "cloud-security", type: "true-false", topic: "Red Flag: Emergency access used without approval", difficulty: "ADVANCED",
+    exhibit: "New IAM role created by platform team via approved pipeline, tags set\nRDS snapshot shared with organisation account 111111111111 for DR\nBreak-glass role used 3 times this month; no incident or approval recorded\nKey report: access keys rotated within 90 days, owners recorded",
+    q: "True or false: the entry described as \"emergency access used without approval\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Weak oversight. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4782, rank: 2, role: "cloud-security", topic: "Fact Check: Egress Bill", difficulty: "ADVANCED",
+    q: "A service sends 15 TB out of the cloud in a month. The first 5 TB are free; after that it costs $0.05 per GB (1 TB = 1,000 GB). What is the egress bill?",
+    options: ["$0","$500","$750","$512"],
+    correct: 1, why: "(15−5)×1,000×0.05 = $500. Remember: free tier comes off first.",
+    hint: "Free tier comes off first."
+  },
+  {
+    id: 4783, rank: 2, role: "cloud-security", type: "true-false", topic: "Red Flag: A role trust policy open to any principal (2)", difficulty: "ADVANCED",
+    exhibit: "Trust policy: Principal AWS:arn:...:role/ci with ExternalId condition\nNew IAM role created by platform team via approved pipeline, tags set\nBilling alert: compute spend 1.2x baseline during load test\nTrust policy: Principal AWS:* with no external ID condition",
+    q: "True or false: the entry described as \"a role trust policy open to any principal\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Open assumption. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4784, rank: 2, role: "cloud-security", type: "true-false", topic: "Fact Check: Storage Cost (4)", difficulty: "ADVANCED",
+    q: "True or false: 5,000 GB at $0.03/GB-month for 6 months: cost = $900.00.",
+    options: ["False","True"],
+    correct: 1, why: "5000×0.03×6 = $900.00. Remember: rate times size times months.",
+    hint: "Rate times size times months."
+  },
+  {
+    id: 4785, rank: 2, role: "cloud-security", topic: "Root Cause: Metadata Service Abuse", difficulty: "ADVANCED",
+    q: "A server-side request flaw let an attacker call the instance metadata endpoint and obtain temporary credentials. What is the most likely root cause?",
+    options: ["Metadata is unreachable","Flaws cannot reach metadata","The metadata service allowed simple requests without session protections, as a general rule","Credentials are not temporary, although the details differ between organisations and systems"],
+    correct: 2, why: "Weak metadata protection. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4786, rank: 2, role: "cloud-security", topic: "Fact Check: Egress Bill (2)", difficulty: "ADVANCED",
+    q: "A service sends 15 TB out of the cloud in a month. The first 5 TB are free; after that it costs $0.05 per GB (1 TB = 1,000 GB). What is the egress bill?",
+    options: ["$512","$500","$0","$750"],
+    correct: 1, why: "(15−5)×1,000×0.05 = $500. Remember: free tier comes off first.",
+    hint: "Free tier comes off first."
+  },
+  {
+    id: 4787, rank: 2, role: "cloud-security", topic: "Red Flag: A CNAME pointing to a deleted resource", difficulty: "ADVANCED",
+    exhibit: "Security group: tcp/443 source 0.0.0.0/0 on public load balancer\nBucket acme-assets: public read for static website; no sensitive data; reviewed\nDNS: CNAME shop.acme.com -> acme-shop.azurewebsites.net (resource deleted)\nNew IAM role created by platform team via approved pipeline, tags set",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A CNAME pointing to a deleted resource","A role created by the platform pipeline","Public HTTPS on a load balancer","A public bucket for approved static content"],
+    correct: 0, why: "Subdomain takeover. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4788, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Weighted by asset (Unencrypted database snapshots)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nDangling DNS record | 2 | 2 | 2\nOrphaned snapshots shared publicly | 1 | 3 | 2\nCross-account trust too broad | 3 | 2 | 3\nUnencrypted database snapshots | 5 | 2 | 2\nRoot account without MFA | 1 | 1 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Unencrypted database snapshots","Orphaned snapshots shared publicly","Dangling DNS record","Cross-account trust too broad","Root account without MFA"],
+    correct: [0, 3], why: "Top two are 20 and 18.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4789, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Remediation: Metadata Service Abuse", difficulty: "ADVANCED",
+    q: "Problem: An attacker obtained credentials from the instance metadata service. Which TWO remediations are best?",
+    options: ["Require session-based metadata access, scope the role and fix the request flaw, although exceptions can occur","Block metadata access from workloads that do not need it, in most cases","Disable the application logs, in practice","Rename the endpoint, as most teams would do after a short internal review","Increase credential duration, as a rule"],
+    correct: [0, 1], why: "Enforce stronger version. Correct includes: require session-based metadata access.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4790, rank: 2, role: "cloud-security", topic: "Remediation: Cost Spike Signal", difficulty: "ADVANCED",
+    q: "Problem: A cost spike in an unused region. Which remediation is best?",
+    options: ["Ignore the bill, although the details differ between organisations and systems","Raise the budget","Pay and continue","Investigate account activity, revoke credentials and restrict regions with policy"],
+    correct: 3, why: "Region guardrails. Correct: investigate account activity.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4791, rank: 2, role: "cloud-security", type: "true-false", topic: "Root Cause: Cost Spike Signal", difficulty: "ADVANCED",
+    q: "A billing alert shows compute costs tripled overnight in a region the company never uses. True or false: the most likely root cause is that billing alerts are unreliable.",
+    options: ["False","True"],
+    correct: 0, why: "Unusual cost signals abuse. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4792, rank: 2, role: "cloud-security", topic: "Red Flag: A CNAME pointing to a deleted resource (2)", difficulty: "ADVANCED",
+    exhibit: "Key report: access keys rotated within 90 days, owners recorded\nRDS snapshot shared with organisation account 111111111111 for DR\nAdmin console login 03:00 by on-call SRE during INC-512, ticket linked\nDNS: CNAME shop.acme.com -> acme-shop.azurewebsites.net (resource deleted)",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A night admin login tied to an incident","A snapshot shared with an own account","A CNAME pointing to a deleted resource","Rotated keys with owners"],
+    correct: 2, why: "Subdomain takeover. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4793, rank: 2, role: "cloud-security", topic: "Remediation: Cross Account Trust Too Broad", difficulty: "ADVANCED",
+    q: "Problem: A role trusts an entire external account. Which remediation is best?",
+    options: ["Add more partners, as a rule","Remove logging, in most environments","Keep the trust but change the role name, in most cases and in normal conditions","Restrict trust to specific roles and require an external ID or conditions, under typical conditions in practice"],
+    correct: 3, why: "Narrow principals. Correct: restrict trust to specific roles.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4794, rank: 2, role: "cloud-security", topic: "Prioritise: Weighted by asset (Over-privileged function role)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nRoot account without MFA | 2 | 4 | 1\nCross-account trust too broad | 1 | 3 | 3\nOver-privileged function role | 5 | 4 | 3\nBackups in the production account | 5 | 5 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Over-privileged function role","Root account without MFA","Cross-account trust too broad","Backups in the production account"],
+    correct: 0, why: "Over-privileged function role ranks first with 60 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4795, rank: 2, role: "cloud-security", type: "true-false", topic: "Red Flag: Large replication to the approved DR bucket", difficulty: "ADVANCED",
+    exhibit: "Large cross-region replication 9 TB nightly to approved DR bucket\nInstance metadata v2 required; hop limit 1\nTrust policy: Principal AWS:arn:...:role/ci with ExternalId condition\nBilling alert: compute spend 14x baseline in ap-southeast-3, region never used",
+    q: "True or false: the entry described as \"large replication to the approved DR bucket\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Planned. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4796, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Weighted by asset (Cross-account trust too broad)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nAccess keys older than a year | 3 | 2 | 1\nAudit logging disabled in a region | 1 | 2 | 1\nOver-privileged function role | 1 | 5 | 1\nOrphaned snapshots shared publicly | 4 | 3 | 1\nCross-account trust too broad | 4 | 4 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Cross-account trust too broad","Access keys older than a year","Orphaned snapshots shared publicly","Over-privileged function role","Audit logging disabled in a region"],
+    correct: [0, 2], why: "Top two are 16 and 12.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4797, rank: 2, role: "cloud-security", topic: "Fact Check: Worst-Case Data Loss (2)", difficulty: "ADVANCED",
+    q: "Backups run every 4 hours and are replicated to another region with up to 5 minutes of lag. In the worst case, how many minutes of data could be lost?",
+    options: ["5 minutes","245 minutes","240 minutes","235 minutes"],
+    correct: 1, why: "4×60 + 5 = 245 minutes. Remember: interval plus lag.",
+    hint: "Interval plus lag."
+  },
+  {
+    id: 4798, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Red Flag: Old metadata service enabled beside a fetch feat (3)", difficulty: "ADVANCED",
+    exhibit: "Billing alert: compute spend 1.2x baseline during load test\nFunction role: lambda-orders can read queue orders-q only\nInstance metadata v1 enabled; app has SSRF-prone URL fetch\nDNS: CNAME shop.acme.com -> acme-shop.azurewebsites.net (resource deleted)\nLarge cross-region replication 9 TB nightly to approved DR bucket",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Large replication to the approved DR bucket","A function limited to one queue","A CNAME pointing to a deleted resource","Old metadata service enabled beside a fetch feature","A modest spend rise during a load test"],
+    correct: [2, 3], why: "Credential theft path. Subdomain takeover.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4799, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Remediation: Secrets In Variables", difficulty: "ADVANCED",
+    q: "Problem: Secrets are visible in console configuration. Which TWO remediations are best?",
+    options: ["Restrict console read permissions","Share secrets in chat, as most teams would do after a short internal review","Shorten the secrets, provided the owners agree and the decision is documented","Move secrets to a managed secrets service with access control and rotation, in most environments","Hide the variable names, which is how many teams approach this kind of problem"],
+    correct: [0, 3], why: "Rotate after exposure. Correct includes: restrict console read permissions.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4800, rank: 2, role: "cloud-security", type: "true-false", topic: "Prioritise: Weighted by asset (pair) (5)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nCross-account trust too broad | 1 | 2 | 3\nOver-privileged function role | 2 | 1 | 2\nDangling DNS record | 4 | 2 | 1\nAudit logging disabled in a region | 2 | 3 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Over-privileged function role\" should be addressed before \"Cross-account trust too broad\".",
+    options: ["False","True"],
+    correct: 0, why: "6 versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4801, rank: 2, role: "cloud-security", topic: "Red Flag: A user stopping audit logging at night (3)", difficulty: "ADVANCED",
+    exhibit: "New IAM role created by platform team via approved pipeline, tags set\nCloudTrail: StopLogging by user=dev-lee at 02:10\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer\nBilling alert: compute spend 1.2x baseline during load test",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Public HTTPS on a load balancer","A role created by the platform pipeline","A user stopping audit logging at night","A modest spend rise during a load test"],
+    correct: 2, why: "Defence evasion. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4802, rank: 2, role: "cloud-security", topic: "Prioritise: Weighted by asset (Audit logging disabled in a region)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nManagement port open to the internet | 2 | 2 | 3\nAudit logging disabled in a region | 4 | 5 | 3\nCross-account trust too broad | 1 | 3 | 3\nOver-privileged function role | 1 | 3 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Cross-account trust too broad","Management port open to the internet","Over-privileged function role","Audit logging disabled in a region"],
+    correct: 3, why: "Audit logging disabled in a region ranks first with 60 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4803, rank: 3, role: "cloud-security", topic: "Root Cause: Multi Account Drift", difficulty: "EXPERT",
+    q: "After rapid growth, 140 accounts have inconsistent guardrails and several lack logging and baseline security services. What is the most likely root cause?",
+    options: ["Accounts are always identical, although exceptions can occur","Account creation and governance were manual and decentralised, under typical conditions in practice","Logging is unneeded, provided the owners agree and the decision is documented","Guardrails slow growth to a halt, in most cases and in normal conditions"],
+    correct: 1, why: "Manual creation led to drift. Correct: account creation and governance were manual.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4804, rank: 3, role: "cloud-security", topic: "Root Cause: Policy As Code Failure", difficulty: "EXPERT",
+    q: "A guardrail policy blocked deployments in a critical service for hours because it was released without testing. What is the most likely root cause?",
+    options: ["Outages are inevitable, which is how many teams approach this kind of problem","Policies cannot fail, although the details differ between organisations and systems","Policy changes were not tested or staged like application changes, under typical conditions","Testing is unnecessary, in most cases and in normal conditions"],
+    correct: 2, why: "Policies are code. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4805, rank: 3, role: "cloud-security", topic: "Root Cause: Backup Account Coupling", difficulty: "EXPERT",
+    q: "Backups were stored in the same account as production, and an attacker with admin access deleted them. What is the most likely root cause?",
+    options: ["Backups were not isolated from production administrative control, under typical conditions","Backups are immutable by default, although the details differ between organisations and systems","Same-account storage is safest","Admins cannot delete backups"],
+    correct: 0, why: "No separation of duties. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4806, rank: 3, role: "cloud-security", topic: "Red Flag: An external image auto-deployed to production (2)", difficulty: "EXPERT",
+    exhibit: "CloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nFunction role: lambda-orders can read queue orders-q only\nRegistry: image pushed by external collaborator and deployed to prod automatically",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A role created by the platform pipeline","An external image auto-deployed to production","A function limited to one queue","A daily role assumption from the CI runner"],
+    correct: 1, why: "No gate. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4807, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Worst-Case Data Loss (3)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["Backup every 6 h plus 5 min replication lag: worst-case loss = 5 minutes","Backup every 24 h plus 15 min replication lag: worst-case loss = 1,425 minutes","Backup every 12 h plus 5 min replication lag: worst-case loss = 5 minutes","Backup every 6 h plus 15 min replication lag: worst-case loss = 375 minutes","Backup every 24 h plus 30 min replication lag: worst-case loss = 1,470 minutes"],
+    correct: [3, 4], why: "6×60 + 15 = 375 minutes. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4808, rank: 3, role: "cloud-security", topic: "Fact Check: Worst-Case Data Loss (4)", difficulty: "EXPERT",
+    q: "Backups run every 12 hours and are replicated to another region with up to 15 minutes of lag. In the worst case, how many minutes of data could be lost?",
+    options: ["720 minutes","705 minutes","735 minutes","15 minutes"],
+    correct: 2, why: "12×60 + 15 = 735 minutes. Remember: interval plus lag.",
+    hint: "Interval plus lag."
+  },
+  {
+    id: 4809, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Residual risk (Audit logging disabled in a region)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nAudit logging disabled in a region | 4 | 3 | 25%\nBackups in the production account | 2 | 5 | 90%\nUnencrypted database snapshots | 4 | 4 | 90%\nAccess keys older than a year | 5 | 5 | 75%\nCross-account trust too broad | 4 | 3 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Cross-account trust too broad","Audit logging disabled in a region","Unencrypted database snapshots","Access keys older than a year","Backups in the production account"],
+    correct: [1, 3], why: "Top two are 9 and 6.25.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4810, rank: 3, role: "cloud-security", topic: "Prioritise: Residual risk (Cross-account trust too broad)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCross-account trust too broad | 2 | 3 | 0%\nRoot account without MFA | 3 | 3 | 75%\nAudit logging disabled in a region | 4 | 2 | 50%\nNo guardrail on public IP assignment | 4 | 2 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Audit logging disabled in a region","Root account without MFA","No guardrail on public IP assignment","Cross-account trust too broad"],
+    correct: 3, why: "Cross-account trust too broad ranks first with 6 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4811, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Multi-Zone Availability", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["3 zones at 99.9% each: combined = 100.0000%","2 zones at 99.5% each: combined = 99.9975%","3 zones at 99.0% each: combined = 97.0000%","3 zones at 99.5% each: combined = 99.5000%","2 zones at 99.0% each: combined = 100.0000%"],
+    correct: [0, 1], why: "1−(1−0.995)^2 = 99.9975%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4812, rank: 3, role: "cloud-security", type: "true-false", topic: "Root Cause: Break Glass Misuse", difficulty: "EXPERT",
+    q: "The break-glass administrator account was used three times in a month with no associated incident. True or false: the most likely root cause is that the account's use was not tightly alerted or reviewed.",
+    options: ["False","True"],
+    correct: 1, why: "Emergency access needs oversight. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4813, rank: 3, role: "cloud-security", topic: "Fact Check: Multi-Zone Availability (2)", difficulty: "EXPERT",
+    q: "A workload runs in 3 independent zones and works if at least one zone is up. Each zone is 99.0% available. What is the combined availability?",
+    options: ["99.9999%","100.0000%","97.0299%","99.0000%"],
+    correct: 0, why: "1−(1−0.99)^3 = 99.9999%. Remember: parallel: one minus all failing.",
+    hint: "Parallel: one minus all failing."
+  },
+  {
+    id: 4814, rank: 3, role: "cloud-security", topic: "Red Flag: Many accounts without guardrails", difficulty: "EXPERT",
+    exhibit: "Function role: lambda-orders can read queue orders-q only\nAdmin console login 03:00 by on-call SRE during INC-512, ticket linked\nCloudTrail: AssumeRole from CI runner 14:00 daily\nOrg policy: 41 of 140 accounts have no guardrail attached",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A night admin login tied to an incident","Many accounts without guardrails","A function limited to one queue","A daily role assumption from the CI runner"],
+    correct: 1, why: "Governance drift. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4815, rank: 3, role: "cloud-security", topic: "Remediation: Data Residency Surprise", difficulty: "EXPERT",
+    q: "Problem: Replication moved data outside the agreed country. Which remediation is best?",
+    options: ["Restrict regions and review service data flows against requirements before adoption, in practice","Ignore it, in most cases","Tell customers nothing, in many situations","Add more regions, as a general rule"],
+    correct: 0, why: "Block via policy. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4816, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Remediation: Multi Account Drift", difficulty: "EXPERT",
+    q: "Problem: Accounts have inconsistent guardrails and missing logging. Which TWO remediations are best?",
+    options: ["Fix them manually once, although the details differ between organisations and systems","Automate account vending with guardrails and enforce organisation-wide policies","Continuously assess and remediate drift","Create more accounts","Remove all policies, provided the owners agree and the decision is documented"],
+    correct: [1, 2], why: "Automate vending. Correct includes: automate account vending.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4817, rank: 3, role: "cloud-security", type: "true-false", topic: "Red Flag: Old metadata service enabled beside a fetch feat (4)", difficulty: "EXPERT",
+    exhibit: "Instance metadata v2 required; hop limit 1\nInstance metadata v1 enabled; app has SSRF-prone URL fetch\nLarge cross-region replication 9 TB nightly to approved DR bucket\nCloudTrail: AssumeRole from CI runner 14:00 daily",
+    q: "True or false: the entry described as \"old metadata service enabled beside a fetch feature\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Credential theft path. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4818, rank: 3, role: "cloud-security", topic: "Fact Check: Reservation Break-Even", difficulty: "EXPERT",
+    q: "A reserved instance costs $6,000 upfront plus $500 per month. The on-demand equivalent costs $1,000 per month. After how many months does reserving become cheaper overall?",
+    options: ["6.5 months","4.0 months","6.0 months","12.0 months"],
+    correct: 3, why: "$6,000 ÷ ($1,000−$500) = 12.0. Remember: upfront divided by monthly saving.",
+    hint: "Upfront divided by monthly saving."
+  },
+  {
+    id: 4819, rank: 3, role: "cloud-security", topic: "Remediation: Policy As Code Failure", difficulty: "EXPERT",
+    q: "Problem: A guardrail policy release caused an outage. Which remediation is best?",
+    options: ["Enforce immediately everywhere, which is how many teams approach this kind of problem","Ignore the outage, provided the owners agree and the decision is documented","Test policies in audit mode, stage rollouts and have rollback processes","Remove all policies, as most teams would do after a short internal review"],
+    correct: 2, why: "Audit before enforce. Correct: test policies in audit mode.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4820, rank: 3, role: "cloud-security", topic: "Remediation: Backup Account Coupling", difficulty: "EXPERT",
+    q: "Problem: Backups in the same account were deleted by an attacker. Which remediation is best?",
+    options: ["Store backups in an isolated account with immutability and separate administration","Increase retention only, although the details differ between organisations and systems","Rename the backup vault","Add more production backups"],
+    correct: 0, why: "Immutable and isolated. Correct: store backups in an isolated account.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4821, rank: 3, role: "cloud-security", topic: "Fact Check: Worst-Case Data Loss (5)", difficulty: "EXPERT",
+    q: "Backups run every 24 hours and are replicated to another region with up to 30 minutes of lag. In the worst case, how many minutes of data could be lost?",
+    options: ["1,440 minutes","30 minutes","1,410 minutes","1,470 minutes"],
+    correct: 3, why: "24×60 + 30 = 1470 minutes. Remember: interval plus lag.",
+    hint: "Interval plus lag."
+  },
+  {
+    id: 4822, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Residual risk (No guardrail on public IP assignment)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnencrypted database snapshots | 4 | 2 | 90%\nCross-account trust too broad | 5 | 2 | 25%\nNo guardrail on public IP assignment | 4 | 3 | 0%\nAudit logging disabled in a region | 2 | 4 | 90%\nPublic storage bucket with customer data | 3 | 3 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["Audit logging disabled in a region","Cross-account trust too broad","Public storage bucket with customer data","Unencrypted database snapshots","No guardrail on public IP assignment"],
+    correct: [1, 4], why: "Top two are 12 and 7.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4823, rank: 3, role: "cloud-security", topic: "Red Flag: Emergency access used without approval (2)", difficulty: "EXPERT",
+    exhibit: "CloudTrail: logging enabled in all regions; log bucket immutable\nCloudTrail: AssumeRole from CI runner 14:00 daily\nLarge cross-region replication 9 TB nightly to approved DR bucket\nBreak-glass role used 3 times this month; no incident or approval recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Large replication to the approved DR bucket","Emergency access used without approval","Organisation-wide immutable logs","A daily role assumption from the CI runner"],
+    correct: 1, why: "Weak oversight. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4824, rank: 3, role: "cloud-security", topic: "Root Cause: Data Residency Surprise", difficulty: "EXPERT",
+    q: "A managed service replicated customer data to another country for resilience, conflicting with contractual residency terms. What is the most likely root cause?",
+    options: ["Providers know your contracts, in most cases and in normal conditions","Contracts do not matter","Service defaults were not reviewed against residency requirements","Replication is always allowed"],
+    correct: 2, why: "Defaults ignored obligations. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4825, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Multi-Zone Availability (3)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["3 zones at 99.5% each: combined = 100.0000%","2 zones at 99.9% each: combined = 100.0000%","2 zones at 99.0% each: combined = 99.9900%","2 zones at 99.5% each: combined = 100.0000%","3 zones at 99.0% each: combined = 97.0000%"],
+    correct: [0, 2], why: "1−(1−0.995)^3 = 100.0000%. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4826, rank: 3, role: "cloud-security", topic: "Prioritise: Residual risk (No guardrail on public IP assignment) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nBackups in the production account | 3 | 2 | 90%\nOrphaned snapshots shared publicly | 2 | 3 | 90%\nNo guardrail on public IP assignment | 3 | 3 | 25%\nOver-privileged function role | 2 | 5 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["No guardrail on public IP assignment","Over-privileged function role","Backups in the production account","Orphaned snapshots shared publicly"],
+    correct: 0, why: "No guardrail on public IP assignment ranks first with 6.75 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4827, rank: 3, role: "cloud-security", topic: "Red Flag: Old metadata service enabled beside a fetch feat (5)", difficulty: "EXPERT",
+    exhibit: "Instance metadata v1 enabled; app has SSRF-prone URL fetch\nAdmin console login 03:00 by on-call SRE during INC-512, ticket linked\nNew IAM role created by platform team via approved pipeline, tags set\nKey report: access keys rotated within 90 days, owners recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A role created by the platform pipeline","A night admin login tied to an incident","Old metadata service enabled beside a fetch feature","Rotated keys with owners"],
+    correct: 2, why: "Credential theft path. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4828, rank: 3, role: "cloud-security", topic: "Prioritise: Residual risk (Dangling DNS record)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nDangling DNS record | 5 | 3 | 0%\nUnencrypted database snapshots | 5 | 4 | 75%\nManagement port open to the internet | 2 | 2 | 50%\nOver-privileged function role | 4 | 4 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unencrypted database snapshots","Dangling DNS record","Over-privileged function role","Management port open to the internet"],
+    correct: 1, why: "Dangling DNS record ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4829, rank: 3, role: "cloud-security", topic: "Red Flag: Federation accepting assertions for any role", difficulty: "EXPERT",
+    exhibit: "CloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nFunction role: lambda-orders can read queue orders-q only\nFederation: IdP assertions accepted for any role; no claim mapping or MFA step-up",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A function limited to one queue","A daily role assumption from the CI runner","A role created by the platform pipeline","Federation accepting assertions for any role"],
+    correct: 3, why: "Over-trust. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4830, rank: 3, role: "cloud-security", topic: "Remediation: Break Glass Misuse", difficulty: "EXPERT",
+    q: "Problem: Break-glass access was used without an incident. Which remediation is best?",
+    options: ["Allow routine use, as is common in many organisations","Share it more widely","Disable monitoring, under typical conditions in practice","Reduce reliance by fixing normal access paths"],
+    correct: 3, why: "Fix normal paths. Correct: reduce reliance by fixing normal access paths.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4831, rank: 4, role: "cloud-security", topic: "Remediation: Provider Concentration", difficulty: "EXPERT",
+    q: "Problem: Primary and disaster recovery both failed in one outage. Which remediation is best?",
+    options: ["Cancel recovery, provided the owners agree and the decision is documented","Map shared dependencies, in most environments","Increase monitoring only, in most cases and in normal conditions","Add a third environment in the same region"],
+    correct: 1, why: "Test real failover. Correct: map shared dependencies.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4832, rank: 4, role: "cloud-security", topic: "Root Cause: Multi Cloud Complexity", difficulty: "EXPERT",
+    q: "A multi-cloud strategy led to inconsistent identity, logging and policy models, and an incident went undetected in the smaller cloud. What is the most likely root cause?",
+    options: ["Smaller clouds are unattractive, although the details differ between organisations and systems","Policy models are identical","Controls and monitoring were not standardised across providers, under typical conditions","Multi-cloud is always more secure"],
+    correct: 2, why: "Inconsistency hides activity. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4833, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Red Flag: Emergency access used without approval (3)", difficulty: "EXPERT",
+    exhibit: "Billing alert: compute spend 1.2x baseline during load test\nBreak-glass role used 3 times this month; no incident or approval recorded\nFederation: IdP assertions accepted for any role; no claim mapping or MFA step-up\nAdmin console login 03:00 by on-call SRE during INC-512, ticket linked\nLarge cross-region replication 9 TB nightly to approved DR bucket",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Large replication to the approved DR bucket","A modest spend rise during a load test","Federation accepting assertions for any role","Emergency access used without approval","A night admin login tied to an incident"],
+    correct: [2, 3], why: "Weak oversight. Over-trust.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4834, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Loss per dollar (Backups in the production account)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBackups in the production account | 10% | $400,000 | $40,000\nManagement port open to the internet | 5% | $800,000 | $150,000\nPublic storage bucket with customer data | 2% | $400,000 | $20,000\nCross-account trust too broad | 5% | $400,000 | $80,000\nOrphaned snapshots shared publicly | 10% | $100,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Backups in the production account","Management port open to the internet","Public storage bucket with customer data","Cross-account trust too broad","Orphaned snapshots shared publicly"],
+    correct: [0, 4], why: "Top two are 1 and 0.5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4835, rank: 4, role: "cloud-security", topic: "Remediation: Shadow Data Stores", difficulty: "EXPERT",
+    q: "Problem: Customer data exists in unrecorded stores. Which remediation is best?",
+    options: ["Control data copying with policy","Ask teams to self-declare again","Delete all lakes, under typical conditions in practice","Ignore test accounts, as a rule"],
+    correct: 0, why: "Discover and own. Correct: control data copying with policy.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4836, rank: 4, role: "cloud-security", topic: "Root Cause: Governance Versus Velocity", difficulty: "EXPERT",
+    q: "Platform teams grant exceptions to guardrails weekly because approvals take two weeks, producing hundreds of unmanaged exceptions. What is the most likely root cause?",
+    options: ["Exceptions are harmless","Approvals should be slower, as most teams would do after a short internal review","Teams want insecurity, provided the owners agree and the decision is documented","Governance is slower than delivery, so teams route around it"],
+    correct: 3, why: "Slow approval drives bypass. Correct: governance is slower than delivery.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4837, rank: 4, role: "cloud-security", topic: "Fact Check: Reservation Break-Even (2)", difficulty: "EXPERT",
+    q: "A reserved instance costs $12,000 upfront plus $700 per month. The on-demand equivalent costs $900 per month. After how many months does reserving become cheaper overall?",
+    options: ["17.1 months","7.5 months","60.0 months","13.3 months"],
+    correct: 2, why: "$12,000 ÷ ($900−$700) = 60.0. Remember: upfront divided by monthly saving.",
+    hint: "Upfront divided by monthly saving."
+  },
+  {
+    id: 4838, rank: 4, role: "cloud-security", topic: "Remediation: Multi Cloud Complexity", difficulty: "EXPERT",
+    q: "Problem: An incident went undetected in the smaller cloud of a multi-cloud estate. Which remediation is best?",
+    options: ["Reduce logging, although exceptions can occur","Prioritise coverage of the smaller cloud","Add a third cloud, under typical conditions in practice","Rely on provider tools only, in many situations"],
+    correct: 1, why: "Unify identity and logs. Correct: prioritise coverage of the smaller cloud.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4839, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Reservation Break-Even (3)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["$9,000 upfront + $700/mo vs $900/mo: break-even = 12.9 months","$12,000 upfront + $600/mo vs $1,200/mo: break-even = 6.7 months","$9,000 upfront + $500/mo vs $900/mo: break-even = 22.5 months","$12,000 upfront + $500/mo vs $1,000/mo: break-even = 12.0 months","$12,000 upfront + $700/mo vs $1,000/mo: break-even = 40.0 months"],
+    correct: [2, 4], why: "$9,000 ÷ ($900−$500) = 22.5. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4840, rank: 4, role: "cloud-security", topic: "Root Cause: Shadow Data Stores", difficulty: "EXPERT",
+    q: "Data discovery found customer data replicated in analytics lakes and test accounts that governance never recorded. What is the most likely root cause?",
+    options: ["Data governance relied on declared systems rather than discovery","Declared systems are complete, provided the owners agree and the decision is documented","Data stays where created, as most teams would do after a short internal review","Test accounts hold no data"],
+    correct: 0, why: "Declarations miss copies. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4841, rank: 4, role: "cloud-security", topic: "Prioritise: Loss per dollar (No guardrail on public IP assignment)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nDangling DNS record | 5% | $100,000 | $20,000\nRoot account without MFA | 30% | $400,000 | $150,000\nCross-account trust too broad | 30% | $100,000 | $80,000\nNo guardrail on public IP assignment | 30% | $200,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Dangling DNS record","Root account without MFA","Cross-account trust too broad","No guardrail on public IP assignment"],
+    correct: 3, why: "No guardrail on public IP assignment ranks first with 1.5 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4842, rank: 4, role: "cloud-security", topic: "Root Cause: Provider Concentration", difficulty: "EXPERT",
+    q: "A regional provider outage stopped the company's primary and disaster recovery environments because both used the same region and control plane. What is the most likely root cause?",
+    options: ["Recovery design did not remove shared dependencies such as region and control plane, in most cases and in normal conditions","Control planes never fail, under typical conditions","Outages are rare so planning is unneeded, although the details differ between organisations and systems","Two environments are always independent"],
+    correct: 0, why: "Shared dependencies defeated resilience.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4843, rank: 4, role: "cloud-security", topic: "Fact Check: Reservation Break-Even (4)", difficulty: "EXPERT",
+    q: "A reserved instance costs $9,000 upfront plus $600 per month. The on-demand equivalent costs $900 per month. After how many months does reserving become cheaper overall?",
+    options: ["10.0 months","15.0 months","30.0 months","6.0 months"],
+    correct: 2, why: "$9,000 ÷ ($900−$600) = 30.0. Remember: upfront divided by monthly saving.",
+    hint: "Upfront divided by monthly saving."
+  },
+  {
+    id: 4844, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Reservation Break-Even (5)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["$9,000 upfront + $600/mo vs $1,000/mo: break-even = 22.5 months","$12,000 upfront + $700/mo vs $1,200/mo: break-even = 10.6 months","$12,000 upfront + $600/mo vs $1,200/mo: break-even = 10.5 months","$6,000 upfront + $600/mo vs $900/mo: break-even = 10.0 months","$12,000 upfront + $500/mo vs $1,000/mo: break-even = 24.0 months"],
+    correct: [0, 4], why: "$12,000 ÷ ($1,000−$500) = 24.0. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4845, rank: 4, role: "cloud-security", topic: "Red Flag: Recovery depending on the same control plane", difficulty: "EXPERT",
+    exhibit: "Bucket acme-assets: public read for static website; no sensitive data; reviewed\nCloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nDR plan: failover region shares identity provider and control plane with primary",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A daily role assumption from the CI runner","Recovery depending on the same control plane","A role created by the platform pipeline","A public bucket for approved static content"],
+    correct: 1, why: "Shared dependency. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4846, rank: 4, role: "cloud-security", topic: "Fact Check: Reservation Break-Even (6)", difficulty: "EXPERT",
+    q: "A reserved instance costs $9,000 upfront plus $700 per month. The on-demand equivalent costs $1,200 per month. After how many months does reserving become cheaper overall?",
+    options: ["7.5 months","18.0 months","4.7 months","12.9 months"],
+    correct: 1, why: "$9,000 ÷ ($1,200−$700) = 18.0. Remember: upfront divided by monthly saving.",
+    hint: "Upfront divided by monthly saving."
+  },
+  {
+    id: 4847, rank: 4, role: "cloud-security", topic: "Prioritise: Loss per dollar (Dangling DNS record)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBackups in the production account | 2% | $100,000 | $40,000\nCross-account trust too broad | 20% | $800,000 | $80,000\nRoot account without MFA | 20% | $200,000 | $20,000\nDangling DNS record | 30% | $800,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Dangling DNS record","Cross-account trust too broad","Root account without MFA","Backups in the production account"],
+    correct: 0, why: "Dangling DNS record ranks first with 3 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4848, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Red Flag: Recovery depending on the same control plane (2)", difficulty: "EXPERT",
+    exhibit: "Large cross-region replication 9 TB nightly to approved DR bucket\nCloudTrail: logging enabled in all regions; log bucket immutable\nDR plan: failover region shares identity provider and control plane with primary\nNew IAM role created by platform team via approved pipeline, tags set\nFederation: IdP assertions accepted for any role; no claim mapping or MFA step-up",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Federation accepting assertions for any role","Recovery depending on the same control plane","A role created by the platform pipeline","Large replication to the approved DR bucket","Organisation-wide immutable logs"],
+    correct: [0, 1], why: "Shared dependency. Over-trust.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4849, rank: 4, role: "cloud-security", topic: "Prioritise: Loss per dollar (Unencrypted database snapshots)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nManagement port open to the internet | 2% | $800,000 | $80,000\nCross-account trust too broad | 20% | $100,000 | $150,000\nPublic storage bucket with customer data | 10% | $400,000 | $20,000\nUnencrypted database snapshots | 10% | $1,500,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Management port open to the internet","Cross-account trust too broad","Public storage bucket with customer data","Unencrypted database snapshots"],
+    correct: 3, why: "Unencrypted database snapshots ranks first with 3.75 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4850, rank: 4, role: "cloud-security", type: "true-false", topic: "Root Cause: Identity Federation Trust", difficulty: "EXPERT",
+    q: "A compromised partner identity provider allowed attackers to assert any user into the company's cloud accounts. True or false: the most likely root cause is that federation trust lacked scoping, claim validation and monitoring.",
+    options: ["False","True"],
+    correct: 1, why: "Trust extended too far. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4851, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Loss per dollar (Unencrypted database snapshots) (2)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOrphaned snapshots shared publicly | 2% | $200,000 | $150,000\nDangling DNS record | 10% | $200,000 | $20,000\nNo guardrail on public IP assignment | 5% | $400,000 | $40,000\nManagement port open to the internet | 20% | $200,000 | $150,000\nUnencrypted database snapshots | 30% | $200,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Management port open to the internet","Unencrypted database snapshots","Dangling DNS record","Orphaned snapshots shared publicly","No guardrail on public IP assignment"],
+    correct: [1, 2], why: "Top two are 3 and 1.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4852, rank: 4, role: "cloud-security", topic: "Prioritise: Loss per dollar (Unencrypted database snapshots) (3)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo guardrail on public IP assignment | 10% | $200,000 | $20,000\nUnencrypted database snapshots | 20% | $400,000 | $40,000\nCross-account trust too broad | 5% | $200,000 | $40,000\nRoot account without MFA | 20% | $400,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Root account without MFA","Cross-account trust too broad","Unencrypted database snapshots","No guardrail on public IP assignment"],
+    correct: 2, why: "Unencrypted database snapshots ranks first with 2 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4853, rank: 4, role: "cloud-security", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (7)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCross-account trust too broad | 20% | $200,000 | $40,000\nOrphaned snapshots shared publicly | 20% | $400,000 | $300,000\nBackups in the production account | 2% | $1,500,000 | $40,000\nPublic storage bucket with customer data | 10% | $400,000 | $150,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Cross-account trust too broad\" should be addressed before \"Public storage bucket with customer data\".",
+    options: ["False","True"],
+    correct: 1, why: "0.267 versus 1: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4854, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Remediation: Governance Versus Velocity", difficulty: "EXPERT",
+    q: "Problem: Exceptions pile up due to slow approvals. Which TWO remediations are best?",
+    options: ["Measure exception ageing","Stop all exceptions, although the details differ between organisations and systems","Slow delivery, as is common in many organisations","Offer fast, pre-approved patterns and automated checks, with expiry on exceptions","Remove the guardrails"],
+    correct: [0, 3], why: "Pre-approved patterns. Correct includes: measure exception ageing.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4855, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Reservation Break-Even (7)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["$6,000 upfront + $500/mo vs $900/mo: break-even = 7.2 months","$12,000 upfront + $700/mo vs $1,200/mo: break-even = 10.0 months","$9,000 upfront + $500/mo vs $900/mo: break-even = 10.6 months","$6,000 upfront + $700/mo vs $900/mo: break-even = 30.0 months","$6,000 upfront + $600/mo vs $900/mo: break-even = 20.0 months"],
+    correct: [3, 4], why: "$6,000 ÷ ($900−$600) = 20.0. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4856, rank: 4, role: "cloud-security", topic: "Red Flag: Emergency access used without approval (4)", difficulty: "EXPERT",
+    exhibit: "Admin console login 03:00 by on-call SRE during INC-512, ticket linked\nBreak-glass role used 3 times this month; no incident or approval recorded\nFunction role: lambda-orders can read queue orders-q only\nLarge cross-region replication 9 TB nightly to approved DR bucket",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Large replication to the approved DR bucket","Emergency access used without approval","A night admin login tied to an incident","A function limited to one queue"],
+    correct: 1, why: "Weak oversight. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4857, rank: 4, role: "cloud-security", topic: "Remediation: Identity Federation Trust", difficulty: "EXPERT",
+    q: "Problem: A compromised external identity provider allowed arbitrary user assertions. Which remediation is best?",
+    options: ["Add more providers","Trust all assertions, provided the owners agree and the decision is documented","Restrict federation by claims and roles, monitor assertions","Disable MFA, although the details differ between organisations and systems"],
+    correct: 2, why: "Limit and monitor. Correct: restrict federation by claims and roles.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4858, rank: 4, role: "cloud-security", topic: "Red Flag: Recovery depending on the same control plane (3)", difficulty: "EXPERT",
+    exhibit: "Instance metadata v2 required; hop limit 1\nCloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nDR plan: failover region shares identity provider and control plane with primary",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A daily role assumption from the CI runner","Metadata v2 enforced","A role created by the platform pipeline","Recovery depending on the same control plane"],
+    correct: 3, why: "Shared dependency. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4859, rank: 0, role: "digital-forensics", topic: "Root Cause: Volatile Data Lost", difficulty: "BEGINNER",
+    q: "A responder powered off a compromised server before capturing memory, losing running process and network information. What is the most likely root cause?",
+    options: ["Order of volatility was not followed during collection","Network state is permanent","Memory has no value","Shutting down is always best"],
+    correct: 0, why: "Volatile data vanishes. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4860, rank: 0, role: "digital-forensics", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (7)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nHash values not recorded at acquisition | 2 | 1\nNo write blockers in the field kit | 1 | 3\nEvidence room access log incomplete | 5 | 5\nUnsynchronised clocks on collection laptops | 3 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"No write blockers in the field kit\" should be addressed before \"Evidence room access log incomplete\".",
+    options: ["False","True"],
+    correct: 0, why: "25 versus 3: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4861, rank: 0, role: "digital-forensics", topic: "Fact Check: Imaging Time", difficulty: "BEGINNER",
+    q: "A drive of 500 GB is imaged at a steady 80 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
+    options: ["1.7 hours","6.2 hours","104.2 hours","6250.0 hours"],
+    correct: 0, why: "500,000/80 = 6,250 s = 1.7 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4862, rank: 0, role: "digital-forensics", topic: "Prioritise: Likelihood × impact (Image storage unencrypted)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo write blockers in the field kit | 2 | 2\nImage storage unencrypted | 4 | 5\nCloud log retention too short | 3 | 2\nHash values not recorded at acquisition | 4 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Hash values not recorded at acquisition","No write blockers in the field kit","Cloud log retention too short","Image storage unencrypted"],
+    correct: 3, why: "Image storage unencrypted ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4863, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Volatile Data Lost", difficulty: "BEGINNER",
+    q: "Problem: Memory was lost by shutting down a compromised server. Which TWO remediations are best?",
+    options: ["Restart and collect","Pull the power again","Capture memory and volatile data first before any power change when feasible, in practice","Document decisions taken, although exceptions can occur","Delete logs, although the details differ between organisations and systems"],
+    correct: [2, 3], why: "Collect volatile first. Correct includes: capture memory and volatile data first.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4864, rank: 0, role: "digital-forensics", type: "true-false", topic: "Fact Check: Missing Events in a Gap", difficulty: "BEGINNER",
+    q: "True or false: 30 events/min over a 15-minute gap: missing = 45 events.",
+    options: ["False","True"],
+    correct: 0, why: "30×15 = 450. Remember: rate times duration.",
+    hint: "Rate times duration."
+  },
+  {
+    id: 4865, rank: 0, role: "digital-forensics", topic: "Root Cause: Wrong Timestamps", difficulty: "BEGINNER",
+    q: "A report places a login at 14:00, but system logs show 19:00 because the time zone differed. What is the most likely root cause?",
+    options: ["Times are always identical, provided the owners agree and the decision is documented","Logs cannot be wrong, although the details differ between organisations and systems","Time zone and clock offset were not normalised, although exceptions can occur","Time zones do not matter, which is how many teams approach this kind of problem"],
+    correct: 2, why: "Zones changed the timeline. Correct: time zone and clock offset were not normalised.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4866, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Time Zone to UTC", difficulty: "BEGINNER",
+    q: "Which TWO of these calculations are correct?",
+    options: ["22:30 at UTC+2: UTC time = 21:30","22:30 at UTC+5: UTC time = 17:30","09:30 at UTC+9: UTC time = 23:30","14:30 at UTC-3: UTC time = 17:30","11:30 at UTC+5: UTC time = 07:30"],
+    correct: [1, 3], why: "UTC = local − offset = 14−(-3) → 17:30. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4867, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Prioritise: Likelihood × impact (Hash values not recorded at acquisition)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo chain of custody for transfers | 2 | 4\nHash values not recorded at acquisition | 4 | 3\nCloud log retention too short | 2 | 2\nUnsynchronised clocks on collection laptops | 3 | 3\nPeer review skipped on reports | 3 | 2",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
+    options: ["No chain of custody for transfers","Unsynchronised clocks on collection laptops","Cloud log retention too short","Peer review skipped on reports","Hash values not recorded at acquisition"],
+    correct: [1, 4], why: "Top two are 12 and 9.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4868, rank: 0, role: "digital-forensics", type: "true-false", topic: "Root Cause: Altered Evidence", difficulty: "BEGINNER",
+    q: "An examiner opened a suspect's laptop and browsed files before imaging, changing file access times. True or false: the most likely root cause is that opening files does not change anything.",
+    options: ["False","True"],
+    correct: 0, why: "Originals must be preserved. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4869, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: A file created after the email that attached it", difficulty: "BEGINNER",
+    exhibit: "Evidence form: transfer 14 May, receiver signature blank, no time recorded\nReport: conclusion supported by 4 artifacts; alternative explanation tested\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented\nCase file: cloud retention limit stated; alternative sources sought\nTimeline: file created 13:00 but email attaching it was sent 11:30",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A transfer with no signature or time","A retention limit stated and alternatives sought","A file created after the email that attached it","A file created before the email, offset documented","A conclusion tested against alternatives"],
+    correct: [0, 2], why: "Timestamp inconsistency. Chain of custody gap.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4870, rank: 0, role: "digital-forensics", topic: "Remediation: Hash Mismatch", difficulty: "BEGINNER",
+    q: "Problem: Image hashes do not match. Which remediation is best?",
+    options: ["Use the image anyway, although the details differ between organisations and systems","Investigate the cause, re-copy from the verified original and document, as a general rule","Delete the original, in most cases","Edit the recorded hash, under typical conditions in practice"],
+    correct: 1, why: "Verify at every stage. Correct: investigate the cause.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4871, rank: 0, role: "digital-forensics", topic: "Prioritise: Likelihood × impact (Image storage unencrypted) (2)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nTool versions not validated | 1 | 1\nUnsynchronised clocks on collection laptops | 4 | 2\nEvidence room access log incomplete | 1 | 1\nImage storage unencrypted | 4 | 5",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Evidence room access log incomplete","Image storage unencrypted","Unsynchronised clocks on collection laptops","Tool versions not validated"],
+    correct: 1, why: "Image storage unencrypted ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4872, rank: 0, role: "digital-forensics", topic: "Red Flag: A log gap right after a service stop", difficulty: "BEGINNER",
+    exhibit: "Hash log: SHA-256 of image matches acquisition value at each stage\nLog review: gap 03:10-03:50 on auditd; service stop event just before\nImaging log: 12 read errors documented, retry results and limitation in report\nLog review: no gaps; central collector hashes verified",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Complete logs with verified hashes","Read errors documented in the report","Matching hashes at every stage","A log gap right after a service stop"],
+    correct: 3, why: "Possible tampering. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4873, rank: 0, role: "digital-forensics", topic: "Red Flag: Read errors and a smaller image not reported", difficulty: "BEGINNER",
+    exhibit: "Imaging log: 12 read errors, image smaller than disk, no note in report\nSeizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nCase file: cloud retention limit stated; alternative sources sought\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Read errors and a smaller image not reported","A retention limit stated and alternatives sought","A phone isolated within minutes","A file created before the email, offset documented"],
+    correct: 0, why: "Limitations hidden. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4874, rank: 0, role: "digital-forensics", type: "true-false", topic: "Prioritise: Likelihood × impact (pair) (8)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nNo write blockers in the field kit | 3 | 4\nHash values not recorded at acquisition | 2 | 3\nNo legal hold procedure | 2 | 2\nEvidence room access log incomplete | 4 | 1",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"No legal hold procedure\" should be addressed before \"Hash values not recorded at acquisition\".",
+    options: ["False","True"],
+    correct: 0, why: "4 versus 6: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4875, rank: 0, role: "digital-forensics", topic: "Red Flag: A log gap right after a service stop (2)", difficulty: "BEGINNER",
+    exhibit: "Log review: gap 03:10-03:50 on auditd; service stop event just before\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented\nHash log: SHA-256 of image matches acquisition value at each stage\nSample: attribution stated as low confidence, indicators listed",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A file created before the email, offset documented","Attribution with stated low confidence","A log gap right after a service stop","Matching hashes at every stage"],
+    correct: 2, why: "Possible tampering. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4876, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Read errors and a smaller image not reported (2)", difficulty: "BEGINNER",
+    exhibit: "Imaging log: 12 read errors documented, retry results and limitation in report\nMobile case: extraction run on phone with no notes on tool version or settings\nImaging log: 12 read errors, image smaller than disk, no note in report\nCase file: cloud retention limit stated; alternative sources sought\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A file created before the email, offset documented","Read errors documented in the report","Read errors and a smaller image not reported","A retention limit stated and alternatives sought","An extraction with no tool or settings notes"],
+    correct: [2, 4], why: "Limitations hidden. Not reproducible.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4877, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Missing Chain Of Custody", difficulty: "BEGINNER",
+    q: "Problem: Evidence transfers were not recorded. Which TWO remediations are best?",
+    options: ["Document transfers with dates, names and signatures and secure storage, in most environments","Recreate records later from memory","Use evidence tracking systems, as a rule","Argue the drive is genuine, in many situations","Destroy the drive, although exceptions can occur"],
+    correct: [0, 2], why: "Sign every transfer. Correct includes: document transfers with dates.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4878, rank: 0, role: "digital-forensics", topic: "Fact Check: Missing Events in a Gap (2)", difficulty: "BEGINNER",
+    q: "A server normally logs 30 events a minute. A log gap lasted 50 minutes. About how many events would normally have been recorded in the gap?",
+    options: ["25 events","1 events","1,500 events","80 events"],
+    correct: 2, why: "30×50 = 1,500. Remember: rate times duration.",
+    hint: "Rate times duration."
+  },
+  {
+    id: 4879, rank: 0, role: "digital-forensics", topic: "Root Cause: Hash Mismatch", difficulty: "BEGINNER",
+    q: "The hash of the working image copy differs from the hash recorded at acquisition. What is the most likely root cause?",
+    options: ["Hashes can differ without change, in most organisations","Different tools always give different hashes","Mismatches are unimportant","The copy was altered or corrupted after acquisition"],
+    correct: 3, why: "Any bit change alters the hash.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4880, rank: 0, role: "digital-forensics", type: "true-false", topic: "Fact Check: Time Zone to UTC (2)", difficulty: "BEGINNER",
+    q: "True or false: 11:30 at UTC-5: UTC time = 17:30.",
+    options: ["False","True"],
+    correct: 0, why: "UTC = local − offset = 11−(-5) → 16:30. Remember: subtract the offset.",
+    hint: "Subtract the offset."
+  },
+  {
+    id: 4881, rank: 0, role: "digital-forensics", topic: "Remediation: Altered Evidence", difficulty: "BEGINNER",
+    q: "Problem: Files were opened on the original device before imaging. Which remediation is best?",
+    options: ["Delete the laptop's files, as is common in many organisations","Train staff in first response and use write blockers, in normal use","Continue on the original, under typical conditions in practice","Hide the access, in most cases and in normal conditions"],
+    correct: 1, why: "Document everything. Correct: train staff in first response.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4882, rank: 0, role: "digital-forensics", topic: "Prioritise: Likelihood × impact (Peer review skipped on reports)", difficulty: "BEGINNER",
+    exhibit: "Risk | Likelihood | Impact\nEvidence room access log incomplete | 5 | 4\nHash values not recorded at acquisition | 2 | 1\nPeer review skipped on reports | 5 | 5\nUnsynchronised clocks on collection laptops | 3 | 3",
+    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
+    options: ["Peer review skipped on reports","Unsynchronised clocks on collection laptops","Hash values not recorded at acquisition","Evidence room access log incomplete"],
+    correct: 0, why: "Peer review skipped on reports ranks first with 25 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4883, rank: 0, role: "digital-forensics", type: "true-false", topic: "Red Flag: A retention limit stated and alternatives sought", difficulty: "BEGINNER",
+    exhibit: "Report: conclusion supported by 4 artifacts; alternative explanation tested\nLog review: gap 03:10-03:50 on auditd; service stop event just before\nCase file: cloud retention limit stated; alternative sources sought",
+    q: "True or false: the entry described as \"a retention limit stated and alternatives sought\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Good. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4884, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: A log gap right after a service stop (3)", difficulty: "BEGINNER",
+    exhibit: "Log review: no gaps; central collector hashes verified\nCase file: cloud retention limit stated; alternative sources sought\nEvidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nLog review: gap 03:10-03:50 on auditd; service stop event just before\nAcquisition note: examiner browsed files on original laptop before imaging",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A log gap right after a service stop","Complete logs with verified hashes","A fully signed and sealed transfer","Browsing the original before imaging","A retention limit stated and alternatives sought"],
+    correct: [0, 3], why: "Possible tampering. Original altered.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4885, rank: 0, role: "digital-forensics", topic: "Remediation: Wrong Timestamps", difficulty: "BEGINNER",
+    q: "Problem: Report and logs show different times for the same event. Which remediation is best?",
+    options: ["Round to the hour, under typical conditions in practice","Choose the earlier time, as a rule","Include a time reference table, as most teams would do after a short internal review","Ignore the difference, as is common in many organisations"],
+    correct: 2, why: "Record clock offsets. Correct: include a time reference table.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4886, rank: 0, role: "digital-forensics", type: "true-false", topic: "Root Cause: Missing Chain Of Custody", difficulty: "BEGINNER",
+    q: "A court questions evidence because the hard drive was transferred twice without a signed record. True or false: the most likely root cause is that records do not matter.",
+    options: ["False","True"],
+    correct: 0, why: "Custody gaps weaken evidence. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4887, rank: 0, role: "digital-forensics", topic: "Fact Check: Time Zone to UTC (3)", difficulty: "BEGINNER",
+    q: "A log entry reads 17:30 local time at UTC-8. What is that time in UTC?",
+    options: ["02:30","00:30","09:30","01:30"],
+    correct: 3, why: "UTC = local − offset = 17−(-8) → 01:30. Remember: subtract the offset.",
+    hint: "Subtract the offset."
+  },
+  {
+    id: 4888, rank: 1, role: "digital-forensics", topic: "Prioritise: Exploited first (Hash values not recorded at acquisition)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo write blockers in the field kit | 2 | 4 | No\nRetention schedule for cases missing | 5 | 3 | No\nHash values not recorded at acquisition | 4 | 4 | No\nCloud log retention too short | 4 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Hash values not recorded at acquisition","No write blockers in the field kit","Retention schedule for cases missing","Cloud log retention too short"],
+    correct: 0, why: "Hash values not recorded at acquisition ranks first with 16 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4889, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Imaging Time (2)", difficulty: "INTERMEDIATE",
+    q: "Which TWO of these calculations are correct?",
+    options: ["1,000 GB at 120 MB/s: hours = 8.3 hours","1,000 GB at 200 MB/s: hours = 1.4 hours","500 GB at 80 MB/s: hours = 6250.0 hours","500 GB at 200 MB/s: hours = 0.7 hours","500 GB at 120 MB/s: hours = 0.1 hours"],
+    correct: [1, 3], why: "500,000/200 = 2,500 s = 0.7 h. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4890, rank: 1, role: "digital-forensics", topic: "Remediation: Imaging Error", difficulty: "INTERMEDIATE",
+    q: "Problem: Acquisition reported read errors and a smaller image. Which remediation is best?",
+    options: ["Fill the gaps with zeros silently","Document errors, retry with settings that handle bad sectors, in most cases","Reformat the drive, although the details differ between organisations and systems","Ignore errors, provided the owners agree and the decision is documented"],
+    correct: 1, why: "Document limitations. Correct: document errors, retry.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4891, rank: 1, role: "digital-forensics", topic: "Root Cause: Browser History Misread", difficulty: "INTERMEDIATE",
+    q: "A report concluded a user visited a site on purpose, but the entries came from an embedded advertisement loading automatically. What is the most likely root cause?",
+    options: ["Artifacts were interpreted without checking how the entry was created","Browsers record only intentional visits, in most cases and in normal conditions","All history entries are typed URLs, although the details differ between organisations and systems","Advertisements never appear in history, under typical conditions in practice"],
+    correct: 0, why: "Context matters for artifacts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4892, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Read errors and a smaller image not reported (3)", difficulty: "INTERMEDIATE",
+    exhibit: "Hash log: image SHA-256 differs from value recorded at acquisition\nImaging log: 12 read errors, image smaller than disk, no note in report\nLog review: no gaps; central collector hashes verified\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented\nCase file: cloud retention limit stated; alternative sources sought",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Complete logs with verified hashes","Read errors and a smaller image not reported","An image hash that no longer matches","A retention limit stated and alternatives sought","A file created before the email, offset documented"],
+    correct: [1, 2], why: "Limitations hidden. Integrity failure.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4893, rank: 1, role: "digital-forensics", topic: "Fact Check: Time Zone to UTC (4)", difficulty: "INTERMEDIATE",
+    q: "A log entry reads 09:30 local time at UTC+2. What is that time in UTC?",
+    options: ["06:30","11:30","08:30","07:30"],
+    correct: 3, why: "UTC = local − offset = 9−(+2) → 07:30. Remember: subtract the offset.",
+    hint: "Subtract the offset."
+  },
+  {
+    id: 4894, rank: 1, role: "digital-forensics", topic: "Remediation: Browser History Misread", difficulty: "INTERMEDIATE",
+    q: "Problem: A visit was attributed to a user but came from an embedded resource. Which remediation is best?",
+    options: ["Blame the user's browser","Review the transition type and referrers and correct the conclusion, in most teams","Remove browser history, although the details differ between organisations and systems","Keep the conclusion, which is how many teams approach this kind of problem"],
+    correct: 1, why: "Check how entries arise. Correct: review the transition type.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4895, rank: 1, role: "digital-forensics", topic: "Fact Check: Imaging Time (3)", difficulty: "INTERMEDIATE",
+    q: "A drive of 1,000 GB is imaged at a steady 120 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
+    options: ["138.9 hours","8.3 hours","2.3 hours","8333.3 hours"],
+    correct: 2, why: "1,000,000/120 = 8,333 s = 2.3 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4896, rank: 1, role: "digital-forensics", topic: "Fact Check: Time Zone to UTC (5)", difficulty: "INTERMEDIATE",
+    q: "A log entry reads 09:30 local time at UTC+5. What is that time in UTC?",
+    options: ["05:30","04:30","03:30","14:30"],
+    correct: 1, why: "UTC = local − offset = 9−(+5) → 04:30. Remember: subtract the offset.",
+    hint: "Subtract the offset."
+  },
+  {
+    id: 4897, rank: 1, role: "digital-forensics", topic: "Remediation: Log Tampering Signs", difficulty: "INTERMEDIATE",
+    exhibit: "03:10:44 service=auditd stopping\n03:50:51 service=auditd started\n(no events between)",
+    q: "Problem: A log gap coincides with a stop and restart of the log service. Which remediation is best?",
+    options: ["Fill the gap manually, in most organisations","Delete the logs, under typical conditions","Ignore it, in most cases and in normal conditions","Forward logs to a protected store"],
+    correct: 3, why: "Remote logs fill gaps. Correct: forward logs to a protected store.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4898, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Prioritise: Exploited first (Tool versions not validated)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnsynchronised clocks on collection laptops | 5 | 1 | No\nTool versions not validated | 4 | 5 | Yes\nImage storage unencrypted | 1 | 2 | Yes\nNo legal hold procedure | 4 | 4 | No\nNo write blockers in the field kit | 4 | 2 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
+    options: ["Tool versions not validated","No write blockers in the field kit","Image storage unencrypted","No legal hold procedure","Unsynchronised clocks on collection laptops"],
+    correct: [0, 1], why: "Top two are 20 (exploited) and 8 (exploited).",
+    hint: "Rank all five."
+  },
+  {
+    id: 4899, rank: 1, role: "digital-forensics", topic: "Red Flag: A file created after the email that attached it (2)", difficulty: "INTERMEDIATE",
+    exhibit: "Report: conclusion supported by 4 artifacts; alternative explanation tested\nHash log: SHA-256 of image matches acquisition value at each stage\nImaging log: 12 read errors documented, retry results and limitation in report\nTimeline: file created 13:00 but email attaching it was sent 11:30",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A conclusion tested against alternatives","Read errors documented in the report","A file created after the email that attached it","Matching hashes at every stage"],
+    correct: 2, why: "Timestamp inconsistency. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4900, rank: 1, role: "digital-forensics", type: "true-false", topic: "Root Cause: Imaging Error", difficulty: "INTERMEDIATE",
+    q: "An acquisition tool reports read errors on 12 sectors, and the image has fewer bytes than the source device. True or false: the most likely root cause is that errors cannot occur.",
+    options: ["False","True"],
+    correct: 0, why: "Hardware faults affect imaging. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4901, rank: 1, role: "digital-forensics", topic: "Prioritise: Exploited first (Cloud log retention too short)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo write blockers in the field kit | 5 | 4 | No\nCloud log retention too short | 3 | 5 | Yes\nRetention schedule for cases missing | 1 | 1 | No\nMobile devices not isolated on seizure | 3 | 3 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Cloud log retention too short","No write blockers in the field kit","Retention schedule for cases missing","Mobile devices not isolated on seizure"],
+    correct: 0, why: "Cloud log retention too short ranks first with 15 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4902, rank: 1, role: "digital-forensics", topic: "Root Cause: Log Tampering Signs", difficulty: "INTERMEDIATE",
+    exhibit: "03:10:44 service=auditd stopping\n03:50:51 service=auditd started\n(no events between)",
+    q: "Server logs show a gap of 40 minutes, and the log service's own record shows it was stopped and restarted. What is the most likely root cause?",
+    options: ["Services restart themselves with no record, as most teams would do after a short internal review","Gaps are normal for logs","Time travelled, as a rule","The service was stopped, possibly by an intruder, to avoid recording activity, in most teams"],
+    correct: 3, why: "Stopping logging hides activity. Correct: the service was stopped.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4903, rank: 1, role: "digital-forensics", type: "true-false", topic: "Fact Check: Time Zone to UTC (6)", difficulty: "INTERMEDIATE",
+    q: "True or false: 11:30 at UTC+2: UTC time = 08:30.",
+    options: ["False","True"],
+    correct: 0, why: "UTC = local − offset = 11−(+2) → 09:30. Remember: subtract the offset.",
+    hint: "Subtract the offset."
+  },
+  {
+    id: 4904, rank: 1, role: "digital-forensics", topic: "Red Flag: A file created after the email that attached it (3)", difficulty: "INTERMEDIATE",
+    exhibit: "Hash log: SHA-256 of image matches acquisition value at each stage\nImaging log: 12 read errors documented, retry results and limitation in report\nTimeline: file created 13:00 but email attaching it was sent 11:30\nLog review: no gaps; central collector hashes verified",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A file created after the email that attached it","Read errors documented in the report","Matching hashes at every stage","Complete logs with verified hashes"],
+    correct: 0, why: "Timestamp inconsistency. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4905, rank: 1, role: "digital-forensics", topic: "Prioritise: Exploited first (No legal hold procedure)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo legal hold procedure | 4 | 5 | Yes\nUnsynchronised clocks on collection laptops | 5 | 3 | No\nImage storage unencrypted | 3 | 4 | No\nTool versions not validated | 2 | 1 | No",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Image storage unencrypted","No legal hold procedure","Unsynchronised clocks on collection laptops","Tool versions not validated"],
+    correct: 1, why: "No legal hold procedure ranks first with 20 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4906, rank: 1, role: "digital-forensics", topic: "Red Flag: Intent concluded from a single history entry", difficulty: "INTERMEDIATE",
+    exhibit: "Timeline: email sent 11:30; attachment created 11:10 with clock offset documented\nReport: 'The user deliberately visited the site' based on one history entry\nCase file: cloud retention limit stated; alternative sources sought\nReport: conclusion supported by 4 artifacts; alternative explanation tested",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A file created before the email, offset documented","A conclusion tested against alternatives","Intent concluded from a single history entry","A retention limit stated and alternatives sought"],
+    correct: 2, why: "Over-interpretation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4907, rank: 1, role: "digital-forensics", topic: "Fact Check: Clock Drift Correction", difficulty: "INTERMEDIATE",
+    q: "A device clock was found 7 min 45 s fast. A file shows a modification time of 10:20:00 on that device. What was the real time?",
+    options: ["10:12:15","10:27:45","10:13:00","10:27:00"],
+    correct: 0, why: "Subtract the drift: 10:20:00 − 7:45 = 10:12:15. Remember: A fast clock reads too late.",
+    hint: "A fast clock reads too late."
+  },
+  {
+    id: 4908, rank: 1, role: "digital-forensics", topic: "Remediation: Deleted File Recovery", difficulty: "INTERMEDIATE",
+    q: "Problem: Recovery succeeded on a hard drive but failed on an SSD. Which remediation is best?",
+    options: ["Fabricate recovered data, although the details differ between organisations and systems","Retry recovery tools endlessly, provided the owners agree and the decision is documented","Claim the SSD was faulty, as is common in many organisations","Explain storage differences, seek other sources such as backups and logs, in most teams"],
+    correct: 3, why: "Use other sources. Correct: explain storage differences.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4909, rank: 1, role: "digital-forensics", topic: "Prioritise: Exploited first (Evidence room access log incomplete)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nTool versions not validated | 1 | 5 | No\nEvidence room access log incomplete | 3 | 4 | Yes\nMobile devices not isolated on seizure | 4 | 3 | No\nPeer review skipped on reports | 1 | 4 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
+    options: ["Peer review skipped on reports","Evidence room access log incomplete","Tool versions not validated","Mobile devices not isolated on seizure"],
+    correct: 1, why: "Evidence room access log incomplete ranks first with 12 (exploited) under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4910, rank: 1, role: "digital-forensics", topic: "Red Flag: Browsing the original before imaging", difficulty: "INTERMEDIATE",
+    exhibit: "Evidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nLog review: no gaps; central collector hashes verified\nImaging log: 12 read errors documented, retry results and limitation in report\nAcquisition note: examiner browsed files on original laptop before imaging",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A fully signed and sealed transfer","Read errors documented in the report","Browsing the original before imaging","Complete logs with verified hashes"],
+    correct: 2, why: "Original altered. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4911, rank: 1, role: "digital-forensics", topic: "Root Cause: Deleted File Recovery", difficulty: "INTERMEDIATE",
+    q: "A deleted spreadsheet was recoverable from unallocated space on one drive but not on an SSD with TRIM enabled. What is the most likely root cause?",
+    options: ["TRIM on the SSD erased unallocated blocks, unlike traditional drives, in many situations","Deleted files never persist, in most cases and in normal conditions","Hard drives overwrite instantly, under typical conditions in practice","SSDs retain everything, provided the owners agree and the decision is documented"],
+    correct: 0, why: "Storage type changes recoverability. Correct: tRIM on the SSD erased unallocated blocks.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4912, rank: 1, role: "digital-forensics", type: "true-false", topic: "Prioritise: Exploited first (pair) (12)", difficulty: "INTERMEDIATE",
+    exhibit: "Risk | Likelihood | Impact | Exploited now\nCloud log retention too short | 4 | 1 | No\nRetention schedule for cases missing | 4 | 2 | Yes\nMobile devices not isolated on seizure | 1 | 3 | No\nHash values not recorded at acquisition | 3 | 4 | Yes",
+    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Cloud log retention too short\" should be addressed before \"Retention schedule for cases missing\".",
+    options: ["False","True"],
+    correct: 0, why: "8 (exploited) versus 4: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4913, rank: 1, role: "digital-forensics", type: "true-false", topic: "Red Flag: Attribution with stated low confidence", difficulty: "INTERMEDIATE",
+    exhibit: "Timeline: email sent 11:30; attachment created 11:10 with clock offset documented\nHash log: SHA-256 of image matches acquisition value at each stage\nSample: attribution stated as low confidence, indicators listed\nImaging log: 12 read errors, image smaller than disk, no note in report",
+    q: "True or false: the entry described as \"attribution with stated low confidence\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Appropriate. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4914, rank: 1, role: "digital-forensics", type: "true-false", topic: "Root Cause: Mobile Remote Wipe", difficulty: "INTERMEDIATE",
+    q: "A seized phone was wiped remotely by its owner while stored in an evidence room without signal shielding. True or false: the most likely root cause is that the device was not isolated from networks after seizure.",
+    options: ["False","True"],
+    correct: 1, why: "Isolation prevents remote changes. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4915, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Mobile Remote Wipe", difficulty: "INTERMEDIATE",
+    q: "Problem: A seized phone was remotely wiped. Which TWO remediations are best?",
+    options: ["Connect to Wi-Fi, which is how many teams approach this kind of problem","Power cycle it, provided the owners agree and the decision is documented","Use shielded containers or airplane mode and document device handling","Seek data from cloud backups and carriers lawfully","Leave phones on charge, as most teams would do after a short internal review"],
+    correct: [2, 3], why: "Isolate on seizure.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4916, rank: 1, role: "digital-forensics", topic: "Fact Check: Partition Byte Offset", difficulty: "INTERMEDIATE",
+    q: "A partition starts at sector 32,768 on a disk with 512-byte sectors. At what byte offset does it begin?",
+    options: ["134,217,728","33,554,432","16,777,216","64"],
+    correct: 2, why: "32,768 × 512 = 16,777,216 bytes. Remember: sector number times sector size.",
+    hint: "Sector number times sector size."
+  },
+  {
+    id: 4917, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Encrypted Container", difficulty: "ADVANCED",
+    q: "Problem: An encrypted volume cannot be read. Which TWO remediations are best?",
+    options: ["Delete the volume","Break the encryption by force, provided the owners agree and the decision is documented","Plan live acquisition for future cases","Guess passwords, although the details differ between organisations and systems","Seek keys through lawful routes, memory captures taken earlier and backups"],
+    correct: [2, 4], why: "Capture memory early. Correct includes: plan live acquisition for future cases.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4918, rank: 2, role: "digital-forensics", topic: "Red Flag: Attribution from one weak indicator", difficulty: "ADVANCED",
+    exhibit: "Deleted file recovered from unallocated space with partial header\nAcquisition note: write blocker used; image taken before any analysis\nSample: attribution to 'APT-X' based only on a language string\nHash log: SHA-256 of image matches acquisition value at each stage",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A partly recovered deleted file","Attribution from one weak indicator","Imaging through a write blocker first","Matching hashes at every stage"],
+    correct: 1, why: "False flags. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4919, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: An extraction with no tool or settings notes", difficulty: "ADVANCED",
+    exhibit: "Report: conclusion supported by 4 artifacts; alternative explanation tested\nCase file: cloud retention limit stated; alternative sources sought\nMobile case: extraction run on phone with no notes on tool version or settings\nDeleted file recovered from unallocated space with partial header\nCollection: data pulled from foreign server with admin credentials, no legal review",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["A conclusion tested against alternatives","Cross-border collection without legal review","A retention limit stated and alternatives sought","A partly recovered deleted file","An extraction with no tool or settings notes"],
+    correct: [1, 4], why: "Not reproducible. Admissibility risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4920, rank: 2, role: "digital-forensics", type: "true-false", topic: "Red Flag: An extraction with no tool or settings notes (2)", difficulty: "ADVANCED",
+    exhibit: "Mobile case: extraction run on phone with no notes on tool version or settings\nTwo tool versions gave different item counts; difference documented and reconciled\nEvidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nSample: attribution stated as low confidence, indicators listed",
+    q: "True or false: the entry described as \"an extraction with no tool or settings notes\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Not reproducible. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4921, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Cloud Logs Missing", difficulty: "ADVANCED",
+    q: "Problem: Needed cloud logs were beyond the provider's retention. Which TWO remediations are best?",
+    options: ["Assume nothing happened, provided the owners agree and the decision is documented","Request nothing, although the details differ between organisations and systems","Recreate the logs, as is common in many organisations","Record retention limits in the report","Search alternative sources such as exports and backups and set longer retention, in practice"],
+    correct: [3, 4], why: "Export logs routinely. Correct includes: record retention limits in the report.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4922, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Prioritise: Weighted by asset (Retention schedule for cases missing)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nRetention schedule for cases missing | 2 | 5 | 3\nImage storage unencrypted | 1 | 2 | 3\nNo legal hold procedure | 4 | 3 | 1\nPeer review skipped on reports | 3 | 1 | 1\nEvidence room access log incomplete | 3 | 2 | 3",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
+    options: ["Retention schedule for cases missing","No legal hold procedure","Image storage unencrypted","Peer review skipped on reports","Evidence room access log incomplete"],
+    correct: [0, 4], why: "Top two are 30 and 18.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4923, rank: 2, role: "digital-forensics", topic: "Remediation: Timeline Contradiction", difficulty: "ADVANCED",
+    q: "Problem: A document timestamp contradicts the email timeline. Which remediation is best?",
+    options: ["Pick the earlier date, although the details differ between organisations and systems","Trust the file system date, as most teams would do after a short internal review","Remove the email, in most cases","Cross-reference other timestamps and logs and assess clock changes and tampering"],
+    correct: 3, why: "Cross-check sources. Correct: cross-reference other timestamps.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4924, rank: 2, role: "digital-forensics", topic: "Red Flag: An extraction with no tool or settings notes (3)", difficulty: "ADVANCED",
+    exhibit: "Seizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nTwo tool versions gave different item counts; difference documented and reconciled\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented\nMobile case: extraction run on phone with no notes on tool version or settings",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A phone isolated within minutes","Version difference documented and reconciled","A file created before the email, offset documented","An extraction with no tool or settings notes"],
+    correct: 3, why: "Not reproducible. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4925, rank: 2, role: "digital-forensics", type: "true-false", topic: "Prioritise: Weighted by asset (pair) (6)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo chain of custody for transfers | 2 | 1 | 1\nTool versions not validated | 3 | 2 | 3\nUnsynchronised clocks on collection laptops | 2 | 5 | 3\nEvidence room access log incomplete | 4 | 3 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Tool versions not validated\" should be addressed before \"Evidence room access log incomplete\".",
+    options: ["False","True"],
+    correct: 0, why: "24 versus 18: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4926, rank: 2, role: "digital-forensics", topic: "Root Cause: Timeline Contradiction", difficulty: "ADVANCED",
+    q: "A timeline shows a document created two days after a user supposedly sent it, because the file system time was changed. What is the most likely root cause?",
+    options: ["Documents are created when sent, under typical conditions in practice","The metadata was altered or the system clock was manipulated, in practice","Emails are always right","Timestamps cannot be altered"],
+    correct: 1, why: "Timestamps can be changed. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4927, rank: 2, role: "digital-forensics", topic: "Fact Check: Imaging Time (4)", difficulty: "ADVANCED",
+    q: "A drive of 1,000 GB is imaged at a steady 80 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
+    options: ["12500.0 hours","12.5 hours","3.5 hours","208.3 hours"],
+    correct: 2, why: "1,000,000/80 = 12,500 s = 3.5 h. Remember: convert seconds to hours.",
+    hint: "Convert seconds to hours."
+  },
+  {
+    id: 4928, rank: 2, role: "digital-forensics", topic: "Prioritise: Weighted by asset (Tool versions not validated)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 5 | 4 | 1\nPeer review skipped on reports | 1 | 3 | 3\nMobile devices not isolated on seizure | 3 | 4 | 1\nCloud log retention too short | 2 | 4 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Tool versions not validated","Cloud log retention too short","Mobile devices not isolated on seizure","Peer review skipped on reports"],
+    correct: 0, why: "Tool versions not validated ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4929, rank: 2, role: "digital-forensics", topic: "Root Cause: Malware Attribution Leap", difficulty: "ADVANCED",
+    q: "A report named a nation-state actor based solely on a language string found in a malware sample. What is the most likely root cause?",
+    options: ["Attribution is simple, which is how many teams approach this kind of problem","Language strings prove origin, as is common in many organisations","Evidence was over-interpreted without corroboration","Samples never contain false flags, in many situations"],
+    correct: 2, why: "False flags are common. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4930, rank: 2, role: "digital-forensics", topic: "Fact Check: Partition Byte Offset (2)", difficulty: "ADVANCED",
+    q: "A partition starts at sector 2,048 on a disk with 512-byte sectors. At what byte offset does it begin?",
+    options: ["2,097,152","1,048,576","8,388,608","4"],
+    correct: 1, why: "2,048 × 512 = 1,048,576 bytes. Remember: sector number times sector size.",
+    hint: "Sector number times sector size."
+  },
+  {
+    id: 4931, rank: 2, role: "digital-forensics", topic: "Remediation: Triage Over Imaging", difficulty: "ADVANCED",
+    q: "Problem: Key evidence was on a device not imaged. Which remediation is best?",
+    options: ["Document decisions, in most cases and in normal conditions","Skip triage, in most environments","Examine all live, in many situations","Image the first three only"],
+    correct: 0, why: "Preserve widely. Correct: document decisions.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4932, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Imaging Time (5)", difficulty: "ADVANCED",
+    q: "Which TWO of these calculations are correct?",
+    options: ["500 GB at 200 MB/s: hours = 2500.0 hours","2,000 GB at 160 MB/s: hours = 3.5 hours","1,000 GB at 120 MB/s: hours = 2.3 hours","4,000 GB at 80 MB/s: hours = 833.3 hours","4,000 GB at 160 MB/s: hours = 25000.0 hours"],
+    correct: [1, 2], why: "2,000,000/160 = 12,500 s = 3.5 h. Remember: recompute each one.",
+    hint: "Recompute each one."
+  },
+  {
+    id: 4933, rank: 2, role: "digital-forensics", topic: "Prioritise: Weighted by asset (Tool versions not validated) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 2 | 5 | 3\nNo legal hold procedure | 3 | 1 | 2\nRetention schedule for cases missing | 5 | 3 | 1\nUnsynchronised clocks on collection laptops | 1 | 2 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["No legal hold procedure","Retention schedule for cases missing","Unsynchronised clocks on collection laptops","Tool versions not validated"],
+    correct: 3, why: "Tool versions not validated ranks first with 30 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4934, rank: 2, role: "digital-forensics", topic: "Prioritise: Weighted by asset (Mobile devices not isolated on seizure)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 2 | 1 | 1\nPeer review skipped on reports | 1 | 1 | 3\nRetention schedule for cases missing | 3 | 1 | 3\nMobile devices not isolated on seizure | 5 | 4 | 2",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Retention schedule for cases missing","Peer review skipped on reports","Tool versions not validated","Mobile devices not isolated on seizure"],
+    correct: 3, why: "Mobile devices not isolated on seizure ranks first with 40 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4935, rank: 2, role: "digital-forensics", type: "true-false", topic: "Red Flag: A log gap right after a service stop (4)", difficulty: "ADVANCED",
+    exhibit: "Evidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nDeleted file recovered from unallocated space with partial header\nHash log: SHA-256 of image matches acquisition value at each stage\nLog review: gap 03:10-03:50 on auditd; service stop event just before",
+    q: "True or false: the entry described as \"a log gap right after a service stop\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Possible tampering. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4936, rank: 2, role: "digital-forensics", topic: "Remediation: Malware Attribution Leap", difficulty: "ADVANCED",
+    q: "Problem: Attribution was based on one weak indicator. Which remediation is best?",
+    options: ["Present indicators as limited and corroborate before attributing","Attribute to another actor, under typical conditions in practice","Remove all indicators, in most cases and in normal conditions","Keep the attribution, as most teams would do after a short internal review"],
+    correct: 0, why: "State confidence. Correct: present indicators as limited.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4937, rank: 2, role: "digital-forensics", type: "true-false", topic: "Fact Check: Clock Drift Correction (2)", difficulty: "ADVANCED",
+    q: "True or false: Clock 7 min 12 s fast, shows 09:20:00: real time = 09:12:48.",
+    options: ["False","True"],
+    correct: 1, why: "Subtract the drift: 09:20:00 − 7:12 = 09:12:48. Remember: A fast clock reads too late.",
+    hint: "A fast clock reads too late."
+  },
+  {
+    id: 4938, rank: 2, role: "digital-forensics", type: "true-false", topic: "Root Cause: Cloud Logs Missing", difficulty: "ADVANCED",
+    q: "An investigation needs a user's activity from 14 months ago, but the provider retains logs for only 12 months. True or false: the most likely root cause is that providers keep logs forever.",
+    options: ["False","True"],
+    correct: 0, why: "Retention shaped what was available. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4939, rank: 2, role: "digital-forensics", type: "true-false", topic: "Red Flag: A file created after the email that attached it (4)", difficulty: "ADVANCED",
+    exhibit: "Case file: cloud retention limit stated; alternative sources sought\nTimestamp shows file modified 03:00 on a server in a different timezone, offset recorded\nSeizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nTimeline: file created 13:00 but email attaching it was sent 11:30",
+    q: "True or false: the entry described as \"a file created after the email that attached it\" is a red flag.",
+    options: ["False","True"],
+    correct: 1, why: "Timestamp inconsistency. This is a genuine red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4940, rank: 2, role: "digital-forensics", topic: "Root Cause: Triage Over Imaging", difficulty: "ADVANCED",
+    q: "With 30 devices, the team imaged only three, and later learned the key evidence was on an unexamined laptop. What is the most likely root cause?",
+    options: ["All devices hold the same data, as a general rule","Triage is unnecessary, in most cases","Triage priorities were based on assumptions rather than interviews and indicators, in many situations","Imaging three is always enough, in most cases and in normal conditions"],
+    correct: 2, why: "Assumptions hid evidence. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4941, rank: 2, role: "digital-forensics", topic: "Prioritise: Weighted by asset (Retention schedule for cases missing) (2)", difficulty: "ADVANCED",
+    exhibit: "Risk | Likelihood | Impact | Asset weight\nRetention schedule for cases missing | 5 | 2 | 2\nNo chain of custody for transfers | 1 | 4 | 1\nCloud log retention too short | 1 | 2 | 1\nMobile devices not isolated on seizure | 4 | 2 | 1",
+    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
+    options: ["Mobile devices not isolated on seizure","Retention schedule for cases missing","Cloud log retention too short","No chain of custody for transfers"],
+    correct: 1, why: "Retention schedule for cases missing ranks first with 20 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4942, rank: 2, role: "digital-forensics", topic: "Root Cause: Encrypted Container", difficulty: "ADVANCED",
+    q: "A suspect's volume is encrypted and the investigator cannot read it, though the key may exist in memory or in a backup. What is the most likely root cause?",
+    options: ["Encryption cannot be defeated lawfully","Memory has no keys, which is how many teams approach this kind of problem","All encryption leaves no traces, as a general rule","Keys were not captured while the system was running"],
+    correct: 3, why: "Live data may hold keys. Correct: keys were not captured.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4943, rank: 2, role: "digital-forensics", topic: "Fact Check: Partition Byte Offset (3)", difficulty: "ADVANCED",
+    q: "A partition starts at sector 2,048 on a disk with 512-byte sectors. At what byte offset does it begin?",
+    options: ["4","8,388,608","1,048,576","2,097,152"],
+    correct: 2, why: "2,048 × 512 = 1,048,576 bytes. Remember: sector number times sector size.",
+    hint: "Sector number times sector size."
+  },
+  {
+    id: 4944, rank: 2, role: "digital-forensics", topic: "Red Flag: A log gap right after a service stop (5)", difficulty: "ADVANCED",
+    exhibit: "Acquisition note: write blocker used; image taken before any analysis\nLog review: gap 03:10-03:50 on auditd; service stop event just before\nExaminer accessed the original only for a documented live capture\nSample: attribution stated as low confidence, indicators listed",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Attribution with stated low confidence","A log gap right after a service stop","Documented live capture on the original","Imaging through a write blocker first"],
+    correct: 1, why: "Possible tampering. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4945, rank: 3, role: "digital-forensics", topic: "Root Cause: Tool Version Inconsistency", difficulty: "EXPERT",
+    q: "Two examiners using different tool versions produced different counts of recovered items, causing a dispute. What is the most likely root cause?",
+    options: ["Tool versions and settings were not standardised or validated, in most cases and in normal conditions","Both are always wrong, which is how many teams approach this kind of problem","Tool versions never matter, as most teams would do after a short internal review","Counts are always equal, although the details differ between organisations and systems"],
+    correct: 0, why: "Version drift changes output. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4946, rank: 3, role: "digital-forensics", topic: "Red Flag: Intent concluded from a single history entry (2)", difficulty: "EXPERT",
+    exhibit: "Timeline: email sent 11:30; attachment created 11:10 with clock offset documented\nTwo tool versions gave different item counts; difference documented and reconciled\nReport: 'The user deliberately visited the site' based on one history entry\nTimestamp shows file modified 03:00 on a server in a different timezone, offset recorded",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Intent concluded from a single history entry","An odd-looking time explained by timezone","Version difference documented and reconciled","A file created before the email, offset documented"],
+    correct: 0, why: "Over-interpretation. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4947, rank: 3, role: "digital-forensics", topic: "Prioritise: Residual risk (Tool versions not validated)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsynchronised clocks on collection laptops | 3 | 3 | 75%\nTool versions not validated | 2 | 4 | 50%\nImage storage unencrypted | 2 | 3 | 75%\nNo write blockers in the field kit | 3 | 5 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Unsynchronised clocks on collection laptops","No write blockers in the field kit","Image storage unencrypted","Tool versions not validated"],
+    correct: 3, why: "Tool versions not validated ranks first with 4 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4948, rank: 3, role: "digital-forensics", topic: "Root Cause: Scale Overload", difficulty: "EXPERT",
+    q: "An enterprise case involved 600 devices and 200 TB, and processing failed after a month for lack of storage and tools capacity. What is the most likely root cause?",
+    options: ["Scope does not matter","Capacity planning and scoped collection were not performed","Capacity is infinite, provided the owners agree and the decision is documented","More data is always better, although exceptions can occur"],
+    correct: 1, why: "Lacked scoping. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4949, rank: 3, role: "digital-forensics", topic: "Red Flag: A retention limit not stated in the report", difficulty: "EXPERT",
+    exhibit: "Seizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nExaminer accessed the original only for a documented live capture\nCase file: cloud logs requested 14 months back; provider retention 12 months, not mentioned\nTwo tool versions gave different item counts; difference documented and reconciled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Documented live capture on the original","A phone isolated within minutes","A retention limit not stated in the report","Version difference documented and reconciled"],
+    correct: 2, why: "Limitation omitted. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4950, rank: 3, role: "digital-forensics", type: "true-false", topic: "Prioritise: Residual risk (pair) (8)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nImage storage unencrypted | 5 | 3 | 90%\nPeer review skipped on reports | 2 | 5 | 75%\nTool versions not validated | 5 | 4 | 25%\nNo write blockers in the field kit | 2 | 5 | 25%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Peer review skipped on reports\" should be addressed before \"Tool versions not validated\".",
+    options: ["False","True"],
+    correct: 0, why: "15 versus 2.5: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4951, rank: 3, role: "digital-forensics", topic: "Root Cause: Cross Border Evidence", difficulty: "EXPERT",
+    q: "Evidence stored in another country was collected using local administrator access without legal review, risking inadmissibility. What is the most likely root cause?",
+    options: ["Evidence is always admissible, which is how many teams approach this kind of problem","Borders do not matter, provided the owners agree and the decision is documented","Admin access is always lawful, as most teams would do after a short internal review","Legal and data protection constraints were not considered before collection, under typical conditions in practice"],
+    correct: 3, why: "Law shapes collection. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4952, rank: 3, role: "digital-forensics", topic: "Remediation: Cross Border Evidence", difficulty: "EXPERT",
+    q: "Problem: Cross-border collection occurred without legal review. Which remediation is best?",
+    options: ["Hide the collection, as most teams would do after a short internal review","Collect more, in practice","Review laws, use mutual assistance or lawful processes and document decisions","Delete the data, provided the owners agree and the decision is documented"],
+    correct: 2, why: "Counsel first. Match each option to the facts.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4953, rank: 3, role: "digital-forensics", type: "true-false", topic: "Root Cause: Privilege Mixup", difficulty: "EXPERT",
+    q: "Examiners reviewing a mailbox saw privileged legal emails and included excerpts in a report shared with the opposing side. True or false: the most likely root cause is that privilege does not apply to email.",
+    options: ["False","True"],
+    correct: 0, why: "No privilege protocol. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4954, rank: 3, role: "digital-forensics", topic: "Prioritise: Residual risk (No write blockers in the field kit)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nRetention schedule for cases missing | 5 | 5 | 75%\nNo write blockers in the field kit | 4 | 4 | 25%\nNo legal hold procedure | 3 | 5 | 90%\nImage storage unencrypted | 2 | 2 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["No write blockers in the field kit","Image storage unencrypted","Retention schedule for cases missing","No legal hold procedure"],
+    correct: 0, why: "No write blockers in the field kit ranks first with 12 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4955, rank: 3, role: "digital-forensics", type: "true-false", topic: "Prioritise: Residual risk (pair) (9)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud log retention too short | 3 | 4 | 50%\nMobile devices not isolated on seizure | 2 | 2 | 75%\nNo legal hold procedure | 3 | 2 | 75%\nHash values not recorded at acquisition | 2 | 3 | 90%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"No legal hold procedure\" should be addressed before \"Hash values not recorded at acquisition\".",
+    options: ["False","True"],
+    correct: 1, why: "1.5 versus 0.6: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4956, rank: 3, role: "digital-forensics", topic: "Fact Check: Unix Timestamp Conversion", difficulty: "EXPERT",
+    q: "A Unix timestamp reads 1720000000. What is that in UTC?",
+    options: ["03 Jul 2024 01:46:40","03 Jul 2024 09:46:40","03 Jul 2024 14:46:40","04 Jul 2024 09:46:40"],
+    correct: 1, why: "1720000000 seconds after 1 Jan 1970 UTC = 03 Jul 2024 09:46:40.",
+    hint: "Seconds since 1970 UTC."
+  },
+  {
+    id: 4957, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Scale Overload", difficulty: "EXPERT",
+    q: "Problem: A large case exceeded storage and processing capacity. Which TWO remediations are best?",
+    options: ["Delete older cases, in most organisations","Collect everything, in most teams","Prioritise by relevance, use targeted collection and plan infrastructure, in most cases","Process less carefully","Review scope with the client, in normal use"],
+    correct: [2, 4], why: "Targeted collection. Correct includes: prioritise by relevance.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4958, rank: 3, role: "digital-forensics", topic: "Fact Check: Image Storage Sizing", difficulty: "EXPERT",
+    q: "Imaging 10 devices of 512 GB each needs space for the images compressed at 1.5:1 plus 20% overhead (1 TB = 1,000 GB). How many TB should be provisioned?",
+    options: ["9.22 TB","5.12 TB","4.10 TB","6.14 TB"],
+    correct: 2, why: "5,120/1.5×1.2 = 4,096 GB. Remember: compress, then add overhead.",
+    hint: "Compress, then add overhead."
+  },
+  {
+    id: 4959, rank: 3, role: "digital-forensics", type: "true-false", topic: "Fact Check: Carved File Size", difficulty: "EXPERT",
+    q: "True or false: Header at 65,536, marker at 365,536: size = 300,001 bytes.",
+    options: ["False","True"],
+    correct: 0, why: "365,536 − 65,536 + 2 = 300,002. Remember: include the marker bytes.",
+    hint: "Include the marker bytes."
+  },
+  {
+    id: 4960, rank: 3, role: "digital-forensics", topic: "Root Cause: Expert Report Challenge", difficulty: "EXPERT",
+    q: "In cross-examination, an expert could not explain a tool's method for carving files, and the evidence was weakened. What is the most likely root cause?",
+    options: ["Tools are infallible, although the details differ between organisations and systems","Courts never ask methods","Experts need not explain, as most teams would do after a short internal review","The examiner relied on tool output without understanding or validating it"],
+    correct: 3, why: "Methods must be defensible. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4961, rank: 3, role: "digital-forensics", topic: "Remediation: Expert Report Challenge", difficulty: "EXPERT",
+    q: "Problem: An expert could not explain a tool's methodology. Which remediation is best?",
+    options: ["Avoid questions, as most teams would do after a short internal review","Peer review reports, although the details differ between organisations and systems","Read the manual in court","Use more tools, under typical conditions in practice"],
+    correct: 1, why: "Validate and document. Correct: peer review reports.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4962, rank: 3, role: "digital-forensics", topic: "Remediation: Tool Version Inconsistency", difficulty: "EXPERT",
+    q: "Problem: Different tool versions gave different results. Which remediation is best?",
+    options: ["Standardise versions, document settings and reconcile with validation tests, in most environments","Choose the higher count, although exceptions can occur","Remove one examiner, in practice","Skip validation, in most teams"],
+    correct: 0, why: "Validate each version. Correct: standardise versions.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4963, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Prioritise: Residual risk (Retention schedule for cases missing)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nTool versions not validated | 4 | 3 | 90%\nRetention schedule for cases missing | 2 | 4 | 0%\nNo legal hold procedure | 2 | 5 | 50%\nEvidence room access log incomplete | 3 | 3 | 50%\nNo chain of custody for transfers | 4 | 3 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
+    options: ["No legal hold procedure","No chain of custody for transfers","Retention schedule for cases missing","Evidence room access log incomplete","Tool versions not validated"],
+    correct: [0, 2], why: "Top two are 8 and 5.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4964, rank: 3, role: "digital-forensics", type: "true-false", topic: "Fact Check: Image Storage Sizing (2)", difficulty: "EXPERT",
+    q: "True or false: 10×1000 GB at 1.5:1 plus 20%: TB = 8.00 TB.",
+    options: ["False","True"],
+    correct: 1, why: "10,000/1.5×1.2 = 8,000 GB. Remember: compress, then add overhead.",
+    hint: "Compress, then add overhead."
+  },
+  {
+    id: 4965, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Attribution from one weak indicator (2)", difficulty: "EXPERT",
+    exhibit: "Deleted file recovered from unallocated space with partial header\nTriage notes: 3 of 30 devices imaged, rest left unsecured at the site\nTimestamp shows file modified 03:00 on a server in a different timezone, offset recorded\nEvidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nSample: attribution to 'APT-X' based only on a language string",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Most devices left unsecured","An odd-looking time explained by timezone","A fully signed and sealed transfer","Attribution from one weak indicator","A partly recovered deleted file"],
+    correct: [0, 3], why: "False flags. Evidence at risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4966, rank: 3, role: "digital-forensics", type: "true-false", topic: "Red Flag: Version difference documented and reconciled", difficulty: "EXPERT",
+    exhibit: "Imaging log: 12 read errors documented, retry results and limitation in report\nTriage notes: 3 of 30 devices imaged, rest left unsecured at the site\nAcquisition note: write blocker used; image taken before any analysis\nTwo tool versions gave different item counts; difference documented and reconciled",
+    q: "True or false: the entry described as \"version difference documented and reconciled\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Handled well. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4967, rank: 3, role: "digital-forensics", topic: "Prioritise: Residual risk (Cloud log retention too short)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nMobile devices not isolated on seizure | 2 | 4 | 0%\nNo write blockers in the field kit | 3 | 4 | 0%\nCloud log retention too short | 5 | 3 | 0%\nUnsynchronised clocks on collection laptops | 5 | 2 | 75%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Mobile devices not isolated on seizure","No write blockers in the field kit","Unsynchronised clocks on collection laptops","Cloud log retention too short"],
+    correct: 3, why: "Cloud log retention too short ranks first with 15 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4968, rank: 3, role: "digital-forensics", type: "true-false", topic: "Fact Check: Unix Timestamp Conversion (2)", difficulty: "EXPERT",
+    q: "True or false: Unix time 1700000000: UTC = 14 Nov 2023 22:43:20.",
+    options: ["False","True"],
+    correct: 0, why: "1700000000 seconds after 1 Jan 1970 UTC = 14 Nov 2023 22:13:20.",
+    hint: "Seconds since 1970 UTC."
+  },
+  {
+    id: 4969, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Contrary evidence omitted from an expert report", difficulty: "EXPERT",
+    exhibit: "Expert report: no mention of contrary evidence found in unallocated space\nTwo tool versions gave different item counts; difference documented and reconciled\nLog review: no gaps; central collector hashes verified\nReport: 'The user deliberately visited the site' based on one history entry\nTimestamp shows file modified 03:00 on a server in a different timezone, offset recorded",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["An odd-looking time explained by timezone","Complete logs with verified hashes","Version difference documented and reconciled","Intent concluded from a single history entry","Contrary evidence omitted from an expert report"],
+    correct: [3, 4], why: "Duty of objectivity. Over-interpretation.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4970, rank: 3, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication", difficulty: "EXPERT",
+    q: "A collection holds 2 million documents, 40% of them exact duplicates removed before review. Reviewers handle 50,000 documents a day in total. About how many days of review remain?",
+    options: ["24.0 days","16.0 days","240.0 days","40.0 days"],
+    correct: 0, why: "2,000,000×0.60 = 1,200,000; ÷50,000 = 24.0. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4971, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Privilege Mixup", difficulty: "EXPERT",
+    q: "Problem: Privileged material was disclosed. Which TWO remediations are best?",
+    options: ["Add more excerpts","Define protocols before access, in most environments","Continue, as most teams would do after a short internal review","Stop, notify counsel, follow a clawback process and use a filter team for review, under typical conditions","Hide the disclosure"],
+    correct: [1, 3], why: "Use filter teams. Correct includes: define protocols before access.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4972, rank: 3, role: "digital-forensics", topic: "Prioritise: Residual risk (Image storage unencrypted)", difficulty: "EXPERT",
+    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nImage storage unencrypted | 4 | 4 | 50%\nNo write blockers in the field kit | 2 | 3 | 0%\nTool versions not validated | 3 | 4 | 50%\nEvidence room access log incomplete | 3 | 4 | 50%",
+    q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
+    options: ["Evidence room access log incomplete","Tool versions not validated","Image storage unencrypted","No write blockers in the field kit"],
+    correct: 2, why: "Image storage unencrypted ranks first with 8 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4973, rank: 4, role: "digital-forensics", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (8)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCloud log retention too short | 5% | $200,000 | $150,000\nRetention schedule for cases missing | 30% | $100,000 | $150,000\nEvidence room access log incomplete | 2% | $400,000 | $300,000\nTool versions not validated | 5% | $800,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Cloud log retention too short\" should be addressed before \"Evidence room access log incomplete\".",
+    options: ["False","True"],
+    correct: 1, why: "0.027 versus 0.067: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4974, rank: 4, role: "digital-forensics", topic: "Prioritise: Loss per dollar (Retention schedule for cases missing)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCloud log retention too short | 2% | $100,000 | $80,000\nRetention schedule for cases missing | 10% | $200,000 | $20,000\nNo legal hold procedure | 5% | $1,500,000 | $300,000\nNo chain of custody for transfers | 5% | $400,000 | $300,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["No legal hold procedure","Retention schedule for cases missing","No chain of custody for transfers","Cloud log retention too short"],
+    correct: 1, why: "Retention schedule for cases missing ranks first with 1 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4975, rank: 4, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication (2)", difficulty: "EXPERT",
+    q: "A collection holds 3 million documents, 35% of them exact duplicates removed before review. Reviewers handle 60,000 documents a day in total. About how many days of review remain?",
+    options: ["325.0 days","32.5 days","50.0 days","17.5 days"],
+    correct: 1, why: "3,000,000×0.65 = 1,950,000; ÷60,000 = 32.5. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4976, rank: 4, role: "digital-forensics", topic: "Remediation: Anti Forensics Awareness", difficulty: "EXPERT",
+    q: "Problem: A report claimed no evidence despite anti-forensic signs. Which remediation is best?",
+    options: ["Assume guilt, as most teams would do after a short internal review","Delete the indicators, in most cases and in normal conditions","Keep the statement, as is common in many organisations","Look for secondary sources such as logs and cloud data"],
+    correct: 3, why: "Look at other sources. Correct: look for secondary sources such as logs.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4977, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Contrary evidence omitted from an expert report (2)", difficulty: "EXPERT",
+    exhibit: "Case file: cloud retention limit stated; alternative sources sought\nExaminer accessed the original only for a documented live capture\nExpert report: no mention of contrary evidence found in unallocated space\nDeleted file recovered from unallocated space with partial header\nCollection: data pulled from foreign server with admin credentials, no legal review",
+    q: "Which TWO entries in the exhibit are red flags?",
+    options: ["Contrary evidence omitted from an expert report","A partly recovered deleted file","A retention limit stated and alternatives sought","Documented live capture on the original","Cross-border collection without legal review"],
+    correct: [0, 4], why: "Duty of objectivity. Admissibility risk.",
+    hint: "Two entries break normal practice."
+  },
+  {
+    id: 4978, rank: 4, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication (3)", difficulty: "EXPERT",
+    q: "A collection holds 2 million documents, 30% of them exact duplicates removed before review. Reviewers handle 60,000 documents a day in total. About how many days of review remain?",
+    options: ["23.3 days","233.3 days","33.3 days","10.0 days"],
+    correct: 0, why: "2,000,000×0.70 = 1,400,000; ÷60,000 = 23.3. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4979, rank: 4, role: "digital-forensics", topic: "Remediation: Litigation Hold Failure", difficulty: "EXPERT",
+    q: "Problem: Relevant data was deleted after litigation was expected. Which remediation is best?",
+    options: ["Restore from nothing, as most teams would do after a short internal review","Continue deletion, as is common in many organisations","Implement legal holds that suspend deletion and document preservation steps, in most environments","Hide the loss, in most cases and in normal conditions"],
+    correct: 2, why: "Trigger hold promptly. Correct: implement legal holds that suspend deletion.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4980, rank: 4, role: "digital-forensics", type: "true-false", topic: "Root Cause: Opinion Over Fact", difficulty: "EXPERT",
+    q: "An expert's report mixed facts with opinions and omitted contrary evidence, and the court gave it little weight. True or false: the most likely root cause is that mixing is acceptable.",
+    options: ["False","True"],
+    correct: 0, why: "Transparency builds weight. So the statement is false.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4981, rank: 4, role: "digital-forensics", topic: "Root Cause: Anti Forensics Awareness", difficulty: "EXPERT",
+    q: "A suspect used wiping tools and timestamp stomping, and the report simply stated no evidence of activity was found. What is the most likely root cause?",
+    options: ["No artifacts means no activity, provided the owners agree and the decision is documented","Wiping tools leave nothing, which is how many teams approach this kind of problem","Timestamps cannot be stomped, although the details differ between organisations and systems","Absence of artifacts was treated as absence of activity, in most environments"],
+    correct: 3, why: "Absence is not proof. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4982, rank: 4, role: "digital-forensics", type: "true-false", topic: "Root Cause: Bias In Analysis", difficulty: "EXPERT",
+    q: "An examiner, told the suspect was guilty, focused on incriminating artifacts and overlooked exculpatory ones. True or false: the most likely root cause is that examiners had biasing information and no structured process for alternatives.",
+    options: ["False","True"],
+    correct: 1, why: "Bias skews findings. So the statement is true.",
+    hint: "Find the underlying cause."
+  },
+  {
+    id: 4983, rank: 4, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication (4)", difficulty: "EXPERT",
+    q: "A collection holds 2 million documents, 40% of them exact duplicates removed before review. Reviewers handle 50,000 documents a day in total. About how many days of review remain?",
+    options: ["240.0 days","16.0 days","24.0 days","40.0 days"],
+    correct: 2, why: "2,000,000×0.60 = 1,200,000; ÷50,000 = 24.0. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4984, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Prioritise: Loss per dollar (Cloud log retention too short)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nRetention schedule for cases missing | 2% | $200,000 | $20,000\nUnsynchronised clocks on collection laptops | 10% | $100,000 | $150,000\nEvidence room access log incomplete | 2% | $100,000 | $80,000\nNo legal hold procedure | 5% | $100,000 | $40,000\nCloud log retention too short | 5% | $1,500,000 | $40,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
+    options: ["Retention schedule for cases missing","Cloud log retention too short","No legal hold procedure","Unsynchronised clocks on collection laptops","Evidence room access log incomplete"],
+    correct: [0, 1], why: "Top two are 1.875 and 0.2.",
+    hint: "Rank all five."
+  },
+  {
+    id: 4985, rank: 4, role: "digital-forensics", topic: "Root Cause: Data Volume Collection Choice", difficulty: "EXPERT",
+    q: "A 40 TB environment with five days to collect must prioritise, and the team debates imaging everything versus targeted collection. What is the most likely root cause?",
+    options: ["Time and storage constraints require risk-based targeted collection with documented rationale","Imaging everything is always possible, although the details differ between organisations and systems","Time does not matter, under typical conditions","Targeting is never acceptable"],
+    correct: 0, why: "Constraints shape method. Match each option to the facts.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4986, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Opinion Over Fact", difficulty: "EXPERT",
+    q: "Problem: A report mixed fact and opinion and omitted contrary evidence. Which TWO remediations are best?",
+    options: ["Shorten the report, as most teams would do after a short internal review","Add more opinion, although the details differ between organisations and systems","Peer review before submission","Separate facts from opinion, include contrary evidence and state limitations, in most cases","Keep it, as is common in many organisations"],
+    correct: [2, 3], why: "Include all relevant evidence. Correct includes: peer review before submission.",
+    hint: "Pick two that work together."
+  },
+  {
+    id: 4987, rank: 4, role: "digital-forensics", topic: "Red Flag: Privileged material disclosed", difficulty: "EXPERT",
+    exhibit: "Deleted file recovered from unallocated space with partial header\nTwo tool versions gave different item counts; difference documented and reconciled\nReport: conclusion supported by 4 artifacts; alternative explanation tested\nDisclosure: privileged emails included in report shared with other side",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Version difference documented and reconciled","Privileged material disclosed","A partly recovered deleted file","A conclusion tested against alternatives"],
+    correct: 1, why: "Privilege breach. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4988, rank: 4, role: "digital-forensics", type: "true-false", topic: "Red Flag: A partly recovered deleted file", difficulty: "EXPERT",
+    exhibit: "Hash log: SHA-256 of image matches acquisition value at each stage\nCollection: data pulled from foreign server with admin credentials, no legal review\nSeizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nDeleted file recovered from unallocated space with partial header",
+    q: "True or false: the entry described as \"a partly recovered deleted file\" is a red flag.",
+    options: ["False","True"],
+    correct: 0, why: "Normal finding. This is not a red flag.",
+    hint: "Judge it in context."
+  },
+  {
+    id: 4989, rank: 4, role: "digital-forensics", topic: "Red Flag: Contrary evidence omitted from an expert report (3)", difficulty: "EXPERT",
+    exhibit: "Imaging log: 12 read errors documented, retry results and limitation in report\nDeleted file recovered from unallocated space with partial header\nExpert report: no mention of contrary evidence found in unallocated space\nTwo tool versions gave different item counts; difference documented and reconciled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Read errors documented in the report","Contrary evidence omitted from an expert report","Version difference documented and reconciled","A partly recovered deleted file"],
+    correct: 1, why: "Duty of objectivity. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4990, rank: 4, role: "digital-forensics", topic: "Prioritise: Loss per dollar (Hash values not recorded at acquisition)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nEvidence room access log incomplete | 5% | $200,000 | $80,000\nHash values not recorded at acquisition | 30% | $800,000 | $40,000\nPeer review skipped on reports | 5% | $400,000 | $150,000\nNo write blockers in the field kit | 5% | $400,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Evidence room access log incomplete","No write blockers in the field kit","Peer review skipped on reports","Hash values not recorded at acquisition"],
+    correct: 3, why: "Hash values not recorded at acquisition ranks first with 6 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4991, rank: 4, role: "digital-forensics", type: "true-false", topic: "Prioritise: Loss per dollar (pair) (9)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnsynchronised clocks on collection laptops | 2% | $200,000 | $20,000\nNo chain of custody for transfers | 5% | $100,000 | $300,000\nNo write blockers in the field kit | 5% | $400,000 | $20,000\nRetention schedule for cases missing | 2% | $100,000 | $20,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Retention schedule for cases missing\" should be addressed before \"No chain of custody for transfers\".",
+    options: ["False","True"],
+    correct: 1, why: "0.1 versus 0.017: the higher goes first.",
+    hint: "Compare the two scores."
+  },
+  {
+    id: 4992, rank: 4, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication (5)", difficulty: "EXPERT",
+    q: "A collection holds 2 million documents, 50% of them exact duplicates removed before review. Reviewers handle 60,000 documents a day in total. About how many days of review remain?",
+    options: ["16.7 days","16,666.7 days","33.3 days","166.7 days"],
+    correct: 0, why: "2,000,000×0.50 = 1,000,000; ÷60,000 = 16.7. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4993, rank: 4, role: "digital-forensics", topic: "Fact Check: Review Days After Deduplication (6)", difficulty: "EXPERT",
+    q: "A collection holds 3 million documents, 30% of them exact duplicates removed before review. Reviewers handle 40,000 documents a day in total. About how many days of review remain?",
+    options: ["75.0 days","525.0 days","52.5 days","22.5 days"],
+    correct: 2, why: "3,000,000×0.70 = 2,100,000; ÷40,000 = 52.5. Remember: remove duplicates first.",
+    hint: "Remove duplicates first."
+  },
+  {
+    id: 4994, rank: 4, role: "digital-forensics", topic: "Red Flag: Contrary evidence omitted from an expert report (4)", difficulty: "EXPERT",
+    exhibit: "Expert report: no mention of contrary evidence found in unallocated space\nEvidence form: transfer 14 May 10:05, both signatures, bag seal number recorded\nExaminer accessed the original only for a documented live capture\nTwo tool versions gave different item counts; difference documented and reconciled",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["A fully signed and sealed transfer","Documented live capture on the original","Contrary evidence omitted from an expert report","Version difference documented and reconciled"],
+    correct: 2, why: "Duty of objectivity. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4995, rank: 4, role: "digital-forensics", topic: "Remediation: Bias In Analysis", difficulty: "EXPERT",
+    q: "Problem: Analysis was affected by contextual bias. Which remediation is best?",
+    options: ["Use blind review, test alternative hypotheses and document all findings, as a general rule","Give more case detail, as most teams would do after a short internal review","Skip review, provided the owners agree and the decision is documented","Ignore alternative explanations, as is common in many organisations"],
+    correct: 0, why: "Test hypotheses. Correct: use blind review, test alternative hypotheses.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 4996, rank: 4, role: "digital-forensics", topic: "Red Flag: Contrary evidence omitted from an expert report (5)", difficulty: "EXPERT",
+    exhibit: "Sample: attribution stated as low confidence, indicators listed\nExaminer accessed the original only for a documented live capture\nTwo tool versions gave different item counts; difference documented and reconciled\nExpert report: no mention of contrary evidence found in unallocated space",
+    q: "Which entry in the exhibit is the strongest red flag?",
+    options: ["Documented live capture on the original","Attribution with stated low confidence","Version difference documented and reconciled","Contrary evidence omitted from an expert report"],
+    correct: 3, why: "Duty of objectivity. The other entries look routine.",
+    hint: "Look for the entry that breaks normal practice."
+  },
+  {
+    id: 4997, rank: 4, role: "digital-forensics", topic: "Root Cause: Litigation Hold Failure", difficulty: "EXPERT",
+    q: "After a dispute started, routine deletion continued for two months, and key emails were lost. What is the most likely root cause?",
+    options: ["Emails cannot be preserved, in many situations","No legal hold process stopped routine deletion","Deletion always continues, under typical conditions in practice","Holds are optional"],
+    correct: 1, why: "Duty to preserve was missed. Correct: no legal hold process stopped routine deletion.",
+    hint: "Find the underlying cause, not the symptom."
+  },
+  {
+    id: 4998, rank: 4, role: "digital-forensics", topic: "Prioritise: Loss per dollar (Mobile devices not isolated on seizure)", difficulty: "EXPERT",
+    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nRetention schedule for cases missing | 2% | $100,000 | $150,000\nMobile devices not isolated on seizure | 20% | $400,000 | $20,000\nNo write blockers in the field kit | 30% | $400,000 | $80,000\nEvidence room access log incomplete | 5% | $800,000 | $80,000",
+    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
+    options: ["Retention schedule for cases missing","No write blockers in the field kit","Evidence room access log incomplete","Mobile devices not isolated on seizure"],
+    correct: 3, why: "Mobile devices not isolated on seizure ranks first with 4 under the rule.",
+    hint: "Apply the stated rule."
+  },
+  {
+    id: 4999, rank: 4, role: "digital-forensics", topic: "Remediation: Data Volume Collection Choice", difficulty: "EXPERT",
+    q: "Problem: A tight collection window for a large environment. Which remediation is best?",
+    options: ["Collect randomly, as a general rule","Use targeted collection of key sources, preserve the rest where possible and document","Skip documentation, as most teams would do after a short internal review","Image everything and fail"],
+    correct: 1, why: "Document rationale. Correct: use targeted collection of key sources.",
+    hint: "Fix the cause, not only the symptom."
+  },
+  {
+    id: 5000, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Review Days After Deduplication (7)", difficulty: "EXPERT",
+    q: "Which TWO of these calculations are correct?",
+    options: ["2M docs, 35% duplicates, 40,000/day: review days = 32,500.0 days","2M docs, 35% duplicates, 60,000/day: review days = 21.7 days","2M docs, 30% duplicates, 50,000/day: review days = 12.0 days","2M docs, 35% duplicates, 50,000/day: review days = 260.0 days","5M docs, 35% duplicates, 50,000/day: review days = 65.0 days"],
+    correct: [1, 4], why: "2,000,000×0.65 = 1,300,000; ÷60,000 = 21.7. Remember: recompute each one.",
+    hint: "Recompute each one."
   }
 ];
