@@ -1293,24 +1293,77 @@ export function initCyberQuiz() {
                     "'": '&#39;'
                 })[char]);
         
-                const lines = question.exhibit.split('\n');
+                const lines = question.exhibit
+                    .trim()
+                    .split('\n')
+                    .filter(line => line.trim());
         
-                emailBox.innerHTML = `
-                    <div class="cq-code-output">
-                        <div class="cq-line-numbers">
-                            ${lines.map((_, i) => `<span>${i + 1}</span>`).join('')}
+                // Detect pipe-separated table format
+                const isTable = lines.length >= 2 &&
+                    lines.every(line => line.includes('|'));
+        
+                if (isTable) {
+        
+                    // Convert pipe-separated lines into table cells
+                    const rows = lines.map(line =>
+                        line.split('|').map(cell => cell.trim())
+                    );
+        
+                    const headers = rows[0];
+                    const tableRows = rows.slice(1);
+        
+                    // Render HTML table
+                    emailBox.innerHTML = `
+                        <div class="cq-table-output">
+                            <table class="cq-exhibit-table">
+                                <thead>
+                                    <tr>
+                                        ${headers.map(header => `
+                                            <th>${escapeHTML(header)}</th>
+                                        `).join('')}
+                                    </tr>
+                                </thead>
+        
+                                <tbody>
+                                    ${tableRows.map(row => `
+                                        <tr>
+                                            ${row.map(cell => `
+                                                <td>${escapeHTML(cell)}</td>
+                                            `).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
                         </div>
-                        <pre class="cq-code-content">${escapeHTML(question.exhibit)}</pre>
-                    </div>
-                `;
+                    `;
+        
+                } else {
+        
+                    // Retain existing code-editor rendering
+                    emailBox.innerHTML = `
+                        <div class="cq-code-output">
+                            <div class="cq-line-numbers">
+                                ${lines.map((_, i) =>
+                                    `<span>${i + 1}</span>`
+                                ).join('')}
+                            </div>
+        
+                            <pre class="cq-code-content">${escapeHTML(question.exhibit)}</pre>
+                        </div>
+                    `;
+        
+                }
         
                 emailBox.classList.remove('hidden');
         
             } else {
+        
                 emailBox.textContent = '';
                 emailBox.classList.add('hidden');
+        
             }
         }
+
 
         // Generate the answer options.
         const answers = $('answers');
