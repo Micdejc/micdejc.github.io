@@ -1717,6 +1717,41 @@ body.cyberquiz-modal-open {
     overflow-wrap: normal;
 }
 
+/* Output table */
+.cyberquiz-root .cq-table-output {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.cyberquiz-root .cq-exhibit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.cyberquiz-root .cq-exhibit-table th, 
+.cyberquiz-root .cq-exhibit-table td {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+}
+
+.cyberquiz-root .cq-exhibit-table th {
+    background: var(--surface);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.cyberquiz-root .cq-exhibit-table td {
+    color: var(--text);
+}
+
+.cyberquiz-root .cq-exhibit-table tbody tr:nth-child(even) {
+    background: var(--surface);
+}
+
 /* =========================================================
    11. ANSWER OPTIONS
    ========================================================= */
