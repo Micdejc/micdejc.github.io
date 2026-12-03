@@ -926,6 +926,24 @@ function startConsoleAnimation() {
     const originalHTML1 = textElement1.dataset.originalHTML;
     const originalHTML2 = textElement2.dataset.originalHTML;
 
+   /*
+     * Preserve the original number of lines
+     * when clearing the descriptions.
+     */
+
+    function getEmptyLines(element) {
+
+        const lineCount = Math.max(
+            1,
+            element.innerText.split("\n").length
+        );
+
+        return "\n".repeat(lineCount);
+    }
+
+    const emptyContent1 = getEmptyLines(textElement1);
+    const emptyContent2 = getEmptyLines(textElement2);
+
     // Reset terminal.
     commandLine.style.display = "block";
     commandElement.textContent = "";
@@ -968,8 +986,12 @@ function startConsoleAnimation() {
                         if (!document.body.classList.contains("terminal-mode")) return;
 
                         // 9. CLEAR BOTH DESCRIPTIONS.
-                        textElement1.innerHTML = "";
-                        textElement2.innerHTML = "";
+                        //textElement1.innerHTML = "";
+                        //textElement2.innerHTML = "";
+
+                        // 9. CLEAR BOTH DESCRIPTIONS WHILE PRESERVING HEIGHT.
+                        textElement1.textContent = emptyContent1;
+                        textElement2.textContent = emptyContent2;
 
                         // 10. CLEAR CLEAR COMMAND.
                         commandElement.textContent = "";
