@@ -998,7 +998,6 @@ function startConsoleAnimation() {
 
 }
 
-
 /*
  * Stop the console animation completely.
  */
