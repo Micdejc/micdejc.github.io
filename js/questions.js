@@ -6,7 +6,8 @@
  *   type 'true-false': options are always ["False","True"]; correct is 1 (True) or 0 (False)
  *   type 'multiple-select': 5 options, exactly TWO correct; correct is an ascending array, e.g. [1, 3]
  *   no type: single answer, 4 options, correct is one index
- *   exhibit: plain text with line breaks (log excerpt, configuration, policy line, table or command output)
+ *   exhibit: plain text with line breaks (log excerpt, configuration, policy line, code snippet, table or command output);
+ *            tables use " | " between columns on every line, with a header row first
  *
  * Roles (7): generalist, soc, pentest, grc, security-engineering, cloud-security, digital-forensics
  * Ranks (5): 0 = Associate, 1 = Professional, 2 = Practitioner, 3 = Architect, 4 = Expert
@@ -19,30 +20,30 @@
  * WHOLE BANK
  * -----------------------------------------------------------------
  * Questions per role: generalist 1368, soc 618, pentest 603, grc 603, security-engineering 603, cloud-security 603, digital-forensics 602
- * Formats: single-answer 3745, multiple-select 815, true-false 440
- * With exhibit: 1220   Marked BEST in q: 373
- * Single-answer correct positions: A=942, B=944, C=919, D=940
+ * Formats: single-answer 3770, multiple-select 815, true-false 415
+ * With exhibit: 1246   Marked BEST in q: 373
+ * Single-answer correct positions: A=948, B=951, C=925, D=946
  * Unique question texts: 5000 of 5000
  *
  * Difficulty profile per rank (all roles; indicators of how difficulty rises with rank):
  *   rank            n   avg q chars  avg option chars  exhibit  scenario-style  plain recall stem  true-false  multi-select
  *   0 Associate    1003           81                38      17%             36%                13%         11%           16%
  *   1 Professional 1003           88                40      23%             44%                 7%         11%           16%
- *   2 Practitioner 1002           89                40      24%             46%                 6%         11%           17%
+ *   2 Practitioner 1002           89                42      26%             49%                 6%          8%           17%
  *   3 Architect     996           91                48      30%             52%                 0%          6%           16%
  *   4 Expert        996           98                52      29%             54%                 2%          5%           16%
  *   Per rank: Associate 1003, Professional 1003, Practitioner 1002, Architect 996, Expert 996
- *   Acronym-letter questions are kept only at rank 0 (50 questions); ranks 1-4 use scenario or judgement questions.
+ *   Acronym-letter questions are kept only at rank 0 (49 questions); ranks 1-4 use scenario or judgement questions.
  *   Correct answer is the longest option in 32% of single-answer questions (chance is 25%): a residual length bias.
  *
  * -----------------------------------------------------------------
  * IDS 1-1500: Core role bank
  * -----------------------------------------------------------------
- * 1500 questions: single-answer 1500, multiple-select 0, true-false 0; 365 with exhibit; 180 marked BEST
+ * 1500 questions: single-answer 1500, multiple-select 0, true-false 0; 366 with exhibit; 180 marked BEST
  * Per role: generalist 0, soc 250, pentest 250, grc 250, security-engineering 250, cloud-security 250, digital-forensics 250
- * Per rank: Associate 300 (33 exhibit), Professional 300 (59 exhibit), Practitioner 300 (67 exhibit), Architect 300 (108 exhibit), Expert 300 (98 exhibit)
+ * Per rank: Associate 300 (33 exhibit), Professional 300 (59 exhibit), Practitioner 300 (68 exhibit), Architect 300 (108 exhibit), Expert 300 (98 exhibit)
  * Single-answer correct positions: A=383, B=378, C=368, D=371
- * Distinct topic labels: 1359
+ * Distinct topic labels: 1360
  *
  * -----------------------------------------------------------------
  * IDS 1501-2500: Generalist bank
@@ -56,11 +57,11 @@
  * -----------------------------------------------------------------
  * IDS 2501-3000: Short-form bank (true/false and single-answer)
  * -----------------------------------------------------------------
- * 500 questions: single-answer 349, multiple-select 0, true-false 151; 41 with exhibit; 0 marked BEST
+ * 500 questions: single-answer 364, multiple-select 0, true-false 136; 55 with exhibit; 0 marked BEST
  * Per role: generalist 75, soc 75, pentest 70, grc 70, security-engineering 70, cloud-security 70, digital-forensics 70
- * Per rank: Associate 100 (8 exhibit), Professional 100 (10 exhibit), Practitioner 100 (9 exhibit), Architect 100 (7 exhibit), Expert 100 (7 exhibit)
- * Single-answer correct positions: A=86, B=87, C=89, D=87
- * Distinct topic labels: 95
+ * Per rank: Associate 100 (8 exhibit), Professional 100 (10 exhibit), Practitioner 100 (23 exhibit), Architect 100 (7 exhibit), Expert 100 (7 exhibit)
+ * Single-answer correct positions: A=90, B=91, C=92, D=91
+ * Distinct topic labels: 97
  *
  * -----------------------------------------------------------------
  * IDS 3001-3500: Multiple-select bank
@@ -74,21 +75,22 @@
  * -----------------------------------------------------------------
  * IDS 3501-4000: Tricky bank
  * -----------------------------------------------------------------
- * 500 questions: single-answer 290, multiple-select 105, true-false 105; 64 with exhibit; 0 marked BEST
+ * 500 questions: single-answer 295, multiple-select 105, true-false 100; 72 with exhibit; 0 marked BEST
  * Per role: generalist 75, soc 75, pentest 70, grc 70, security-engineering 70, cloud-security 70, digital-forensics 70
- * Per rank: Associate 100 (5 exhibit), Professional 100 (5 exhibit), Practitioner 100 (9 exhibit), Architect 100 (20 exhibit), Expert 100 (25 exhibit)
- * Single-answer correct positions: A=70, B=75, C=65, D=80
- * Distinct topic labels: 396
+ * Per rank: Associate 100 (5 exhibit), Professional 100 (5 exhibit), Practitioner 100 (17 exhibit), Architect 100 (20 exhibit), Expert 100 (25 exhibit)
+ * Single-answer correct positions: A=71, B=77, C=67, D=80
+ * Distinct topic labels: 395
  *
  * -----------------------------------------------------------------
- * IDS 4001-5000: Variety bank (Red Flag, Prioritise, Root Cause, Remediation, Fact Check)
+ * IDS 4001-5000: Variety bank (Red Flag, Prioritise, Root Cause, Remediation, Fact Check, Code Review)
  * -----------------------------------------------------------------
- * 1000 questions: single-answer 606, multiple-select 210, true-false 184; 449 with exhibit; 0 marked BEST
+ * 1000 questions: single-answer 611, multiple-select 210, true-false 179; 452 with exhibit; 0 marked BEST
  * Per role: generalist 143, soc 143, pentest 143, grc 143, security-engineering 143, cloud-security 143, digital-forensics 142
- * Per rank: Associate 203 (96 exhibit), Professional 203 (99 exhibit), Practitioner 202 (88 exhibit), Architect 196 (85 exhibit), Expert 196 (81 exhibit)
- * Single-answer correct positions: A=157, B=148, C=154, D=147
- * Distinct topic labels: 35
- * Topic prefixes: Prioritise 214, Fact Check 213, Red Flag 213, Root Cause 180, Remediation 180
+ * Per rank: Associate 203 (96 exhibit), Professional 203 (99 exhibit), Practitioner 202 (91 exhibit), Architect 196 (85 exhibit), Expert 196 (81 exhibit)
+ * Single-answer correct positions: A=158, B=149, C=155, D=149
+ * Distinct topic labels: 36
+ * Topic prefixes: Red Flag 213, Prioritise 212, Fact Check 211, Remediation 180, Root Cause 179, Code Review 5
+ *
  */
 
 window.CYBERQUIZ_QUESTIONS = [
@@ -6400,11 +6402,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Ephemeral."
   },
   {
-    id: 873, rank: 2, role: "security-engineering", topic: "Incident Response", difficulty: "ADVANCED",
-    q: "Which header stops browsers guessing the type of a response?",
-    options: ["X-Content-Type-Options: nosniff","Server, which tells the clients the name and version of the web server software","Date","X-Powered-By, which tells the clients which framework generated the response page"],
-    correct: 0, why: "Disabling sniffing prevents uploaded files being treated as scripts.",
-    hint: "nosniff."
+    id: 873, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "def find_user(name):\n    flt = '(&(objectClass=person)(uid=' + name + '))'\n    return conn.search('dc=corp,dc=example', flt)",
+    q: "A staff directory search builds its LDAP filter as shown. What is the flaw?",
+    options: ["Input such as *)(uid=* rewrites the filter, so users can match entries they should not (LDAP injection)","objectClass=person is too broad, so the search returns printers and meeting rooms as well as the staff members","The base DN is hard-coded, which means the function breaks as soon as the directory moves to a new server","LDAP searches are slower than SQL queries, so the directory page will time out for very large organisations"],
+    correct: 0, why: "Concatenating input into an LDAP filter lets special characters change its logic. Escape filter characters (RFC 4515) or use the library's parameterised filter helpers.",
+    hint: "What do brackets and asterisks mean in a filter?"
   },
   {
     id: 874, rank: 2, role: "security-engineering", topic: "TLS Scan Interpretation", difficulty: "ADVANCED",
@@ -10919,7 +10922,7 @@ window.CYBERQUIZ_QUESTIONS = [
     q: "What weakness does this evidence summary have?",
     options: ["The chat database was collected with hashes","The key chat records are only cropped screenshots with no source data","The device was examined by two analysts","The message times were corrected for the time zone in the summary section"],
     correct: 1, why: "Images alone cannot show origin or completeness.",
-    hint: "Source data?"
+    hint: "Can the original records be checked?"
   },
   {
     id: 1496, rank: 4, role: "digital-forensics", topic: "Resilient Archive Design", difficulty: "EXPERT",
@@ -11661,7 +11664,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 1599, rank: 4, role: "generalist", topic: "DDoS Resilience", difficulty: "EXPERT",
     q: "A critical public service must withstand large volumetric DDoS attacks. Which strategy is most appropriate?",
-    options: ["Layered defences: upstream scrubbing, redundancy and a rehearsed plan","Rely on a single on-premises firewall that is sized for average daily traffic levels","Block all traffic from outside the home country at all times, permanently","Ask users to retry later and hope the attack stops by itself"],
+    options: ["Layered defences: upstream scrubbing, redundancy and a rehearsed plan","Rely on a single on-premises firewall that is sized for average daily traffic levels","Permanently block all traffic from outside the home country at all times","Ask users to retry later and hope the attack stops by itself"],
     correct: 0, why: "Volumetric attacks exceed local capacity, so resilience relies on upstream capacity, redundancy and practised response.",
     hint: "One local device cannot absorb an attack larger than its bandwidth."
   },
@@ -13482,7 +13485,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 1846, rank: 0, role: "generalist", topic: "False Positives", difficulty: "BEGINNER",
     q: "What is a false positive in security monitoring?",
-    options: ["An alert for activity that is harmless","A real attack that is blocked, automatically","An alert that an administrator has deleted","An attack that is not detected, by any tool"],
+    options: ["An alert for activity that is harmless","A real attack that was blocked automatically","An alert that an administrator has deleted","An attack that is not detected, by any tool"],
     correct: 0, why: "A false positive is an alert that looks like a threat but is not, so it wastes analysts' time.",
     hint: "The alert was wrong."
   },
@@ -13900,7 +13903,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 1904, rank: 1, role: "generalist", topic: "Audit Finding Response", difficulty: "INTERMEDIATE",
     q: "Internal audit finds that access reviews were not completed for two quarters. What is the BEST management response?",
-    options: ["Complete them, find the root cause, agree actions","Dispute the finding because no incident occurred, in the period","Postpone reviews until the next audit cycle, begins","Complete the overdue reviews immediately, and close the finding"],
+    options: ["Complete them, find the root cause, agree actions","Dispute the finding because no incident occurred, in the period","Postpone reviews until the next audit cycle begins","Complete the overdue reviews immediately, and close the finding"],
     correct: 0, why: "Completing the reviews fixes the gap, but without the root cause and dated actions it is likely to recur and the finding cannot reasonably be closed.",
     hint: "Fix the failure, not just the backlog."
   },
@@ -14033,7 +14036,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 1922, rank: 2, role: "generalist", topic: "Allowlist Request Handling", difficulty: "ADVANCED",
     q: "An application allowlisting policy blocks a new finance tool. What is the best way to handle such requests?",
-    options: ["Approve by publisher or hash and record the owner","Ask users to rename the file so that it matches an approved one","Allow every executable from the finance shared drive","Turn the policy off for the finance team, permanently"],
+    options: ["Approve by publisher or hash and record the owner","Ask users to rename the file so that it matches an approved one","Allow every executable from the finance shared drive","Turn the policy off permanently for the finance team"],
     correct: 0, why: "Allowlisting works when changes are controlled. A reviewed exception tied to a publisher or hash preserves the control and creates a record.",
     hint: "Controlled exceptions keep the control meaningful."
   },
@@ -14180,7 +14183,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 1942, rank: 2, role: "generalist", topic: "Poisoned Knowledge Base", difficulty: "ADVANCED",
     q: "An attacker uploads a document to a shared knowledge base that is used for retrieval by an assistant. What risk does this create?",
-    options: ["Hidden instructions or false content may be retrieved","The assistant's model weights will be changed, immediately","The attacker will receive a copy of the model, automatically","The assistant will stop working for everyone, permanently"],
+    options: ["Hidden instructions or false content may be retrieved","The assistant's model weights will be changed immediately","The attacker will automatically receive a copy of the model","The assistant will stop working permanently for everyone"],
     correct: 0, why: "Retrieval systems treat stored content as input. Malicious or false documents can steer or mislead the assistant when they are retrieved.",
     hint: "The knowledge base is part of the attack surface."
   },
@@ -14529,7 +14532,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 1989, rank: 4, role: "generalist", topic: "Securing 400 Cloud Accounts", difficulty: "EXPERT",
     exhibit: "CLOUD ACCOUNT AUDIT (sample of 40)\nRoot hardware MFA enabled: 11\nRoot access keys present: 17\nRoot account used in last 90 days: 9\nCentral alerting on root login: none",
     q: "A company has 400 cloud accounts with inconsistent protection of root credentials. What is the BEST approach?",
-    options: ["Central policy: hardware MFA, no root keys, alerting","Delete accounts that cannot show they are protected, immediately","Ask each team to review its own root settings, when it has time","Audit each account by hand once a year, and fix issues then"],
+    options: ["Central policy: hardware MFA, no root keys, alerting","Immediately delete accounts that cannot show they are protected","Ask each team to review its own root settings, when it has time","Audit each account by hand once a year, and fix issues then"],
     correct: 0, why: "Annual manual audits find problems late. Organisation-wide policy and alerting give consistent protection and detect misuse in real time.",
     hint: "Enforce centrally, not account by account."
   },
@@ -14667,7 +14670,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2008, rank: 0, role: "generalist", topic: "Endpoint and Malware", difficulty: "BEGINNER",
     q: "Why do many security teams block macros in documents received by email?",
-    options: ["Macros make files too large","Macros only work in old printers, and they are useless","Macros can run code that downloads malware","Macros delete the user's emails, automatically"],
+    options: ["Macros make files too large","Macros only work in old printers, and they are useless","Macros can run code that downloads malware","Macros automatically delete the user's emails"],
     correct: 2, why: "Attackers use macros to run scripts when users click 'Enable content', so blocking them removes a common route.",
     hint: "Enable content is the trap."
   },
@@ -15074,7 +15077,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2065, rank: 0, role: "generalist", topic: "Backdoors", difficulty: "BEGINNER",
     q: "What is the purpose of a backdoor installed by an attacker?",
-    options: ["To block all other attackers, permanently","To speed up the network, for everyone","To keep secret access to a system","To make backups"],
+    options: ["To block all other attackers permanently","To speed up the network, for everyone","To keep secret access to a system","To make backups"],
     correct: 2, why: "A backdoor gives persistent hidden access, so removing the original vulnerability may not be enough to evict the attacker.",
     hint: "Persistence."
   },
@@ -15095,7 +15098,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2068, rank: 0, role: "generalist", topic: "Cloud Security", difficulty: "BEGINNER",
     q: "You delete a file from a cloud drive. Where may a copy still remain for a period?",
-    options: ["On a public website, run by the provider","Nowhere, as deletion is instant","In a recycle bin or version history","On every user's device, automatically"],
+    options: ["On a public website, run by the provider","Nowhere, as deletion is instant","In a recycle bin or version history","Automatically on every user's device"],
     correct: 2, why: "Many cloud services keep deleted items and earlier versions for a time, which helps recovery but also means 'deleted' is not always gone.",
     hint: "Think about recovering a file by mistake."
   },
@@ -15186,7 +15189,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2081, rank: 0, role: "generalist", topic: "Open-Source Library Updates", difficulty: "BEGINNER",
     q: "Why should a team keep the open-source libraries used by its application up to date?",
-    options: ["Newer versions always have fewer features","Old libraries stop working after six months","Known flaws in old versions are published","Updating removes the need for testing, entirely"],
+    options: ["Newer versions always have fewer features","Old libraries stop working after six months","Known flaws in old versions are published","Updating removes the need for testing entirely"],
     correct: 2, why: "Vulnerabilities in popular libraries are public, so applications using outdated versions are easy targets.",
     hint: "Old versions have known holes."
   },
@@ -15250,7 +15253,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 2090, rank: 0, role: "generalist", topic: "Threat Detection", difficulty: "BEGINNER",
     exhibit: "ENDPOINT PROTECTION\nThreat blocked and quarantined\nFile: C:\\Users\\sam\\Downloads\\invoice_viewer.exe\nDetected as: Trojan.Generic\nAction taken: Quarantined",
     q: "What should you do after seeing this alert?",
-    options: ["Leave the file in quarantine, and tell IT what you were doing","Restore the file as you downloaded it yourself, and then run it","Delete the antivirus program as it caused a problem","Ignore the alert as the file has already been dealt with, anyway"],
+    options: ["Leave the file in quarantine, and tell IT what you were doing","Restore the file as you downloaded it yourself, and then run it","Delete the antivirus program as it caused a problem","Ignore the alert, since the file has already been dealt with"],
     correct: 0, why: "A quarantined file has been isolated, but IT should know what happened so that they can check how it arrived and whether others are affected.",
     hint: "The alert means something tried to run."
   },
@@ -15271,7 +15274,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2093, rank: 0, role: "generalist", topic: "Code Review Value", difficulty: "BEGINNER",
     q: "What is a key security benefit of peer code review?",
-    options: ["It makes testing unnecessary","It guarantees the code has no bugs","It lets the author skip writing documentation, entirely","A second person may spot flaws or unsafe patterns"],
+    options: ["It makes testing unnecessary","It guarantees the code has no bugs","It lets the author skip writing documentation entirely","A second person may spot flaws or unsafe patterns"],
     correct: 3, why: "Review adds a fresh perspective that can catch mistakes early, but it complements testing rather than replacing it.",
     hint: "Fresh eyes find different problems."
   },
@@ -15380,7 +15383,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2108, rank: 1, role: "generalist", topic: "Just-in-Time Admin Access", difficulty: "INTERMEDIATE",
     q: "What is the main benefit of just-in-time privileged access?",
-    options: ["Elevated rights exist only for a short approved period","Rights are shared by the whole team","Admins never need to authenticate, again","It removes the need for audit logs, entirely for those accounts"],
+    options: ["Elevated rights exist only for a short approved period","Rights are shared by the whole team","Admins never need to authenticate again","It removes the need for audit logs, entirely for those accounts"],
     correct: 0, why: "Temporary elevation shrinks the time a stolen admin account is useful and creates approval records.",
     hint: "Rights only when needed."
   },
@@ -15516,14 +15519,14 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2127, rank: 1, role: "generalist", topic: "Residual Risk Acceptance", difficulty: "INTERMEDIATE",
     q: "What is residual risk?",
-    options: ["The risk of a failed audit, only","The risk of staff retiring, early","The risk that remains after controls are applied","The risk that was removed"],
+    options: ["Only the risk of a failed audit","The risk of staff retiring early","The risk that remains after controls are applied","The risk that was removed"],
     correct: 2, why: "No control removes all risk, so the remainder must be recorded and accepted by someone with authority.",
     hint: "What is left over."
   },
   {
     id: 2128, rank: 1, role: "generalist", topic: "Process Hollowing", difficulty: "INTERMEDIATE",
     q: "What does process hollowing allow malware to do?",
-    options: ["Remove all logs, from the system","Run malicious code inside a legitimate process","Speed up the CPU, temporarily","Encrypt the whole disk, quickly"],
+    options: ["Remove all logs, from the system","Run malicious code inside a legitimate process","Temporarily speed up the CPU","Quickly encrypt the whole disk"],
     correct: 1, why: "The malware starts a trusted process in a suspended state and replaces its memory, so it looks legitimate in the process list.",
     hint: "A trusted shell with hostile contents."
   },
@@ -15551,7 +15554,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2132, rank: 1, role: "generalist", topic: "Control Framework Mapping", difficulty: "INTERMEDIATE",
     q: "Why do organisations map their controls to frameworks such as ISO 27001 or NIST CSF?",
-    options: ["To avoid being audited, ever","To replace the need for risk assessment","To reduce the number of staff","To show coverage and gaps"],
+    options: ["To avoid ever being audited","To replace the need for risk assessment","To reduce the number of staff","To show coverage and gaps"],
     correct: 3, why: "Mapping reveals missing controls and lets one piece of evidence satisfy multiple requirements.",
     hint: "Cover, compare, reuse."
   },
@@ -15722,14 +15725,14 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 2156, rank: 1, role: "generalist", topic: "DNS Exfiltration Pattern", difficulty: "INTERMEDIATE",
     exhibit: "DNS QUERIES (host 10.0.8.14)\n4f2a9c01b7e3d5.cdn-sync.example-bad.net  TXT\n88e1d07fa2c9b4.cdn-sync.example-bad.net  TXT\n3b7c55e0d19a6f.cdn-sync.example-bad.net  TXT\n... 2,400 more in 10 minutes",
     q: "Which DNS log pattern is most consistent with data exfiltration?",
-    options: ["A few lookups of well-known sites","Long random-looking subdomains to one external domain","Lookups of the internal mail server, only","Occasional lookups of the vendor update server"],
+    options: ["A few lookups of well-known sites","Long random-looking subdomains to one external domain","Only lookups of the internal mail server","Occasional lookups of the vendor update server"],
     correct: 1, why: "Attackers encode stolen data into subdomain labels, leading to many unusually long unique queries to one domain.",
     hint: "Data hidden in names."
   },
   {
     id: 2157, rank: 1, role: "generalist", topic: "Pass-the-Hash Concept", difficulty: "INTERMEDIATE",
     q: "What does a pass-the-hash attack let an attacker do?",
-    options: ["Authenticate using a captured hash","Crack hashes instantly, with no tools","Decrypt the whole disk, offline","Change a user's hash, remotely with no rights"],
+    options: ["Authenticate using a captured hash","Crack hashes instantly, with no tools","Decrypt the whole disk offline","Change a user's hash, remotely with no rights"],
     correct: 0, why: "In some protocols the hash itself is the credential, so stolen hashes can be reused to move laterally.",
     hint: "The hash is enough."
   },
@@ -15836,7 +15839,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2172, rank: 1, role: "generalist", topic: "Governance and Risk", difficulty: "INTERMEDIATE",
     q: "A project cannot meet the password policy for a legacy system before launch. What is the BEST approach?",
-    options: ["Change the policy","Request a time-limited exception with compensating controls, approved by the risk owner","Ignore the policy","Delay the launch, indefinitely"],
+    options: ["Change the policy","Request a time-limited exception with compensating controls, approved by the risk owner","Ignore the policy","Delay the launch indefinitely"],
     correct: 1, why: "Delaying the launch is the runner-up, but it may be unnecessary when compensating controls can contain the risk; a time-limited exception approved by the risk owner records the decision, duration and mitigation, which changing or ignoring the policy does not.",
     hint: "Document the deviation."
   },
@@ -16018,7 +16021,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2197, rank: 1, role: "generalist", topic: "False Positive Tuning", difficulty: "INTERMEDIATE",
     q: "A detection fires 300 times a day, almost all from a legitimate backup agent. What is the best action?",
-    options: ["Raise the severity","Tune the rule with a narrow, documented exception","Ignore the alerts, in the queue","Disable the rule, permanently"],
+    options: ["Raise the severity","Tune the rule with a narrow, documented exception","Ignore the alerts, in the queue","Disable the rule permanently"],
     correct: 1, why: "Narrow exceptions cut noise without removing coverage, whereas disabling the rule creates a blind spot.",
     hint: "Tune, do not turn off."
   },
@@ -16459,7 +16462,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2258, rank: 2, role: "generalist", topic: "Insider Data Theft Handling", difficulty: "ADVANCED",
     q: "HR reports an employee about to resign who has downloaded large amounts of data. What should come first?",
-    options: ["Preserve logs and involve legal and HR","Post a warning to all staff","Confront the employee, immediately","Delete the data, from the laptop and the employee's cloud accounts"],
+    options: ["Preserve logs and involve legal and HR","Post a warning to all staff","Confront the employee immediately","Delete the data, from the laptop and the employee's cloud accounts"],
     correct: 0, why: "Evidence and process come first so that any action is lawful, fair and supported by records.",
     hint: "Evidence before confrontation."
   },
@@ -16665,7 +16668,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2287, rank: 2, role: "generalist", topic: "Containment Business Trade-off", difficulty: "ADVANCED",
     q: "A critical production database shows signs of compromise. Which option best balances containment and business continuity?",
-    options: ["Switch it off with no warning, immediately","Delete the database","Restrict access paths and monitor closely","Continue as normal"],
+    options: ["Switch it off immediately, without warning anyone","Delete the database","Restrict access paths and monitor closely","Continue as normal"],
     correct: 2, why: "Targeted containment preserves service and evidence while a controlled recovery is prepared.",
     hint: "Contain without destroying."
   },
@@ -18440,11 +18443,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Content rules."
   },
   {
-    id: 2531, rank: 2, role: "generalist", type: "true-false", topic: "Identity and Access", difficulty: "ADVANCED",
-    q: "True or False: MFA fatigue attacks rely on flooding a user with approval prompts until they accept one.",
-    options: ["False","True"],
-    correct: 1, why: "Attackers hope the user approves to stop the prompts.",
-    hint: "Prompt bombing."
+    id: 2531, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/api/orders/<int:order_id>')\n@login_required\ndef get_order(order_id):\n    order = Order.query.get_or_404(order_id)\n    return jsonify(order.to_dict())",
+    q: "Signed-in customers view their orders through this endpoint. What is the flaw?",
+    options: ["Order numbers should be strings, because integers can overflow for large shops","It never checks that the order belongs to the caller, so changing the ID reveals other customers' orders","Returning JSON instead of HTML means the order cannot be printed by the customer","get_or_404 tells attackers which order numbers do not exist, which lets them count the shop's total orders over time"],
+    correct: 1, why: "Being signed in is not the same as being authorised for this object. Check that order.customer_id matches the current user (an insecure direct object reference).",
+    hint: "Signed in, but allowed to see this one?"
   },
   {
     id: 2532, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18454,11 +18458,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "GDPR sets a deadline for the regulator."
   },
   {
-    id: 2533, rank: 2, role: "generalist", type: "true-false", topic: "Identity and Access", difficulty: "ADVANCED",
-    q: "True or False: Adding a unique salt to each password hash means attackers can no longer guess the passwords.",
-    options: ["False","True"],
-    correct: 0, why: "Salting defeats precomputed tables but guessing is still possible; slow hashing and strong passwords remain important.",
-    hint: "Unique per password."
+    id: 2533, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/account')\n@login_required\ndef account(): ...\n\n@app.route('/admin/users/<int:uid>/delete', methods=['POST'])\ndef delete_user(uid):\n    User.query.filter_by(id=uid).delete()\n    db.session.commit()",
+    q: "A reviewer compares two routes in the same file. What is the most serious issue?",
+    options: ["The delete route uses POST, while deletions must always use the DELETE method","Deleting users permanently loses their history, so accounts should be disabled instead","The admin delete route has no authentication or admin check, so anyone can delete accounts","The account route is missing a return value, so the page will appear blank"],
+    correct: 2, why: "The destructive admin route lacks both login and role checks. Require authentication and an administrator role on every admin endpoint.",
+    hint: "Compare the decorators."
   },
   {
     id: 2534, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18468,11 +18473,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Keep operating."
   },
   {
-    id: 2535, rank: 2, role: "generalist", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "True or False: The 3-2-1 backup rule recommends three copies on two media types with one copy off-site.",
-    options: ["False","True"],
-    correct: 1, why: "This spreads risk across media and locations.",
-    hint: "Three two one."
+    id: 2535, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "<?php\nsession_start();\nif (check_login($_POST['user'], $_POST['pass'])) {\n    $_SESSION['user'] = $_POST['user'];\n    header('Location: /dashboard');\n}",
+    q: "This PHP login keeps the same session after a successful sign-in. Which attack does that enable?",
+    options: ["Session fixation: an attacker who planted a session ID before login can use it once the victim signs in","Brute force, because the script does not record how long each login attempt takes or which addresses they come from","Cross-site scripting, because the user name is stored in the session array","SQL injection, because the session file is written to the database"],
+    correct: 0, why: "The session ID should be replaced at login (session_regenerate_id(true)) so a pre-set ID gains nothing.",
+    hint: "Does the session ID change at login?"
   },
   {
     id: 2536, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18482,11 +18488,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Time to recover."
   },
   {
-    id: 2537, rank: 2, role: "generalist", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "True or False: DMARC tells receiving mail servers how to treat messages that fail SPF and DKIM checks.",
-    options: ["False","True"],
-    correct: 1, why: "A DMARC policy can ask receivers to monitor quarantine or reject.",
-    hint: "Policy for failures."
+    id: 2537, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "resp = make_response(redirect('/home'))\nresp.set_cookie('session', token)\nreturn resp",
+    q: "After login, the app sets its session cookie as shown. What should a reviewer flag?",
+    options: ["The cookie name session is too obvious, so it should be renamed to something random","Redirecting before the page finishes loading means the browser may not save the cookie, so users are signed out again","Tokens should be stored in local storage, which is safer than any cookie","The cookie lacks HttpOnly, Secure and SameSite, so scripts can read it and it may travel over HTTP"],
+    correct: 3, why: "Session cookies should be HttpOnly (no script access), Secure (HTTPS only) and SameSite to limit cross-site sending.",
+    hint: "Which cookie attributes are missing?"
   },
   {
     id: 2538, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18496,11 +18503,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Data loss limit."
   },
   {
-    id: 2539, rank: 2, role: "generalist", type: "true-false", topic: "Governance and Risk", difficulty: "ADVANCED",
-    q: "True or False: A risk is a certain event that has already happened to the organisation.",
-    options: ["False","True"],
-    correct: 0, why: "Risk is the possibility of loss, combining likelihood and impact.",
-    hint: "Possible not certain."
+    id: 2539, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "// show a welcome message from the link, e.g. /welcome#Sam\nconst name = decodeURIComponent(location.hash.substring(1));\ndocument.getElementById('greeting').innerHTML = 'Welcome, ' + name;",
+    q: "A welcome page personalises itself from the URL fragment. Which vulnerability is this?",
+    options: ["Fragments are never sent to the server, so the server logs will not show who visited","DOM-based cross-site scripting: a crafted link can inject HTML and script into the page","decodeURIComponent fails on some characters, which stops the page from loading","Using getElementById is slow on large pages, so the greeting appears late"],
+    correct: 1, why: "Writing untrusted text with innerHTML lets markup run. Use textContent, or sanitise the value before inserting it.",
+    hint: "How is the text inserted into the page?"
   },
   {
     id: 2540, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18510,11 +18518,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Identifier."
   },
   {
-    id: 2541, rank: 2, role: "generalist", type: "true-false", topic: "Security Awareness", difficulty: "ADVANCED",
-    q: "True or False: One annual training session is enough to keep phishing click rates permanently low.",
-    options: ["False","True"],
-    correct: 0, why: "Behaviour fades, so regular reinforcement and simulations work better.",
-    hint: "Repeat it."
+    id: 2541, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "if __name__ == '__main__':\n    # production start-up\n    app.run(host='0.0.0.0', port=80, debug=True)",
+    q: "An internet-facing app is started with this code. What is the main risk?",
+    options: ["Port 80 is reserved for administrators on most systems, so the app will fail to start when run as a normal service user","Binding to 0.0.0.0 means the app only accepts connections from the server itself","Debug mode exposes detailed errors and an interactive debugger that can run code on the server","Running the built-in server is fine for production as long as debug output is logged"],
+    correct: 2, why: "Debug mode leaks stack traces and enables the Werkzeug debugger, which allows code execution. Disable debug and use a production server behind HTTPS.",
+    hint: "What does debug mode add?"
   },
   {
     id: 2542, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18524,12 +18533,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Context."
   },
   {
-    id: 2543, rank: 2, role: "generalist", type: "true-false", topic: "Threat Detection", difficulty: "ADVANCED",
-    exhibit: "08:55 SIGNIN user=m.ortiz src=London GB\n09:03 SIGNIN user=m.ortiz src=Singapore SG",
-    q: "True or False: In this log the second sign-in is suspicious because it is impossible for the user to travel that far in the time.",
-    options: ["False","True"],
-    correct: 1, why: "Impossible travel suggests a stolen session or credentials.",
-    hint: "Check the places."
+    id: 2543, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "function createResetToken(userId) {\n  const token = Math.random().toString(36).substring(2);\n  saveToken(userId, token);   // no expiry\n  return token;\n}",
+    q: "Password reset links use tokens from this function. What makes the scheme unsafe?",
+    options: ["Math.random is not cryptographically secure, and the token never expires","toString(36) produces lower-case letters, and the token is saved per user","The token is shorter than a UUID, and the function is not async","The user ID is passed in, and the function returns the token to its caller"],
+    correct: 0, why: "Reset tokens need a cryptographically secure generator (crypto.randomBytes) and a short expiry, and should be single use.",
+    hint: "Think about how guessable it is and how long it lasts."
   },
   {
     id: 2544, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
@@ -18540,11 +18549,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Do the sum."
   },
   {
-    id: 2545, rank: 2, role: "generalist", type: "true-false", topic: "Privacy and Data Protection", difficulty: "ADVANCED",
-    q: "True or False: Data classification labels are mainly used to decide which department pays for storage.",
-    options: ["False","True"],
-    correct: 0, why: "Labels drive handling rules and the controls data needs.",
-    hint: "Label drives controls."
+    id: 2545, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/checkout', methods=['POST'])\ndef checkout():\n    item = request.json['item_id']\n    qty = int(request.json['qty'])\n    total = float(request.json['price']) * qty\n    charge(current_user, total)",
+    q: "An online shop calculates the order total like this. What is the flaw?",
+    options: ["Converting the quantity with int() will reject orders for fractions of an item","Floats can cause rounding errors of a fraction of a penny on very large orders, which will upset the finance team later","The item ID is read but never used, which wastes a database query","The price comes from the client, so a buyer can edit the request and pay whatever they like"],
+    correct: 3, why: "Prices and totals must be calculated on the server from trusted data. Look up the price for item_id rather than accepting it from the request.",
+    hint: "Which values does the server trust?"
   },
   {
     id: 2546, rank: 3, role: "generalist", topic: "Governance and Risk", difficulty: "EXPERT",
@@ -19560,11 +19570,11 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "The tool runs inside the app while it executes."
   },
   {
-    id: 2689, rank: 2, role: "pentest", type: "true-false", topic: "Governance and Risk", difficulty: "ADVANCED",
-    q: "True or False: Mapping findings to a control framework shows which control objectives are not met.",
+    id: 2689, rank: 2, role: "pentest", type: "true-false", topic: "Finding Prioritisation", difficulty: "ADVANCED",
+    q: "True or False: A finding's business priority can differ from its technical severity once asset value and exposure are considered.",
     options: ["False","True"],
-    correct: 1, why: "It links technical issues to governance requirements.",
-    hint: "Link to controls."
+    correct: 1, why: "Context such as exposure, data sensitivity and compensating controls can raise or lower priority relative to the raw severity score.",
+    hint: "Context matters."
   },
   {
     id: 2690, rank: 2, role: "pentest", topic: "Assessment Practice", difficulty: "ADVANCED",
@@ -20480,11 +20490,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Top ten."
   },
   {
-    id: 2819, rank: 2, role: "security-engineering", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "True or False: Threat modelling is most useful when done early in design.",
-    options: ["False","True"],
-    correct: 1, why: "Design changes are cheaper than later fixes.",
-    hint: "Early."
+    id: 2819, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/reports')\ndef report():\n    name = request.args['file']\n    return send_file(os.path.join('/srv/reports', name))",
+    q: "This Flask route serves report files to signed-in staff. What is the main flaw?",
+    options: ["Reports should be zipped before sending, to save bandwidth for staff on slow links","A file name such as ../../etc/passwd escapes the reports folder, so any readable file can be fetched","The route uses GET instead of POST, so file names end up in browser history, proxy logs and analytics tools","send_file is slower than a static web server, so the route will struggle under load"],
+    correct: 1, why: "os.path.join keeps the ../ sequences, so the path is not confined to /srv/reports. Resolve the path and check it stays inside the base folder, or map IDs to files.",
+    hint: "Where can the final path point?"
   },
   {
     id: 2820, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -20494,11 +20505,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Per app."
   },
   {
-    id: 2821, rank: 2, role: "security-engineering", type: "true-false", topic: "Identity and Access", difficulty: "ADVANCED",
-    q: "True or False: Long-lived access tokens reduce risk because they lower the number of times tokens are issued.",
-    options: ["False","True"],
-    correct: 0, why: "Short lifetimes limit the value of stolen tokens.",
-    hint: "Short is safer."
+    id: 2821, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/preview')\ndef preview():\n    url = request.args['url']\n    page = requests.get(url, timeout=5)\n    return extract_title(page.text)",
+    q: "A link-preview feature fetches any URL a user supplies. Which flaw does this code introduce?",
+    options: ["Server-side request forgery: users can make the server call internal hosts or the cloud metadata service","The five-second timeout is too short, so previews fail for slower external websites and users see an empty card","Titles extracted from pages may contain emoji, which can break the preview layout","Fetching pages without caching wastes bandwidth when many users share the same link"],
+    correct: 0, why: "The server fetches attacker-chosen URLs from inside the network, reaching internal services such as 169.254.169.254. Allow only expected schemes and hosts and block internal ranges.",
+    hint: "Who is really making the request, and from where?"
   },
   {
     id: 2822, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -20508,12 +20520,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Policy."
   },
   {
-    id: 2823, rank: 2, role: "security-engineering", type: "true-false", topic: "Identity and Access", difficulty: "ADVANCED",
-    exhibit: "Service account svc-backup\nLast password change: 1,620 days ago\nMember of: Domain Admins",
-    q: "True or False: Service accounts should use unique credentials that are rotated and scoped.",
-    options: ["False","True"],
-    correct: 1, why: "Shared static credentials are hard to audit.",
-    hint: "Unique."
+    id: 2823, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "parser = etree.XMLParser(resolve_entities=True, no_network=False)\ndoc = etree.fromstring(request.data, parser)\nprint(doc.findtext('customer/name'))",
+    q: "An API accepts XML orders from partners and parses them as shown. What is the risk?",
+    options: ["XML is slower to parse than JSON, so partner orders will be processed with a noticeable delay at busy times of day","The customer name is printed to the console, which fills the server logs over time","Partners might send orders with missing fields, which raises an exception in the parser","External entities are resolved, so a crafted document can read local files or reach internal URLs (XXE)"],
+    correct: 3, why: "Entity resolution with network access enables XML external entity attacks. Disable entity resolution and DTDs, or use a hardened parser such as defusedxml.",
+    hint: "What can a DOCTYPE declaration make the parser do?"
   },
   {
     id: 2824, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -20523,11 +20535,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Provenance."
   },
   {
-    id: 2825, rank: 2, role: "security-engineering", type: "true-false", topic: "Network Security", difficulty: "ADVANCED",
-    q: "True or False: Segmentation makes lateral movement easier because systems are isolated.",
-    options: ["False","True"],
-    correct: 0, why: "Segmentation isolates systems, which limits lateral movement rather than making it easier.",
-    hint: "Contain."
+    id: 2825, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "def current_user(request):\n    token = request.headers['Authorization'].split()[1]\n    claims = jwt.decode(token, options={\"verify_signature\": False})\n    return User.get(claims['sub'])",
+    q: "This helper identifies the caller from a bearer token. What is the critical flaw?",
+    options: ["Splitting the header on spaces fails when clients send the scheme in lower case","The token's signature is never checked, so anyone can forge a token for any user ID","User.get will raise an unhandled error if the user has been deleted since the token was issued, causing an outage","Bearer tokens should be read from a cookie, because headers are not sent over HTTPS"],
+    correct: 1, why: "Decoding without signature verification trusts whatever claims the client writes. Verify the signature with the expected key and algorithm, plus expiry and audience.",
+    hint: "Who could have produced this token?"
   },
   {
     id: 2826, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -20537,11 +20550,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Code."
   },
   {
-    id: 2827, rank: 2, role: "security-engineering", type: "true-false", topic: "Application Security", difficulty: "ADVANCED",
-    q: "True or False: Build pipeline credentials must be protected as carefully as production credentials.",
-    options: ["False","True"],
-    correct: 1, why: "A compromised pipeline can change what is deployed.",
-    hint: "Pipeline is a target."
+    id: 2827, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "def save_password(user, password):\n    user.pw_hash = hashlib.sha256(password.encode()).hexdigest()\n    user.save()",
+    q: "A team stores user passwords with this function. Why will a security review reject it?",
+    options: ["SHA-256 output is 64 characters, which is too long for most database password columns and will be truncated","The function should also store the plain password so that support staff can help users","A fast, unsalted hash lets attackers crack leaked hashes quickly and match identical passwords","hexdigest returns a string, while password hashes must always be stored as raw bytes"],
+    correct: 2, why: "General-purpose hashes are built for speed and, without a salt, identical passwords share a hash. Use a slow, salted password hash such as bcrypt, scrypt or Argon2.",
+    hint: "How quickly can a leaked hash be guessed?"
   },
   {
     id: 2828, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -20551,25 +20565,28 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Composition."
   },
   {
-    id: 2829, rank: 2, role: "security-engineering", type: "true-false", topic: "Cryptography", difficulty: "ADVANCED",
-    q: "True or False: Certificate validation can be turned off safely in production to avoid errors.",
-    options: ["False","True"],
-    correct: 0, why: "Disabling validation removes protection against impersonation.",
-    hint: "Do not disable."
+    id: 2829, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "resp = requests.post(\n    'https://payments.partner.example/api/charge',\n    json=payload,\n    verify=False)",
+    q: "A payment client calls a partner API like this to avoid certificate errors in production. What is the problem?",
+    options: ["Certificate checks are disabled, so a network attacker can intercept or alter the payment traffic","Sending JSON instead of form data makes the request larger and slower to process","The URL should use plain http instead of https, because certificate errors only ever occur when TLS is used","requests.post does not retry, so a dropped connection will lose the payment silently"],
+    correct: 0, why: "verify=False accepts any certificate, enabling man-in-the-middle attacks. Fix the trust chain or pin the partner's CA instead of disabling validation.",
+    hint: "Who is the client really talking to?"
   },
   {
-    id: 2830, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
-    q: "A site's API sends 'Access-Control-Allow-Origin: *' with credentials enabled. What is the problem?",
-    options: ["Images will not load","The cookie will expire","The API will be slow","Any origin may read authenticated responses, exposing data to malicious sites"],
-    correct: 3, why: "Allow-Origin * with credentials means any origin may read authenticated responses, so malicious sites can steal data.",
-    hint: "Wildcard."
+    id: 2830, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "# helper runs as root; path is supplied by a local user\nif os.access(path, os.R_OK):\n    with open(path) as f:\n        return f.read()",
+    q: "A privileged helper checks a user-supplied path before reading it. What is the flaw?",
+    options: ["os.access is deprecated in recent Python versions, so the check will be removed in a future release of the language","Reading the whole file into memory at once is slow for large files and should be replaced with streaming","The function should catch FileNotFoundError, or a missing file will crash the helper and its callers","The path can be swapped for a symlink between the check and the open, so the helper reads files the user cannot"],
+    correct: 3, why: "This is a time-of-check to time-of-use race. Drop privileges to the user before opening, or open first and check the opened file descriptor.",
+    hint: "What can change between the two calls?"
   },
   {
-    id: 2831, rank: 2, role: "security-engineering", type: "true-false", topic: "Endpoint and Malware", difficulty: "ADVANCED",
-    q: "True or False: Immutable infrastructure replaces servers rather than patching them in place.",
-    options: ["False","True"],
-    correct: 1, why: "Immutable infrastructure replaces servers instead of patching in place, reducing configuration drift.",
-    hint: "Replace."
+    id: 2831, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/hello')\ndef hello():\n    name = request.args.get('name', 'guest')\n    return render_template_string('<h1>Hello ' + name + '</h1>')",
+    q: "A greeting page builds its template from a query parameter. Which vulnerability is present?",
+    options: ["Missing HTML escaping only changes how the name looks on the page, so the issue is purely cosmetic for users","Using a default value of guest exposes which users have not yet signed in","The page should be cached, because rendering on every request wastes server time","Server-side template injection: input such as {{7*7}} is evaluated and can lead to code execution"],
+    correct: 3, why: "Concatenating input into the template source lets the template engine execute it. Pass user data as a variable to a fixed template instead.",
+    hint: "Is the input treated as data or as template code?"
   },
   {
     id: 2832, rank: 2, role: "security-engineering", topic: "Secure Engineering Practice", difficulty: "ADVANCED",
@@ -21166,7 +21183,7 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pre-deploy."
   },
   {
-    id: 2916, rank: 3, role: "cloud-security", topic: "Acronym: SOAR (R)", difficulty: "EXPERT",
+    id: 2916, rank: 3, role: "cloud-security", topic: "Alert Automation", difficulty: "EXPERT",
     q: "The same cloud alert recurs weekly and each time an analyst repeats five manual steps. What is the best design?",
     options: ["Auto-close the alert type","A playbook that automates enrichment and containment, with approval before disruptive actions","Email the on-call group each time","Handle each alert manually for control"],
     correct: 1, why: "A playbook that automates enrichment and containment, with approval before disruptive actions, removes the repeated manual steps safely.",
@@ -25596,18 +25613,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Clean up and use sanctioned sharing."
   },
   {
-    id: 3543, rank: 2, role: "generalist", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "A vulnerability with a high severity score always has the highest remediation priority.",
-    options: ["False","True"],
-    correct: 0, why: "Exposure, exploitation and asset value change priority.",
-    hint: "Context matters."
+    id: 3543, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "app.post('/login', async (req, res) => {\n  const user = await db.collection('users')\n    .findOne({ username: req.body.username, password: req.body.password });\n  if (user) return startSession(res, user);\n  res.status(401).end();\n});",
+    q: "This Node.js login queries MongoDB directly with the request body. Which problem is most serious?",
+    options: ["MongoDB is slower than SQL databases for logins, so users will wait longer","Returning status 401 tells attackers whether the account exists, which is the biggest risk because it enables enumeration","Sending {\"$ne\": null} as the password matches any user (NoSQL injection), and passwords are stored in plain text","Using async functions means two users could be signed in to the same session"],
+    correct: 2, why: "Request values can be objects with query operators, bypassing the check, and comparing the stored password directly means it is kept unhashed. Validate types and verify a password hash.",
+    hint: "What if a value is an object instead of a string?"
   },
   {
-    id: 3544, rank: 2, role: "generalist", type: "true-false", topic: "Identity and Access", difficulty: "ADVANCED",
-    q: "Number matching in an authenticator app can reduce the success of prompt-bombing attacks.",
-    options: ["False","True"],
-    correct: 1, why: "Users must enter a code shown on the login screen.",
-    hint: "Match the number."
+    id: 3544, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "window.addEventListener('message', (event) => {\n  const cmd = JSON.parse(event.data);\n  if (cmd.action === 'setToken') localStorage.setItem('token', cmd.value);\n});",
+    q: "A web app accepts messages from an embedded widget with this listener. What is missing?",
+    options: ["A try/catch around JSON.parse, which is the only security issue in the code","Any check of event.origin, so any site that frames or opens the app can send it commands","A call to preventDefault, without which the browser shows the message to the user","A loop over all messages, because the listener handles only the first one it receives"],
+    correct: 1, why: "postMessage handlers must verify event.origin against an expected value before acting, or any window can drive them.",
+    hint: "Who is allowed to send the message?"
   },
   {
     id: 3545, rank: 2, role: "generalist", type: "true-false", topic: "Hash Collisions", difficulty: "ADVANCED",
@@ -25816,11 +25835,11 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Transfer not removal."
   },
   {
-    id: 3574, rank: 4, role: "generalist", type: "true-false", topic: "Governance and Risk", difficulty: "EXPERT",
-    q: "Residual risk is the risk that remains after controls are applied.",
+    id: 3574, rank: 4, role: "generalist", type: "true-false", topic: "Risk Appetite", difficulty: "EXPERT",
+    q: "Residual risk should be compared with risk appetite to decide whether further treatment is needed.",
     options: ["False","True"],
-    correct: 1, why: "It is compared with appetite to decide next steps.",
-    hint: "After controls."
+    correct: 1, why: "If what remains exceeds appetite, the owner must treat it further or formally escalate; within appetite it can be accepted and monitored. So the statement is true.",
+    hint: "Compare it with what is tolerable."
   },
   {
     id: 3575, rank: 4, role: "generalist", type: "true-false", topic: "Audit Scope", difficulty: "EXPERT",
@@ -27566,18 +27585,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Little to steal, little to reuse."
   },
   {
-    id: 3820, rank: 2, role: "security-engineering", topic: "Certificate Validation (Tricky)", difficulty: "ADVANCED",
-    q: "An app disables certificate validation to avoid errors in production. What is the main consequence?",
-    options: ["It becomes faster and therefore safer for users in production","It gains stronger authentication of the server","It becomes vulnerable to impersonation of servers","It encrypts less data across the connection"],
-    correct: 2, why: "Disabling certificate validation lets an attacker impersonate the server undetected.",
-    hint: "Impersonation."
+    id: 3820, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "uint32_t count = read_u32(packet);\nrecord_t *items = malloc(count * sizeof(record_t));\nfor (uint32_t i = 0; i < count; i++)\n    parse_record(packet, &items[i]);",
+    q: "A network parser allocates space for a record count taken from the packet. What is the vulnerability?",
+    options: ["malloc is slower than calloc, so the parser will fall behind whenever packets arrive faster than usual","uint32_t cannot hold negative numbers, so packets that declare a negative count are silently ignored by the loop","A huge count makes the size calculation wrap, so a small buffer is allocated and then overflowed","Records are parsed one at a time, so a single malformed record stops all of the remaining records from loading"],
+    correct: 2, why: "count * sizeof(record_t) can overflow and wrap to a small value. Check count against a sane maximum and use an overflow-checked allocation such as calloc or reallocarray.",
+    hint: "What happens to the multiplication when count is very large?"
   },
   {
-    id: 3821, rank: 2, role: "security-engineering", topic: "Immutable Infrastructure (Tricky)", difficulty: "ADVANCED",
-    q: "What is a key benefit of immutable infrastructure?",
-    options: ["Servers are patched by hand","Servers cannot be rolled back","Servers are replaced rather than changed, reducing drift","Servers never need base images"],
-    correct: 2, why: "Immutable infrastructure replaces servers instead of changing them, which reduces drift.",
-    hint: "Replace."
+    id: 3821, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "username = request.form['username']\nlog.info('Failed login for ' + username)",
+    q: "Failed sign-ins are logged with the submitted user name as shown. What is the security problem?",
+    options: ["Failed logins should be logged at warning level, otherwise the security team will never notice repeated attacks","Logging the user name breaks privacy law in every country, so failed logins must never record who tried to sign in","A name containing a line break can forge extra log entries, such as a fake successful login","String concatenation in log calls is slow, so the logger should use lazy formatting to avoid wasting CPU time"],
+    correct: 2, why: "Unsanitised input in logs allows log injection, which can mislead investigators or downstream parsers. Encode or strip control characters, or use structured logging fields.",
+    hint: "What if the input contains a newline?"
   },
   {
     id: 3822, rank: 2, role: "security-engineering", topic: "mTLS Meaning", difficulty: "ADVANCED",
@@ -27587,11 +27608,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Both."
   },
   {
-    id: 3823, rank: 2, role: "security-engineering", topic: "Policy Header Choice", difficulty: "ADVANCED",
-    q: "Which header limits where a page may load scripts from?",
-    options: ["Strict-Transport-Security","Content-Security-Policy","X-Frame-Options","Referrer-Policy"],
-    correct: 1, why: "Content-Security-Policy limits where a page may load scripts and other content from.",
-    hint: "CSP."
+    id: 3823, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "function merge(target, src) {\n  for (const key in src) {\n    if (typeof src[key] === 'object') merge(target[key] ??= {}, src[key]);\n    else target[key] = src[key];\n  }\n}\nmerge(settings, JSON.parse(req.body));",
+    q: "A Node.js service merges user-supplied JSON into its settings object. Which vulnerability does this allow?",
+    options: ["Recursion means a deeply nested document is merged slowly, so the request will time out on busy servers","Prototype pollution: a __proto__ key adds properties to every object, which can bypass checks or crash the app","JSON.parse cannot read numbers larger than 2^53, so some settings values will lose precision when they are merged","The ??= operator is not supported by older browsers, so the merge fails for users who run out-of-date software"],
+    correct: 1, why: "Recursive merges that accept __proto__ or constructor keys modify Object.prototype. Skip those keys, use Object.create(null) targets or a vetted merge library.",
+    hint: "Which special keys does every object inherit through?"
   },
   {
     id: 3824, rank: 2, role: "security-engineering", topic: "Break Glass Alert", difficulty: "ADVANCED",
@@ -27609,18 +27631,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Third-party."
   },
   {
-    id: 3826, rank: 2, role: "security-engineering", type: "true-false", topic: "Privacy and Data Protection", difficulty: "ADVANCED",
-    q: "An overly permissive CORS configuration can expose data to untrusted origins.",
-    options: ["False","True"],
-    correct: 1, why: "Origins matter. So the statement is true.",
-    hint: "Origins."
+    id: 3826, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "KEY = load_key()\ndef encrypt_record(data: bytes) -> bytes:\n    cipher = AES.new(KEY, AES.MODE_ECB)\n    return cipher.encrypt(pad(data, 16))",
+    q: "Customer records are encrypted with this function. Which weakness should be fixed?",
+    options: ["AES is too slow for databases, so a stream cipher such as RC4 would be safer here","Padding to 16 bytes wastes storage, so records should be truncated to a block instead","ECB mode encrypts identical blocks identically and gives no integrity, so patterns leak and edits go unnoticed","The key is loaded once at start-up, which means it can never be rotated by operations without restarting every service"],
+    correct: 2, why: "ECB reveals repeated plaintext blocks and offers no authentication. Use an authenticated mode such as AES-GCM with a unique nonce per record.",
+    hint: "What happens to two identical blocks?"
   },
   {
-    id: 3827, rank: 2, role: "security-engineering", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "Verifying signatures on updates helps detect tampering.",
-    options: ["False","True"],
-    correct: 1, why: "Verifying signatures on updates detects tampering, so the statement is true.",
-    hint: "Signature."
+    id: 3827, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/api/profile', methods=['PATCH'])\n@login_required\ndef update_profile():\n    for field, value in request.json.items():\n        setattr(current_user, field, value)\n    db.session.commit()",
+    q: "Users can edit their profile through this endpoint. What is the main security flaw?",
+    options: ["PATCH is not a standard HTTP method, so some proxies will block the requests","Any field can be set, so a user can send {\"role\": \"admin\"} and raise their own privileges","Committing after every request causes too many separate writes for the database to handle during busy periods","login_required should come before the route decorator, or the check is ignored"],
+    correct: 1, why: "Copying every client-supplied field onto the model is mass assignment. Allow-list the editable fields such as display name and phone.",
+    hint: "Which fields can the client choose?"
   },
   {
     id: 3828, rank: 2, role: "security-engineering", topic: "Dormant Admin Account", difficulty: "ADVANCED",
@@ -27651,11 +27675,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Reproducible."
   },
   {
-    id: 3832, rank: 2, role: "security-engineering", type: "true-false", topic: "Security Practice", difficulty: "ADVANCED",
-    q: "Letting any internal host reach any database is acceptable if the perimeter is strong.",
-    options: ["False","True"],
-    correct: 0, why: "Internal restriction limits lateral movement. So the statement is false.",
-    hint: "Restrict."
+    id: 3832, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
+    exhibit: "@app.route('/login', methods=['POST'])\ndef login():\n    user = authenticate(request.form)\n    login_user(user)\n    return redirect(request.args.get('next', '/'))",
+    q: "After signing in, users are sent to the page in the next parameter. What flaw does this create?",
+    options: ["An open redirect: a phishing link can send users to an attacker's site after a real login","Redirecting after login breaks the browser back button for most users, who then have to sign in all over again","The default of / sends every user to the home page instead of their dashboard","Form data should be read as JSON, because form posts are not supported by modern browsers"],
+    correct: 0, why: "An unvalidated next URL lets attackers bounce victims from the trusted login page to a malicious site. Allow only relative paths or a list of known destinations.",
+    hint: "Where can next point?"
   },
   {
     id: 3833, rank: 3, role: "security-engineering", topic: "Key Compromise Response", difficulty: "EXPERT",
@@ -33573,11 +33598,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Space divided by rate, converted to days."
   },
   {
-    id: 4633, rank: 2, role: "security-engineering", type: "true-false", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
-    q: "True or false: Issued 20 May 2025, 60 days, renew at two thirds: date = 19 Jul 2025.",
-    options: ["False","True"],
-    correct: 0, why: "Two thirds of 60 = 40 days after issue. Remember: two thirds of the lifetime.",
-    hint: "Two thirds of the lifetime."
+    id: 4633, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "@app.after_request\ndef cors(resp):\n    resp.headers['Access-Control-Allow-Origin'] = request.headers.get('Origin', '*')\n    resp.headers['Access-Control-Allow-Credentials'] = 'true'\n    return resp",
+    q: "An internal API adds these CORS headers to every response. Why is this dangerous?",
+    options: ["Adding headers after each request makes every response slower for API clients","The wildcard default means browsers will refuse every request from the company's own site, breaking the front end","Credentials should never be sent to an API, so the header just wastes bandwidth","Any website's origin is echoed back with credentials allowed, so other sites can read users' data"],
+    correct: 3, why: "Reflecting any Origin with Allow-Credentials lets a malicious page make authenticated requests and read the responses. Allow only a fixed list of trusted origins.",
+    hint: "Which sites can read the responses?"
   },
   {
     id: 4634, rank: 2, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
@@ -33639,12 +33665,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4642, rank: 2, role: "security-engineering", type: "true-false", topic: "Prioritise: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nOutdated TLS configuration | 3 | 3 | 1\nDebug endpoint enabled in production | 1 | 1 | 2\nSecrets in source repositories | 2 | 4 | 2\nNo rate limiting on login | 4 | 1 | 3",
-    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Secrets in source repositories\".",
-    options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Secrets in source repositories 16; No rate limiting on login 12; Outdated TLS configuration 9; Debug endpoint enabled in production 2. The top scores are addressed first.",
-    hint: "Compare the two scores."
+    id: 4642, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "def can_delete(user, doc):\n    try:\n        return policy_service.check(user.id, 'delete', doc.id)\n    except Exception:\n        log.warning('policy service unavailable')\n        return True",
+    q: "This authorisation check calls a central policy service. What is wrong with it?",
+    options: ["The warning should be logged at error level so that operations notice it","It fails open: whenever the policy service is down or errors, every user may delete any document","Catching Exception also catches keyboard interrupts, so the process cannot be stopped","Passing IDs instead of full objects means the policy service cannot see the document names it needs to make a decision"],
+    correct: 1, why: "Security checks should fail closed. On error, deny the action and alert, rather than granting access.",
+    hint: "What happens when the check itself breaks?"
   },
   {
     id: 4643, rank: 2, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "ADVANCED",
@@ -33655,11 +33681,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4644, rank: 2, role: "security-engineering", type: "true-false", topic: "Root Cause: Security Engineering", difficulty: "ADVANCED",
-    q: "A microservice's role can read all storage buckets, though it needs only one prefix, discovered after an unexpected data read. True or false: the most likely root cause is that permissions were granted broadly during development and never narrowed.",
-    options: ["False","True"],
-    correct: 1, why: "Dev permissions persisted. So the statement is true.",
-    hint: "Find the underlying cause."
+    id: 4644, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "with zipfile.ZipFile(upload) as z:\n    for entry in z.namelist():\n        target = os.path.join('/srv/imports', entry)\n        with open(target, 'wb') as out:\n            out.write(z.read(entry))",
+    q: "Uploaded archives are unpacked with this loop. Which flaw does it contain?",
+    options: ["Reading each entry fully into memory is slow and risky, so large files should always be streamed to disk instead of read","Zip files should be scanned for viruses before they are opened, or the server is infected","Entry names such as ../../etc/cron.d/job are not checked, so files can be written outside the folder","namelist returns names in random order, so files may be extracted in the wrong sequence"],
+    correct: 2, why: "This is a zip slip: archive entry names can contain ../ or absolute paths. Resolve each target and reject any that fall outside the destination.",
+    hint: "Where can an entry name point?"
   },
   {
     id: 4645, rank: 2, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "ADVANCED",
@@ -33693,12 +33720,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4649, rank: 2, role: "security-engineering", type: "true-false", topic: "Prioritise: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nDebug endpoint enabled in production | 5 | 1 | 2\nNo rate limiting on login | 2 | 3 | 3\nFlat network between environments | 2 | 4 | 2\nUnpinned dependencies | 3 | 3 | 3",
-    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Flat network between environments\".",
-    options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Unpinned dependencies 27; No rate limiting on login 18; Flat network between environments 16; Debug endpoint enabled in production 10. The top scores are addressed first.",
-    hint: "Compare the two scores."
+    id: 4649, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "void set_name(const char *input) {\n    char name[16];\n    strcpy(name, input);\n    store(name);\n}",
+    q: "This C function copies a user-supplied name. What is the most serious problem?",
+    options: ["A name longer than 15 characters overflows the stack buffer, which can crash or hijack the program","Sixteen characters is too short for most real names, so users will complain when their names are cut off on screen","strcpy is slower than memcpy, so the function wastes CPU time on every call","The const keyword stops the function from changing the input, so store receives nothing"],
+    correct: 0, why: "strcpy does no bounds checking, so long input overwrites adjacent stack memory. Use a bounded copy with an explicit length check, such as snprintf.",
+    hint: "What limits how much is copied?"
   },
   {
     id: 4650, rank: 2, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "ADVANCED",
@@ -33709,11 +33736,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4651, rank: 2, role: "security-engineering", type: "true-false", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
-    q: "True or false: 10 chars from 36 symbols at 10^10 guesses/s: days to exhaust = 1,544.56 days.",
-    options: ["False","True"],
-    correct: 0, why: "36^10 = 3.66×10^15; ÷ rate ÷ 86,400 = 4.23 days. Remember: space divided by rate, converted to days.",
-    hint: "Space divided by rate, converted to days."
+    id: 4651, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "void log_event(const char *user_msg) {\n    char line[256];\n    snprintf(line, sizeof line, user_msg);\n    write_log(line);\n}",
+    q: "A logging helper writes messages that come from client requests. Which vulnerability is present?",
+    options: ["snprintf truncates long messages, so some log lines will be incomplete","Log files should be written in JSON so that tools can parse them more easily","Writing to the log on every single client request will fill the server's disk within a few days of normal traffic","User input is used as the format string, so %x and %n sequences can leak or overwrite memory"],
+    correct: 3, why: "Passing untrusted text as the format string is a format string vulnerability. Use a fixed format such as snprintf(line, sizeof line, \"%s\", user_msg).",
+    hint: "Which argument is the format?"
   },
   {
     id: 4652, rank: 2, role: "security-engineering", topic: "Remediation: Security Engineering", difficulty: "ADVANCED",
