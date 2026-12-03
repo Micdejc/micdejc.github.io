@@ -90,23 +90,6 @@
  * Distinct topic labels: 35
  * Topic prefixes: Prioritise 214, Fact Check 213, Red Flag 213, Root Cause 180, Remediation 180
  *
- * -----------------------------------------------------------------
- * REVISION NOTES (quality review pass, Dec 2026)
- * -----------------------------------------------------------------
- * - Stock filler phrases removed from all options; wrong options rewritten with real wording of similar length.
- * - Weak short distractors at ranks 3-4 rewritten; hints no longer quote the answer; topic labels made neutral.
- * - Near-duplicate questions rewritten to test different points; explanations aligned with their keys.
- * - OWASP key updated (Worldwide); ambiguous keys and stem errors corrected.
- *
- * -----------------------------------------------------------------
- * REVISION NOTES (difficulty-by-rank pass)
- * -----------------------------------------------------------------
- * - Weak recall-style and padded questions at ranks 2-4 were rewritten as scenario or judgement questions
- *   with plausible distractors; padding phrases such as "as a general rule" were removed from old options.
- * - Acronym-letter questions at ranks 1-4 were replaced by role-appropriate scenario questions.
- * - Easy true/false statements at ranks 3-4 (short-form bank) were converted to single-answer scenarios.
- * - About 100 rank-3 questions were given exhibits (logs, configurations, tables, policy lines).
- * - Difficulty is judged by structure and content, not calibrated against learner results.
  */
 
 window.CYBERQUIZ_QUESTIONS = [
