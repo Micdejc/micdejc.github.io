@@ -331,9 +331,3 @@ body.terminal-mode .terminal-command #terminalCommand {
 body.terminal-mode .terminal-command #terminalCommand.typing-cursor::after {
     color: #00FF41 !important;
 }
-
-
-#consoleText1,
-#consoleText2 {
-    white-space: pre-wrap;
-}
