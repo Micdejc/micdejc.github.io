@@ -298,6 +298,10 @@ body.terminal-mode .console-intro {
     margin-left: 3px;
 }
 
+body.terminal-mode .hero-description {
+  height: 100px;
+}
+
 
 /* =========================================================
    TERMINAL CURSOR ANIMATION
