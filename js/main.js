@@ -926,23 +926,9 @@ function startConsoleAnimation() {
     const originalHTML1 = textElement1.dataset.originalHTML;
     const originalHTML2 = textElement2.dataset.originalHTML;
 
-   /*
-     * Preserve the original number of lines
-     * when clearing the descriptions.
-     */
-
-    function getEmptyLines(element) {
-
-        const lineCount = Math.max(
-            1,
-            element.innerText.split("\n").length
-        );
-
-        return "\n".repeat(lineCount);
-    }
-
-    const emptyContent1 = getEmptyLines(textElement1);
-    const emptyContent2 = getEmptyLines(textElement2);
+   // Capture original rendered heights.
+   const originalHeight1 = textElement1.getBoundingClientRect().height;
+   const originalHeight2 = textElement2.getBoundingClientRect().height;
 
     // Reset terminal.
     commandLine.style.display = "block";
@@ -957,6 +943,7 @@ function startConsoleAnimation() {
         if (!document.body.classList.contains("terminal-mode")) return;
 
         // 2. DISPLAY FIRST DESCRIPTION.
+        textElement1.style.minHeight = "";
         textElement1.innerHTML = originalHTML1;
 
         // 3. WAIT 800 MS BEFORE SECOND DESCRIPTION.
@@ -965,6 +952,7 @@ function startConsoleAnimation() {
             if (!document.body.classList.contains("terminal-mode")) return;
 
             // 4. DISPLAY SECOND DESCRIPTION.
+            textElement2.style.minHeight = "";
             textElement2.innerHTML = originalHTML2;
 
             // 5. WAIT 4 SECONDS AFTER BOTH DESCRIPTIONS APPEAR.
@@ -986,12 +974,12 @@ function startConsoleAnimation() {
                         if (!document.body.classList.contains("terminal-mode")) return;
 
                         // 9. CLEAR BOTH DESCRIPTIONS.
-                        //textElement1.innerHTML = "";
-                        //textElement2.innerHTML = "";
+                        textElement1.innerHTML = "";
+                        textElement2.innerHTML = "";
 
-                        // 9. CLEAR BOTH DESCRIPTIONS WHILE PRESERVING HEIGHT.
-                        textElement1.textContent = emptyContent1;
-                        textElement2.textContent = emptyContent2;
+                        textElement1.style.minHeight = originalHeight1 + "px";
+                        textElement2.style.minHeight = originalHeight2 + "px";
+
 
                         // 10. CLEAR CLEAR COMMAND.
                         commandElement.textContent = "";
