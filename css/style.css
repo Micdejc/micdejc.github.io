@@ -620,8 +620,7 @@
             display: grid;
             grid-template-columns: 1.35fr 0.65fr;
             gap: 80px;
-            /*align-items: center;*/
-            align-items: start;
+            align-items: center;
         }
 
         .eyebrow {
