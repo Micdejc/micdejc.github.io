@@ -306,14 +306,14 @@ body.terminal-mode .hero-description {
 /* Tablet */
 @media (max-width: 900px) {
     body.terminal-mode .hero-description {
-        height: 180px;
+        height: 170px;
     }
 }
 
 /* Mobile */
 @media (max-width: 600px) {
     body.terminal-mode .hero-description {
-        height: 220px;
+        height: 200px;
     }
 }
 
