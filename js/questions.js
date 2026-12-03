@@ -7,7 +7,9 @@
  *   type 'multiple-select': 5 options, exactly TWO correct; correct is an ascending array, e.g. [1, 3]
  *   no type: single answer, 4 options, correct is one index
  *   exhibit: plain text with line breaks (log excerpt, configuration, policy line, code snippet, table or command output);
- *            tables use " | " between columns on every line, with a header row first
+ *            tables use " | " between columns on every line, with a header row first;
+ *            story questions (topic prefix "Story") hold a short narrative of 40-90 words, and the answer
+ *            depends on noticing specific details in it (attention-to-detail questions)
  *
  * Roles (7): generalist, soc, pentest, grc, security-engineering, cloud-security, digital-forensics
  * Ranks (5): 0 = Associate, 1 = Professional, 2 = Practitioner, 3 = Architect, 4 = Expert
@@ -21,20 +23,20 @@
  * -----------------------------------------------------------------
  * Questions per role: generalist 1368, soc 618, pentest 603, grc 603, security-engineering 603, cloud-security 603, digital-forensics 602
  * Formats: single-answer 3770, multiple-select 815, true-false 415
- * With exhibit: 1246   Marked BEST in q: 373
- * Single-answer correct positions: A=948, B=951, C=925, D=946
+ * With exhibit: 1294   Marked BEST in q: 373
+ * Single-answer correct positions: A=943, B=955, C=923, D=949
  * Unique question texts: 5000 of 5000
  *
  * Difficulty profile per rank (all roles; indicators of how difficulty rises with rank):
  *   rank            n   avg q chars  avg option chars  exhibit  scenario-style  plain recall stem  true-false  multi-select
- *   0 Associate    1003           81                38      17%             36%                13%         11%           16%
- *   1 Professional 1003           88                40      23%             44%                 7%         11%           16%
- *   2 Practitioner 1002           89                42      26%             49%                 6%          8%           17%
- *   3 Architect     996           91                48      30%             52%                 0%          6%           16%
- *   4 Expert        996           98                52      29%             54%                 2%          5%           16%
+ *   0 Associate    1003           79                39      18%             38%                13%         11%           16%
+ *   1 Professional 1003           85                41      24%             46%                 7%         11%           16%
+ *   2 Practitioner 1002           87                43      27%             51%                 6%          8%           17%
+ *   3 Architect     996           88                49      31%             54%                 0%          6%           16%
+ *   4 Expert        996           96                53      30%             56%                 2%          5%           16%
  *   Per rank: Associate 1003, Professional 1003, Practitioner 1002, Architect 996, Expert 996
  *   Acronym-letter questions are kept only at rank 0 (49 questions); ranks 1-4 use scenario or judgement questions.
- *   Correct answer is the longest option in 32% of single-answer questions (chance is 25%): a residual length bias.
+ *   Correct answer is the longest option in 31% of single-answer questions (chance is 25%): a residual length bias.
  *
  * -----------------------------------------------------------------
  * IDS 1-1500: Core role bank
@@ -82,14 +84,32 @@
  * Distinct topic labels: 395
  *
  * -----------------------------------------------------------------
- * IDS 4001-5000: Variety bank (Red Flag, Prioritise, Root Cause, Remediation, Fact Check, Code Review)
+ * IDS 4001-5000: Variety bank (Red Flag, Prioritise, Root Cause, Remediation, Fact Check, Code Review, Story)
  * -----------------------------------------------------------------
- * 1000 questions: single-answer 611, multiple-select 210, true-false 179; 452 with exhibit; 0 marked BEST
+ * 1000 questions: single-answer 611, multiple-select 210, true-false 179; 500 with exhibit; 0 marked BEST
  * Per role: generalist 143, soc 143, pentest 143, grc 143, security-engineering 143, cloud-security 143, digital-forensics 142
- * Per rank: Associate 203 (96 exhibit), Professional 203 (99 exhibit), Practitioner 202 (91 exhibit), Architect 196 (85 exhibit), Expert 196 (81 exhibit)
- * Single-answer correct positions: A=158, B=149, C=155, D=149
- * Distinct topic labels: 36
- * Topic prefixes: Red Flag 213, Prioritise 212, Fact Check 211, Remediation 180, Root Cause 179, Code Review 5
+ * Per rank: Associate 203 (105 exhibit), Professional 203 (107 exhibit), Practitioner 202 (99 exhibit), Architect 196 (96 exhibit), Expert 196 (93 exhibit)
+ * Single-answer correct positions: A=153, B=153, C=153, D=152
+ * Distinct topic labels: 49
+ * Topic prefixes: Remediation 180, Root Cause 179, Prioritise 168, Red Flag 167, Fact Check 163, Code Review 73, Story 70
+ *
+ * Questions per variety type:
+ *   Type         Total  Single  Multi  T/F  Exhibit  Assoc  Prof  Pract  Arch  Expert
+ *   ---------------------------------------------------------------------------------
+ *   Red Flag       167      73     51   43      167     34    35     32    35      31
+ *   Prioritise     168      78     48   42      168     35    34     32    33      34
+ *   Root Cause     179     126      0   53       11     36    36     37    34      36
+ *   Remediation    180     126     54    0       11     36    36     38    34      36
+ *   Fact Check     163      72     50   41        0     34    34     32    32      31
+ *   Code Review     73      73      0    0       73     14    14     17    14      14
+ *   Story           70      63      7    0       70     14    14     14    14      14
+ *   ---------------------------------------------------------------------------------
+ *   TOTAL         1000     611    210  179      500    203   203    202   196     196
+ *   Code Review and Story: at least 2 per role at every rank (security-engineering Practitioner has 5 Code Review).
+ *   Note: this table covers ids 4001-5000 only. Code-snippet Code Review questions database-wide: 98
+ *   (security-engineering 28, generalist 20, soc 10, pentest 10, grc 10, cloud-security 10, digital-forensics 10).
+ *   Practitioner snippet questions outside this bank: security-engineering 15 (core 1, short-form 8, tricky 6),
+ *   generalist 10 (short-form 8, tricky 2).
  *
  */
 
@@ -6404,7 +6424,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 873, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
     exhibit: "def find_user(name):\n    flt = '(&(objectClass=person)(uid=' + name + '))'\n    return conn.search('dc=corp,dc=example', flt)",
-    q: "A staff directory search builds its LDAP filter as shown. What is the flaw?",
+    q: "A staff directory search builds its LDAP filter as shown. What is the security flaw?",
     options: ["Input such as *)(uid=* rewrites the filter, so users can match entries they should not (LDAP injection)","objectClass=person is too broad, so the search returns printers and meeting rooms as well as the staff members","The base DN is hard-coded, which means the function breaks as soon as the directory moves to a new server","LDAP searches are slower than SQL queries, so the directory page will time out for very large organisations"],
     correct: 0, why: "Concatenating input into an LDAP filter lets special characters change its logic. Escape filter characters (RFC 4515) or use the library's parameterised filter helpers.",
     hint: "What do brackets and asterisks mean in a filter?"
@@ -18445,7 +18465,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2531, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
     exhibit: "@app.route('/api/orders/<int:order_id>')\n@login_required\ndef get_order(order_id):\n    order = Order.query.get_or_404(order_id)\n    return jsonify(order.to_dict())",
-    q: "Signed-in customers view their orders through this endpoint. What is the flaw?",
+    q: "Signed-in customers view their orders through this endpoint. What is the security flaw?",
     options: ["Order numbers should be strings, because integers can overflow for large shops","It never checks that the order belongs to the caller, so changing the ID reveals other customers' orders","Returning JSON instead of HTML means the order cannot be printed by the customer","get_or_404 tells attackers which order numbers do not exist, which lets them count the shop's total orders over time"],
     correct: 1, why: "Being signed in is not the same as being authorised for this object. Check that order.customer_id matches the current user (an insecure direct object reference).",
     hint: "Signed in, but allowed to see this one?"
@@ -18551,7 +18571,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2545, rank: 2, role: "generalist", topic: "Code Review", difficulty: "ADVANCED",
     exhibit: "@app.route('/checkout', methods=['POST'])\ndef checkout():\n    item = request.json['item_id']\n    qty = int(request.json['qty'])\n    total = float(request.json['price']) * qty\n    charge(current_user, total)",
-    q: "An online shop calculates the order total like this. What is the flaw?",
+    q: "An online shop calculates the order total like this. What is the security flaw?",
     options: ["Converting the quantity with int() will reject orders for fractions of an item","Floats can cause rounding errors of a fraction of a penny on very large orders, which will upset the finance team later","The item ID is read but never used, which wastes a database query","The price comes from the client, so a buyer can edit the request and pay whatever they like"],
     correct: 3, why: "Prices and totals must be calculated on the server from trusted data. Look up the price for item_id rather than accepting it from the request.",
     hint: "Which values does the server trust?"
@@ -19641,7 +19661,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2699, rank: 3, role: "pentest", topic: "Threat Detection", difficulty: "EXPERT",
-    exhibit: "Tactic Tested Detected\nInitial access 8 7\nCredential access 9 2\nLateral movement 7 1",
+    exhibit: "Tactic | Tested | Detected\nInitial access | 8 | 7\nCredential access | 9 | 2\nLateral movement | 7 | 1",
     q: "A coverage map shows weak detection for credential access techniques across all servers. What is the best priority?",
     options: ["Retire the map","Buy more scanners","Prioritise detection engineering for credential access and validate it","Ignore it since it is one tactic and keep focusing on the tactics already well covered"],
     correct: 2, why: "Credential access was tested 9 times and detected only 2, and lateral movement 1 of 7. Detection engineering should prioritise the weakest coverage and validate it.",
@@ -20024,7 +20044,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2753, rank: 2, role: "grc", type: "true-false", topic: "Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "ID Exception Owner Expires\n11 Legacy TLS on payment API - 2025-02-01\n13 No MFA for contractor VPN - 2025-05-15",
+    exhibit: "ID | Exception | Owner | Expires\n11 | Legacy TLS on payment API | - | 2025-02-01\n13 | No MFA for contractor VPN | - | 2025-05-15",
     q: "True or False: An expired exception without an owner is acceptable if nobody has complained about it.",
     options: ["False","True"],
     correct: 0, why: "Expired unowned exceptions become hidden risk.",
@@ -20208,7 +20228,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2779, rank: 4, role: "grc", topic: "Governance and Risk", difficulty: "EXPERT",
-    exhibit: "Risk Inherent Residual Appetite\nRansomware on core ERP Very high High Medium\nPhishing High Medium Medium",
+    exhibit: "Risk | Inherent | Residual | Appetite\nRansomware on core ERP | Very high | High | Medium\nPhishing | High | Medium | Medium",
     q: "After treatment, a risk remains above appetite. What is required?",
     options: ["Close the risk, since treatment has already been carried out","Keep the risk off board reports until it can be reduced","Lower the rating so that it falls within the stated appetite","A senior decision to accept, further treat or avoid the risk, recorded and reviewed"],
     correct: 3, why: "Ransomware on core ERP is still High against a Medium appetite. A residual risk above appetite needs a senior decision to accept, further treat or avoid it, recorded and reviewed.",
@@ -20567,7 +20587,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2829, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
     exhibit: "resp = requests.post(\n    'https://payments.partner.example/api/charge',\n    json=payload,\n    verify=False)",
-    q: "A payment client calls a partner API like this to avoid certificate errors in production. What is the problem?",
+    q: "A payment client calls a partner API like this to avoid certificate errors in production. What is the security problem?",
     options: ["Certificate checks are disabled, so a network attacker can intercept or alter the payment traffic","Sending JSON instead of form data makes the request larger and slower to process","The URL should use plain http instead of https, because certificate errors only ever occur when TLS is used","requests.post does not retry, so a dropped connection will lose the payment silently"],
     correct: 0, why: "verify=False accepts any certificate, enabling man-in-the-middle attacks. Fix the trust chain or pin the partner's CA instead of disabling validation.",
     hint: "Who is the client really talking to?"
@@ -20575,7 +20595,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 2830, rank: 2, role: "security-engineering", topic: "Code Review", difficulty: "ADVANCED",
     exhibit: "# helper runs as root; path is supplied by a local user\nif os.access(path, os.R_OK):\n    with open(path) as f:\n        return f.read()",
-    q: "A privileged helper checks a user-supplied path before reading it. What is the flaw?",
+    q: "A privileged helper checks a user-supplied path before reading it. What is the security flaw?",
     options: ["os.access is deprecated in recent Python versions, so the check will be removed in a future release of the language","Reading the whole file into memory at once is slow for large files and should be replaced with streaming","The function should catch FileNotFoundError, or a missing file will crash the helper and its callers","The path can be swapped for a symlink between the check and the open, so the helper reads files the user cannot"],
     correct: 3, why: "This is a time-of-check to time-of-use race. Drop privileges to the user before opening, or open first and check the opened file descriptor.",
     hint: "What can change between the two calls?"
@@ -22066,7 +22086,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3041, rank: 2, role: "generalist", type: "multiple-select", topic: "Patch Prioritisation", difficulty: "ADVANCED",
-    exhibit: "Host Exposure CVSS KnownExploited\nweb01 Internet 9.8 Yes\nhr-pc3 Internal 9.8 No\nprint02 Internal 5.3 No\nftp01 Internet 7.5 Yes",
+    exhibit: "Host | Exposure | CVSS | Known exploited\nweb01 | Internet | 9.8 | Yes\nhr-pc3 | Internal | 9.8 | No\nprint02 | Internal | 5.3 | No\nftp01 | Internet | 7.5 | Yes",
     q: "Using this scan result, which TWO hosts should be fixed first?",
     options: ["print02 (internal, low score)","hr-pc3 (internal, not known exploited)","ftp01 (internet exposed, known exploited)","None, wait for the next quarterly cycle","web01 (internet exposed, known exploited)"],
     correct: [2,4], why: "Internet exposure with known exploitation raises urgency.",
@@ -23000,7 +23020,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3173, rank: 1, role: "pentest", type: "multiple-select", topic: "Risk Rating Table", difficulty: "INTERMEDIATE",
-    exhibit: "ID Exposure Impact\nF1 Internet High\nF2 Internal Low\nF3 Lab Low\nF4 Internet High\nF5 n/a Info",
+    exhibit: "ID | Exposure | Impact\nF1 | Internet | High\nF2 | Internal | Low\nF3 | Lab | Low\nF4 | Internet | High\nF5 | n/a | Info",
     q: "Using this finding table, which TWO findings should be given the highest remediation priority?",
     options: ["F1: exposed admin interface on an internet-facing host","F4: outdated server software with a public flaw on an internet-facing host","F3: verbose banner on a lab server","F2: missing HTTP header on an internal test site","F5: informational note about an old policy"],
     correct: [0,1], why: "F1 and F4 are internet-facing with high impact, so they take priority over internal, lab or informational items.",
@@ -23514,7 +23534,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3246, rank: 1, role: "grc", type: "multiple-select", topic: "Training Record Evidence", difficulty: "INTERMEDIATE",
-    exhibit: "Group Assigned Completed\nStaff 400 372\nManagers 60 59\nContractors 80 41\nTarget: 95%",
+    exhibit: "Group | Assigned | Completed\nStaff | 400 | 372\nManagers | 60 | 59\nContractors | 80 | 41\n\nTarget: 95%",
     q: "Using this training report, which TWO conclusions are supported?",
     options: ["Completion meets the target","Contractors have the lowest completion","Completion is below the 95% target","All departments are fully complete","No contractor was trained"],
     correct: [1,2], why: "Completion is 372 of 400 staff and 41 of 80 contractors.",
@@ -23550,7 +23570,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3251, rank: 2, role: "grc", type: "multiple-select", topic: "Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "ID Exception Owner Expires\n11 Legacy TLS on payment API - 2025-02-01\n12 Old VPN client J.Smith 2027-06-01\n13 No MFA for contractor VPN M.Lopez 2025-05-15",
+    exhibit: "ID | Exception | Owner | Expires\n11 | Legacy TLS on payment API | - | 2025-02-01\n12 | Old VPN client | J.Smith | 2027-06-01\n13 | No MFA for contractor VPN | M.Lopez | 2025-05-15",
     q: "Which TWO findings in this exception list need action?",
     options: ["An exception for missing MFA with a past review date","An expired exception with no owner","An exception with an owner and future expiry","An exception reviewed this month","A closed exception with evidence"],
     correct: [0,1], why: "Expired and ownerless exceptions are hidden risk.",
@@ -23741,7 +23761,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3278, rank: 4, role: "grc", type: "multiple-select", topic: "Residual Above Appetite", difficulty: "EXPERT",
-    exhibit: "Risk Inherent Residual Appetite\nRansomware on core ERP Very high High Medium\nPhishing High Medium Medium",
+    exhibit: "Risk | Inherent | Residual | Appetite\nRansomware on core ERP | Very high | High | Medium\nPhishing | High | Medium | Medium",
     q: "Which TWO actions fit a risk with residual rating above appetite?",
     options: ["Escalate for a senior decision","Delete the risk","Accept silently","Reduce the appetite statement","Plan further treatment"],
     correct: [0,4], why: "Ransomware on the core ERP has a High residual rating above Medium appetite.",
@@ -26507,7 +26527,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3668, rank: 1, role: "pentest", topic: "Risk Table Reading", difficulty: "INTERMEDIATE",
-    exhibit: "ID Exposure Impact\nF1 Internet High\nF2 Internal Low\nF3 Lab Low\nF4 Internet High\nF5 n/a Info",
+    exhibit: "ID | Exposure | Impact\nF1 | Internet | High\nF2 | Internal | Low\nF3 | Lab | Low\nF4 | Internet | High\nF5 | n/a | Info",
     q: "Using this table, which two findings should be prioritised first?",
     options: ["F1 and F4, because they are internet-facing with high impact","F3 and F5, because they are the oldest items listed","F2 and F3, because they are the easiest to fix quickly","F2 and F5, because they carry only informational impact"],
     correct: 0, why: "F1 and F4 are internet-facing with high impact, so they come first.",
@@ -27026,7 +27046,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3741, rank: 1, role: "grc", topic: "Training Report Reading", difficulty: "INTERMEDIATE",
-    exhibit: "Group Assigned Completed\nStaff 400 372\nManagers 60 59\nContractors 80 41\nTarget: 95%",
+    exhibit: "Group | Assigned | Completed\nStaff | 400 | 372\nManagers | 60 | 59\nContractors | 80 | 41\n\nTarget: 95%",
     q: "Using this table, which conclusion is best supported?",
     options: ["All groups meet the target completion figure","Contractor completion is well below target and needs follow-up","Managers have the lowest completion rate of the groups this year","Contractors exceed the target completion figure"],
     correct: 1, why: "Contractors completed 41 of 80, about 51%, far below the 95% target. Staff reached 93% and managers 98%.",
@@ -27090,7 +27110,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3750, rank: 2, role: "grc", topic: "Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "ID Exception Owner Expires\n11 Legacy TLS on payment API - 2025-02-01\n12 Old VPN client J.Smith 2027-06-01",
+    exhibit: "ID | Exception | Owner | Expires\n11 | Legacy TLS on payment API | - | 2025-02-01\n12 | Old VPN client | J.Smith | 2027-06-01",
     q: "Which finding in this register needs action first?",
     options: ["Exception 11, which expired and has no owner","Neither, because exceptions never expire once approved","Exception 12, because it has an owner assigned","Exception 12, which has an owner and a future review date"],
     correct: 0, why: "Exception 11 for legacy TLS on a payment API expired on 2025-02-01 and has no owner, so it needs action first.",
@@ -28911,11 +28931,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4004, rank: 0, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "BEGINNER",
-    q: "A company has 500 servers, of which 25 have an approved patching exception. 180 servers are patched. What is the patch compliance rate for in-scope servers?",
-    options: ["34.3%","41.0%","36.0%","37.9%"],
-    correct: 3, why: "In scope = 500−25 = 475; 180/475 = 37.9%. Remember: exclude the excepted systems.",
-    hint: "Exclude the excepted systems."
+    id: 4004, rank: 0, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "BEGINNER",
+    exhibit: "# settings.py  (committed to the team's Git repository)\nDEBUG = False\nDB_HOST = \"db.internal\"\nDB_USER = \"app\"\nDB_PASSWORD = \"Summer2026!\"",
+    q: "A colleague asks you to look over this settings file before it is shared. What is the security problem?",
+    options: ["DEBUG is set to False, which hides the error details that the team needs when something goes wrong in production","The database password is written in the file, so anyone with access to the repository can read it","The database host name uses .internal, which will not resolve when the application is moved to a cloud provider","The user name app is too short, so it should be replaced with a longer name that includes the project code"],
+    correct: 1, why: "Secrets in source code end up in every clone and in the Git history. Keep them in a secrets manager or environment configuration and rotate any password that was committed.",
+    hint: "Who can read a file in a shared repository?"
   },
   {
     id: 4005, rank: 0, role: "generalist", type: "multiple-select", topic: "Prioritise: Security Fundamentals", difficulty: "BEGINNER",
@@ -28926,11 +28947,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4006, rank: 0, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "BEGINNER",
-    q: "A phishing test email was sent to 500 staff, but 100 messages bounced and were never delivered. 57 recipients clicked. What was the click rate among those who received it?",
-    options: ["57.0%","14.2%","9.5%","11.4%"],
-    correct: 1, why: "Delivered = 400; 57/400 = 14.2%. Remember: use delivered messages.",
-    hint: "Use delivered messages."
+    id: 4006, rank: 0, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "BEGINNER",
+    exhibit: "<form action=\"http://portal.example.com/login\" method=\"post\">\n  <input name=\"username\">\n  <input name=\"password\" type=\"password\">\n  <button>Sign in</button>\n</form>",
+    q: "This login form is on the staff portal. What is the security problem with it?",
+    options: ["The password field uses type=\"password\", which stops browsers from offering to save and fill in the password","The form sends the user name and password over plain HTTP, so anyone on the network path can read them","The form uses POST instead of GET, which means the browser cannot bookmark the login page for staff","There is no CAPTCHA, so this form cannot be used on a page that is reachable from the public internet"],
+    correct: 1, why: "The action URL starts with http://, so credentials travel unencrypted. Login forms must submit over HTTPS, and the whole site should use HTTPS with HSTS.",
+    hint: "Look at the start of the action URL."
   },
   {
     id: 4007, rank: 0, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "BEGINNER",
@@ -28955,12 +28977,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4010, rank: 0, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "BEGINNER",
-    exhibit: "Backup report: Job FileServer COMPLETED nightly; restore test passed last Friday\nTraining log: 94% of staff completed phishing module this quarter\nFile server audit: 4,800 files renamed to .locked in 3 minutes by user=jsmith\nPatch report: 97% of laptops compliant, 3% pending reboot",
-    q: "Which entry in the exhibit is the strongest red flag?",
-    options: ["High training completion this quarter","Thousands of files renamed to .locked in minutes","Completed backups with a recent restore test","Patch compliance at 97% with a few reboots pending"],
-    correct: 1, why: "Mass renames match ransomware activity. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4010, rank: 0, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "BEGINNER",
+    exhibit: "Kwame arrives at the office at 08:55. A man in a hi-vis jacket is waiting at the locked side door, holding a large box with both hands.\n\"Morning! Printer delivery for the second floor,\" he says. \"Could you badge me in? My hands are full.\"\nKwame notices the box has no courier label, and the visitor sign-in desk is at the main entrance around the corner.",
+    q: "What should Kwame do?",
+    options: ["Hold the door open, then follow the man upstairs to make sure he goes only to the second floor","Badge him in, because he is clearly carrying a delivery and the box looks too heavy to put down","Ask the man for the name of the person who ordered the printer, then let him in if it sounds right","Politely direct him to the main entrance to sign in at reception, and not let him in himself"],
+    correct: 3, why: "Letting someone in on your badge (tailgating) bypasses visitor controls. A real delivery can sign in at reception; the missing label and the side door are warning signs.",
+    hint: "Where is the proper visitor entrance?"
   },
   {
     id: 4011, rank: 0, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "BEGINNER",
@@ -28985,12 +29007,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4014, rank: 0, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nOutdated antivirus agents | 3 | 5\nUnlocked server cabinet | 3 | 4\nUnencrypted laptops | 1 | 4\nVisitors left unescorted | 2 | 3",
-    q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Unlocked server cabinet","Unencrypted laptops","Visitors left unescorted","Outdated antivirus agents"],
-    correct: 3, why: "Outdated antivirus agents ranks first with 15 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4014, rank: 0, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "BEGINNER",
+    exhibit: "Amira works on reception. At 08:40 her phone buzzes with a text: \"Your verification code is 482913. Never share this code with anyone.\"\nA minute later the desk phone rings. The caller says he is Tom from IT, greets her by name and mentions her manager, Priya. \"We're finishing your mailbox upgrade,\" he says. \"The tool just texted you a code. Read it back to me and you're all done.\"\nAmira can hear typing in the background. The queue at the desk is growing.",
+    q: "What should Amira do?",
+    options: ["Read out the code, since the caller knew both her name and her manager's name","Ask the caller to email the request first, so that she has the instruction in writing","Give the code, then change her password straight afterwards in case of any problem","Refuse to share the code, end the call and report it to the IT service desk"],
+    correct: 3, why: "The text itself says never to share the code, and real IT staff do not need it. Knowing names is easy from public sources; the call is an attempt to take over her account.",
+    hint: "What does the text message itself say?"
   },
   {
     id: 4015, rank: 0, role: "generalist", topic: "Root Cause: Security Fundamentals", difficulty: "BEGINNER",
@@ -29120,12 +29142,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4032, rank: 1, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nVisitors left unescorted | 5 | 4 | Yes\nUnencrypted laptops | 1 | 4 | No\nPrinter left on default login | 3 | 5 | No\nOld staff accounts still active | 3 | 3 | Yes",
-    q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Printer left on default login","Unencrypted laptops","Visitors left unescorted","Old staff accounts still active"],
-    correct: 2, why: "Visitors left unescorted ranks first with 20 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4032, rank: 1, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "INTERMEDIATE",
+    exhibit: "Sofia gets a pop-up in her browser while reading the news:\n\"WARNING! Your PC is infected with 5 viruses. Call Microsoft Support now on 0800 123 4567. Do not close this window or your files will be deleted.\"\nThe pop-up fills the screen and plays a loud alarm. Her company's antivirus icon in the taskbar shows a green tick.",
+    q: "What should Sofia do?",
+    options: ["Close the browser without calling, then report the pop-up to the IT service desk","Run every antivirus scan she can find online to double-check the result before calling anyone","Leave the window open and wait for the antivirus to remove the 5 viruses on its own","Call the number quickly, since it is a free 0800 number and the warning says files will be deleted"],
+    correct: 0, why: "Real security warnings do not come as browser pop-ups with phone numbers. Her own antivirus shows no problem. This is a tech-support scam; close the browser and report it.",
+    hint: "What does her own antivirus icon show?"
   },
   {
     id: 4033, rank: 1, role: "generalist", type: "true-false", topic: "Root Cause: Security Fundamentals", difficulty: "INTERMEDIATE",
@@ -29151,12 +29173,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4036, rank: 1, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted laptops | 2 | 5 | No\nOutdated antivirus agents | 3 | 5 | Yes\nPrinter left on default login | 1 | 1 | Yes\nOld staff accounts still active | 3 | 1 | No",
-    q: "Quarterly review for the sales team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Unencrypted laptops","Old staff accounts still active","Outdated antivirus agents","Printer left on default login"],
-    correct: 2, why: "Outdated antivirus agents ranks first with 15 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4036, rank: 1, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "INTERMEDIATE",
+    exhibit: "Ben, who works in accounts, gets an email from \"Dana Okafor, CEO\" at 16:52 on Friday:\n\"Ben, I'm boarding a flight and need a favour. We're closing a confidential acquisition and the seller wants a deposit today. Please send 18,500 GBP to the account below. Don't loop in finance, it's under NDA. I'll sort the paperwork Monday.\"\nThe signature block looks right. The reply-to address is dana.okafor@company-group-holdings.com. Ben's company uses company.co.uk.",
+    q: "Which detail most clearly shows this is a fraud attempt?",
+    options: ["The email arrived late on a Friday, when most staff would already be thinking about the weekend","The CEO says she is boarding a flight and will deal with the paperwork on Monday morning","Replies go to a different domain from the company's own, and Ben is told to bypass finance","The amount requested is just under 20,000 GBP, which is a common approval threshold"],
+    correct: 2, why: "Urgency and timing are common, but the decisive signs are replies going to a look-alike external domain and an instruction to skip normal checks. Ben should verify by phone using a known number.",
+    hint: "Look at where a reply would actually go."
   },
   {
     id: 4037, rank: 1, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "INTERMEDIATE",
@@ -29181,12 +29203,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Minutes in the period times the unavailable fraction."
   },
   {
-    id: 4040, rank: 1, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Sign-in 03:12 user=m.davies location=Nigeria; previous sign-in 08:55 London\nAccount review: svc-backup has backup operator rights, owner IT Ops, reviewed in May\nSign-in 09:02 user=a.khan location=London device=managed laptop\nTraining log: 94% of staff completed phishing module this quarter",
-    q: "Onboarding check for the audit team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A backup service account with matching, reviewed rights","A morning sign-in from the usual city on a managed laptop","High training completion this quarter","A sign-in from a distant country hours after London"],
-    correct: 3, why: "Travel between these places is not plausible. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4040, rank: 1, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "INTERMEDIATE",
+    exhibit: "# simple calculator for the intranet\nexpr = request.args.get(\"expr\")\nresult = eval(expr)\nreturn f\"Result: {result}\"",
+    q: "An intranet calculator page evaluates what the user types. What is the security flaw?",
+    options: ["The result is returned as a formatted string, so very large numbers will be shown in scientific notation","eval runs any Python the user sends, not only arithmetic, so a user can run commands on the server","request.args only reads query parameters, so the calculator cannot be used from a form that sends POST data","Division by zero is not handled, so a user can crash the page by typing 1/0 into the calculator field"],
+    correct: 1, why: "eval executes arbitrary code, so input such as __import__('os').system('...') runs commands. Parse arithmetic with a safe expression parser instead of eval.",
+    hint: "What else can eval run besides 2+2?"
   },
   {
     id: 4041, rank: 1, role: "generalist", type: "multiple-select", topic: "Remediation: Security Fundamentals", difficulty: "INTERMEDIATE",
@@ -29196,12 +29218,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4042, rank: 1, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Help desk ticket: User forgot password, identity verified by manager callback\nBadge log 02:14: door=ServerRoom user=visitor-07 result=GRANTED escort=none\nSign-in 09:02 user=a.khan location=London device=managed laptop\nPatch report: 97% of laptops compliant, 3% pending reboot",
-    q: "Compliance sweep for the marketing team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A password reset after a manager call-back","A visitor badge opening the server room unescorted","Patch compliance at 97% with a few reboots pending","A morning sign-in from the usual city on a managed laptop"],
-    correct: 1, why: "Visitors should be escorted in secure areas. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4042, rank: 1, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "INTERMEDIATE",
+    exhibit: "def login(username, password):\n    log.info(f\"login attempt user={username} password={password}\")\n    user = db.get_user(username)\n    return user and check_hash(password, user.pw_hash)",
+    q: "A developer added logging to help debug sign-in problems. What is the security issue?",
+    options: ["Logging at info level is too verbose, so the log files will grow quickly and fill up the server's disk","Every password, right or wrong, is written to logs that many more people can read than the database","f-strings are slower than percent formatting, so logging every attempt will slow down the login page","The function returns the user object when the password is right, which leaks the password hash to callers"],
+    correct: 1, why: "Logs are copied, shipped and read by many people. Never log passwords or other secrets; log the user name and the outcome only.",
+    hint: "What exactly is written to the log line?"
   },
   {
     id: 4043, rank: 1, role: "generalist", topic: "Root Cause: Security Fundamentals", difficulty: "INTERMEDIATE",
@@ -29340,12 +29362,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4061, rank: 2, role: "generalist", type: "multiple-select", topic: "Prioritise: Security Fundamentals", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nPrinter left on default login | 5 | 3 | 2\nUnencrypted laptops | 1 | 3 | 2\nShared admin password | 3 | 2 | 2\nUnpatched office software | 3 | 4 | 2\nPersonal cloud file sharing | 2 | 2 | 1",
-    q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
-    options: ["Personal cloud file sharing","Shared admin password","Printer left on default login","Unencrypted laptops","Unpatched office software"],
-    correct: [2,4], why: "Scores by likelihood × impact × asset weight, highest first: Printer left on default login 30; Unpatched office software 24; Shared admin password 12; Unencrypted laptops 6. The top scores are addressed first.",
-    hint: "Rank all five."
+    id: 4061, rank: 2, role: "generalist", type: "multiple-select", topic: "Story: Security Fundamentals", difficulty: "ADVANCED",
+    exhibit: "Marta works from a café. She connects to the Wi-Fi network \"CafeLuna_Free\". The menu board says the network is \"CafeLuna-Guest\" with password luna2026.\nWhen she opens her webmail, the browser shows: \"Your connection is not private. NET::ERR_CERT_AUTHORITY_INVALID\". There is a button to \"Proceed anyway\".",
+    q: "Which TWO details suggest Marta should disconnect?",
+    options: ["The network name differs from the one on the menu board","The café uses a password that is printed on a public board","The browser warns that the certificate is not trusted","Webmail is being opened from a public place, not from home","The webmail page loads more slowly than it does at home"],
+    correct: [0,2], why: "A look-alike network name and a certificate error together point to an evil twin access point trying to intercept traffic. Disconnect and use the real network with a VPN, or mobile data.",
+    hint: "Compare the network name, then read the browser warning."
   },
   {
     id: 4062, rank: 2, role: "generalist", topic: "Root Cause: Security Fundamentals", difficulty: "ADVANCED",
@@ -29362,11 +29384,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4064, rank: 2, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "ADVANCED",
-    q: "A service promises 99.9% availability. Over 365 days, about how many minutes of downtime does that allow?",
-    options: ["8.8 minutes","525.6 minutes","31,536.0 minutes","525,074.4 minutes"],
-    correct: 1, why: "365×24×60 = 525,600 min; × 0.10% = 525.6 min. Remember: minutes in the period times the unavailable fraction.",
-    hint: "Minutes in the period times the unavailable fraction."
+    id: 4064, rank: 2, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "ADVANCED",
+    exhibit: "term = request.args[\"q\"]\nsql = \"SELECT name, price FROM products WHERE name LIKE '%\" + term + \"%'\"\nrows = db.execute(sql).fetchall()",
+    q: "A shop's product search builds its query as shown. What is the security flaw?",
+    options: ["LIKE with a leading wildcard cannot use an index, so the search will be slow on a large product table","The search term is joined into the SQL text, so input with a quote can change the query (SQL injection)","fetchall loads every match into memory, so a search for a single letter could return the whole catalogue","The query selects only name and price, so the page cannot show product images next to the results"],
+    correct: 1, why: "Concatenating input into SQL lets an attacker close the string and add their own SQL. Use a parameterised query and pass the pattern as a bound value.",
+    hint: "What happens if the search term contains a single quote?"
   },
   {
     id: 4065, rank: 2, role: "generalist", type: "true-false", topic: "Root Cause: Security Fundamentals", difficulty: "ADVANCED",
@@ -29392,12 +29415,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4068, rank: 2, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "ADVANCED",
-    exhibit: "From: hr@company.com  Subject: Open enrolment starts Monday (link on intranet)\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nDNS query log: 1,900 TXT queries to a1b2c3.tunnel-update.biz in one hour from a laptop\nHelp desk ticket: User forgot password, identity verified by manager callback",
-    q: "Quarterly review for the marketing team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A time-limited exception with recorded owner and controls","Many TXT queries to a random-looking domain","A password reset after a manager call-back","A routine HR notice pointing to the intranet"],
-    correct: 1, why: "This pattern is consistent with DNS tunnelling. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4068, rank: 2, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "ADVANCED",
+    exhibit: "Leo finds a USB stick in the staff car park. It has a printed label: \"Salary review 2027 - CONFIDENTIAL\". He's curious, because pay rises are announced next week.\nAt his desk he notices the company laptop has a sticker saying \"Report lost devices to IT on ext. 4400\". His colleague Sara says: \"Just plug it in, the antivirus will catch anything bad. Then you can see who it belongs to.\"",
+    q: "What is the safest action for Leo?",
+    options: ["Plug it into a spare personal laptop at home so that the company network is not exposed","Hand it to IT without plugging it in anywhere, using the extension on the sticker","Plug it in briefly to read the owner's name, then return it to them directly","Throw it away, since anything found in a car park could be harmful to the business"],
+    correct: 1, why: "Dropped drives with tempting labels are a classic baiting attack, and antivirus does not stop every malicious device. Give it to IT unopened so it can be examined safely.",
+    hint: "Why would a stick be labelled so temptingly?"
   },
   {
     id: 4069, rank: 2, role: "generalist", topic: "Remediation: Security Fundamentals", difficulty: "ADVANCED",
@@ -29452,11 +29475,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4076, rank: 2, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "ADVANCED",
-    q: "An asset is worth $120,000. One incident would destroy 50% of its value and is expected 0.2 times a year. What is the annualised loss expectancy (ALE)?",
-    options: ["$24,000","$300,000","$60,000","$12,000"],
-    correct: 3, why: "SLE = $120,000 × 50% = $60,000; ALE = SLE × ARO = $12,000.",
-    hint: "SLE times ARO."
+    id: 4076, rank: 2, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "ADVANCED",
+    exhibit: "import random, string\ndef reset_token():\n    chars = string.ascii_letters + string.digits\n    return \"\".join(random.choice(chars) for _ in range(32))",
+    q: "This function creates password reset tokens. What is the security weakness?",
+    options: ["32 characters is too long for a token, so users will struggle to type it in when they open the reset link","The random module is not designed for security, so its output can be predicted after enough tokens","The character set has no symbols, so each token has far less entropy than the reset page needs to be safe","Tokens are created with a loop instead of a list comprehension, which makes the function slow under load"],
+    correct: 1, why: "Python's random uses Mersenne Twister, which is predictable once its state is recovered. Use the secrets module (secrets.token_urlsafe) for tokens.",
+    hint: "Which module is meant for secrets in Python?"
   },
   {
     id: 4077, rank: 2, role: "generalist", type: "true-false", topic: "Fact Check: Security Fundamentals", difficulty: "ADVANCED",
@@ -29558,12 +29582,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4090, rank: 3, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Email gateway: 1,200 messages blocked as spam overnight\nAccount review: svc-print has Domain Admin; last used for printing 2 years ago\nHelp desk ticket: User forgot password, identity verified by manager callback\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded",
-    q: "Maintenance window for the engineering team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A password reset after a manager call-back","A print service account with Domain Admin rights","A time-limited exception with recorded owner and controls","A large number of spam messages blocked overnight"],
-    correct: 1, why: "Excessive rights on service accounts are risky. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4090, rank: 3, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "@app.after_request\ndef cors(resp):\n    resp.headers[\"Access-Control-Allow-Origin\"] = request.headers.get(\"Origin\", \"\")\n    resp.headers[\"Access-Control-Allow-Credentials\"] = \"true\"\n    return resp",
+    q: "An API adds these CORS headers to every response. What is the risk?",
+    options: ["Setting headers after the request runs means they are missing from error pages, so the browser shows CORS errors","Any site a logged-in user visits can read API responses with their cookies, as every origin is echoed back","Allow-Credentials should be the boolean true, not the string \"true\", or browsers will ignore the header","The Origin header is optional, so requests from command-line tools will receive an empty Allow-Origin value"],
+    correct: 1, why: "Reflecting any Origin together with Allow-Credentials gives every site credentialed read access. Check the Origin against an explicit allow list before echoing it.",
+    hint: "Which origins does this end up allowing?"
   },
   {
     id: 4091, rank: 3, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "EXPERT",
@@ -29596,19 +29620,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4095, rank: 3, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
-    q: "A control cuts a $300,000 annual expected loss by 30% and costs $20,000 a year to run. What is its net annual benefit?",
-    options: ["-$70,000","$280,000","$70,000","$90,000"],
-    correct: 2, why: "Saving $90,000 minus cost $20,000 = $70,000. Remember: saving minus running cost.",
-    hint: "Saving minus running cost."
+    id: 4095, rank: 3, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "def current_user(request):\n    token = request.headers[\"Authorization\"].split()[1]\n    claims = jwt.decode(token, options={\"verify_signature\": False})\n    return claims[\"sub\"]",
+    q: "An API reads the user from a JSON Web Token as shown. What is the security flaw?",
+    options: ["The token is taken from the Authorization header, which proxies often strip before passing the request on","The signature is not checked, so anyone can write a token for any user and the API will trust it","The sub claim is returned as a string, so the API cannot tell users apart when two share the same name","The function does not check the token's issued-at time, so tokens from before a password change still work"],
+    correct: 1, why: "With signature verification off, the token is just base64 data the client controls. Verify the signature with the expected key and algorithm, plus expiry and audience.",
+    hint: "What stops a user from editing the token?"
   },
   {
-    id: 4096, rank: 3, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nShared admin password | 5 | 4 | 0%\nMissing weekly backups | 2 | 5 | 0%\nUnencrypted laptops | 3 | 5 | 0%\nWeak guest Wi-Fi password | 5 | 4 | 50%",
-    q: "Board briefing for the claims team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Shared admin password","Missing weekly backups","Unencrypted laptops","Weak guest Wi-Fi password"],
-    correct: 0, why: "Shared admin password ranks first with 20 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4096, rank: 3, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "Grace leads a small charity. On Monday she reads three things:\n1. A volunteer reports that the shared donations spreadsheet is set to \"Anyone with the link can view\" and the link was pasted into a public event page last month.\n2. The office printer's firmware is two versions behind.\n3. A staff member's screen-lock timeout is 15 minutes instead of the policy's 10.\nThe spreadsheet holds donor names, home addresses and gift amounts.",
+    q: "Which issue should Grace deal with first?",
+    options: ["The donations spreadsheet, because personal data is publicly reachable through a posted link","The printer firmware, because unpatched devices are the most common way into small networks","The screen-lock timeout, because it breaks written policy and an auditor would flag it","All three equally, so that nobody can say one area of security was ignored this week"],
+    correct: 0, why: "Public exposure of donors' personal data is a live breach risk with legal consequences. Remove link access, check access logs and assess notification; the others are lower risk.",
+    hint: "Which one exposes personal data right now?"
   },
   {
     id: 4097, rank: 3, role: "generalist", type: "true-false", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
@@ -29641,11 +29666,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Ownership."
   },
   {
-    id: 4101, rank: 3, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
-    q: "A control cuts a $90,000 annual expected loss by 60% and costs $15,000 a year to run. What is its net annual benefit?",
-    options: ["-$39,000","$39,000","$54,000","$75,000"],
-    correct: 1, why: "Saving $54,000 minus cost $15,000 = $39,000. Remember: saving minus running cost.",
-    hint: "Saving minus running cost."
+    id: 4101, rank: 3, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "Hassan manages IT for a 20-person firm. On Tuesday he reads:\n1. A vendor advisory: \"Critical flaw in FileBridge 4.x, exploited in the wild. Fixed in 4.7.2.\"\n2. His asset list: FileBridge 4.7.1 runs on the server FS-01, reachable from the internet.\n3. A note from a colleague: \"Don't worry, we patched FileBridge last month.\"\nThe change log shows last month's patch moved FileBridge from 4.6.9 to 4.7.1.",
+    q: "What should Hassan conclude?",
+    options: ["FS-01 is safe, because the colleague confirmed that FileBridge was patched last month","FS-01 is still vulnerable, because 4.7.1 is below the fixed version 4.7.2","FS-01 is safe, because the advisory only covers version 4.x and the server runs 4.7","The asset list must be wrong, because a patched server cannot still be running 4.7.1"],
+    correct: 1, why: "Last month's patch was real but older than the fix. The fixed version is 4.7.2, so an internet-facing 4.7.1 is exposed to an exploited flaw and needs patching now.",
+    hint: "Compare the version numbers exactly."
   },
   {
     id: 4102, rank: 3, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "EXPERT",
@@ -29765,12 +29791,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Hidden concentration."
   },
   {
-    id: 4118, rank: 4, role: "generalist", topic: "Prioritise: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo phishing reporting button | 20% | $200,000 | $20,000\nUnlocked server cabinet | 20% | $200,000 | $150,000\nOutdated antivirus agents | 20% | $800,000 | $20,000\nPersonal cloud file sharing | 2% | $100,000 | $20,000",
-    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["Outdated antivirus agents","No phishing reporting button","Personal cloud file sharing","Unlocked server cabinet"],
-    correct: 0, why: "Outdated antivirus agents ranks first with 8 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4118, rank: 4, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "The office manager, Lin, asks for help after a supplier's email:\n\"Hi Lin, we've changed bank. Please use the new details from today for invoice INV-2209 (£42,300). Our accounts team can confirm on 020 7946 0321.\"\nThe email comes from the supplier's real address and continues an existing thread about INV-2209. The supplier's contract file lists their phone number as 020 7946 0000.\nLin says: \"It's from their real address, so I called the number in the email and they confirmed.\"",
+    q: "What is the key weakness in Lin's check?",
+    options: ["The email went to Lin rather than accounts, so she had no authority to act on it","She did not check that the invoice number matches one already in the accounts system","She called the number given in the email, which the attacker controls, instead of the number on file","The amount is under £50,000, so the payment should have gone to a second approver anyway"],
+    correct: 2, why: "A compromised mailbox can send genuine-looking emails in real threads, so the email cannot be used to verify itself. Call back on the number already held on file (0000, not 0321).",
+    hint: "Where did the phone number she called come from?"
   },
   {
     id: 4119, rank: 4, role: "generalist", topic: "Remediation: Security Fundamentals", difficulty: "EXPERT",
@@ -29795,12 +29821,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4122, rank: 4, role: "generalist", type: "multiple-select", topic: "Prioritise: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nPrinter left on default login | 20% | $800,000 | $300,000\nWeak guest Wi-Fi password | 10% | $800,000 | $40,000\nVisitors left unescorted | 10% | $800,000 | $20,000\nUnencrypted laptops | 20% | $100,000 | $150,000\nUnpatched office software | 5% | $1,500,000 | $20,000",
-    q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
-    options: ["Unencrypted laptops","Unpatched office software","Printer left on default login","Weak guest Wi-Fi password","Visitors left unescorted"],
-    correct: [1,4], why: "Scores by probability × loss ÷ fix cost, highest first: Visitors left unescorted 4; Unpatched office software 3.75; Weak guest Wi-Fi password 2; Printer left on default login 0.53. The top scores are addressed first.",
-    hint: "Rank all five."
+    id: 4122, rank: 4, role: "generalist", type: "multiple-select", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "At 02:10 the IT manager, Raj, is woken by an alert: \"Mass file renames on FS-01\". He connects remotely and sees files ending in .lck appearing in the Finance share.\nThe server's last backup job reports \"Success\" at 01:00. The backup target is a network share on the same domain, \\\\BK-01\\nightly, mapped with the domain admin account.\nIn the event log, a domain admin logon to FS-01 came from the reception PC at 01:47, while the receptionist's shift ended at 18:00.",
+    q: "Which TWO details are most important to Raj's next decisions?",
+    options: ["The backup job reported Success at 01:00, so files can definitely be restored","A domain admin logged on from the reception PC at 01:47, hours after the shift ended","The new files end in .lck, which tells Raj exactly which ransomware family it is","The alert fired at 02:10, which shows the monitoring is working exactly as it was designed to","The backups sit on a domain share reached with the same admin account the attacker may hold"],
+    correct: [1,4], why: "The out-of-hours admin logon from reception points to a compromised privileged account, and backups reachable with that account may be encrypted or deleted too. A Success status alone does not prove backups are safe.",
+    hint: "Which details change what is safe to trust?"
   },
   {
     id: 4123, rank: 4, role: "generalist", topic: "Remediation: Security Fundamentals", difficulty: "EXPERT",
@@ -29810,11 +29836,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4124, rank: 4, role: "generalist", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
-    q: "An asset is worth $250,000. One incident would destroy 10% of its value and is expected 2 times a year. What is the annualised loss expectancy (ALE)?",
-    options: ["$500,000","$50,000","$25,000","$12,500"],
-    correct: 1, why: "SLE = $250,000 × 10% = $25,000; ALE = SLE × ARO = $50,000.",
-    hint: "SLE times ARO."
+    id: 4124, rank: 4, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "def verify_webhook(body, sig_header):\n    expected = hmac.new(SECRET, body, hashlib.sha256).hexdigest()\n    return expected == sig_header",
+    q: "A webhook receiver checks the sender's HMAC signature as shown. What is the subtle weakness?",
+    options: ["SHA-256 is too weak for HMAC, so the receiver should move to SHA-512 to meet current guidance on webhooks","The == comparison stops at the first wrong character, so timing can leak the signature byte by byte","hexdigest doubles the length of the signature, which makes it easier for an attacker to guess by brute force","The body is hashed before it is parsed as JSON, so a change in key order makes valid webhooks fail"],
+    correct: 1, why: "Ordinary string comparison returns early, so response time reveals how many characters matched. Use hmac.compare_digest for a constant-time check.",
+    hint: "How long does == take when the first character differs?"
   },
   {
     id: 4125, rank: 4, role: "generalist", type: "true-false", topic: "Red Flag: Security Fundamentals", difficulty: "EXPERT",
@@ -29869,12 +29896,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Evidence and independence."
   },
   {
-    id: 4132, rank: 4, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Sign-in 04:30 user=ops.lee location=London device=on-call laptop during incident INC-77\nVendor access log: acme-support VPN session lasting 41 hours, 9 GB uploaded, no ticket\nPolicy exception: Legacy printer allowed on guest VLAN until 31 Dec, owner and compensating controls recorded\nTraining log: 94% of staff completed phishing module this quarter",
-    q: "Pre-launch assessment for the product team. Which entry in the exhibit is the strongest red flag?",
-    options: ["High training completion this quarter","A vendor session of 41 hours with a large upload","An early sign-in matching an open incident on-call duty","A time-limited exception with recorded owner and controls"],
-    correct: 1, why: "Long unticketed sessions with uploads suggest misuse. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4132, rank: 4, role: "generalist", topic: "Code Review: Security Fundamentals", difficulty: "EXPERT",
+    exhibit: "next_url = request.args.get(\"next\", \"/\")\nif next_url.startswith(\"https://shop.example.com\"):\n    return redirect(next_url)\nreturn redirect(\"/\")",
+    q: "After login, the site redirects to the next parameter if it passes this check. What is the security flaw?",
+    options: ["Relative paths such as /orders fail the check, so users are always sent to the home page after logging in","redirect uses a 302 status, which browsers cache, so users may be sent to an old page on their next visit","The default value of / should be an absolute URL, or some browsers will refuse to follow the redirect","A URL like https://shop.example.com.evil.net passes, so users can be sent to an attacker's site"],
+    correct: 3, why: "A prefix check on the string does not check the host. Parse the URL and compare the host exactly, or only allow relative paths.",
+    hint: "Where does the host name end in that string?"
   },
   {
     id: 4133, rank: 4, role: "generalist", type: "true-false", topic: "Root Cause: Security Fundamentals", difficulty: "EXPERT",
@@ -29973,12 +30000,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4146, rank: 0, role: "soc", topic: "Red Flag: Security Operations", difficulty: "BEGINNER",
-    exhibit: "Auth: 3 failed then success for user=ceo from IP 203.0.113.9 (first time seen)\nAuth: user=a.lee 2 failed then success from usual IP\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
-    q: "Maintenance window for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Success after failures from a never-seen address","Varied-size web traffic during working hours","One mistyped password then success from the usual address","A Run key added by the vendor installer"],
-    correct: 0, why: "Possible guessing followed by access. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4146, rank: 0, role: "soc", topic: "Story: Security Operations", difficulty: "BEGINNER",
+    exhibit: "Ama, a new SOC analyst, gets an alert: \"Antivirus: threat quarantined\" on laptop FIN-22.\nDetails:\n- File: C:\\Users\\jlee\\Downloads\\invoice_2209.pdf.exe\n- Action: quarantined at 10:14\n- Same file hash also seen on: FIN-22, FIN-07, HR-03\nAma's notes so far say: \"AV blocked it, close the alert.\"",
+    q: "Which detail should stop Ama from closing the alert?",
+    options: ["The file was quarantined at 10:14, which is during normal business hours for the finance team","The user jlee works in finance, where invoices are a normal part of the job","The file sits in the Downloads folder, which means the user saved it there on purpose","The same file was seen on two other machines, and only FIN-22's copy is shown as quarantined"],
+    correct: 3, why: "The quarantine covers one host only. The same hash on FIN-07 and HR-03 means the campaign is wider, and those copies may have run. The double extension is suspicious but does not change the scope.",
+    hint: "How many machines does the hash appear on?"
   },
   {
     id: 4147, rank: 0, role: "soc", type: "multiple-select", topic: "Remediation: Security Operations", difficulty: "BEGINNER",
@@ -29988,18 +30015,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4148, rank: 0, role: "soc", topic: "Fact Check: Security Operations", difficulty: "BEGINNER",
-    q: "A rule raised 400 alerts in a week and analysts confirmed 90 as true positives. What is its precision?",
-    options: ["18.4%","22.5%","77.5%","29.0%"],
-    correct: 1, why: "Precision = 90/400 = 22.5%. Remember: true positives over all alerts.",
-    hint: "True positives over all alerts."
+    id: 4148, rank: 0, role: "soc", topic: "Code Review: Security Operations", difficulty: "BEGINNER",
+    exhibit: "# alert rule: failed logins on domain controllers\nsource = \"dc-security-logs\"\nevent_id = 4625\nwhere user != \"administrator\"\nalert when count >= 10 in 5m",
+    q: "A new analyst copies this rule from a forum to reduce noise. What is the security problem?",
+    options: ["Event ID 4625 records successful logins, so the rule will alert on normal staff signing in each morning","It ignores the administrator account, which is the account attackers are most likely to try to guess","Ten failures in five minutes is far too low, so the rule will flood the queue with alerts every single day","Domain controller logs should not be used for alerts, because they record too many events to be useful"],
+    correct: 1, why: "Excluding the most powerful account to cut noise creates a blind spot exactly where attacks focus. Tune by source or service account instead.",
+    hint: "Which account is left out of the rule?"
   },
   {
-    id: 4149, rank: 0, role: "soc", topic: "Fact Check: Security Operations", difficulty: "BEGINNER",
-    q: "Malware contacts its server every 300 seconds, all day. How many connections occur in 24 hours?",
-    options: ["25,920,000","17,280","12","288"],
-    correct: 3, why: "86,400/300 = 288. Remember: seconds per day over the interval.",
-    hint: "Seconds per day over the interval."
+    id: 4149, rank: 0, role: "soc", topic: "Code Review: Security Operations", difficulty: "BEGINNER",
+    exhibit: "# firewall log search for suspicious outbound traffic\nindex=firewall action=allowed\n| where NOT cidrmatch(\"10.0.0.0/8\", src_ip)\n| stats count by src_ip, dest_ip, dest_port",
+    q: "An analyst uses this search to look for infected office PCs talking to the internet. Why does it find nothing?",
+    options: ["Allowed traffic is not logged by most firewalls, so the index only holds connections that were blocked","stats count by three fields produces too many rows, so the search times out before returning any results","cidrmatch only works with IPv6 addresses, so the filter silently matches nothing in an IPv4 network","Office PCs have 10.x addresses, so the filter removes every internal source the analyst wanted to see"],
+    correct: 3, why: "The search throws away all traffic from the internal range, which is where the PCs are. It should keep internal sources and filter on external destinations.",
+    hint: "What addresses do the office PCs have?"
   },
   {
     id: 4150, rank: 0, role: "soc", topic: "Red Flag: Security Operations", difficulty: "BEGINNER",
@@ -30097,12 +30126,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4163, rank: 0, role: "soc", topic: "Red Flag: Security Operations", difficulty: "BEGINNER",
-    exhibit: "Auth: 2,400 failed logons across 380 accounts, one attempt each, same source\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nAuth: user=ceo success from corporate VPN IP, MFA satisfied\nRegistry: Run key 'TeamsUpdater' added by Teams installer under Program Files",
-    q: "Maintenance window for the operations team. Which entry in the exhibit is the strongest red flag?",
-    options: ["One failed logon per account across hundreds of accounts","Large scheduled backup to the approved vault","A VPN sign-in with MFA completed","A Run key added by the vendor installer"],
-    correct: 0, why: "Spraying pattern. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4163, rank: 0, role: "soc", topic: "Story: Security Operations", difficulty: "BEGINNER",
+    exhibit: "Nadia, a junior analyst, reviews an alert: \"Impossible travel\". The user, j.moss, signed in from Manchester at 09:02 and from Lagos at 09:20.\nShe checks the sign-in details. The Manchester sign-in used the company laptop and passed MFA. The Lagos sign-in used a browser on Linux, and the MFA result says \"Approved by push\".\nJ. Moss is in the office today, according to the badge system.",
+    q: "What is the most important conclusion for Nadia?",
+    options: ["The user approved an MFA push they did not start, so the account is likely compromised","Lagos traffic often comes from VPN providers, so the alert can be closed as benign","Both sign-ins passed MFA, so neither of them could have been made by an attacker","The badge system is unreliable, so the location data in the alert should be ignored"],
+    correct: 0, why: "The user is in the office yet a push from an unknown Linux browser was approved, which suggests MFA fatigue or a mistaken approval. Revoke sessions and contact the user.",
+    hint: "Who approved the second push, and from where?"
   },
   {
     id: 4164, rank: 0, role: "soc", type: "true-false", topic: "Prioritise: Security Operations", difficulty: "BEGINNER",
@@ -30181,11 +30210,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4174, rank: 1, role: "soc", topic: "Fact Check: Security Operations", difficulty: "INTERMEDIATE",
-    q: "A rule raised 500 alerts in a week and analysts confirmed 50 as true positives. What is its precision?",
-    options: ["11.1%","10.0%","9.1%","90.0%"],
-    correct: 1, why: "Precision = 50/500 = 10.0%. Remember: true positives over all alerts.",
-    hint: "True positives over all alerts."
+    id: 4174, rank: 1, role: "soc", topic: "Code Review: Security Operations", difficulty: "INTERMEDIATE",
+    exhibit: "title: PowerShell launched by Office\ndetection:\n  selection:\n    ParentImage|endswith: '\\WINWORD.EXE'\n    Image|endswith: '\\powershell.exe'\n  condition: selection",
+    q: "A detection engineer asks you to review this rule. How could an attacker avoid it most easily?",
+    options: ["By opening the document in Excel instead of Word, since the parent image is checked for Word only","By copying powershell.exe to a new name like update.exe, as the rule only checks the file name","By running the macro at night, since Sigma rules are only evaluated during the SOC's business hours","By sending the document as a PDF, since the rule only looks at events with a .docx file extension"],
+    correct: 1, why: "The rule matches the image name, which the attacker controls by renaming the file. Match on OriginalFileName or the binary's hash as well.",
+    hint: "Which field in the rule can the attacker change freely?"
   },
   {
     id: 4175, rank: 1, role: "soc", type: "true-false", topic: "Prioritise: Security Operations", difficulty: "INTERMEDIATE",
@@ -30285,20 +30315,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4188, rank: 1, role: "soc", topic: "Prioritise: Security Operations", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nEmail gateway logs not collected | 2 | 3 | No\nNo DNS logging | 4 | 2 | Yes\nStale threat intelligence feed | 2 | 5 | Yes\nShort log retention on proxies | 2 | 5 | No",
-    q: "Board briefing for the facilities team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Email gateway logs not collected","Short log retention on proxies","No DNS logging","Stale threat intelligence feed"],
-    correct: 3, why: "Stale threat intelligence feed ranks first with 10 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4188, rank: 1, role: "soc", topic: "Story: Security Operations", difficulty: "INTERMEDIATE",
+    exhibit: "Ollie is on the morning shift. His queue shows:\n- A1: 'Malware detected and quarantined' on a kiosk PC in the lobby (EDR action: blocked).\n- A2: 'Multiple failed logins' for a test account that was disabled last year.\n- A3: 'New inbox rule' for the CFO: forward all mail containing 'invoice' to an external Gmail address, created at 03:14.\n- A4: 'Certificate expires in 30 days' on the intranet.",
+    q: "Which alert should Ollie investigate first?",
+    options: ["A1, because malware on any device in the lobby must always be handled first","A2, because repeated failed logins usually mean an attacker is close to getting in","A4, because an expired certificate would stop staff using the intranet next month","A3, because a hidden forwarding rule on an executive mailbox suggests account takeover"],
+    correct: 3, why: "A forwarding rule created at night on the CFO's mailbox is a strong sign of business email compromise in progress. A1 was blocked, A2 targets a disabled account and A4 is weeks away.",
+    hint: "Which one shows an attacker already acting?"
   },
   {
-    id: 4189, rank: 1, role: "soc", topic: "Red Flag: Security Operations", difficulty: "INTERMEDIATE",
-    exhibit: "Kerberos: TGS requests for 140 SPNs by user=jdoe in 90 seconds\nNet: host=backup01 uploaded 2 TB to approved cloud vault 01:00-05:00 as scheduled\nAuth: user=ceo success from corporate VPN IP, MFA satisfied\n09:12 10.1.4.31 -> 192.0.2.10:443 bytes=48210 (varied sizes) normal browsing",
-    q: "Board briefing for the data team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Varied-size web traffic during working hours","A VPN sign-in with MFA completed","Large scheduled backup to the approved vault","One user requesting service tickets for many SPNs quickly"],
-    correct: 3, why: "Matches Kerberoasting behaviour. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4189, rank: 1, role: "soc", topic: "Code Review: Security Operations", difficulty: "INTERMEDIATE",
+    exhibit: "index=auth action=failure\n| stats count by user\n| where count > 20\n| table user, count",
+    q: "This search is meant to catch password spraying across the company. Why will it miss most spraying?",
+    options: ["Spraying tries one or two passwords on many accounts, so no single user reaches more than 20 failures","The table command drops the source IP field, so the analyst cannot tell where the failures came from","action=failure includes expired passwords, so the count is inflated and real attacks are hidden by noise","stats count by user is case sensitive, so the same user typed in capitals is counted as a different account"],
+    correct: 0, why: "Spraying spreads attempts thinly across accounts to stay under per-user thresholds. Count distinct users per source IP instead.",
+    hint: "How many attempts does a spraying attacker make per account?"
   },
   {
     id: 4190, rank: 1, role: "soc", type: "multiple-select", topic: "Red Flag: Security Operations", difficulty: "INTERMEDIATE",
@@ -30317,12 +30347,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4192, rank: 1, role: "soc", topic: "Prioritise: Security Operations", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo DNS logging | 4 | 4 | Yes\nShort log retention on proxies | 4 | 5 | No\nUntuned noisy alert rule | 1 | 2 | No\nNo alert on admin group changes | 1 | 2 | No",
-    q: "Supplier review for the sales team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["No alert on admin group changes","No DNS logging","Untuned noisy alert rule","Short log retention on proxies"],
-    correct: 1, why: "No DNS logging ranks first with 16 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4192, rank: 1, role: "soc", topic: "Story: Security Operations", difficulty: "INTERMEDIATE",
+    exhibit: "Joel investigates an alert: \"New mailbox rule created\" for user p.watts.\nThe rule: if subject contains \"invoice\" OR \"payment\", move to RSS Feeds and mark as read.\nSign-in log for p.watts that morning:\n- 08:02 London, managed laptop, MFA passed\n- 08:47 Lagos, unknown browser, MFA passed\n- 08:49 rule created\nP. Watts tells Joel she was at her desk all morning and approved \"a couple of MFA prompts\" that popped up.",
+    q: "What is the most likely explanation?",
+    options: ["The account was taken over by MFA fatigue, and the rule hides payment emails from her","The Lagos login is a VPN exit node, and the rule was set up by IT for mail filtering","P. Watts created the rule herself to clean up her inbox, since MFA was passed for each login","The rule is harmless, because RSS Feeds is a normal folder that she can still open"],
+    correct: 0, why: "She approved prompts she did not start, a Lagos session followed, and a rule appeared two minutes later that hides payment emails. That is classic MFA fatigue leading to business email compromise.",
+    hint: "What did she approve, and what came right after?"
   },
   {
     id: 4193, rank: 1, role: "soc", topic: "Remediation: Security Operations", difficulty: "INTERMEDIATE",
@@ -30415,11 +30445,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4205, rank: 2, role: "soc", topic: "Fact Check: Security Operations", difficulty: "ADVANCED",
-    q: "An alert backlog holds 600 items. 250 new alerts arrive each day and the team closes 350 a day. In how many days is the backlog cleared?",
-    options: ["1.0 days","1.7 days","2.4 days","6.0 days"],
-    correct: 3, why: "Net burn 100/day; 600/100 = 6.0 days. Remember: use the net closure rate.",
-    hint: "Use the net closure rate."
+    id: 4205, rank: 2, role: "soc", topic: "Code Review: Security Operations", difficulty: "ADVANCED",
+    exhibit: "detection:\n  selection:\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains: '-EncodedCommand'\n  condition: selection",
+    q: "This rule should catch encoded PowerShell. What will it miss?",
+    options: ["Commands run through pwsh.exe on Windows servers, because that binary does not support encoded commands","Commands encoded in UTF-8, because PowerShell only accepts base64 text that was encoded as UTF-16","Commands started from scheduled tasks, because Sysmon does not record the command line for those","Short forms such as -enc or -e, which PowerShell accepts as the same parameter as -EncodedCommand"],
+    correct: 3, why: "PowerShell accepts any unambiguous prefix of a parameter name, so -e, -en and -enc all work. Match the prefixes with a regex or use script block logging.",
+    hint: "Does PowerShell require the full parameter name?"
   },
   {
     id: 4206, rank: 2, role: "soc", type: "true-false", topic: "Red Flag: Security Operations", difficulty: "ADVANCED",
@@ -30430,11 +30461,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4207, rank: 2, role: "soc", topic: "Fact Check: Security Operations", difficulty: "ADVANCED",
-    q: "3,000 failed logins hit 300 different accounts over 10 minutes from one source. How many attempts per account, on average?",
-    options: ["300","10","1","900000"],
-    correct: 1, why: "3000/300 = 10; low per-account counts suggest spraying.",
-    hint: "Divide by accounts."
+    id: 4207, rank: 2, role: "soc", topic: "Code Review: Security Operations", difficulty: "ADVANCED",
+    exhibit: "# SOAR playbook: user-reported phishing\nsender_domain = email.headers[\"From\"].split(\"@\")[-1].strip(\"> \")\nif verdict == \"malicious\":\n    mail_gateway.block_domain(sender_domain)",
+    q: "This playbook step runs automatically on every confirmed phishing report. What can go wrong?",
+    options: ["The From header is easy to spoof, so a phish posing as gmail.com would block gmail.com for everyone","split on @ fails when the address has a display name, so the playbook will crash on most real emails","The mail gateway API rate-limits blocks, so the playbook will stop working after a few busy mornings","The block is applied after the verdict, so the phishing email will already be in users' inboxes by then"],
+    correct: 0, why: "Acting automatically on a field the attacker controls lets them steer the response. Block on verified indicators and keep a protected list of domains that need human approval.",
+    hint: "Who decides what the From header says?"
   },
   {
     id: 4208, rank: 2, role: "soc", topic: "Remediation: Security Operations", difficulty: "ADVANCED",
@@ -30496,12 +30528,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4216, rank: 2, role: "soc", topic: "Red Flag: Security Operations", difficulty: "ADVANCED",
-    exhibit: "DNS: 40,000 queries/hour from resolver 10.0.0.2 (forwarder)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nAgent health: 3 laptops offline since Friday; users on leave\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets",
-    q: "Handover meeting for the operations team. Which entry in the exhibit is the strongest red flag?",
-    options: ["The endpoint security sensor reading lsass memory as part of normal scanning","High DNS volume from the central forwarder","Laptops offline while users are away","A role assumption followed by new key creation and listing"],
-    correct: 3, why: "Typical post-compromise sequence. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4216, rank: 2, role: "soc", topic: "Story: Security Operations", difficulty: "ADVANCED",
+    exhibit: "Analyst Bruno checks EDR data for host DEV-11 after a 'suspicious script' alert:\n- 14:02 outlook.exe → opened attachment build_notes.zip\n- 14:03 wscript.exe runs notes.js from the zip\n- 14:03 notes.js writes C:\\Users\\Public\\svc.dll\n- 14:04 rundll32.exe C:\\Users\\Public\\svc.dll,Start\n- 14:05 rundll32.exe connects to 185.220.101.4:443\n- 14:20 the user reboots for updates\nBruno's draft says: \"Reboot removed the threat; no further action.\"",
+    q: "What should Bruno check before accepting his conclusion?",
+    options: ["Whether the user's Outlook client is fully patched against attachment bugs","Whether the DLL set up persistence, such as a run key or service, that survives reboot","Whether 185.220.101.4 is listed on public blocklists at the time of review","Whether the zip file was password protected when it arrived in the inbox"],
+    correct: 1, why: "A dropped DLL in a public folder with a live C2 connection usually sets up persistence. A reboot removes nothing on disk; check for autostarts and whether the connection resumed after 14:20.",
+    hint: "What happens to a file on disk after a reboot?"
   },
   {
     id: 4217, rank: 2, role: "soc", topic: "Fact Check: Security Operations", difficulty: "ADVANCED",
@@ -30534,12 +30566,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4221, rank: 2, role: "soc", topic: "Prioritise: Security Operations", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nNo DNS logging | 4 | 5 | 1\nDetection rules with no owner | 5 | 3 | 2\nUnmonitored VPN logins | 5 | 5 | 2\nSensor blind spot in the data centre | 2 | 4 | 3",
-    q: "Maintenance window for the procurement team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["Unmonitored VPN logins","Detection rules with no owner","Sensor blind spot in the data centre","No DNS logging"],
-    correct: 0, why: "Unmonitored VPN logins ranks first with 50 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4221, rank: 2, role: "soc", topic: "Story: Security Operations", difficulty: "ADVANCED",
+    exhibit: "During an investigation, analyst Meera builds a timeline for host HR-LAP-22:\n09:14 user opens 'CV_Jordan.docx' from email\n09:15 winword.exe starts powershell.exe -enc JABz...\n09:15 powershell.exe connects to 185.220.101.4:443\n09:31 EDR raises 'Suspicious PowerShell'\n09:40 Meera's ticket says: 'Contained at 09:40. Initial access: phishing at 09:31.'",
+    q: "What error is in Meera's ticket?",
+    options: ["The initial access time should be 09:14, when the document was opened, not the alert time","PowerShell connecting on port 443 is normal web traffic, so it should not be in the timeline","Containment cannot happen within ten minutes, so the 09:40 time must be wrong","CV documents are a normal part of HR work, so the email was not the initial access"],
+    correct: 0, why: "Initial access is when the attacker's code first ran, not when detection fired. Recording the alert time hides 17 minutes of attacker activity that must be scoped.",
+    hint: "Is detection time the same as compromise time?"
   },
   {
     id: 4222, rank: 2, role: "soc", topic: "Root Cause: Security Operations", difficulty: "ADVANCED",
@@ -30616,12 +30648,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4232, rank: 3, role: "soc", topic: "Red Flag: Security Operations", difficulty: "EXPERT",
-    exhibit: "Cloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline\nAgent health: 3 laptops offline since Friday; users on leave\nPowerShell -enc by SCCM service account on 4 hosts, change ticket CHG-3318\nCloud: AssumeRole from unfamiliar IP, then CreateAccessKey, then ListBuckets",
-    q: "Planning workshop for the logistics team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Encoded PowerShell from the deployment account with a change ticket","A role assumption by the pipeline during a release","A role assumption followed by new key creation and listing","Laptops offline while users are away"],
-    correct: 2, why: "Typical post-compromise sequence. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4232, rank: 3, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
+    exhibit: "A threat hunter, Kofi, is told: 'The attacker only touched the web server. We rebuilt it on Tuesday, so we're clean.'\nReviewing logs, he notes:\n- Tuesday 11:00: web server rebuilt from a golden image.\n- Tuesday 13:25: service account svc-web, whose password was not changed, logs on to the database server from the new web server.\n- Wednesday 02:00: svc-web runs a scheduled task on the database server named 'UpdateCheck'.\nNobody on the team created that task.",
+    q: "What should Kofi conclude?",
+    options: ["The rebuild fixed the problem, because a golden image cannot contain attacker tools","The task name UpdateCheck shows it was created by the vendor's patch system","The attacker likely still holds svc-web and has persistence on the database server","Database servers are not reachable from the internet, so they could not be affected"],
+    correct: 2, why: "Rebuilding the host did not reset the compromised service account, which was then used to plant an unknown scheduled task. Rotate credentials and investigate the database server.",
+    hint: "What was not reset during the rebuild?"
   },
   {
     id: 4233, rank: 3, role: "soc", topic: "Red Flag: Security Operations", difficulty: "EXPERT",
@@ -30647,11 +30679,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4236, rank: 3, role: "soc", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
-    q: "An alert backlog holds 600 items. 300 new alerts arrive each day and the team closes 350 a day. In how many days is the backlog cleared?",
-    options: ["12.0 days","1.7 days","2.0 days","0.9 days"],
-    correct: 0, why: "Net burn 50/day; 600/50 = 12.0 days. Remember: use the net closure rate.",
-    hint: "Use the net closure rate."
+    id: 4236, rank: 3, role: "soc", topic: "Code Review: Security Operations", difficulty: "EXPERT",
+    exhibit: "# correlation: failed VPN logins followed by success\nvpn = parse(vpn_log, time_fmt=\"%Y-%m-%d %H:%M:%S\")      # VPN logs in UTC\nidp = parse(idp_log, time_fmt=\"%Y-%m-%d %H:%M:%S\")      # IdP logs in Europe/Paris\njoin vpn.fail, idp.success on user where idp.time - vpn.time between 0 and 10m",
+    q: "A correlation rule joins two sources by time. Why does it never fire even during a test attack?",
+    options: ["Ten minutes is too short for a join, because the IdP buffers its events and ships them every half hour","The two logs are in different time zones but are parsed as naive times, so matching events sit an hour or more apart","The join is on user name, which the VPN logs in lower case and the IdP logs with an upper-case first letter","Failed VPN logins are not recorded by the VPN, so there is nothing on that side for the join to match"],
+    correct: 1, why: "One source is UTC and the other is local time, and neither parse sets a time zone, so the 0–10 minute window never lines up. Normalise every source to UTC at ingest.",
+    hint: "Read the comments on the two parse lines."
   },
   {
     id: 4237, rank: 3, role: "soc", type: "multiple-select", topic: "Remediation: Security Operations", difficulty: "EXPERT",
@@ -30668,12 +30701,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Guardrails."
   },
   {
-    id: 4239, rank: 3, role: "soc", topic: "Prioritise: Security Operations", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nStale threat intelligence feed | 2 | 5 | 75%\nEmail gateway logs not collected | 3 | 5 | 75%\nMissing endpoint telemetry on servers | 3 | 2 | 25%\nSensor blind spot in the data centre | 3 | 2 | 75%",
-    q: "Annual audit for the facilities team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Sensor blind spot in the data centre","Stale threat intelligence feed","Missing endpoint telemetry on servers","Email gateway logs not collected"],
-    correct: 2, why: "Missing endpoint telemetry on servers ranks first with 4.5 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4239, rank: 3, role: "soc", topic: "Code Review: Security Operations", difficulty: "EXPERT",
+    exhibit: "index=proxy\n| lookup trusted_domains.csv domain AS dest_domain OUTPUT trusted\n| where trusted != \"yes\"\n\n# trusted_domains.csv (wildcard match enabled)\ndomain,trusted\n*microsoft.com,yes\n*google.com,yes",
+    q: "A proxy search filters out trusted domains with this lookup. What can an attacker exploit?",
+    options: ["The lookup runs after the search, so trusted domains are still counted toward the analyst's licence usage","The trusted field is a string, so the where clause should compare it to the boolean true instead","CSV lookups are cached for a day, so a domain added to the file today will not be trusted until tomorrow","A domain such as evilmicrosoft.com matches *microsoft.com, so it is treated as trusted and hidden"],
+    correct: 3, why: "Without a dot before the domain, the wildcard matches any name ending in those letters. Use *.microsoft.com plus the exact apex domain.",
+    hint: "What else ends with microsoft.com?"
   },
   {
     id: 4240, rank: 3, role: "soc", type: "multiple-select", topic: "Remediation: Security Operations", difficulty: "EXPERT",
@@ -30704,11 +30737,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4244, rank: 3, role: "soc", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
-    q: "A SIEM ingests 900 GB per day and must keep 365 days. Storage compresses data 5:1. About how many TB of storage is needed (1 TB = 1,000 GB)?",
-    options: ["65,700.0 TB","1,642.5 TB","65.7 TB","328.5 TB"],
-    correct: 2, why: "900×365/5 = 65,700 GB = 65.7 TB. Remember: divide by the compression ratio.",
-    hint: "Divide by the compression ratio."
+    id: 4244, rank: 3, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
+    exhibit: "A threat hunter, Aiko, reviews DNS logs for host ENG-04 over one hour:\n- 1,420 queries to subdomains of cdn-sync[.]net\n- Each subdomain is 50–60 random-looking characters, e.g. q8x2...f9.cdn-sync[.]net\n- Queries arrive every 2 to 3 seconds\n- No HTTP or HTTPS connections from ENG-04 to cdn-sync[.]net\n- Domain registered 9 days ago\nHer colleague says: \"Just a CDN, the name says so.\"",
+    q: "What is the most likely activity?",
+    options: ["Normal CDN use, because content delivery networks often use long random subdomain names","A failing DNS server, because healthy clients do not query the same domain so often","Data being sent out through DNS, because the long random subdomains go to a new domain with no web traffic","Ad tracking, because trackers send unique IDs as subdomains on every page load"],
+    correct: 2, why: "Steady, long, high-entropy subdomains to a 9-day-old domain with no web traffic match DNS tunnelling or exfiltration. A real CDN would be followed by HTTP connections.",
+    hint: "If it were a CDN, what would follow the DNS lookups?"
   },
   {
     id: 4245, rank: 3, role: "soc", type: "true-false", topic: "Red Flag: Security Operations", difficulty: "EXPERT",
@@ -30847,20 +30881,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4263, rank: 4, role: "soc", topic: "Red Flag: Security Operations", difficulty: "EXPERT",
-    exhibit: "WMI event subscription 'Updater' created on 12 hosts within 4 minutes by one account\nProcess: excel.exe -> splwow64.exe (printing)\nProcess: lsass.exe accessed by MsSense.exe (endpoint security sensor)\nCloud: AssumeRole from CI/CD runner IP at 14:00 as part of release pipeline",
-    q: "Planning workshop for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["The same WMI subscription across twelve hosts in minutes","Excel launching the print helper","A role assumption by the pipeline during a release on the normal schedule","The endpoint security sensor reading lsass"],
-    correct: 0, why: "Scripted persistence at scale. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4263, rank: 4, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
+    exhibit: "The SOC lead, Hana, reviews last night's incident report. It says:\n'02:05 Ransomware note found on FILE-03. 02:20 FILE-03 isolated. Spread contained: EDR shows no encryption on other hosts. Root cause: user opened a phishing attachment at 01:50 on FILE-03.'\nAppendix B lists EDR coverage: 412 of 470 servers. FILE-03 is a file server with no interactive users. The VPN log shows an admin session from an unmanaged device at 01:38.",
+    q: "Which flaws in the report should Hana challenge?",
+    options: ["EDR is only on 412 of 470 servers, and no user would open email on a file server","The ransom note was found at 02:05, so the timeline should start then, not at 01:38","The isolation took fifteen minutes, which is outside the agreed target for ransomware cases","Ransomware notes are usually decoys, so encryption has probably not really happened"],
+    correct: 0, why: "'No encryption elsewhere' only covers hosts with EDR, and a file server is an unlikely phishing target; the 01:38 VPN session from an unmanaged device is a better lead for the real entry point.",
+    hint: "What can EDR not see, and who reads email on a file server?"
   },
   {
-    id: 4264, rank: 4, role: "soc", topic: "Prioritise: Security Operations", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nShort log retention on proxies | 30% | $800,000 | $80,000\nStale threat intelligence feed | 20% | $200,000 | $80,000\nUnmonitored VPN logins | 10% | $100,000 | $80,000\nNo DNS logging | 5% | $100,000 | $80,000",
-    q: "Pre-launch assessment for the audit team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["Stale threat intelligence feed","Unmonitored VPN logins","Short log retention on proxies","No DNS logging"],
-    correct: 2, why: "Short log retention on proxies ranks first with 3 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4264, rank: 4, role: "soc", topic: "Code Review: Security Operations", difficulty: "EXPERT",
+    exhibit: "<!-- Sysmon config: exclude noisy software updates -->\n<ProcessCreate onmatch=\"exclude\">\n  <CommandLine condition=\"contains\">C:\\Program Files\\Vendor\\Updater</CommandLine>\n</ProcessCreate>",
+    q: "This Sysmon exclusion was added to cut noise from a vendor's updater. How can an attacker abuse it?",
+    options: ["By installing the vendor's updater on their own machine, which turns off Sysmon logging for the whole domain","By adding that path as a harmless argument to any command, since the match is on the whole command line","By running processes as SYSTEM, since Sysmon exclusions apply to every process run by that account","By deleting the updater folder, which makes Sysmon stop logging all process creation on that endpoint"],
+    correct: 1, why: "A contains match on CommandLine can be met by text the attacker adds. Exclude on the exact Image path and signer instead.",
+    hint: "Who controls the text of a command line?"
   },
   {
     id: 4265, rank: 4, role: "soc", topic: "Remediation: Security Operations", difficulty: "EXPERT",
@@ -30870,11 +30904,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Balance measures."
   },
   {
-    id: 4266, rank: 4, role: "soc", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
-    q: "A detection map shows 90 of 120 priority techniques covered by rules. Validation tests show only 48 of those rules fire on real data. What is the tested coverage?",
-    options: ["40.0%","35.0%","53.3%","75.0%"],
-    correct: 0, why: "Tested coverage = 48/120 = 40.0%. Remember: use tested, not mapped.",
-    hint: "Use tested, not mapped."
+    id: 4266, rank: 4, role: "soc", topic: "Code Review: Security Operations", difficulty: "EXPERT",
+    exhibit: "# alert suppression to reduce duplicates\nsuppress:\n  fields: [host]\n  window: 24h\n# rules sharing this policy: ransomware_behaviour, cred_dumping, new_admin_account",
+    q: "A shared suppression policy was added to cut duplicate alerts. What is the risk?",
+    options: ["After any one alert on a host, every other rule's alerts on that host are silenced for a whole day","A 24-hour window is too short, so the same alert will come back every morning and annoy the analysts","Suppression only applies to the first rule listed, so the other two rules will still create duplicates","The fields list should include the time stamp, or suppression cannot work out which alert came first"],
+    correct: 0, why: "Keying on host alone means an early low-value alert hides later, different attack stages on the same machine. Suppress on host plus rule plus key fields.",
+    hint: "What does the suppression key leave out?"
   },
   {
     id: 4267, rank: 4, role: "soc", topic: "Root Cause: Security Operations", difficulty: "EXPERT",
@@ -30990,11 +31025,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4282, rank: 4, role: "soc", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
-    q: "A detection map shows 95 of 150 priority techniques covered by rules. Validation tests show only 60 of those rules fire on real data. What is the tested coverage?",
-    options: ["23.3%","63.2%","40.0%","63.3%"],
-    correct: 2, why: "Tested coverage = 60/150 = 40.0%. Remember: use tested, not mapped.",
-    hint: "Use tested, not mapped."
+    id: 4282, rank: 4, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
+    exhibit: "The SOC lead, Rafael, reviews a containment decision from last night:\n- 01:10 ransomware precursor seen on FS-02 (file server): mass reads, shadow copy deletion attempt.\n- 01:12 analyst isolates FS-02 from the network via EDR.\n- 01:15 alert: same precursor on BK-01, the backup server. Analyst notes: \"Backups are critical, not isolating, monitoring only.\"\n- 01:40 BK-01 backup catalog encrypted.\n- The account used on both hosts: svc_backup, a domain admin.",
+    q: "What was the critical gap in the response?",
+    options: ["Isolating FS-02 too early, before the analyst had collected a full memory image of the server","Not deleting the shadow copies on FS-02 first, to stop the attacker from using them","Not paging the backup vendor at 01:15, since they own the backup software on BK-01","Leaving BK-01 online and not disabling svc_backup, the admin account used on both hosts"],
+    correct: 3, why: "The same compromised domain admin account was active on the backup server. Not containing BK-01 or disabling svc_backup let the attacker destroy the recovery path, which matters more than uptime.",
+    hint: "Which account appears on both hosts?"
   },
   {
     id: 4283, rank: 4, role: "soc", topic: "Root Cause: Security Operations", difficulty: "EXPERT",
@@ -31032,12 +31068,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4288, rank: 0, role: "pentest", topic: "Prioritise: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nUnreviewed report before delivery | 4 | 3\nSeverity method inconsistent between testers | 4 | 2\nScope document missing third parties | 2 | 1\nReused tester credentials on engagements | 5 | 1",
-    q: "Post-incident review for the marketing team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Reused tester credentials on engagements","Severity method inconsistent between testers","Scope document missing third parties","Unreviewed report before delivery"],
-    correct: 3, why: "Unreviewed report before delivery ranks first with 12 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4288, rank: 0, role: "pentest", topic: "Story: Security Testing", difficulty: "BEGINNER",
+    exhibit: "Tester Nia is on an approved internal test. The rules of engagement say:\n- In scope: 10.40.0.0/24\n- Testing window: Mon–Fri, 18:00–23:00\n- No denial-of-service tests\nOn Tuesday at 16:30, her manager messages: \"Client's keen, can you start the scan now so we get ahead?\"",
+    q: "What should Nia do?",
+    options: ["Wait until 18:00, or get written approval from the client to change the window first","Start a slow scan only, since a gentle scan before the window cannot cause any harm","Run the scan against a smaller part of the range to stay within the spirit of the rules","Start the scan, since her manager asked and the client is keen to see results early"],
+    correct: 0, why: "The rules of engagement set the testing window. Testing outside it is unauthorised unless the client agrees in writing; a manager's message does not change the agreement.",
+    hint: "What time does the window open?"
   },
   {
     id: 4289, rank: 0, role: "pentest", topic: "Root Cause: Security Testing", difficulty: "BEGINNER",
@@ -31077,11 +31113,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4294, rank: 0, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "BEGINNER",
-    q: "A penetration test report lists 47 findings: 2 critical, 8 high, 25 medium and 12 low. What percentage of the findings are critical or high?",
-    options: ["21.3%","27.0%","17.0%","4.3%"],
-    correct: 0, why: "(2+8)/47 = 21.3%. Remember: add them, then divide by total.",
-    hint: "Add them, then divide by total."
+    id: 4294, rank: 0, role: "pentest", topic: "Code Review: Security Testing", difficulty: "BEGINNER",
+    exhibit: "# scope from the rules of engagement: 10.20.5.0/24 only\ntargets = [\"10.20.0.0/16\"]\nfor t in targets:\n    run(f\"nmap -sV -T4 {t} -oN scan.txt\")",
+    q: "A junior tester prepares this scan script. What is the security problem?",
+    options: ["The -T4 timing option is too slow, so the scan will not finish within the agreed testing window","Running nmap from Python is not allowed by the rules of engagement, which require the scan to be manual","Saving output with -oN loses the service versions, so the results cannot be used in the final report","The target range is far bigger than the agreed /24, so most of the scan would hit systems out of scope"],
+    correct: 3, why: "A /16 covers 256 times as many addresses as the approved /24. Scanning out of scope breaks the authorisation; always paste the exact range from the rules of engagement.",
+    hint: "Compare the range in the comment with the list."
   },
   {
     id: 4295, rank: 0, role: "pentest", topic: "Prioritise: Security Testing", difficulty: "BEGINNER",
@@ -31114,12 +31151,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Add them, then divide by total."
   },
   {
-    id: 4299, rank: 0, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Authorisation letter: signed by CISO, dated, scope appendix attached\nEvidence folder: 'client_passwords.txt' emailed to personal webmail\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nDeconfliction: SOC informed of test window and source IPs; marked as exercise",
-    q: "Board briefing for the finance team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A signed, dated letter with scope appendix","A rating adjusted with documented context","Client credentials sent to personal email","SOC informed of test window and IPs"],
-    correct: 2, why: "Poor evidence handling. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4299, rank: 0, role: "pentest", topic: "Code Review: Security Testing", difficulty: "BEGINNER",
+    exhibit: "# shared jump box used by several client teams\nnmap -sV 203.0.113.0/24 -oN /tmp/clientA_scan.txt\nhydra -L users.txt -P pass.txt ssh://203.0.113.10 -o /tmp/clientA_creds.txt\nchmod 777 /tmp/clientA_*",
+    q: "A tester runs these commands on a jump box shared with other teams. What is the security issue?",
+    options: ["Found client credentials are left world-readable in a shared folder, where other teams' users can read them","/tmp is cleared at reboot, so the results will be lost if the jump box restarts before the report is written","hydra should be run before nmap, or the password attack will target ports that are not open on the host","The -oN format cannot be imported into reporting tools, so the scan output should be saved as XML instead"],
+    correct: 0, why: "chmod 777 on files in /tmp exposes client data, including working passwords, to every user of the box. Keep test data in an encrypted, access-controlled folder.",
+    hint: "Who else can read files in /tmp after chmod 777?"
   },
   {
     id: 4300, rank: 0, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
@@ -31204,12 +31241,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4311, rank: 0, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Scoping notes: provider permission obtained and attached for SaaS testing\nReport: Finding rated Medium after client confirmed no external exposure; rationale recorded\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nRetest result: 'Fixed' based on a version banner; no functional check recorded",
-    q: "Annual audit for the engineering team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A fix confirmed only from a banner","A rating adjusted with documented context","Provider permission obtained before testing","Scanning only the agreed range"],
-    correct: 0, why: "Banners can mislead. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4311, rank: 0, role: "pentest", topic: "Story: Security Testing", difficulty: "BEGINNER",
+    exhibit: "Elena starts an approved external test on Monday. The rules of engagement list the scope as 203.0.113.0/24 and say testing runs from 09:00 to 17:00.\nAt 08:30 a colleague messages: 'The client's new site went live at shop.client-example.com. It resolves to 198.51.100.40. Scan it as well, they'd want to know.'",
+    q: "What should Elena do about the new site?",
+    options: ["Leave it until the client confirms in writing that it is added to the scope","Scan it now, before 09:00, so that it does not interfere with the agreed window","Scan it lightly, because a single scan of a public website causes no harm at all","Include it, because the client's own domain name is automatically in scope"],
+    correct: 0, why: "The new site's IP is outside the authorised range. Testing it without written approval could be unlawful and might hit a third-party host.",
+    hint: "Check the address against the scope."
   },
   {
     id: 4312, rank: 0, role: "pentest", topic: "Root Cause: Security Testing", difficulty: "BEGINNER",
@@ -31264,11 +31301,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4319, rank: 1, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
-    q: "A finding was reported on 17 February 2025 with a 45-day fix deadline. Today is 26 April 2025. By how many days is it overdue?",
-    options: ["23 days","20 days","68 days","45 days"],
-    correct: 0, why: "Elapsed 68 days minus 45 = 23. Remember: subtract the deadline length.",
-    hint: "Subtract the deadline length."
+    id: 4319, rank: 1, role: "pentest", topic: "Code Review: Security Testing", difficulty: "INTERMEDIATE",
+    exhibit: "@app.route(\"/search\")\ndef search():\n    q = request.args.get(\"q\", \"\")\n    results = find_products(q)\n    return f\"<h2>Results for {q}</h2>\" + render(results)",
+    q: "During a web test you review this handler. Which finding should you report?",
+    options: ["SQL injection, because find_products receives the search term straight from the request arguments","Reflected cross-site scripting, as the search term goes into the HTML without being encoded","Information disclosure, because the page shows how many products matched the search term entered","Denial of service, because an empty search term returns every product in the database at once"],
+    correct: 1, why: "q is inserted into HTML unescaped, so <script> in the URL runs in the victim's browser. Use the template engine's auto-escaping.",
+    hint: "What happens if q contains a script tag?"
   },
   {
     id: 4320, rank: 1, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
@@ -31337,11 +31375,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4329, rank: 1, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
-    q: "A finding was reported on 08 March 2025 with a 45-day fix deadline. Today is 15 May 2025. By how many days is it overdue?",
-    options: ["23 days","45 days","68 days","20 days"],
-    correct: 0, why: "Elapsed 68 days minus 45 = 23. Remember: subtract the deadline length.",
-    hint: "Subtract the deadline length."
+    id: 4329, rank: 1, role: "pentest", topic: "Code Review: Security Testing", difficulty: "INTERMEDIATE",
+    exhibit: "<input type=\"file\" id=\"avatar\">\n<script>\n  avatar.onchange = () => {\n    if (!avatar.files[0].name.endsWith(\".jpg\")) { alert(\"JPG only\"); avatar.value = \"\"; }\n  };\n</script>\n<!-- server saves the upload to /static/avatars/ unchanged -->",
+    q: "An avatar upload is checked as shown. What should the tester try?",
+    options: ["Uploading a very large JPG, because the check does not limit file size and could fill the server's disk","Uploading a PNG, because the check rejects valid image formats that users would reasonably expect to work","Sending a script file straight to the upload endpoint, since the only check runs in the user's browser","Uploading a file named photo.JPG, because the check is case sensitive and will wrongly reject the file"],
+    correct: 2, why: "Client-side checks are trivial to bypass with a proxy. If the server stores any file under a web path unchanged, a web shell may execute. Validate type and content on the server.",
+    hint: "Where does the check run?"
   },
   {
     id: 4330, rank: 1, role: "pentest", type: "true-false", topic: "Prioritise: Security Testing", difficulty: "INTERMEDIATE",
@@ -31383,12 +31422,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4335, rank: 1, role: "pentest", type: "multiple-select", topic: "Prioritise: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nProduction testing without a backup plan | 2 | 1 | No\nSeverity method inconsistent between testers | 2 | 4 | Yes\nReused tester credentials on engagements | 3 | 1 | Yes\nExercise rules allow customer data access | 3 | 5 | No\nRetest of critical fixes overdue | 2 | 3 | No",
-    q: "Compliance sweep for the engineering team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
-    options: ["Exercise rules allow customer data access","Retest of critical fixes overdue","Production testing without a backup plan","Severity method inconsistent between testers","Reused tester credentials on engagements"],
-    correct: [3,4], why: "Top two are 8 (exploited) and 3 (exploited).",
-    hint: "Rank all five."
+    id: 4335, rank: 1, role: "pentest", type: "multiple-select", topic: "Story: Security Testing", difficulty: "INTERMEDIATE",
+    exhibit: "Tester Sam writes up a test of an online booking system. His notes say:\n- Changed booking ID 1042 to 1043 in the URL and saw another customer's name, phone and trip details.\n- Login page reveals 'unknown user' vs 'wrong password'.\n- Server header shows nginx/1.24.\n- Session cookie lacks the HttpOnly flag.\n- Password reset link valid for 30 days and works more than once.\nThe client has budget to fix two issues this sprint.",
+    q: "Which TWO findings should Sam recommend fixing first?",
+    options: ["The server header shows the exact nginx version number","The login page reveals whether a user name exists in the system","The session cookie is missing the HttpOnly flag","Changing the booking ID shows other customers' personal data","Reset links last 30 days and can be used more than once"],
+    correct: [3,4], why: "Direct access to other customers' data and reusable long-lived reset links both allow real compromise of people's data and accounts. The others are lower-impact hardening items.",
+    hint: "Which two lead directly to other people's data or accounts?"
   },
   {
     id: 4336, rank: 1, role: "pentest", type: "true-false", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
@@ -31434,12 +31473,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4342, rank: 1, role: "pentest", type: "multiple-select", topic: "Prioritise: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo emergency contact verified | 2 | 3 | No\nScope document missing third parties | 2 | 1 | Yes\nReused tester credentials on engagements | 4 | 2 | Yes\nUnreviewed report before delivery | 5 | 1 | No\nNo deconfliction with the SOC | 2 | 2 | Yes",
-    q: "Compliance sweep for the marketing team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
-    options: ["No deconfliction with the SOC","Reused tester credentials on engagements","Unreviewed report before delivery","Scope document missing third parties","No emergency contact verified"],
-    correct: [0,1], why: "Top two are 8 (exploited) and 4 (exploited).",
-    hint: "Rank all five."
+    id: 4342, rank: 1, role: "pentest", type: "multiple-select", topic: "Story: Security Testing", difficulty: "INTERMEDIATE",
+    exhibit: "Tester Omar reviews a login page. His notes:\n- Wrong user name: \"Invalid username.\" Response time 40 ms.\n- Right user name, wrong password: \"Invalid password.\" Response time 310 ms.\n- After 5 wrong passwords: no lockout, no CAPTCHA.\n- Password reset page: \"If this email exists, we've sent a link.\"",
+    q: "Which TWO findings should Omar report?",
+    options: ["The different error messages let attackers confirm which user names exist","The password reset message is too vague and could confuse genuine users","Five wrong passwords do not trigger any lockout or rate limit","The login page loads in under 50 ms, which suggests no input validation","The reset page should send a link even if the email does not exist"],
+    correct: [0,2], why: "Distinct messages (and timing) allow user enumeration, and no lockout allows brute force. The reset page's generic message is the correct design.",
+    hint: "Which page already does the right thing?"
   },
   {
     id: 4343, rank: 1, role: "pentest", type: "true-false", topic: "Root Cause: Security Testing", difficulty: "INTERMEDIATE",
@@ -31456,12 +31495,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4345, rank: 2, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "ADVANCED",
-    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nReport: client disputes rating; both views recorded, method explained\nTester VM: client data stored on unencrypted laptop, no retention plan\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
-    q: "Pre-launch assessment for the logistics team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A disputed rating handled openly","A fix verified by inspection and retry","A well-evidenced finding that clearly names the affected asset","Client data held unencrypted with no retention plan"],
-    correct: 3, why: "Data handling failure. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4345, rank: 2, role: "pentest", topic: "Story: Security Testing", difficulty: "ADVANCED",
+    exhibit: "During an internal test, Kenji finds a Jenkins server at 10.1.4.20. His notes:\n- /script console reachable without login\n- Server runs as user 'jenkins', which is in the local Administrators group\n- Build nodes store AWS keys for the production account in credentials\n- Scope document: \"All 10.1.0.0/16 hosts in scope. Production AWS accounts OUT of scope.\"",
+    q: "How should Kenji proceed?",
+    options: ["Use the script console to dump the AWS keys and try them on production, to prove impact","Prove code execution with a harmless command; report the keys but do not use them","Use the console to add a new Jenkins admin account, so the client can see the risk clearly","Skip the finding, because the Jenkins server holds production data that is out of scope"],
+    correct: 1, why: "Jenkins is in scope, so showing unauthenticated code execution with a harmless command is fine. The production AWS account is out of scope, so he reports the exposed keys without using them and tells the client promptly.",
+    hint: "Which assets does the scope document exclude?"
   },
   {
     id: 4346, rank: 2, role: "pentest", topic: "Root Cause: Security Testing", difficulty: "ADVANCED",
@@ -31479,20 +31518,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4348, rank: 2, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "ADVANCED",
-    exhibit: "Evidence handling: files stored in encrypted container, client retention 90 days\nTest log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nScan volume: 9,000 requests in 30 minutes against test environment\nExecutive summary: 3 High findings with themes and recommended priorities",
-    q: "Post-incident review for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Encrypted evidence with agreed retention","A summary matching the findings","Continuing after production slowed without telling the client","High request volume against a test environment"],
-    correct: 2, why: "Safety stop conditions ignored. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4348, rank: 2, role: "pentest", topic: "Story: Security Testing", difficulty: "ADVANCED",
+    exhibit: "During an internal test, Priya finds a file share named 'IT-Tools' readable by all staff. Inside is deploy.ps1, which contains:\n$cred = 'CORP\\svc-deploy', 'Spring2025!'\nShe checks the directory: svc-deploy is a member of 'Server Admins'. The rules of engagement allow credential use for proof, but forbid changes to production systems.\nThe client's contact is on leave until Thursday.",
+    q: "What is the best next step for Priya?",
+    options: ["Use the account to install a backdoor, so that access is kept until the contact returns","Delete the script from the share herself so that nobody else can read the password","Confirm the account works with a harmless read-only check, record it and report it urgently","Ignore it, because passwords found in old scripts are always out of date by the time of a test"],
+    correct: 2, why: "A read-only check proves impact within the rules; deleting files or installing anything changes production. A plaintext admin password readable by everyone warrants urgent reporting through the escalation route.",
+    hint: "What do the rules allow, and what do they forbid?"
   },
   {
-    id: 4349, rank: 2, role: "pentest", topic: "Prioritise: Security Testing", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nReused tester credentials on engagements | 2 | 5 | 2\nProduction testing without a backup plan | 2 | 5 | 3\nEvidence retained past the agreed period | 4 | 1 | 2\nScope document missing third parties | 1 | 3 | 1",
-    q: "Compliance sweep for the claims team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["Scope document missing third parties","Production testing without a backup plan","Evidence retained past the agreed period","Reused tester credentials on engagements"],
-    correct: 1, why: "Production testing without a backup plan ranks first with 30 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4349, rank: 2, role: "pentest", topic: "Code Review: Security Testing", difficulty: "ADVANCED",
+    exhibit: "@app.route(\"/download\")\ndef download():\n    name = request.args[\"file\"]\n    return send_file(os.path.join(\"/srv/reports\", name))",
+    q: "You review a report download endpoint. What is the vulnerability?",
+    options: ["The endpoint uses GET, so report downloads will be stored in the browser history of shared computers","The file parameter is required, so a request without it will return a 500 error with a stack trace","send_file reads the whole file into memory, so a large report could exhaust the server's memory","Input such as ../../etc/passwd escapes the reports folder, so any readable file can be downloaded"],
+    correct: 3, why: "Joining user input into a path allows directory traversal; an absolute path even replaces the base. Resolve the path and confirm it is still under the base folder, or map IDs to files.",
+    hint: "What does ../ do in a path?"
   },
   {
     id: 4350, rank: 2, role: "pentest", topic: "Root Cause: Security Testing", difficulty: "ADVANCED",
@@ -31510,11 +31549,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4352, rank: 2, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "ADVANCED",
-    q: "A retest examined 40 reported findings: 15 were fully fixed, 5 partly fixed and the rest unchanged. If closure counts only fully fixed items, what is the closure rate?",
-    options: ["62.5%","42.9%","37.5%","50.0%"],
-    correct: 2, why: "15/40 = 37.5%; partial fixes are not counted. Remember: count only full fixes.",
-    hint: "Count only full fixes."
+    id: 4352, rank: 2, role: "pentest", topic: "Code Review: Security Testing", difficulty: "ADVANCED",
+    exhibit: "@app.route(\"/api/invoices/<int:invoice_id>\")\n@login_required\ndef get_invoice(invoice_id):\n    inv = Invoice.query.get_or_404(invoice_id)\n    return jsonify(inv.to_dict())",
+    q: "While testing a billing API, you see this handler. What should you test for?",
+    options: ["Whether changing the ID returns another customer's invoice, since ownership is never checked","Whether the login check can be skipped by sending the request without a session cookie at all","Whether integer IDs above 2^31 make the endpoint crash, since the database column is a signed integer","Whether the JSON output includes the invoice's internal ID, which would reveal how many invoices exist"],
+    correct: 0, why: "The handler checks that the user is logged in but not that the invoice is theirs, so IDs can be enumerated (IDOR). Filter by the current user's account.",
+    hint: "Logged in is not the same as allowed to see what?"
   },
   {
     id: 4353, rank: 2, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "ADVANCED",
@@ -31671,11 +31711,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4374, rank: 3, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
-    q: "A random sample of 100 of 2,000 hosts found 10 with a given weakness. Assuming the sample is representative, about how many hosts overall are affected?",
-    options: ["0 hosts","200 hosts","20,000 hosts","1,800 hosts"],
-    correct: 1, why: "10/100 = 10%; × 2,000 = 200. Remember: scale the sample rate up.",
-    hint: "Scale the sample rate up."
+    id: 4374, rank: 3, role: "pentest", topic: "Code Review: Security Testing", difficulty: "EXPERT",
+    exhibit: "@app.before_request\ndef load_prefs():\n    raw = request.cookies.get(\"prefs\")\n    if raw:\n        g.prefs = pickle.loads(base64.b64decode(raw))",
+    q: "User preferences are stored in a cookie as shown. What is the impact?",
+    options: ["Base64 is not encryption, so other users on the same network can read a user's display preferences","Cookies over 4 KB are dropped by browsers, so users with many preferences will lose their settings","An attacker can craft a cookie that runs code on the server when it is unpickled","The before_request hook runs on static files too, which slows down every image and stylesheet request"],
+    correct: 2, why: "pickle.loads on attacker-controlled data allows arbitrary code execution through __reduce__. Store preferences as signed JSON instead.",
+    hint: "What can a pickle contain besides data?"
   },
   {
     id: 4375, rank: 3, role: "pentest", type: "true-false", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
@@ -31700,12 +31741,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Scale the sample rate up."
   },
   {
-    id: 4378, rank: 3, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
-    exhibit: "Rules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nScan volume: 9,000 requests in 30 minutes against test environment\nLate-night test activity from tester IP 203.0.113.8, listed in notified window",
-    q: "Quarterly review for the finance team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Scanning only the agreed range","High request volume against a test environment during load testing","Night activity from a pre-notified tester IP","A real incident triggered by undeclared test activity"],
-    correct: 3, why: "Deconfliction failed. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4378, rank: 3, role: "pentest", topic: "Code Review: Security Testing", difficulty: "EXPERT",
+    exhibit: "BLOCKED = [\"127.0.0.1\", \"localhost\"]\ndef fetch_preview(url):\n    host = urlparse(url).hostname\n    if host in BLOCKED:\n        abort(400)\n    return requests.get(url, timeout=5).text",
+    q: "A link-preview feature fetches user URLs with this guard. Which test is most likely to succeed?",
+    options: ["Requesting https://example.com with a five second delay, to show that the timeout is too short","Requesting http://169.254.169.254/ or http://0x7f000001/, internal targets the list misses","Requesting a URL with an uppercase scheme such as HTTP://, which urlparse cannot recognise at all","Requesting a very long URL, to see whether urlparse truncates the host name and skips the block list"],
+    correct: 1, why: "A block list of two strings misses other loopback forms, private ranges and the cloud metadata service. Resolve the host, block internal ranges after resolution, and disable redirects.",
+    hint: "How many ways are there to write an internal address?"
   },
   {
     id: 4379, rank: 3, role: "pentest", type: "multiple-select", topic: "Prioritise: Security Testing", difficulty: "EXPERT",
@@ -31761,12 +31802,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4386, rank: 3, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
-    exhibit: "Report: client disputes rating; both views recorded, method explained\nScan volume: 9,000 requests in 30 minutes against test environment\nSponsor email: 'Please downgrade the three criticals before the board meeting.' No supporting evidence offered\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
-    q: "Pre-launch assessment for the legal team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A request to downgrade findings without evidence","A fix verified by inspection and retry","High request volume against a test environment during load testing","A disputed rating handled openly"],
-    correct: 0, why: "Independence pressure. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4386, rank: 3, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
+    exhibit: "A red team operator, Lucía, writes in her log:\n- 09:10 phishing email sent to 40 staff (approved list)\n- 09:42 payload ran on HR-PC-17\n- 10:05 found file \\\\hr-share\\salaries_2026.xlsx\n- 10:07 copied salaries_2026.xlsx to team C2 server to prove access\n- 10:30 moved to a domain controller using a cached admin token\nThe engagement letter says: \"Demonstrate access to sensitive data; do not remove real personal data from the client's environment.\"",
+    q: "Which log entry breaks the engagement terms?",
+    options: ["09:10, because phishing 40 staff is too many for one red team engagement","09:42, because running a payload on an HR computer needed separate approval","10:07, because copying the salary file out of the client's network removes real personal data","10:30, because using a cached admin token is not an approved red team method"],
+    correct: 2, why: "Showing access (a screenshot, a file hash, a listing) meets the goal. Copying a file of real salary data to the team's server is removal of personal data and breaks the letter.",
+    hint: "Re-read what the letter forbids."
   },
   {
     id: 4387, rank: 3, role: "pentest", topic: "Root Cause: Security Testing", difficulty: "EXPERT",
@@ -31812,12 +31853,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4393, rank: 3, role: "pentest", topic: "Prioritise: Security Testing", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nReused tester credentials on engagements | 5 | 3 | 25%\nNo deconfliction with the SOC | 4 | 3 | 25%\nProduction testing without a backup plan | 5 | 4 | 50%\nSeverity method inconsistent between testers | 2 | 5 | 0%",
-    q: "Onboarding check for the operations team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Reused tester credentials on engagements","Production testing without a backup plan","No deconfliction with the SOC","Severity method inconsistent between testers"],
-    correct: 0, why: "Reused tester credentials on engagements ranks first with 11.25 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4393, rank: 3, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
+    exhibit: "A red team lead, Joaquin, reviews the operator's log from day two:\n10:02 phishing payload executed on FIN-PC-07\n10:40 dumped credentials, obtained helpdesk account hd-ops\n11:15 used hd-ops to reset the password of 'ceo.admin' and logged in as it\n11:30 accessed board papers\nThe engagement letter says: 'Do not alter or reset credentials of real users; use only credentials obtained passively.'",
+    q: "What should Joaquin do about the 11:15 action?",
+    options: ["Stop that line of activity, report the breach of the rules to the client and help restore the account","Keep it in the report, because the access to board papers proves the impact clearly","Change the CEO account password back quietly, so that the client is not alarmed","Continue as planned, because a helpdesk account is normally allowed to reset any user's password anyway"],
+    correct: 0, why: "Resetting a real user's password breaks the agreed rules of engagement. The lead must stop, disclose it to the client promptly and help put things right.",
+    hint: "What does the letter forbid?"
   },
   {
     id: 4394, rank: 3, role: "pentest", type: "multiple-select", topic: "Remediation: Security Testing", difficulty: "EXPERT",
@@ -31893,11 +31934,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4404, rank: 4, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
-    q: "An attack path needs three independent steps to succeed, with success probabilities 90%, 50% and 70%. What is the probability that the whole path succeeds?",
-    options: ["31.5%","50.0%","56.0%","70.0%"],
-    correct: 0, why: "0.9×0.5×0.7 = 0.315 = 31.5%. Remember: multiply independent probabilities.",
-    hint: "Multiply independent probabilities."
+    id: 4404, rank: 4, role: "pentest", topic: "Code Review: Security Testing", difficulty: "EXPERT",
+    exhibit: "def send_reset(email):\n    token = make_token(email)\n    link = f\"https://{request.host}/reset?token={token}\"\n    mailer.send(email, \"Reset your password\", link)",
+    q: "While testing password reset, you review this code. Which attack does it allow?",
+    options: ["Token reuse, because the link does not include an expiry time in the query string","User enumeration, because the function sends an email even when the address is not registered","Email injection, because the subject line is built from the email address the user submits","Reset link poisoning: a forged Host header sends the victim's token to the attacker"],
+    correct: 3, why: "request.host comes from the client's Host header. An attacker requests a reset for the victim with Host set to their domain; if the victim clicks, the token is sent to the attacker. Use a fixed configured base URL.",
+    hint: "Where does request.host come from?"
   },
   {
     id: 4405, rank: 4, role: "pentest", type: "multiple-select", topic: "Remediation: Security Testing", difficulty: "EXPERT",
@@ -31929,12 +31971,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause."
   },
   {
-    id: 4409, rank: 4, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
-    exhibit: "Report: client disputes rating; both views recorded, method explained\nDeconfliction: SOC not informed; incident declared on test activity, 40 staff pulled in\nCredentials found on share were reported, not used; screenshot redacted\nEvidence handling: files stored in encrypted container, client retention 90 days",
-    q: "Supplier review for the product team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Found credentials reported but not used","A disputed rating handled openly","A real incident triggered by undeclared test activity","Encrypted evidence with agreed retention"],
-    correct: 2, why: "Deconfliction failed. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4409, rank: 4, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
+    exhibit: "Final report review for a web app test. The executive summary says: 'No critical issues. The application is secure for launch.'\nDetail section finding W-04 (rated Medium): 'Stored XSS in the support chat. Script runs in the agent console.'\nAppendix A notes: 'Agent console users have admin rights to issue refunds and change customer emails.'\nAppendix C: 'Testing of the refunds API was out of scope.'",
+    q: "What is the most important correction to the report?",
+    options: ["W-04 should be rated Low, because the script only runs in an internal console","Appendix C should be removed, because out-of-scope notes confuse executive readers and dilute the summary","W-04 should be raised: script in an admin console can issue refunds and take over accounts","The summary is fine, because Medium findings never block a launch decision"],
+    correct: 2, why: "The XSS fires in a console whose users can change customer emails and issue refunds, so its real impact is critical. The summary and rating understate the risk, and the out-of-scope API means impact is unverified, not absent.",
+    hint: "Whose browser runs the script, and what can they do?"
   },
   {
     id: 4410, rank: 4, role: "pentest", type: "multiple-select", topic: "Prioritise: Security Testing", difficulty: "EXPERT",
@@ -31967,12 +32009,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4414, rank: 4, role: "pentest", topic: "Prioritise: Security Testing", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo deconfliction with the SOC | 20% | $800,000 | $40,000\nSeverity method inconsistent between testers | 5% | $800,000 | $150,000\nScope document missing third parties | 30% | $800,000 | $300,000\nShared test accounts across clients | 10% | $100,000 | $80,000",
-    q: "Annual audit for the procurement team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["Shared test accounts across clients","No deconfliction with the SOC","Severity method inconsistent between testers","Scope document missing third parties"],
-    correct: 1, why: "No deconfliction with the SOC ranks first with 4 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4414, rank: 4, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
+    exhibit: "A lead tester, Ade, reviews a junior's critical finding before the report goes out:\n\"CRITICAL: SQL injection in /api/orders?id=. Proof: the request id=5' returned HTTP 500.\"\nAde re-tests:\n- id=5' → 500\n- id=5'' → 500\n- id=abc → 500\n- id=5 AND 1=1 → 500\n- id=5 → 200\nApplication logs for the 500s: \"ValueError: invalid literal for int()\".",
+    q: "What should Ade do with the finding?",
+    options: ["Keep it as critical, because a 500 error on a quote is the standard sign of SQL injection","Raise it to a breach, because the error message reveals the backend is written in Python","Keep it but change the proof, using id=5 AND 1=1 to show the database runs injected logic","Downgrade it: any non-number fails an int() parse before the database is reached"],
+    correct: 3, why: "Every non-numeric value fails the same way, including the escaped quote, and the logs show an int() conversion error. That points to input validation, not SQL injection; at most report verbose errors.",
+    hint: "Do all the non-numeric inputs behave the same?"
   },
   {
     id: 4415, rank: 4, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
@@ -32064,11 +32106,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix causes."
   },
   {
-    id: 4427, rank: 4, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
-    q: "An attack path needs three independent steps to succeed, with success probabilities 60%, 70% and 70%. What is the probability that the whole path succeeds?",
-    options: ["53.3%","29.4%","60.0%","66.7%"],
-    correct: 1, why: "0.6×0.7×0.7 = 0.294 = 29.4%. Remember: multiply independent probabilities.",
-    hint: "Multiply independent probabilities."
+    id: 4427, rank: 4, role: "pentest", topic: "Code Review: Security Testing", difficulty: "EXPERT",
+    exhibit: "@app.route(\"/api/profile\", methods=[\"PATCH\"])\n@login_required\ndef update_profile():\n    for key, value in request.json.items():\n        setattr(current_user, key, value)\n    db.session.commit()\n    return \"\", 204",
+    q: "A profile update endpoint is shown. What should you try?",
+    options: ["Sending fields such as is_admin or account_id, since every key in the request is written to the user","Sending a very long display name, since there is no length check and the field may overflow the column","Sending the request without a CSRF token, since PATCH requests are always exempt from CSRF protection","Sending an empty JSON body, since the endpoint returns 204 even when nothing has been changed at all"],
+    correct: 0, why: "Copying every request key onto the model is mass assignment: users can set privileged fields. Allow-list the fields a user may change.",
+    hint: "Which keys does the loop accept?"
   },
   {
     id: 4428, rank: 4, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
@@ -32086,11 +32129,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4430, rank: 0, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
-    q: "A personal data breach is discovered at 20 Jul 16:00. The regulator must be notified within 72 hours of discovery. What is the deadline?",
-    options: ["23 Jul 16:00","24 Jul 16:00","27 Jul 16:00","22 Jul 16:00"],
-    correct: 0, why: "20 Jul 16:00 plus 72 hours = 23 Jul 16:00. Remember: three days after discovery.",
-    hint: "Three days after discovery."
+    id: 4430, rank: 0, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "BEGINNER",
+    exhibit: "# logging policy, section 4.2: security logs must be kept for at least 12 months\n# SIEM retention configuration\nretention:\n  firewall: 400d\n  authentication: 90d\n  endpoint: 365d",
+    q: "You check the SIEM settings against the logging policy. Which log source does not comply?",
+    options: ["Firewall logs, because 400 days is longer than the policy allows and must be cut back to 365","Endpoint logs, because 365 days is exactly one year, and the policy needs more than that","Authentication logs, because 90 days is far shorter than the 12 months the policy requires","None of them, because the policy only applies to logs that are used in an active investigation"],
+    correct: 2, why: "The policy sets a minimum of 12 months. Authentication logs are kept for only 90 days; firewall (400) and endpoint (365) meet the minimum.",
+    hint: "Is 12 months a minimum or a maximum?"
   },
   {
     id: 4431, rank: 0, role: "grc", topic: "Remediation: Governance and Risk", difficulty: "BEGINNER",
@@ -32204,12 +32248,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4446, rank: 0, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "BEGINNER",
-    exhibit: "Policy: reviewed March this year, next review due March next year\nDPIA completed before go-live; DPO consulted\nTraining report: 'Completed' for 100% but only 40 attendance records exist\nTraining report: 96% completion; 4% on leave with deadlines set",
-    q: "Planning workshop for the HR team. Which entry in the exhibit is the strongest red flag?",
-    options: ["High completion with leave explained","A completed DPIA with DPO input","Completion claims not backed by records","A recently reviewed policy with next date"],
-    correct: 2, why: "Evidence gap. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4446, rank: 0, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "BEGINNER",
+    exhibit: "# identity platform: account lockout settings\nlockout:\n  max_failed_attempts: 0     # 0 = never lock\n  lockout_minutes: 30\n  reset_counter_after_minutes: 15",
+    q: "The access control policy says accounts must lock after repeated failed logins. Does this configuration comply?",
+    options: ["Yes, because lockout_minutes is set to 30, which is longer than the 15 minutes the policy suggests","No, because a 0 means accounts never lock, however many wrong passwords are tried","Yes, because the counter resets after 15 minutes, which slows attackers down between their attempts","No, because lockout settings must be stored in JSON, not YAML, to count as evidence for an audit"],
+    correct: 1, why: "The comment shows that 0 disables lockout, so the other values have no effect. Auditors should read the meaning of a value, not just that the setting exists.",
+    hint: "Read the comment next to the first value."
   },
   {
     id: 4447, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
@@ -32256,12 +32300,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4453, rank: 0, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "BEGINNER",
-    exhibit: "Access review: reviewer approved own access\nControl test: sample 25 of 400, 1 exception, rated 'partially effective'\nTraining report: 96% completion; 4% on leave with deadlines set\nDPIA completed before go-live; DPO consulted",
-    q: "Board briefing for the legal team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A reasonable sample with an exception noted","High completion with leave explained","A reviewer approving their own access","A completed DPIA with DPO input"],
-    correct: 2, why: "Conflict of interest. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4453, rank: 0, role: "grc", topic: "Story: Governance and Risk", difficulty: "BEGINNER",
+    exhibit: "Zainab checks a cloud vendor before the team signs up. Their website says:\n\"We take security seriously. ISO 27001 certified.\"\nShe asks for the certificate. It shows:\n- Organisation: CloudNest Holdings Ltd\n- Scope: \"Corporate office IT and HR systems\"\n- Valid until: 30 June 2027\nThe service her team would use is CloudNest's hosted file platform.",
+    q: "What should Zainab note?",
+    options: ["The certificate's scope covers office IT and HR, not the file platform her team would use","The certificate is valid until 2027, so the platform is covered for the whole contract","The organisation name includes Holdings, so the certificate belongs to a different company","ISO 27001 does not apply to cloud services, so the certificate is not relevant at all"],
+    correct: 0, why: "A certificate only covers what is in its scope. This one does not include the hosted platform, so it gives no assurance for the service being bought.",
+    hint: "What does the scope line cover?"
   },
   {
     id: 4454, rank: 0, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "BEGINNER",
@@ -32272,12 +32316,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4455, rank: 0, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nUnclear data processing agreements | 1 | 2\nOverdue access recertification | 1 | 4\nExpired critical vendor assurance report | 3 | 2\nUnapproved cross-border data transfer | 5 | 3",
-    q: "Maintenance window for the finance team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Overdue access recertification","Unapproved cross-border data transfer","Unclear data processing agreements","Expired critical vendor assurance report"],
-    correct: 1, why: "Unapproved cross-border data transfer ranks first with 15 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4455, rank: 0, role: "grc", topic: "Story: Governance and Risk", difficulty: "BEGINNER",
+    exhibit: "Fatima reviews a new supplier for payroll processing. Their brochure says: 'ISO 27001 certified.' The certificate attached to their questionnaire shows:\nScope: Sales office, Leeds. Expiry: 14 March 2024.\nToday is 2 December 2026, and payroll processing happens in their Glasgow data centre.",
+    q: "What should Fatima conclude about the certificate?",
+    options: ["It is acceptable evidence, because ISO 27001 certification always applies to the whole company and all of its sites","It gives no assurance here: it expired and covers a different site from the one processing payroll","It is fine for one more year, because certificates have a grace period after expiry","It proves the data centre is secure, because certification bodies check every site"],
+    correct: 1, why: "A certificate only covers its stated scope and validity period. This one expired in 2024 and covers a sales office, not the Glasgow processing site.",
+    hint: "Check the scope and the date."
   },
   {
     id: 4456, rank: 0, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
@@ -32310,11 +32354,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4460, rank: 1, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "INTERMEDIATE",
-    q: "A personal data breach is discovered at 14 May 16:00. The regulator must be notified within 72 hours of discovery. What is the deadline?",
-    options: ["17 May 16:00","21 May 16:00","16 May 16:00","18 May 16:00"],
-    correct: 0, why: "14 May 16:00 plus 72 hours = 17 May 16:00. Remember: three days after discovery.",
-    hint: "Three days after discovery."
+    id: 4460, rank: 1, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "INTERMEDIATE",
+    exhibit: "-- quarterly access review: find dormant accounts to disable\nSELECT username, last_login\nFROM accounts\nWHERE last_login < NOW() - INTERVAL '90 days';",
+    q: "This query feeds the dormant account review. Which accounts does it miss?",
+    options: ["Accounts that logged in exactly 90 days ago, because the comparison uses < rather than <=","Service accounts, because they log in through APIs that do not update the last_login column","Accounts with upper-case user names, because the comparison in SQL is case sensitive by default","Accounts that have never been used, because their last_login is NULL and fails the comparison"],
+    correct: 3, why: "In SQL, NULL < anything is not true, so accounts that were created but never used are never listed, though they are often the riskiest. Add OR last_login IS NULL.",
+    hint: "What value does last_login have if the user never logged in?"
   },
   {
     id: 4461, rank: 1, role: "grc", topic: "Root Cause: Governance and Risk", difficulty: "INTERMEDIATE",
@@ -32331,12 +32376,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the remaining share."
   },
   {
-    id: 4463, rank: 1, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nOverdue access recertification | 4 | 5 | No\nLate regulatory notification process | 1 | 5 | Yes\nUnassigned control owners | 5 | 2 | No\nNo tested exit plan for key supplier | 4 | 5 | Yes",
-    q: "Board briefing for the HR team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Unassigned control owners","No tested exit plan for key supplier","Overdue access recertification","Late regulatory notification process"],
-    correct: 1, why: "No tested exit plan for key supplier ranks first with 20 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4463, rank: 1, role: "grc", topic: "Story: Governance and Risk", difficulty: "INTERMEDIATE",
+    exhibit: "At the quarterly risk meeting, the IT manager presents: 'Risk R-17, unsupported database server, is now within appetite. Residual rating: Low.'\nThe register shows R-17's treatment plan: 'Migrate to supported version by June.' Status: 'Not started.' The only change since last quarter is a new note: 'Owner changed from IT manager to Head of Sales.'\nAppetite for unsupported systems is 'Low'.",
+    q: "What should the risk manager challenge?",
+    options: ["Nothing, because the owner is allowed to re-rate risks whenever they choose","The rating fell from its previous level although no treatment has started at all","The owner change, because sales staff can never own technology risks","The appetite statement, because a Low appetite is unrealistic for any business running older systems"],
+    correct: 1, why: "A residual rating can only drop when controls change. Here the plan has not started, so lowering the rating hides an unchanged risk.",
+    hint: "What has actually changed about the risk itself?"
   },
   {
     id: 4464, rank: 1, role: "grc", type: "true-false", topic: "Red Flag: Governance and Risk", difficulty: "INTERMEDIATE",
@@ -32363,12 +32408,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4467, rank: 1, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "INTERMEDIATE",
-    exhibit: "Incident record: breach found 9 Jan, regulator notified 11 Jan\nPolicy: reviewed March this year, next review due March next year\nTraining report: 'Completed' for 100% but only 40 attendance records exist\nException log: 3 active, each with owner, expiry and compensating control",
-    q: "Tabletop exercise for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Notification within two days","Active exceptions with owners and expiry","A recently reviewed policy with next date","Completion claims not backed by records"],
-    correct: 3, why: "Evidence gap. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4467, rank: 1, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "INTERMEDIATE",
+    exhibit: "def check_disk_encryption(host):\n    cfg = read_config(host, \"/etc/crypttab\")\n    if cfg is None:\n        return \"PASS\"      # nothing to check\n    return \"PASS\" if \"luks\" in cfg else \"FAIL\"",
+    q: "A compliance script reports disk encryption status for each server. What is the security problem with it?",
+    options: ["A server with no crypttab, which often means no encryption at all, is reported as passing","The string luks is checked in lower case, so servers using LUKS2 in capitals will be marked as failing","The script reads the file over the network, which is slow when hundreds of servers are checked at once","PASS and FAIL should be booleans, so the dashboard can calculate the percentage of compliant servers"],
+    correct: 0, why: "Missing evidence is treated as a pass, which overstates compliance. A control check should fail, or report unknown, when it cannot find what it is looking for.",
+    hint: "What does the script return when there is nothing to read?"
   },
   {
     id: 4468, rank: 1, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "INTERMEDIATE",
@@ -32423,12 +32468,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4475, rank: 1, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nOverdue access recertification | 4 | 5 | Yes\nPolicy exceptions without expiry | 2 | 5 | No\nNo tested exit plan for key supplier | 1 | 2 | No\nAwareness training below target | 4 | 5 | No",
-    q: "Tabletop exercise for the training team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["No tested exit plan for key supplier","Awareness training below target","Overdue access recertification","Policy exceptions without expiry"],
-    correct: 2, why: "Overdue access recertification ranks first with 20 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4475, rank: 1, role: "grc", topic: "Story: Governance and Risk", difficulty: "INTERMEDIATE",
+    exhibit: "At a risk workshop, the asset owner presents:\n\"Risk R-31: customer database not encrypted at rest. Likelihood 2, Impact 5, Score 10 (Medium). Treatment: Accept. Owner: IT Manager.\"\nThe risk appetite statement says: \"Any risk with Impact 5 must be treated or escalated to the board, whatever its score.\"\nThe IT manager signed the acceptance.",
+    q: "What is the governance problem?",
+    options: ["The score of 10 is wrong, because likelihood and impact should be added, not multiplied","An Impact 5 risk was accepted at manager level, though the appetite says it must be treated or go to the board","The risk should be transferred to an insurer, because encryption is too expensive for the firm","The risk owner should be the CISO, because only security staff may own security risks"],
+    correct: 1, why: "The appetite statement overrides the score for Impact 5 risks. Accepting it locally breaks the agreed escalation rule, whatever the overall rating.",
+    hint: "What does the appetite say about Impact 5?"
   },
   {
     id: 4476, rank: 1, role: "grc", type: "multiple-select", topic: "Remediation: Governance and Risk", difficulty: "INTERMEDIATE",
@@ -32518,12 +32563,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4488, rank: 2, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "Risk register: risk above appetite flagged, mitigations and review date set\nDPIA completed before go-live; DPO consulted\nRisk register: all risks owned; 4 overdue reviews scheduled this week\nAccess review: reviewer approved own access",
-    q: "Tabletop exercise for the legal team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A reviewer approving their own access","A completed DPIA with DPO input","An above-appetite risk escalated with actions","Owners assigned and a few reviews scheduled"],
-    correct: 0, why: "Conflict of interest. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4488, rank: 2, role: "grc", topic: "Story: Governance and Risk", difficulty: "ADVANCED",
+    exhibit: "An auditor, Chen, samples access reviews. The evidence for Q3 is a spreadsheet with 240 users, each marked 'Approved' by the finance manager.\nThe file's properties show it was created at 16:41 and every row was approved by 16:43. The review covers users in finance, HR and engineering. The policy says reviews must be done by each user's line manager.",
+    q: "What does this evidence most suggest?",
+    options: ["The review was rubber-stamped by one person outside policy, so it gives little assurance","The review was efficient, because 240 approvals in two minutes shows the tooling is working well","The evidence is complete, because every one of the users in scope was approved","The finance manager should own all access reviews, since finance is audited most"],
+    correct: 0, why: "Approving 240 users across three departments in two minutes, by one person who is not their line manager, indicates no real review took place.",
+    hint: "Look at the timings and who approved."
   },
   {
     id: 4489, rank: 2, role: "grc", type: "true-false", topic: "Red Flag: Governance and Risk", difficulty: "ADVANCED",
@@ -32534,18 +32579,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4490, rank: 2, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "ADVANCED",
-    q: "A risk has an inherent score of 15. The controls are judged 80% effective. What is the residual score?",
-    options: ["12","75","-65","3"],
-    correct: 3, why: "15×(1−80%) = 3. Remember: apply the remaining share.",
-    hint: "Apply the remaining share."
+    id: 4490, rank: 2, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "ADVANCED",
+    exhibit: "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": \"s3:*\",\n    \"Resource\": \"*\"\n  }]\n}\n// attached to role: monthly-finance-report (reads s3://finance-exports only)",
+    q: "While reviewing access for the finance reporting role, you see this policy. What is the security issue?",
+    options: ["The policy version date is from 2012, so it must be updated before it can be used in an audit","The role can do anything in any bucket, including delete, when it only needs to read one bucket","Allow statements must be paired with a Deny statement, or the policy will be rejected by the platform","s3:* does not include listing buckets, so the report will fail when it tries to find the exports"],
+    correct: 1, why: "The role needs read access to one bucket but has full S3 rights everywhere, which breaks least privilege. Limit it to s3:GetObject and s3:ListBucket on finance-exports. 2012-10-17 is the current policy language version.",
+    hint: "Compare what the role needs with what it is given."
   },
   {
-    id: 4491, rank: 2, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "ADVANCED",
-    q: "A vendor scores 3, 2 and 5 (out of 5) on security, resilience and privacy, weighted 40%, 40% and 20%. What is the weighted score?",
-    options: ["3.33","3.00","10.00","2.00"],
-    correct: 1, why: "Σ score×weight = 3.00. Remember: weight each score.",
-    hint: "Weight each score."
+    id: 4491, rank: 2, role: "grc", topic: "Story: Governance and Risk", difficulty: "ADVANCED",
+    exhibit: "An auditor, Pieter, tests the leavers process. Policy: \"Access removed within 24 hours of leaving.\"\nSample from HR and the identity system:\n- A. Shah: left 3 Mar 17:00; AD disabled 4 Mar 09:10\n- B. Novak: left 10 Mar 17:00; AD disabled 10 Mar 17:30; last VPN login 12 Mar 22:14\n- C. Ruiz: left 21 Mar 17:00; AD disabled 21 Mar 16:55\nThe IT team says: \"All three were disabled within 24 hours. Control effective.\"",
+    q: "What should Pieter flag?",
+    options: ["A. Shah, because the account was disabled the next morning rather than on the day","C. Ruiz, because disabling an account before the leaving time breaks the policy","B. Novak's VPN login two days after AD was disabled, so the VPN does not use the disabled account","Nothing, because all three accounts were disabled within the 24-hour window"],
+    correct: 2, why: "Disabling AD on time did not stop B. Novak's VPN access, so the VPN probably uses separate credentials. The control is not effective even though the AD timestamps look fine.",
+    hint: "Look at activity after the disable times."
   },
   {
     id: 4492, rank: 2, role: "grc", topic: "Remediation: Governance and Risk", difficulty: "ADVANCED",
@@ -32562,12 +32609,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "ARO is one divided by years."
   },
   {
-    id: 4494, rank: 2, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nVisitor log: entries with sign-in, sign-out, host, ID check noted\nException log: 18 exceptions overdue; owner field blank for 11\nRisk register: all risks owned; 4 overdue reviews scheduled this week",
-    q: "Tabletop exercise for the finance team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Many overdue exceptions with no owners","Complete visitor records","Owners assigned and a few reviews scheduled","A time-limited exception with segmentation"],
-    correct: 0, why: "Weak exception governance. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4494, rank: 2, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "ADVANCED",
+    exhibit: "resource \"aws_s3_bucket\" \"audit_evidence\" {\n  bucket = \"acme-soc2-evidence\"\n}\nresource \"aws_s3_bucket_acl\" \"audit_evidence\" {\n  bucket = aws_s3_bucket.audit_evidence.id\n  acl    = \"public-read\"\n}",
+    q: "The team stores SOC 2 audit evidence in this bucket. What is the risk?",
+    options: ["The bucket name contains soc2, which tells attackers which audit framework the company uses","No lifecycle rule is defined, so old evidence will never be moved to cheaper storage classes","public-read lets anyone on the internet list and download the evidence, which may hold sensitive data","Using an ACL resource is deprecated, so Terraform will refuse to apply this configuration"],
+    correct: 2, why: "Audit evidence often includes screenshots, user lists and configs. A public-read ACL exposes it all; block public access and grant read only to named auditors.",
+    hint: "Who does public-read mean?"
   },
   {
     id: 4495, rank: 2, role: "grc", topic: "Remediation: Governance and Risk", difficulty: "ADVANCED",
@@ -32739,27 +32786,28 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Weigh each loss by its probability."
   },
   {
-    id: 4518, rank: 3, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
-    q: "A control costs $40,000 per year and reduces a $800,000 annual expected loss by 50%. What is the return on security investment, (loss reduced − cost) ÷ cost?",
-    options: ["900%","$1,900","90%","$1,000"],
-    correct: 0, why: "($400,000 − $40,000) ÷ $40,000 = 900%. Remember: net benefit over cost.",
-    hint: "Net benefit over cost."
+    id: 4518, rank: 3, role: "grc", topic: "Story: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "The DPO, Elif, reviews a report on a lost laptop:\n- Lost: Fri 21:00. Reported to IT: Mon 09:00.\n- Device held a spreadsheet with 3,200 customers' names, addresses and dates of birth.\n- Disk encryption: \"BitLocker enabled\" per the asset system.\n- Recovery check: BitLocker status shows \"Suspended\" since a firmware update two weeks ago.\nThe report concludes: \"Encrypted device; no notification needed.\"",
+    q: "Why is the conclusion unsafe?",
+    options: ["BitLocker is not accepted by regulators, so only third-party encryption counts as protection","Spreadsheets are not personal data unless they include financial or health information","The loss was reported on a Monday, so the 72-hour clock has already run out and nothing can be done","Suspended BitLocker leaves the key readable, so the data was not protected when lost"],
+    correct: 3, why: "While BitLocker is suspended, the key is stored in clear and the disk can be read. The 'encrypted' basis for no notification fails, so the breach must be assessed and probably notified.",
+    hint: "What does Suspended mean for BitLocker?"
   },
   {
-    id: 4519, rank: 3, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnapproved cross-border data transfer | 4 | 4 | 90%\nUnclear data processing agreements | 2 | 3 | 50%\nExpired critical vendor assurance report | 4 | 3 | 90%\nUnassigned control owners | 3 | 5 | 25%",
-    q: "Supplier review for the engineering team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Unclear data processing agreements","Expired critical vendor assurance report","Unapproved cross-border data transfer","Unassigned control owners"],
-    correct: 3, why: "Unassigned control owners ranks first with 11.25 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4519, rank: 3, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "package policy.storage\ndeny[msg] {\n    input.encryption == false\n    msg := \"storage must be encrypted\"\n}",
+    q: "This policy-as-code rule should block unencrypted storage. Which resources get through?",
+    options: ["Resources with encryption set to true but using a weak algorithm, which the rule does not check","Resources whose name contains a capital letter, because Rego string comparison is case sensitive","Resources created before the rule was deployed, because policy-as-code only checks new requests","Resources that leave the encryption field out, because an undefined value never equals false"],
+    correct: 3, why: "In Rego an undefined field makes the expression undefined, so the deny rule does not fire. Write the rule so that anything other than an explicit true is denied.",
+    hint: "What if the encryption field is missing?"
   },
   {
-    id: 4520, rank: 3, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nTraining report: 96% completion; 4% on leave with deadlines set\nAudit action 'closed' on evidence of an email saying 'will fix next quarter'\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log",
-    q: "Handover meeting for the facilities team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A time-limited exception with segmentation","An action closed with only a promise","High completion with leave explained","A policy stating rare exceptions"],
-    correct: 1, why: "Closure needs verification. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4520, rank: 3, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "results = run_patch_check(all_servers)       # 500 servers\npassed = [r for r in results if r.status == \"ok\"]\nfailed = [r for r in results if r.status == \"missing_patches\"]\nscore = len(passed) / (len(passed) + len(failed)) * 100\nreport(f\"Patch compliance: {score:.0f}%\")",
+    q: "A board report quotes patch compliance from this script. What makes the figure misleading?",
+    options: ["Servers that time out or error are left out of both counts, so the percentage ignores them","The score is rounded to a whole number, so the board will not see changes of less than one percent","Patches are checked on all servers at once, so the results reflect a single moment in the month","Failed servers should count twice, because a missing patch is a bigger risk than a passing server"],
+    correct: 0, why: "Errors and unreachable hosts disappear from the denominator, so 400 good of 410 answering looks like 98% while 90 servers are unknown. Report unknowns separately against the full 500.",
+    hint: "What happens to servers whose status is error?"
   },
   {
     id: 4521, rank: 3, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "EXPERT",
@@ -32918,12 +32966,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4542, rank: 3, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nLate regulatory notification process | 2 | 5 | 0%\nNo tested exit plan for key supplier | 3 | 3 | 25%\nNo evidence for backup control | 3 | 4 | 75%\nBoard reporting missing key risks | 4 | 3 | 0%",
-    q: "Tabletop exercise for the claims team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Board reporting missing key risks","No evidence for backup control","No tested exit plan for key supplier","Late regulatory notification process"],
-    correct: 0, why: "Board reporting missing key risks ranks first with 12 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4542, rank: 3, role: "grc", topic: "Story: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "A board pack for the data protection committee includes:\n- 'We had zero reportable breaches this year.'\n- Incident log: 37 incidents involving personal data; 35 marked 'not reportable', 2 marked 'pending assessment' since March.\n- DPO note: 'Assessment backlog due to staff leave.'\nThe regulator's deadline is 72 hours from becoming aware of a reportable breach.",
+    q: "What is the main problem with the board's message?",
+    options: ["Two incidents have been awaiting assessment for months, so 'zero reportable' is not established","Thirty-seven incidents is far too many for a company of this size, so the log is probably inflated","The DPO should not mention staff leave in a board pack, because it is an HR matter","Incidents marked 'not reportable' should still be reported to the regulator each year"],
+    correct: 0, why: "Unassessed incidents could be reportable and may already be past the 72-hour deadline. The board is being told something the evidence does not support.",
+    hint: "Can you claim zero while assessments are pending?"
   },
   {
     id: 4543, rank: 3, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "EXPERT",
@@ -32949,11 +32997,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4546, rank: 4, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
-    q: "A policy pays losses above a $500,000 deductible up to a $1,000,000 limit. A breach causes $3,000,000 of covered loss. How much does the insurer pay?",
-    options: ["$3,000,000","$500,000","$1,000,000","$2,500,000"],
-    correct: 2, why: "min($3,000,000−$500,000, $1,000,000) = $1,000,000. Remember: deductible first, then the limit.",
-    hint: "Deductible first, then the limit."
+    id: 4546, rank: 4, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "def approve_payment_change(request):\n    if request.requested_by == request.approved_by:\n        raise PermissionError(\"Requester cannot approve own change\")\n    apply_change(request)\n\n# identity sources: HR uses 'JSmith', ERP uses 'jsmith'",
+    q: "This segregation of duties check protects supplier bank detail changes. How can it be bypassed?",
+    options: ["By submitting two changes at the same time, so the check runs before either one has been saved","By one person using a differently cased user name, as the comparison is case sensitive","By asking a colleague to approve the change, which the check does not record in the audit log","By changing the request after approval, since the check only runs when the request is approved"],
+    correct: 1, why: "'JSmith' and 'jsmith' are different strings, so one person can raise and approve. Compare on a canonical immutable ID, not a display name.",
+    hint: "Look at the note about the two identity sources."
   },
   {
     id: 4547, rank: 4, role: "grc", topic: "Red Flag: Governance and Risk", difficulty: "EXPERT",
@@ -32964,11 +33013,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4548, rank: 4, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
-    q: "Three independent scenarios have annual probabilities 5%, 10%, 5% and losses $800,000, $800,000, $400,000 respectively. What is the total expected annual loss?",
-    options: ["$200,000","$666,667","$160,000","$140,000"],
-    correct: 3, why: "Σ p×loss = $140,000. Remember: weigh each loss by its probability.",
-    hint: "Weigh each loss by its probability."
+    id: 4548, rank: 4, role: "grc", topic: "Code Review: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "# nightly job: security exception register\nfor exc in exceptions:\n    if exc.expiry < today and exc.status == \"approved\":\n        exc.expiry = today + timedelta(days=90)\n        exc.note = \"auto-renewed\"\n        exc.save()",
+    q: "Internal audit reviews this job that maintains the risk exception register. What is the governance problem?",
+    options: ["The job runs nightly, which is too often for a register that is only reviewed once each quarter","Ninety days is too short for most exceptions, so owners will spend too much time on renewals","Expired exceptions renew with no review, so accepted risks never go back to an owner","The note field is free text, so the auditor cannot filter for renewed exceptions in the register"],
+    correct: 2, why: "The point of an expiry date is to force the risk owner to re-approve or fix. Auto-renewal makes temporary exceptions permanent without a decision; expired exceptions should go back for approval.",
+    hint: "Who looks at an exception after it expires?"
   },
   {
     id: 4549, rank: 4, role: "grc", topic: "Prioritise: Governance and Risk", difficulty: "EXPERT",
@@ -33057,11 +33107,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4561, rank: 4, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
-    q: "Three independent scenarios have annual probabilities 2%, 10%, 10% and losses $800,000, $800,000, $400,000 respectively. What is the total expected annual loss?",
-    options: ["$200,000","$666,667","$136,000","$176,000"],
-    correct: 2, why: "Σ p×loss = $136,000. Remember: weigh each loss by its probability.",
-    hint: "Weigh each loss by its probability."
+    id: 4561, rank: 4, role: "grc", topic: "Story: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "The CISO, Tomás, reviews a cyber insurance renewal form drafted by IT:\n- Q7: \"MFA enforced on all remote access?\" Draft answer: Yes.\n- Q9: \"Offline or immutable backups tested in the last 6 months?\" Draft answer: Yes.\nSupporting notes:\n- VPN: MFA on. Legacy Citrix gateway for 30 contractors: password only, retiring Q3.\n- Backups: immutable storage enabled in May; last restore test: 14 months ago.",
+    q: "What should Tomás do before signing?",
+    options: ["Answer No to Q7 and Q9 or explain the exceptions, since the notes show both answers are inaccurate","Sign as drafted, since both controls are mostly in place and the gaps will soon be closed","Remove the contractor gateway from the asset list, so Q7 can be answered Yes truthfully","Answer Q9 Yes and Q7 No, since immutable backups were turned on within the last six months"],
+    correct: 0, why: "The Citrix gateway is remote access without MFA, and no restore test happened in 6 months. Misstating controls can void the policy at claim time, so the answers must be corrected or the exceptions disclosed.",
+    hint: "Read each question word by word against the notes."
   },
   {
     id: 4562, rank: 4, role: "grc", type: "multiple-select", topic: "Red Flag: Governance and Risk", difficulty: "EXPERT",
@@ -33140,12 +33191,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4572, rank: 4, role: "grc", type: "multiple-select", topic: "Red Flag: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "Exception: older system allowed until migration on 30 Sep with segmentation\nContract: critical supplier subcontracts to fourth party; no flow-down or audit rights\nVendor report: current SOC 2 Type II for in-scope product, exceptions noted and tracked\nDashboard: 100% 'green' for controls; none tested in the last 18 months\nPolicy statement: 'Exceptions are rare and approved by the CISO' recorded in log",
-    q: "Onboarding check for the operations team. Which TWO entries in the exhibit are red flags?",
-    options: ["A time-limited exception with segmentation","A policy stating rare exceptions","A current in-scope report with tracked exceptions","No flow-down or audit rights for a fourth party","All-green status with no recent testing"],
-    correct: [3,4], why: "Concentration and visibility gap. Status without testing.",
-    hint: "Two entries break normal practice."
+    id: 4572, rank: 4, role: "grc", type: "multiple-select", topic: "Story: Governance and Risk", difficulty: "EXPERT",
+    exhibit: "The CISO, Ines, reviews an outsourcing proposal for the customer contact centre:\n- Supplier stores call recordings, including card numbers read aloud, in 'our secure cloud'.\n- Contract allows the supplier to use 'subcontractors as needed', with no notice.\n- Supplier's SOC 2 Type 2 report covers January to June; the exceptions section lists 'quarterly access reviews not performed'.\n- Pricing is 30% below the current provider.\n- Data will be processed in the UK.",
+    q: "Which TWO points should Ines insist are resolved before signing?",
+    options: ["The price is 30% lower than today, which suggests the supplier will cut corners on security","Data will be processed in the UK rather than in the EU","The SOC 2 report covers only the first half of the year","Card numbers in recordings bring PCI DSS duties the proposal does not address","Unlimited subcontracting without notice removes control over who handles the data"],
+    correct: [3,4], why: "Recorded card numbers create payment card obligations, and open-ended subcontracting means data may go to unknown parties. Both need contractual fixes before signing; price alone is not a control gap.",
+    hint: "What creates regulatory duties, and who will handle the data?"
   },
   {
     id: 4573, rank: 0, role: "security-engineering", topic: "Root Cause: Security Engineering", difficulty: "BEGINNER",
@@ -33170,12 +33221,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4576, rank: 0, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nExcessive service permissions | 2 | 2\nNo dependency vulnerability scanning | 2 | 2\nSecrets in source repositories | 5 | 3\nOutdated TLS configuration | 2 | 2",
-    q: "Compliance sweep for the claims team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Outdated TLS configuration","No dependency vulnerability scanning","Secrets in source repositories","Excessive service permissions"],
-    correct: 2, why: "Secrets in source repositories ranks first with 15 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4576, rank: 0, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "BEGINNER",
+    exhibit: "FROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nENV PAYMENT_API_KEY=sk_live_51HxQ...\nRUN pip install -r requirements.txt\nCMD [\"python\", \"app.py\"]",
+    q: "A developer asks you to check this Dockerfile before it goes to the shared registry. What is the main security problem?",
+    options: ["The slim base image lacks build tools, so pip will fail on any package that needs compiling","The CMD should use a shell string instead of a list, so environment variables are expanded","COPY . . should come after the pip install line, or the build cache will be used less often","A live payment API key is baked into the image, where anyone who pulls it can read it"],
+    correct: 3, why: "ENV values are stored in the image layers and shown by docker inspect. Pass secrets at runtime from a secrets manager and rotate this key.",
+    hint: "Who can read an image's environment variables?"
   },
   {
     id: 4577, rank: 0, role: "security-engineering", type: "true-false", topic: "Prioritise: Security Engineering", difficulty: "BEGINNER",
@@ -33186,19 +33237,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4578, rank: 0, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nDebug endpoint enabled in production | 4 | 3\nOutdated TLS configuration | 1 | 4\nContainer images run as root | 2 | 5\nSecrets in source repositories | 3 | 2",
-    q: "Onboarding check for the engineering team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Debug endpoint enabled in production","Outdated TLS configuration","Container images run as root","Secrets in source repositories"],
-    correct: 0, why: "Debug endpoint enabled in production ranks first with 12 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4578, rank: 0, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "BEGINNER",
+    exhibit: "# deploy script for the website\nmkdir -p /var/www/site/uploads\nchmod 777 /var/www/site/uploads\nchown root:root /var/www/site/uploads",
+    q: "A deploy script prepares the upload folder as shown. What is the security problem?",
+    options: ["777 lets every user and process on the server write, change and delete files in the folder","The folder should be created under /tmp, so uploads are cleared each time the server restarts","chown should run before mkdir, or the folder will be created with the wrong owner","-p hides errors, so the script will not report a failure if the folder already exists"],
+    correct: 0, why: "777 gives write access to everyone, so any compromised process can plant or swap files that the site serves. Give write access only to the web server's user.",
+    hint: "What do the three 7s mean?"
   },
   {
-    id: 4579, rank: 0, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "BEGINNER",
-    q: "How many usable host addresses does a /28 IPv4 subnet provide (excluding network and broadcast)?",
-    options: ["16","15","30","14"],
-    correct: 3, why: "2^(32−28) − 2 = 14. Remember: subtract two addresses.",
-    hint: "Subtract two addresses."
+    id: 4579, rank: 0, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "BEGINNER",
+    exhibit: "Junior developer Femi is fixing a bug in the login page. He pastes the error into a public AI chat site to get help:\n\"Traceback ... psycopg2.OperationalError: FATAL: password authentication failed for user 'prod_admin' (host=db-prod-01.acme.internal, password='Rv8!kq2Z')\"\nThe company's acceptable use policy says: \"Do not paste source code or credentials into external services.\"",
+    q: "What is the most important action now?",
+    options: ["Delete the chat from the AI site's history, which removes the password from the service","Report it so the prod_admin password is rotated, as it has left the company","Change the error handler so that future errors no longer print the database password","Ask the AI site for help fixing the bug, since the password has already been shared anyway"],
+    correct: 1, why: "The password has left the company, and deleting the chat cannot guarantee it is gone. Rotate the credential first; fixing the error handler that prints it is the next step.",
+    hint: "Which credential is shown in the error?"
   },
   {
     id: 4580, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Security Engineering", difficulty: "BEGINNER",
@@ -33313,12 +33365,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4595, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Red Flag: Security Engineering", difficulty: "BEGINNER",
-    exhibit: "Auth log: user table dump shows passwords stored as unsalted MD5\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days\nIAM: payments-service role scoped to one bucket prefix, read only\nnginx access: GET /health 200 from load balancer every 10s\nPipeline log: token masked as ***; short-lived credential via OIDC",
-    q: "Post-incident review for the support team. Which TWO entries in the exhibit are red flags?",
-    options: ["A narrowly scoped role","Health checks from the load balancer","Masked short-lived credentials","A long-lived session cookie without protection flags","Passwords stored as unsalted MD5"],
-    correct: [3,4], why: "Unsalted MD5 password storage and a long-lived session cookie with no Secure or HttpOnly flags are the red flags. A narrowly scoped role and load balancer health checks are normal.",
-    hint: "Two entries break normal practice."
+    id: 4595, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Story: Security Engineering", difficulty: "BEGINNER",
+    exhibit: "Developer Ana opens a pull request titled 'Small fix: typo in README'. The diff shows:\n- README.md: 'recieve' changed to 'receive'\n- .github/workflows/release.yml: a new step that downloads https://raw.githubusercontent.com/ana-tools/x/main/s.sh with curl and pipes it straight into bash\n- package-lock.json: 400 lines changed\nThe PR description says 'Just a typo, should be a quick approve.' Ana's account was created four days ago.",
+    q: "Which TWO details should make the reviewer stop and look closer?",
+    options: ["The README spelling change from 'recieve' to 'receive'","The PR title describes it as a small fix","The description asks the reviewer for a quick approval before the end of the day","A new release step pipes a remote script straight into bash","Hundreds of lockfile lines changed in a 'typo' pull request"],
+    correct: [3,4], why: "A typo fix should not touch the release pipeline or dependency lockfile. A remote script in the release job and unexplained lockfile changes can slip malicious code into builds.",
+    hint: "Which files does a typo fix not need to touch?"
   },
   {
     id: 4596, rank: 0, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "BEGINNER",
@@ -33456,12 +33508,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4614, rank: 1, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nFlat network between environments | 5 | 4 | No\nUnpinned dependencies | 1 | 1 | Yes\nNo rate limiting on login | 3 | 5 | No\nNo input validation on a public API | 2 | 4 | No",
-    q: "Tabletop exercise for the logistics team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["No rate limiting on login","No input validation on a public API","Flat network between environments","Unpinned dependencies"],
-    correct: 3, why: "Unpinned dependencies ranks first with 1 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4614, rank: 1, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "INTERMEDIATE",
+    exhibit: "Marco is asked to approve a change. The ticket reads: 'Enable debug logging on the payments API for a week to find a timeout bug.'\nThe sample log attached shows:\n2026-11-30 10:02:11 DEBUG request body: {\"card\":\"4111111111111111\",\"cvv\":\"123\",\"amount\":49.99}\nLogs are shipped to a shared analytics platform that 60 staff can search.",
+    q: "What should Marco do?",
+    options: ["Approve it, because a week of debug logging is short and helps fix a real bug","Approve it, but ask the team to delete the logs afterwards when the bug is fixed","Approve it, because only internal staff can search the shared analytics platform","Reject it as written: the logs would capture full card numbers and CVVs for many users"],
+    correct: 3, why: "The sample shows card data and CVVs being logged, which is prohibited and widely readable. Debug logging must mask sensitive fields or be scoped to non-sensitive data.",
+    hint: "Read the sample log line closely."
   },
   {
     id: 4615, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Security Engineering", difficulty: "INTERMEDIATE",
@@ -33480,12 +33532,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4617, rank: 1, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "INTERMEDIATE",
-    exhibit: "TLS scan: TLS 1.2/1.3 only, modern ciphers, HSTS enabled\ngit log: commit 'rotate key'; secret now loaded from vault at runtime\nAuth: passwords hashed with Argon2id, per-user salt\nIAM: payments-service role has s3:* on * and iam:PassRole",
-    q: "Maintenance window for the facilities team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Passwords hashed with Argon2id and salt in the user table","A secret moved to a vault at runtime","A service role with wildcard storage and PassRole","Modern TLS only with HSTS"],
-    correct: 2, why: "Over-privileged. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4617, rank: 1, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "INTERMEDIATE",
+    exhibit: "@app.route(\"/ping\")\ndef ping():\n    host = request.args[\"host\"]\n    out = subprocess.run(f\"ping -c 1 {host}\", shell=True, capture_output=True)\n    return out.stdout",
+    q: "An internal tool lets staff ping a host. What is the security flaw?",
+    options: ["ping -c 1 sends only one packet, so a single lost packet makes a live host look unreachable","Input like 8.8.8.8; cat /etc/passwd runs extra commands, as a shell parses the string","capture_output hides error messages, so users will not see why a ping failed","The route uses GET, so the host name will be stored in the web server's access logs"],
+    correct: 1, why: "With shell=True and string formatting, shell characters in host become commands. Pass an argument list without a shell and validate that host is a host name or IP.",
+    hint: "What does a semicolon do in a shell?"
   },
   {
     id: 4618, rank: 1, role: "security-engineering", type: "true-false", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
@@ -33495,11 +33547,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Divide minutes into seconds."
   },
   {
-    id: 4619, rank: 1, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
-    q: "How many usable host addresses does a /26 IPv4 subnet provide (excluding network and broadcast)?",
-    options: ["2","62","64","63"],
-    correct: 1, why: "2^(32−26) − 2 = 62. Remember: subtract two addresses.",
-    hint: "Subtract two addresses."
+    id: 4619, rank: 1, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "INTERMEDIATE",
+    exhibit: "def store_password(user, password):\n    user.pw_hash = hashlib.md5(password.encode()).hexdigest()\n    user.save()",
+    q: "A sign-up service stores passwords as shown. What is the security weakness?",
+    options: ["hexdigest produces 32 characters, which is too long for most database password columns","Encoding the password as UTF-8 breaks users whose passwords contain accented characters","Unsalted MD5 is fast to compute, so leaked hashes are cracked quickly with GPUs or lookup tables","The hash is stored before the user confirms their email, so unconfirmed accounts take up space"],
+    correct: 2, why: "Password storage needs a slow, salted algorithm such as Argon2id, bcrypt or scrypt. Plain MD5 is cracked at billions of guesses a second.",
+    hint: "How fast can an attacker try guesses against MD5?"
   },
   {
     id: 4620, rank: 1, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
@@ -33554,12 +33607,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4627, rank: 1, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "INTERMEDIATE",
-    exhibit: "nginx access: GET /health 200 from load balancer every 10s\nWAF: ' OR 1=1 -- blocked, 403, alert raised, parameterised query in code\nScan: SSH key-only, bastion allowlist, MFA enforced\nCookie: session=abc; no Secure, no HttpOnly, expires in 90 days",
-    q: "Quarterly review for the HR team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A long-lived session cookie without protection flags","A blocked injection attempt","Health checks from the load balancer","Key-only SSH behind a bastion host with MFA, set up as standard"],
-    correct: 0, why: "Session theft risk. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4627, rank: 1, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "INTERMEDIATE",
+    exhibit: "Engineer Rosa reviews a pull request titled \"Bump dependencies\". The diff changes package.json:\n- \"left-pad-utils\": \"2.1.0\" → \"2.1.0\"\n- \"express\": \"4.19.2\" → \"4.19.2\"\n- \"colours-js\": (new) \"1.0.3\"\nThe PR description says no new packages. colours-js has 12 downloads and was published yesterday. The popular package is named colors.",
+    q: "What is the most serious issue Rosa should flag?",
+    options: ["The PR does not upgrade express, so the title \"Bump dependencies\" is misleading","left-pad-utils should be removed, because packages with left-pad in the name are unsafe","A new, little-used package with a name close to colors was added, though the PR says none were","The versions should use ^ ranges, so the project picks up future fixes automatically"],
+    correct: 2, why: "Nothing was actually bumped, and the only real change is a new package that looks like typosquatting. It contradicts the PR description and needs to be rejected and investigated.",
+    hint: "Which line is actually a change?"
   },
   {
     id: 4628, rank: 1, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
@@ -33642,12 +33695,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4639, rank: 2, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "Pipeline log: token masked as ***; short-lived credential via OIDC\nScan: SSH key-only, bastion allowlist, MFA enforced\nRegistry: image 'internal/app:latest' pulled from public hub, pushed by unknown user\nnpm install pulled 'acme-utils' 1.4.2 from internal scoped registry; checksum verified",
-    q: "Quarterly review for the claims team. Which entry in the exhibit is the strongest red flag?",
-    options: ["An unreviewed latest tag from a public source","Masked short-lived credentials","Internal package from scoped registry","Key-only SSH behind a bastion with MFA as standard"],
-    correct: 0, why: "Supply chain risk. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4639, rank: 2, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "A team designs a password reset flow. The design doc says:\n1. User enters email; we send a 6-digit code.\n2. Code valid for 15 minutes.\n3. User enters the code and a new password.\n4. Rate limit: 5 code attempts per minute, per IP address.\n5. Codes are not invalidated after a failed attempt.\nThe team says: \"1 million combinations and 15 minutes means brute force is impossible.\"",
+    q: "Which detail undermines the team's claim most?",
+    options: ["A 15-minute expiry is too long, so codes should expire after one minute instead","Six digits gives only 10,000 combinations, so the code space is too small","Sending codes by email is weaker than SMS, so the flow should use text messages","The rate limit is per IP, so an attacker with many IPs can try far more codes in 15 minutes"],
+    correct: 3, why: "Limiting by IP lets an attacker spread guesses across many addresses, so 1 million codes can be covered within 15 minutes. Limit attempts per account and lock the code after a few failures.",
+    hint: "What is the rate limit keyed on?"
   },
   {
     id: 4640, rank: 2, role: "security-engineering", topic: "Remediation: Security Engineering", difficulty: "ADVANCED",
@@ -33657,17 +33710,17 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4641, rank: 2, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nSecrets in source repositories | 2 | 3 | 2\nNo rate limiting on login | 1 | 1 | 1\nNo dependency vulnerability scanning | 5 | 1 | 3\nUnpinned dependencies | 3 | 4 | 2",
-    q: "Quarterly review for the procurement team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["Secrets in source repositories","Unpinned dependencies","No rate limiting on login","No dependency vulnerability scanning"],
-    correct: 1, why: "Unpinned dependencies ranks first with 24 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4641, rank: 2, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "ADVANCED",
+    exhibit: "A platform team publishes a 'secure base image' for all services. The release notes say: 'Hardened, runs as non-root, scanned with zero critical CVEs.'\nThe Dockerfile ends with:\nUSER app\nCOPY --chown=root:root entrypoint.sh /\nUSER root\nENTRYPOINT [\"/entrypoint.sh\"]\nThe scan report attached is dated eight months ago.",
+    q: "What is wrong with the team's claims?",
+    options: ["Copying the entrypoint as root is the only problem, and it has no effect at run time","The final USER line switches back to root, and the scan is too old to support the claim","Using an ENTRYPOINT instead of CMD means the image cannot be scanned for vulnerabilities","Nothing, because the earlier USER app line is enough to make containers non-root"],
+    correct: 1, why: "The last USER instruction wins, so containers run as root. An eight-month-old scan says nothing about vulnerabilities published since.",
+    hint: "Which USER line applies at run time?"
   },
   {
     id: 4642, rank: 2, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "ADVANCED",
     exhibit: "def can_delete(user, doc):\n    try:\n        return policy_service.check(user.id, 'delete', doc.id)\n    except Exception:\n        log.warning('policy service unavailable')\n        return True",
-    q: "This authorisation check calls a central policy service. What is wrong with it?",
+    q: "This authorisation check calls a central policy service. What is the security problem with it?",
     options: ["The warning should be logged at error level so that operations notice it","It fails open: whenever the policy service is down or errors, every user may delete any document","Catching Exception also catches keyboard interrupts, so the process cannot be stopped","Passing IDs instead of full objects means the policy service cannot see the document names it needs to make a decision"],
     correct: 1, why: "Security checks should fail closed. On error, deny the action and alert, rather than granting access.",
     hint: "What happens when the check itself breaks?"
@@ -33844,12 +33897,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4666, rank: 3, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nContainer images run as root | 4 | 2 | 50%\nOutdated TLS configuration | 2 | 2 | 75%\nUnpinned dependencies | 4 | 2 | 0%\nUnsigned build artifacts | 5 | 3 | 0%",
-    q: "Planning workshop for the sales team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Unpinned dependencies","Unsigned build artifacts","Container images run as root","Outdated TLS configuration"],
-    correct: 1, why: "Unsigned build artifacts ranks first with 15 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4666, rank: 3, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "EXPERT",
+    exhibit: "from Crypto.Cipher import AES\nIV = b\"\\x00\" * 16\ndef encrypt(key, data):\n    return AES.new(key, AES.MODE_CBC, iv=IV).encrypt(pad(data, 16))",
+    q: "A service encrypts customer records with this helper. What is the security weakness?",
+    options: ["The key is passed as an argument, so it will appear in stack traces if encryption fails","AES with a 16-byte block is too small, so the service should move to a 32-byte block cipher","CBC mode cannot be used with padding, so records that are not a multiple of 16 bytes will fail","The IV is the same for every message, so identical records encrypt to identical ciphertext"],
+    correct: 3, why: "CBC needs a fresh random IV per message; a fixed IV leaks which records share the same start. Better still, use an authenticated mode such as AES-GCM with unique nonces.",
+    hint: "What changes between two calls?"
   },
   {
     id: 4667, rank: 3, role: "security-engineering", type: "true-false", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
@@ -33859,19 +33912,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Space divided by rate, converted to days."
   },
   {
-    id: 4668, rank: 3, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nLong-lived access tokens | 4 | 3 | 75%\nDebug endpoint enabled in production | 3 | 5 | 25%\nOutdated TLS configuration | 4 | 2 | 75%\nContainer images run as root | 3 | 5 | 0%",
-    q: "Maintenance window for the claims team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Debug endpoint enabled in production","Long-lived access tokens","Container images run as root","Outdated TLS configuration"],
-    correct: 2, why: "Container images run as root ranks first with 15 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4668, rank: 3, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "EXPERT",
+    exhibit: "An architecture review for a new internal tool states: 'All traffic is encrypted with TLS. Only staff on the VPN can reach it.'\nThe diagram shows: browser -> load balancer (TLS terminates here) -> app servers over HTTP -> database over plain TCP. A note says the load balancer also has a public IP 'for the vendor's support access'. The tool stores HR case notes.",
+    q: "Which issue undermines the review's claims most?",
+    options: ["The database uses TCP, which is slower than the UDP protocol used by modern databases","HR case notes should never be stored in any internal tool, so the whole project should be stopped","Traffic is only encrypted to the load balancer, and its public IP contradicts 'VPN only'","Load balancers cannot terminate TLS, so the diagram must have been drawn incorrectly"],
+    correct: 2, why: "TLS ends at the load balancer, so internal hops carry HR data unencrypted, and a public IP on the load balancer means it is not VPN-only. Both claims fail.",
+    hint: "Where does TLS stop, and what reaches the internet?"
   },
   {
-    id: 4669, rank: 3, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
-    q: "An offline attacker could test 10^10 guesses per second against a random 9-character password from 62 symbols. Roughly how many days to try the whole space?",
-    options: ["0.00 days","0.65 days","15.67 days","376.03 days"],
-    correct: 2, why: "62^9 = 1.35×10^16; ÷ rate ÷ 86,400 = 15.67 days. Remember: space divided by rate, converted to days.",
-    hint: "Space divided by rate, converted to days."
+    id: 4669, rank: 3, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "EXPERT",
+    exhibit: "from lxml import etree\ndef parse_invoice(xml_bytes):\n    parser = etree.XMLParser(resolve_entities=True, no_network=False)\n    return etree.fromstring(xml_bytes, parser)",
+    q: "A supplier portal accepts invoices as XML and parses them as shown. What is the risk?",
+    options: ["XML external entities can read local files or make network requests from the server (XXE)","The parser does not validate against a schema, so invoices with missing fields will be accepted","lxml is slower than the standard library parser, so large invoices could time out the request","fromstring accepts only text, so binary invoices in bytes will raise an exception when parsed"],
+    correct: 0, why: "Resolving entities with network access on lets a document pull in file:///etc/passwd or internal URLs. Disable entity resolution and network access, or use defusedxml.",
+    hint: "What can an XML entity point to?"
   },
   {
     id: 4670, rank: 3, role: "security-engineering", type: "true-false", topic: "Prioritise: Security Engineering", difficulty: "EXPERT",
@@ -33957,11 +34011,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Apply the stated rule."
   },
   {
-    id: 4681, rank: 3, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
-    q: "An offline attacker could test 10^10 guesses per second against a random 10-character password from 26 symbols. Roughly how many days to try the whole space?",
-    options: ["0.00 days","0.01 days","0.16 days","3.92 days"],
-    correct: 2, why: "26^10 = 1.41×10^14; ÷ rate ÷ 86,400 = 0.16 days. Remember: space divided by rate, converted to days.",
-    hint: "Space divided by rate, converted to days."
+    id: 4681, rank: 3, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "EXPERT",
+    exhibit: "Architect Nnamdi reviews a design for service-to-service calls:\n- All internal calls use mTLS with certificates from the internal CA.\n- The payments service accepts any request with a valid client certificate.\n- Every service, including the public web front end, has a certificate from the same CA.\n- Certificates are valid for 5 years.\nThe design says: \"mTLS ensures only authorised services call payments.\"",
+    q: "What is the main gap in the design's claim?",
+    options: ["mTLS proves a caller is some internal service, not that it is allowed to call payments","Five-year certificates are too short, so services will fail when they expire","The internal CA should be public, so outside partners can also call payments","mTLS encrypts traffic but does not check the client certificate at all"],
+    correct: 0, why: "Authentication is not authorisation. Any service with a cert, including the internet-facing front end, can call payments. Check the caller's identity (e.g. SAN) against an allow list.",
+    hint: "Who else holds a valid certificate?"
   },
   {
     id: 4682, rank: 3, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "EXPERT",
@@ -34018,19 +34073,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4689, rank: 4, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
-    q: "Service A (99.9%) and service B (99.5%) must both work, and the data tier is two independent replicas of 98.0% each where one is enough. What is the end-to-end availability?",
-    options: ["97.41%","95.46%","99.40%","99.36%"],
-    correct: 3, why: "0.999×0.995×(1−0.02²) = 99.36%. Remember: series multiply; parallel use failure product.",
-    hint: "Series multiply; parallel use failure product."
+    id: 4689, rank: 4, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "EXPERT",
+    exhibit: "import tarfile\ndef import_backup(path, dest=\"/srv/app/data\"):\n    with tarfile.open(path) as tar:\n        tar.extractall(dest)",
+    q: "A restore feature unpacks user-uploaded backup archives as shown. What is the risk?",
+    options: ["tar archives are not compressed, so large backups will fill the disk during the restore","extractall runs in a single thread, so restores of big archives will block other requests","Members named like ../../etc/cron.d/job, or symlinks, can write outside the target folder","tarfile cannot open .tar.gz files, so most uploaded backups will fail with an error"],
+    correct: 2, why: "extractall trusts member paths and links, so a crafted archive can write anywhere the process can (path traversal). Use extraction filters such as filter='data' and check each member's resolved path.",
+    hint: "Where can a member's path point?"
   },
   {
-    id: 4690, rank: 4, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "EXPERT",
-    exhibit: "Terraform plan: ingress 0.0.0.0/0 on 443 for public load balancer, reviewed\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nKMS: one key used for all 60 services; key admin and key user are the same role\nScan: SSH key-only, bastion allowlist, MFA enforced",
-    q: "Planning workshop for the facilities team. Which entry in the exhibit is the strongest red flag?",
-    options: ["One key for all services with no admin/user separation","Repeated failures stopped by rate limiting","Public 443 for a load balancer after review by the team","Key-only SSH behind a bastion with MFA"],
-    correct: 0, why: "Blast radius. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4690, rank: 4, role: "security-engineering", topic: "Code Review: Security Engineering", difficulty: "EXPERT",
+    exhibit: "EMAIL_RE = re.compile(r\"^([a-zA-Z0-9]+)*@example\\.com$\")\ndef is_staff_email(addr):\n    return bool(EMAIL_RE.match(addr))",
+    q: "This check runs on every sign-up request. What subtle problem can an attacker trigger?",
+    options: ["The pattern rejects addresses with dots, so first.last@example.com cannot sign up","A long string of letters with no @ makes the nested quantifier backtrack for a very long time","match only checks the start of the string, so addresses at other domains will pass","The pattern is compiled at import time, which slows down the start of the application"],
+    correct: 1, why: "([a-zA-Z0-9]+)* nests quantifiers, giving exponential backtracking on input that almost matches (ReDoS). Remove the nesting or use a regex engine with linear time.",
+    hint: "What do + inside * do on a failed match?"
   },
   {
     id: 4691, rank: 4, role: "security-engineering", topic: "Root Cause: Security Engineering", difficulty: "EXPERT",
@@ -34047,12 +34103,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Total budget minus consumption."
   },
   {
-    id: 4693, rank: 4, role: "security-engineering", topic: "Red Flag: Security Engineering", difficulty: "EXPERT",
-    exhibit: "Scan: SSH key-only, bastion allowlist, MFA enforced\nAuth log: 40 failed logins from one IP, then IP blocked by rate limiter\nThreat model: assumes internal network is trusted; services call each other with no authentication\nJWT: 'alg':'RS256', short expiry; refresh rotation enabled",
-    q: "Supplier review for the data team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Signed short-lived tokens with rotation","Repeated failures stopped by rate limiting","Internal services with no authentication","Key-only SSH behind a bastion with MFA"],
-    correct: 2, why: "Trust assumption. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4693, rank: 4, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "EXPERT",
+    exhibit: "After a breach, the engineering director says: 'Our secrets manager wasn't involved. Rotation is automatic every 30 days.'\nThe post-incident timeline shows:\n- Day 0: attacker reads env vars from a CI runner, obtaining the secrets manager's access token.\n- Day 3: token used to list and read 48 secrets.\n- Day 12: secrets rotated on schedule.\n- Day 14: attacker reads the new values.\nThe CI token's lifetime is listed as 'non-expiring'.",
+    q: "What is the key lesson from these details?",
+    options: ["The secrets manager itself was broken, so the company should move to a different vendor","Rotation every 30 days is too slow and should be every day, which would have stopped the breach","Rotating the secrets was useless while the attacker kept a valid, non-expiring access token","CI runners should not use environment variables, because they are always visible in logs"],
+    correct: 2, why: "The attacker held a long-lived token to the secrets manager, so rotation just handed them fresh values. Revoke the token, use short-lived workload identity and rotate after revocation.",
+    hint: "What did the attacker still hold after Day 12?"
   },
   {
     id: 4694, rank: 4, role: "security-engineering", topic: "Prioritise: Security Engineering", difficulty: "EXPERT",
@@ -34138,11 +34194,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4705, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
-    q: "Onboarding check for the marketing team. Which TWO of these calculations are correct?",
-    options: ["A 99.5% and B 99.5% in series with two 98.0% replicas: availability = 97.02%","A 99.9% and B 99.0% in series with two 95.0% replicas: availability = 98.65%","A 99.5% and B 99.0% in series with two 90.0% replicas: availability = 97.52%","A 99.9% and B 99.0% in series with two 98.0% replicas: availability = 98.90%","A 99.0% and B 99.5% in series with two 90.0% replicas: availability = 88.65%"],
-    correct: [1,2], why: "0.999×0.99×(1−0.05²) = 98.65%. Remember: recompute each one.",
-    hint: "Recompute each one."
+    id: 4705, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Story: Security Engineering", difficulty: "EXPERT",
+    exhibit: "During an incident review, engineer Ivy reads:\n- 11:02 attacker exploits SSRF in the image-preview service.\n- 11:03 request to http://169.254.169.254/latest/meta-data/iam/security-credentials/preview-role\n- 11:05 the preview-role keys are used from an outside IP to list all S3 buckets.\n- The instance has IMDSv2 'optional'.\n- preview-role policy: s3:ListAllMyBuckets, s3:GetObject on *.\nThe action plan lists one item: \"Fix the SSRF bug.\"",
+    q: "Which TWO further actions address weaknesses shown in the timeline?",
+    options: ["Require IMDSv2 so simple SSRF requests cannot read instance credentials","Move the image-preview service to a larger instance size","Narrow preview-role to the single bucket the service needs","Rename preview-role so attackers cannot guess the metadata path","Block the attacker's IP address at the load balancer"],
+    correct: [0,2], why: "IMDSv2 needs a session token that a plain SSRF GET cannot obtain, and least privilege limits what stolen keys can do. Renaming or blocking one IP does not fix the cause.",
+    hint: "What let the SSRF reach keys, and what made the keys powerful?"
   },
   {
     id: 4706, rank: 4, role: "security-engineering", type: "multiple-select", topic: "Prioritise: Security Engineering", difficulty: "EXPERT",
@@ -34218,12 +34275,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4716, rank: 0, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nBackups in the production account | 2 | 5\nUnencrypted database snapshots | 5 | 4\nOver-privileged function role | 5 | 5\nDangling DNS record | 2 | 4",
-    q: "Onboarding check for the research team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Unencrypted database snapshots","Dangling DNS record","Backups in the production account","Over-privileged function role"],
-    correct: 3, why: "Over-privileged function role ranks first with 25 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4716, rank: 0, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "BEGINNER",
+    exhibit: "{\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::acme-customer-uploads/*\"\n  }]\n}",
+    q: "This bucket policy is on the bucket that holds customer ID documents. What is the security problem?",
+    options: ["GetObject does not include listing, so customers will not be able to see their own uploads","The resource ARN has no account ID, so the policy will apply to buckets in other accounts","The policy has no Version line, so AWS will reject it the next time the bucket is changed","Principal * lets anyone on the internet download any file in the bucket by its name"],
+    correct: 3, why: "Principal * with Allow makes every object public. Customer documents should be private, with access through signed URLs or authenticated roles.",
+    hint: "Who is the principal *?"
   },
   {
     id: 4717, rank: 0, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "BEGINNER",
@@ -34234,12 +34291,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4718, rank: 0, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nAudit logging disabled in a region | 2 | 3\nOrphaned snapshots shared publicly | 3 | 5\nBackups in the production account | 4 | 5\nAccess keys older than a year | 1 | 1",
-    q: "Planning workshop for the finance team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Backups in the production account","Orphaned snapshots shared publicly","Access keys older than a year","Audit logging disabled in a region"],
-    correct: 0, why: "Backups in the production account ranks first with 20 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4718, rank: 0, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "BEGINNER",
+    exhibit: "resource \"aws_security_group_rule\" \"admin\" {\n  type        = \"ingress\"\n  from_port   = 22\n  to_port     = 22\n  protocol    = \"tcp\"\n  cidr_blocks = [\"0.0.0.0/0\"]\n}",
+    q: "A new security group rule is in a pull request. What is the security problem?",
+    options: ["SSH is open to the whole internet, so anyone can try to log in to these servers","Port 22 is for HTTPS, so the rule opens web traffic instead of the SSH access that was intended","Ingress rules should use UDP for SSH, so the protocol needs to be changed before merging","from_port and to_port must differ, or Terraform will reject the rule as an invalid range"],
+    correct: 0, why: "0.0.0.0/0 means any address. Limit SSH to a bastion or VPN range, or use a session manager with no inbound port.",
+    hint: "What does 0.0.0.0/0 cover?"
   },
   {
     id: 4719, rank: 0, role: "cloud-security", topic: "Remediation: Cloud Security", difficulty: "BEGINNER",
@@ -34295,11 +34352,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Look for the entry that breaks normal practice."
   },
   {
-    id: 4726, rank: 0, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "BEGINNER",
-    q: "Temporary credentials are valid for 43,200 seconds. How many hours is that?",
-    options: ["0.5 hours","12 hours","720 hours","2.592×10^6 hours"],
-    correct: 1, why: "43200/3,600 = 12 h. Remember: divide by 3,600.",
-    hint: "Divide by 3,600."
+    id: 4726, rank: 0, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "BEGINNER",
+    exhibit: "Dan sets up a cloud virtual machine for a quick demo. In the console he sees:\n- Public IP: 34.88.12.7\n- Firewall: allow TCP 3389 from 0.0.0.0/0\n- Admin user: Administrator, password: Demo1234\nHe plans to leave it running over the weekend and delete it on Monday.",
+    q: "What is the biggest risk?",
+    options: ["The public IP may change over the weekend, so the demo will not work on Monday","Remote desktop is open to the internet with a weak password, so it is likely to be broken into","Leaving the machine on all weekend will add a large and unexpected cost to the bill","The admin user is called Administrator, which the cloud provider will not allow"],
+    correct: 1, why: "RDP open to 0.0.0.0/0 is scanned within minutes, and a weak password on Administrator is easy to guess. Restrict the source IP or use a bastion, and use a strong password.",
+    hint: "Who can reach port 3389?"
   },
   {
     id: 4727, rank: 0, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "BEGINNER",
@@ -34406,12 +34464,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4741, rank: 0, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "BEGINNER",
-    exhibit: "CloudTrail: StopLogging by user=dev-lee at 02:10\nBucket acme-assets: public read for static website; no sensitive data; reviewed\nBilling alert: compute spend 1.2x baseline during load test\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer",
-    q: "Supplier review for the sales team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Public HTTPS on a load balancer","A modest spend rise during a load test","A public bucket for approved static content","A user stopping audit logging at night"],
-    correct: 3, why: "Defence evasion. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4741, rank: 0, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "BEGINNER",
+    exhibit: "Lucy creates a storage bucket to share holiday photos with her team. In the console she sees a yellow banner: 'This bucket is public. Anyone on the internet can list and read objects.'\nShe uploads 'team_photos.zip' and, by mistake, 'staff_contacts.xlsx' with home phone numbers. Her manager says the photos must be shared by Friday.",
+    q: "What should Lucy do first?",
+    options: ["Leave the bucket public until Friday, then make it private again afterwards","Rename the spreadsheet to something less obvious so that nobody looks at it","Delete only the photos, since the spreadsheet is unlikely to be found","Remove public access and the spreadsheet, then share the photos with a private method"],
+    correct: 3, why: "The banner says anyone can list and read the bucket, so the contact list is exposed now. Remove public access, delete the file and share photos through an approved private link.",
+    hint: "What does the console banner tell her?"
   },
   {
     id: 4742, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "BEGINNER",
@@ -34436,12 +34494,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4745, rank: 1, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nManagement port open to the internet | 2 | 1 | No\nNo guardrail on public IP assignment | 2 | 2 | No\nCross-account trust too broad | 5 | 5 | Yes\nBackups in the production account | 5 | 2 | No",
-    q: "Post-incident review for the product team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Cross-account trust too broad","No guardrail on public IP assignment","Backups in the production account","Management port open to the internet"],
-    correct: 0, why: "Cross-account trust too broad ranks first with 25 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4745, rank: 1, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "INTERMEDIATE",
+    exhibit: "A cloud engineer, Tariq, finds these in a new account on Monday morning:\n- 37 large GPU instances started on Saturday at 03:12 in a region the company never uses.\n- An access key for user 'build-bot' created on Friday at 23:50.\n- A budget alert email, unread, sent Saturday at 09:00.\n- A dev bucket with versioning disabled.",
+    q: "Which finding should Tariq treat as the most urgent?",
+    options: ["The unexpected GPU instances in an unused region, which point to a compromised key in use","The dev bucket without versioning, because files deleted from it can never be recovered later on","The unread budget alert, because staff should read all emails sent at weekends","The new access key, because keys should never be created outside working hours"],
+    correct: 0, why: "Large instances in an unused region right after a late-night key creation is a classic sign of stolen credentials used for crypto-mining. Disable the key and stop the instances first.",
+    hint: "Which finding shows active misuse?"
   },
   {
     id: 4746, rank: 1, role: "cloud-security", type: "true-false", topic: "Prioritise: Cloud Security", difficulty: "INTERMEDIATE",
@@ -34473,19 +34531,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause."
   },
   {
-    id: 4750, rank: 1, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "INTERMEDIATE",
-    q: "A /21 subnet is created in a cloud network that withholds five addresses from every subnet. How many remain for use?",
-    options: ["2,046","2,043","2,048","2,041"],
-    correct: 1, why: "2^(32−21) − 5 = 2,043. Remember: subtract the reserved five.",
-    hint: "Reserved five."
+    id: 4750, rank: 1, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "INTERMEDIATE",
+    exhibit: "# .github/workflows/deploy.yml\nenv:\n  AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE\n  AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCY\njobs:\n  deploy:\n    steps:\n      - run: aws s3 sync ./site s3://acme-www",
+    q: "This workflow deploys a website. What is the security issue?",
+    options: ["aws s3 sync deletes files that are not in ./site, so old pages will vanish from the bucket","The job has no runs-on line, so it will run on a shared runner owned by another customer","Long-lived access keys are written in the workflow file, so anyone who can read the repo has them","Environment variables must be in upper case, so the keys will not be picked up by the CLI"],
+    correct: 2, why: "Keys in the repository are exposed to every reader and stay in history. Use OIDC federation to a narrowly scoped role, or at least encrypted repository secrets, and rotate these keys.",
+    hint: "Who can read a workflow file?"
   },
   {
-    id: 4751, rank: 1, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nDangling DNS record | 2 | 4 | No\nOrphaned snapshots shared publicly | 1 | 2 | No\nAccess keys older than a year | 4 | 4 | No\nManagement port open to the internet | 1 | 4 | Yes",
-    q: "Planning workshop for the finance team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Dangling DNS record","Access keys older than a year","Management port open to the internet","Orphaned snapshots shared publicly"],
-    correct: 2, why: "Management port open to the internet ranks first with 4 (exploited) under the rule.",
-    hint: "Apply the stated rule."
+    id: 4751, rank: 1, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "INTERMEDIATE",
+    exhibit: "Cloud engineer Grace is told: \"Nobody can access the analytics bucket from outside the company.\"\nShe checks the bucket:\n- Block Public Access: ON for the account\n- Bucket policy: allows s3:GetObject to principal arn:aws:iam::999988887777:root\n- The company's AWS accounts are 111122223333 and 444455556666.\n- Access logs show GetObject calls from account 999988887777 every night at 02:00.",
+    q: "What should Grace report?",
+    options: ["Nothing, because Block Public Access stops every access from outside the company's accounts","The 02:00 calls, because nightly access is likely a scheduled internal backup job","An external account outside the company's list has read access and is using it nightly","The bucket name, because analytics buckets must always be kept in a separate account"],
+    correct: 2, why: "Block Public Access stops anonymous public access, not access granted to a named external account. 999988887777 is not one of the company's accounts, so the claim is false; find out who owns it.",
+    hint: "Is 999988887777 one of the company's accounts?"
   },
   {
     id: 4752, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Cloud Security", difficulty: "INTERMEDIATE",
@@ -34496,12 +34555,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4753, rank: 1, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "INTERMEDIATE",
-    exhibit: "Function role: lambda-orders can read queue orders-q only\nKey report: access key AKIA... created 2022, last rotated never, owner unknown\nSecurity group: tcp/443 source 0.0.0.0/0 on public load balancer\nInstance metadata v2 required; hop limit 1",
-    q: "Quarterly review for the data team. Which entry in the exhibit is the strongest red flag?",
-    options: ["An old access key never rotated with no owner","Public HTTPS on a load balancer, opened after review","A function limited to one queue","Metadata v2 enforced"],
-    correct: 0, why: "Stale credentials. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4753, rank: 1, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "INTERMEDIATE",
+    exhibit: "def handler(event, context):\n    print(json.dumps(event))           # for debugging\n    token = event[\"headers\"][\"Authorization\"]\n    return process(token, event[\"body\"])",
+    q: "A serverless function behind an API gateway has this debug line. What is the risk?",
+    options: ["json.dumps fails on binary bodies, so file uploads will crash the function on every call","Each request's Authorization header lands in function logs that others can read","print is slower than the logging module, so the function will cost more per request","The token is read after logging, so the log line will show an empty Authorization value"],
+    correct: 1, why: "Logging the full event copies bearer tokens and request bodies into log storage, which has wider access and longer retention. Log only the fields needed, with secrets removed.",
+    hint: "What does the event object contain?"
   },
   {
     id: 4754, rank: 1, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "INTERMEDIATE",
@@ -34660,11 +34719,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4775, rank: 2, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "ADVANCED",
-    q: "Storing 12,000 GB costs $0.023 per GB per month. What is the cost over 6 months?",
-    options: ["$3,130.43","$1,656,000.00","$1,656.00","$276.00"],
-    correct: 2, why: "12000×0.023×6 = $1,656.00. Remember: rate times size times months.",
-    hint: "Rate times size times months."
+    id: 4775, rank: 2, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "ADVANCED",
+    exhibit: "Security engineer Ravi reviews a cloud alert summary from Friday:\n- 18:04 CloudTrail logging stopped in eu-west-1 by user ops-automation\n- 18:06 new IAM user 'backup-svc2' created by ops-automation\n- 18:07 access key created for backup-svc2\n- 18:09 CloudTrail logging restarted\nA colleague says: \"ops-automation is our deployment tool, it's normal for it to make changes.\"",
+    q: "Why is this sequence suspicious even though ops-automation is a known identity?",
+    options: ["The new user name ends in 2, which shows it was copied from an existing user","IAM users should never have access keys, so the deployment tool must be misconfigured","Changes were made on a Friday evening, which breaks the company's change freeze policy","Logging was off just while a new user and key were created, then turned back on"],
+    correct: 3, why: "Turning off audit logging around creating a persistent credential is a classic attacker pattern. A known identity may itself be compromised; investigate the key and where the calls came from.",
+    hint: "What was happening to logging while the user was created?"
   },
   {
     id: 4776, rank: 2, role: "cloud-security", topic: "Remediation: Cloud Security", difficulty: "ADVANCED",
@@ -34746,12 +34806,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Free tier first."
   },
   {
-    id: 4787, rank: 2, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "ADVANCED",
-    exhibit: "Security group: tcp/443 source 0.0.0.0/0 on public load balancer\nBucket acme-assets: public read for static website; no sensitive data; reviewed\nDNS: CNAME shop.acme.com -> acme-shop.azurewebsites.net (resource deleted)\nNew IAM role created by platform team via approved pipeline, tags set",
-    q: "Quarterly review for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A CNAME pointing to a deleted resource","A role created by the platform pipeline","Public HTTPS on a load balancer","A public bucket for approved static content"],
-    correct: 0, why: "Subdomain takeover. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4787, rank: 2, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "ADVANCED",
+    exhibit: "{\n  \"Effect\": \"Allow\",\n  \"Principal\": { \"AWS\": \"*\" },\n  \"Action\": \"sts:AssumeRole\"\n}\n// trust policy on role: vendor-monitoring",
+    q: "A vendor needs to assume a monitoring role in your account. What is wrong with the trust policy?",
+    options: ["sts:AssumeRole needs a matching Deny statement, or the trust policy will not take effect","The principal must be written as a list, so a single * will be treated as no principal","Trust policies can only name IAM users, so the vendor cannot use a role to assume this one","Any AWS account in the world can assume the role, with no account or external ID check"],
+    correct: 3, why: "AWS * as principal with no conditions trusts every AWS account. Name the vendor's account ARN and require an sts:ExternalId to prevent the confused deputy problem.",
+    hint: "Which accounts does AWS * include?"
   },
   {
     id: 4788, rank: 2, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Cloud Security", difficulty: "ADVANCED",
@@ -34783,12 +34843,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause."
   },
   {
-    id: 4792, rank: 2, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "ADVANCED",
-    exhibit: "Key report: access keys rotated within 90 days, owners recorded\nRDS snapshot shared with organisation account 111111111111 for DR\nAdmin console login 03:00 by on-call SRE during INC-512, ticket linked\nDNS: CNAME shop.acme.com -> acme-shop.azurewebsites.net (resource deleted)",
-    q: "Compliance sweep for the logistics team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A night admin login tied to an incident","A snapshot shared with an own account","A CNAME pointing to a deleted resource","Rotated keys with owners"],
-    correct: 2, why: "Subdomain takeover. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4792, rank: 2, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "ADVANCED",
+    exhibit: "A security review of a serverless app notes:\n- Function 'resize-image' is triggered by uploads to the 'incoming' bucket.\n- Its role allows s3:* on arn:aws:s3:::*.\n- It writes resized files to the 'public-assets' bucket.\n- Its logs show it occasionally processes files named like '../../config/app.env'.\nThe team says: 'It's only resizing pictures, so permissions don't matter.'",
+    q: "Which detail most contradicts the team's view?",
+    options: ["Resizing images uses a lot of compute, so the function's memory setting should be raised","Writing to a public bucket is normal for image files and needs no further security review at all","The role can act on every bucket, and the logs show path tricks in the uploaded file names","Serverless functions are managed by the provider, so their permissions cannot be abused"],
+    correct: 2, why: "A wildcard role on all buckets combined with attacker-controlled file names means a crafted upload could read or overwrite other data. Scope the role to the two buckets and sanitise names.",
+    hint: "What could a crafted upload make the function touch?"
   },
   {
     id: 4793, rank: 2, role: "cloud-security", topic: "Remediation: Cloud Security", difficulty: "ADVANCED",
@@ -34798,12 +34858,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Narrow."
   },
   {
-    id: 4794, rank: 2, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nRoot account without MFA | 2 | 4 | 1\nCross-account trust too broad | 1 | 3 | 3\nOver-privileged function role | 5 | 4 | 3\nBackups in the production account | 5 | 5 | 2",
-    q: "Handover meeting for the claims team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["Over-privileged function role","Root account without MFA","Cross-account trust too broad","Backups in the production account"],
-    correct: 0, why: "Over-privileged function role ranks first with 60 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4794, rank: 2, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "ADVANCED",
+    exhibit: "apiVersion: v1\nkind: Pod\nspec:\n  containers:\n  - name: log-agent\n    image: acme/log-agent:2.1\n    securityContext:\n      privileged: true\n    volumeMounts:\n    - { name: host, mountPath: /host }\n  volumes:\n  - { name: host, hostPath: { path: / } }",
+    q: "A log agent pod is deployed with this spec. What is the risk?",
+    options: ["A compromise of this container gives full control of the node, through privileged mode and the root mount","hostPath volumes are read-only by default, so the agent will not be able to write its offset file","The image tag 2.1 is fixed, so the pod will not receive security updates from newer versions","The pod has no resource limits, so it could use all the memory on the node and get evicted"],
+    correct: 0, why: "Privileged mode plus the host's root filesystem means a container escape is trivial. Mount only the log paths read-only and drop privileged.",
+    hint: "What can a privileged container with / mounted reach?"
   },
   {
     id: 4795, rank: 2, role: "cloud-security", type: "true-false", topic: "Red Flag: Cloud Security", difficulty: "ADVANCED",
@@ -34889,12 +34949,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4806, rank: 3, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "EXPERT",
-    exhibit: "CloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nFunction role: lambda-orders can read queue orders-q only\nRegistry: image pushed by external collaborator and deployed to prod automatically",
-    q: "Onboarding check for the support team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A role created by the platform pipeline","An external image auto-deployed to production","A function limited to one queue","A daily role assumption from the CI runner as expected"],
-    correct: 1, why: "No gate. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4806, rank: 3, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "EXPERT",
+    exhibit: "{\n  \"Effect\": \"Allow\",\n  \"NotAction\": \"iam:*\",\n  \"Resource\": \"*\"\n}\n// attached to: data-analyst group",
+    q: "This policy was meant to stop analysts from changing IAM. What does it actually do?",
+    options: ["It denies all IAM actions, which also blocks analysts from viewing their own access keys","It has no effect, because NotAction can only be used in Deny statements","It grants every action in every service except IAM, far more than analysts need","It allows only IAM actions, because NotAction reverses the meaning of the Effect field"],
+    correct: 2, why: "Allow with NotAction grants everything not listed. To block IAM, grant the analyst actions explicitly and add a Deny on iam:*.",
+    hint: "What does Allow plus NotAction leave allowed?"
   },
   {
     id: 4807, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
@@ -34904,11 +34964,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4808, rank: 3, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
-    q: "Backups run every 12 hours and are replicated to another region with up to 15 minutes of lag. In the worst case, how many minutes of data could be lost?",
-    options: ["720 minutes","705 minutes","735 minutes","15 minutes"],
-    correct: 2, why: "12×60 + 15 = 735 minutes. Remember: interval plus lag.",
-    hint: "Interval plus lag."
+    id: 4808, rank: 3, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "EXPERT",
+    exhibit: "\"Condition\": {\n  \"StringLike\": {\n    \"token.actions.githubusercontent.com:sub\": \"repo:acme/*\"\n  }\n}\n// role: prod-deployer (meant only for acme/payments, main branch)",
+    q: "A GitHub OIDC trust condition protects the production deploy role. What is the security flaw?",
+    options: ["StringLike does not support wildcards, so no workflow will match and every deployment will fail","Any workflow in any acme repo or branch can take the production role, not just payments on main","The sub claim is only sent by self-hosted runners, so GitHub-hosted jobs cannot assume the role","The condition needs an aud check instead of sub, because sub changes on every workflow run"],
+    correct: 1, why: "repo:acme/* matches every repo and every ref. Pin the condition to repo:acme/payments:ref:refs/heads/main or a protected environment, and also check aud.",
+    hint: "Which repos and branches match acme/*?"
   },
   {
     id: 4809, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Prioritise: Cloud Security", difficulty: "EXPERT",
@@ -34919,12 +34980,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Rank all five."
   },
   {
-    id: 4810, rank: 3, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCross-account trust too broad | 2 | 3 | 0%\nRoot account without MFA | 3 | 3 | 75%\nAudit logging disabled in a region | 4 | 2 | 50%\nNo guardrail on public IP assignment | 4 | 2 | 75%",
-    q: "Post-incident review for the audit team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Audit logging disabled in a region","Root account without MFA","No guardrail on public IP assignment","Cross-account trust too broad"],
-    correct: 3, why: "Cross-account trust too broad ranks first with 6 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4810, rank: 3, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
+    exhibit: "A cloud architect, Mei, compares two incident write-ups.\nTeam A: 'Key leaked on a public repo at 14:00. Rotated at 14:20. CloudTrail shows the key used from an unknown IP at 14:07 to create user \"support-temp\".'\nTeam B: 'Key leaked in a private ticket at 10:00. Rotated at 16:00. CloudTrail shows no use of the key.'\nBoth teams have closed their incidents after rotation.",
+    q: "Which incident should be reopened?",
+    options: ["Team B, because six hours between leak and rotation is far too slow","Neither, because both keys were rotated, which removes any further risk from the leaked credentials","Both, because any leaked key always means a full account rebuild","Team A, because a new user was created with the key and rotation does not remove it"],
+    correct: 3, why: "The attacker used Team A's key to create a new user, which survives key rotation as persistence. Team B's key shows no use, so rotation is likely sufficient.",
+    hint: "What did the attacker leave behind?"
   },
   {
     id: 4811, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
@@ -34941,11 +35002,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause."
   },
   {
-    id: 4813, rank: 3, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
-    q: "A workload runs in 3 independent zones and works if at least one zone is up. Each zone is 99.0% available. What is the combined availability?",
-    options: ["99.9999%","100.0000%","97.0299%","99.0000%"],
-    correct: 0, why: "1−(1−0.99)^3 = 99.9999%. Remember: parallel: one minus all failing.",
-    hint: "Parallel: one minus all failing."
+    id: 4813, rank: 3, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
+    exhibit: "Cloud architect Hiroshi reviews a Kubernetes incident write-up:\n- An attacker exploited a flaw in the public 'web' pod.\n- From the pod, they read /var/run/secrets/kubernetes.io/serviceaccount/token.\n- With that token, they listed secrets in the 'web' namespace.\n- Network policy: none defined for the namespace.\nThe write-up's fix: \"Patch the web app.\"",
+    q: "What deeper issue does the timeline show?",
+    options: ["The pod's service account could read secrets, and its token was mounted though the app does not need it","Kubernetes secrets are always encrypted, so the attacker could not have read their values","The public pod should run on Windows nodes, which do not mount service account tokens","The attacker should have been blocked by the cloud firewall, since pods use public IPs"],
+    correct: 0, why: "The web pod's auto-mounted token had rights to list secrets. Set automountServiceAccountToken: false, give the service account minimal RBAC, and add network policies as well as patching.",
+    hint: "Why did the token let them read secrets?"
   },
   {
     id: 4814, rank: 3, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "EXPERT",
@@ -35119,11 +35181,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4837, rank: 4, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
-    q: "A reserved instance costs $12,000 upfront plus $700 per month. The on-demand equivalent costs $900 per month. After how many months does reserving become cheaper overall?",
-    options: ["17.1 months","7.5 months","60.0 months","13.3 months"],
-    correct: 2, why: "$12,000 ÷ ($900−$700) = 60.0. Remember: upfront divided by monthly saving.",
-    hint: "Upfront divided by monthly saving."
+    id: 4837, rank: 4, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "EXPERT",
+    exhibit: "apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata: { name: ci-deployer, namespace: payments }\nrules:\n- apiGroups: [\"\"]\n  resources: [\"configmaps\", \"secrets\"]\n  verbs: [\"get\", \"list\"]\n# CI only needs to read one configmap: app-settings",
+    q: "The team says the CI role is safe because it is read-only. What is the security problem?",
+    options: ["list on secrets returns every secret's value in the namespace, including tokens and passwords","configmaps and secrets are in different API groups, so the rule will be rejected","get without watch causes CI to poll the API server and put heavy load on it","Read-only roles cannot be namespaced, so this Role applies across the whole cluster"],
+    correct: 0, why: "Reading secrets is not harmless: list returns their full contents. Grant get on the one configmap by resourceNames and nothing on secrets.",
+    hint: "What does list return for secrets?"
   },
   {
     id: 4838, rank: 4, role: "cloud-security", topic: "Remediation: Cloud Security", difficulty: "EXPERT",
@@ -35147,12 +35210,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause, not the symptom."
   },
   {
-    id: 4841, rank: 4, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nDangling DNS record | 5% | $100,000 | $20,000\nRoot account without MFA | 30% | $400,000 | $150,000\nCross-account trust too broad | 30% | $100,000 | $80,000\nNo guardrail on public IP assignment | 30% | $200,000 | $40,000",
-    q: "Quarterly review for the marketing team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["Dangling DNS record","Root account without MFA","Cross-account trust too broad","No guardrail on public IP assignment"],
-    correct: 3, why: "No guardrail on public IP assignment ranks first with 1.5 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4841, rank: 4, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
+    exhibit: "The head of cloud, Stefan, receives a compliance dashboard: '98% of resources compliant.'\nDrilling down, he finds:\n- 2,450 resources assessed; 49 non-compliant.\n- Of the 49: 3 are public database snapshots in the production account.\n- The scanner excludes accounts tagged 'sandbox'. Six accounts tagged 'sandbox' hold copies of the production customer database, created for a load test in May.",
+    q: "What should Stefan take from these details?",
+    options: ["The 98% figure is a strong result that shows the cloud estate is well controlled","The two percent that fail are only minor issues that can safely wait for the next quarterly review","The sandbox tag is the only problem, so the copied data can stay where it is for now","The headline hides public production snapshots and unscanned customer data in sandboxes"],
+    correct: 3, why: "A high percentage can conceal a few severe failures, and the exclusion rule leaves real customer data unmonitored. Fix the public snapshots now and bring the sandbox copies into scope or delete them.",
+    hint: "What does the percentage leave out?"
   },
   {
     id: 4842, rank: 4, role: "cloud-security", topic: "Root Cause: Cloud Security", difficulty: "EXPERT",
@@ -35176,12 +35239,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4845, rank: 4, role: "cloud-security", topic: "Red Flag: Cloud Security", difficulty: "EXPERT",
-    exhibit: "Bucket acme-assets: public read for static website; no sensitive data; reviewed\nCloudTrail: AssumeRole from CI runner 14:00 daily\nNew IAM role created by platform team via approved pipeline, tags set\nDR plan: failover region shares identity provider and control plane with primary",
-    q: "Board briefing for the audit team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A daily role assumption from the CI runner","Recovery depending on the same control plane","A role created by the platform pipeline","A public bucket for approved static content"],
-    correct: 1, why: "Shared dependency. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4845, rank: 4, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
+    exhibit: "The head of cloud, Amara, reviews a monthly report:\n- \"100% of production accounts have GuardDuty enabled.\"\n- Inventory: 14 production accounts.\n- GuardDuty status export: 14 accounts, all ENABLED in eu-west-1.\n- Billing: 3 production accounts show EC2 spending in us-east-1 since last week.\n- Org policy: \"Workloads run only in eu-west-1.\"",
+    q: "What should Amara conclude?",
+    options: ["The report is accurate, because all 14 production accounts show GuardDuty as enabled","Unexpected compute is running in us-east-1, where GuardDuty is not shown as enabled","The billing data is wrong, because the org policy only allows workloads in eu-west-1","GuardDuty must be turned off in us-east-1 to cut costs, since nothing should run there"],
+    correct: 1, why: "GuardDuty is regional. The 100% only covers eu-west-1, while unplanned EC2 spend in us-east-1 breaks the region policy and may be crypto-mining or an attacker. Investigate it and enable detection in all regions.",
+    hint: "In which regions is GuardDuty shown as enabled?"
   },
   {
     id: 4846, rank: 4, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
@@ -35191,12 +35254,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Upfront divided by monthly saving."
   },
   {
-    id: 4847, rank: 4, role: "cloud-security", topic: "Prioritise: Cloud Security", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBackups in the production account | 2% | $100,000 | $40,000\nCross-account trust too broad | 20% | $800,000 | $80,000\nRoot account without MFA | 20% | $200,000 | $20,000\nDangling DNS record | 30% | $800,000 | $80,000",
-    q: "Maintenance window for the operations team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["Dangling DNS record","Cross-account trust too broad","Root account without MFA","Backups in the production account"],
-    correct: 0, why: "Dangling DNS record ranks first with 3 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4847, rank: 4, role: "cloud-security", topic: "Code Review: Cloud Security", difficulty: "EXPERT",
+    exhibit: "{\n  \"Effect\": \"Allow\",\n  \"Action\": [\"lambda:CreateFunction\", \"lambda:InvokeFunction\", \"iam:PassRole\"],\n  \"Resource\": \"*\"\n}\n// attached to: developer role (no IAM write permissions)",
+    q: "Developers are told they cannot gain admin rights because they have no IAM write permissions. Why is that wrong?",
+    options: ["InvokeFunction lets developers run any Lambda in the account, including ones that hold admin keys","CreateFunction lets developers upload code larger than the account's Lambda storage quota","Wildcard resources are ignored for Lambda actions, so the policy grants nothing at all","PassRole on * lets them give an admin role to a new function and run their code with it"],
+    correct: 3, why: "With iam:PassRole on any role plus the right to create and invoke functions, a developer can launch code under the most powerful role. Restrict PassRole to specific roles.",
+    hint: "Which role can they attach to a new function?"
   },
   {
     id: 4848, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Red Flag: Cloud Security", difficulty: "EXPERT",
@@ -35298,11 +35361,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4861, rank: 0, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "BEGINNER",
-    q: "A drive of 500 GB is imaged at a steady 80 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
-    options: ["1.7 hours","6.2 hours","104.2 hours","6250.0 hours"],
-    correct: 0, why: "500,000/80 = 6,250 s = 1.7 h. Remember: convert seconds to hours.",
-    hint: "Convert seconds to hours."
+    id: 4861, rank: 0, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "BEGINNER",
+    exhibit: "PC Shaw seizes a mobile phone at an arrest. The phone is unlocked and receiving messages. A colleague says:\n\"Turn it off so it doesn't drain the battery, then bag it.\"\nThe force's guide says: \"Isolate live phones from networks (e.g. Faraday bag or airplane mode) and keep them powered; note the time and state.\"",
+    q: "What should PC Shaw do?",
+    options: ["Turn the phone off to save battery, as the colleague suggested, then seal it in a bag","Read the new messages first to see if they are relevant, then turn the phone off","Isolate the phone from networks, keep it powered and record the time and its state","Remove the SIM card so it cannot receive messages, then turn off the phone"],
+    correct: 2, why: "Switching it off may lock the phone and lose data in memory, and leaving it connected lets messages arrive or a remote wipe run. Follow the guide: isolate, keep powered, record.",
+    hint: "What does the force's guide say?"
   },
   {
     id: 4862, rank: 0, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "BEGINNER",
@@ -35371,28 +35435,28 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4871, rank: 0, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "BEGINNER",
-    exhibit: "Risk | Likelihood | Impact\nTool versions not validated | 1 | 1\nUnsynchronised clocks on collection laptops | 4 | 2\nEvidence room access log incomplete | 1 | 1\nImage storage unencrypted | 4 | 5",
-    q: "Quarterly review for the treasury team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
-    options: ["Evidence room access log incomplete","Image storage unencrypted","Unsynchronised clocks on collection laptops","Tool versions not validated"],
-    correct: 1, why: "Image storage unencrypted ranks first with 20 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4871, rank: 0, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "BEGINNER",
+    exhibit: "Officer Ruth seizes a laptop that is switched on and unlocked at a suspect's desk. A file named 'Accounts_REAL.xlsx' is open on screen, and a progress bar shows 'Secure delete: 34%'.\nHer checklist says: 'Photograph the scene. Record the screen. Do not browse files.' The battery shows 12%.",
+    q: "What should Ruth prioritise?",
+    options: ["Close the spreadsheet to save its contents before the battery runs out","Photograph the screen and stop the wiping process in the least invasive way possible","Browse the folders quickly to find any other relevant files before they are gone","Pull the battery immediately, since switching off always preserves the evidence"],
+    correct: 1, why: "A secure delete in progress is actively destroying evidence. Document the screen first, then stop the deletion with minimal changes, noting every action and its time.",
+    hint: "What is happening on screen right now?"
   },
   {
-    id: 4872, rank: 0, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "BEGINNER",
-    exhibit: "Hash log: SHA-256 of image matches acquisition value at each stage\nLog review: gap 03:10-03:50 on auditd; service stop event just before\nImaging log: 12 read errors documented, retry results and limitation in report\nLog review: no gaps; central collector hashes verified",
-    q: "Supplier review for the operations team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Complete logs with verified hashes","Read errors documented in the report for the case","Matching hashes at every stage","A log gap right after a service stop"],
-    correct: 3, why: "Possible tampering. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4872, rank: 0, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "BEGINNER",
+    exhibit: "# acquisition notes, suspect USB drive\nmount /dev/sdb1 /mnt/usb\nls -la /mnt/usb > listing.txt\numount /mnt/usb\ndd if=/dev/sdb of=/evidence/usb.img bs=4M",
+    q: "A trainee images a seized USB drive with these commands. What is the mistake?",
+    options: ["dd should use a block size of 512 bytes, or the image will be missing the last few sectors","The drive was mounted read-write before imaging, which can change its contents","The listing should be saved as CSV, or it cannot be loaded into the forensic tool later","The image should be written to /tmp first, then moved to /evidence when it is complete"],
+    correct: 1, why: "Mounting without a write blocker can update timestamps and journals before the image is taken. Image first, through a write blocker, and hash the source and image.",
+    hint: "What happens to a drive when it is mounted read-write?"
   },
   {
-    id: 4873, rank: 0, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "BEGINNER",
-    exhibit: "Imaging log: 12 read errors, image smaller than disk, no note in report\nSeizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nCase file: cloud retention limit stated; alternative sources sought\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented",
-    q: "Onboarding check for the sales team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Read errors and a smaller image not reported","A retention limit stated and alternatives sought","A phone isolated within minutes","A file created before the email, offset documented"],
-    correct: 0, why: "Limitations hidden. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4873, rank: 0, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "BEGINNER",
+    exhibit: "# step 1: copy image from seized laptop to the analysis share\ncp /evidence/laptop.E01 /analysis/case42/\n# step 2: record integrity hash\nsha256sum /analysis/case42/laptop.E01 > /analysis/case42/hash.txt",
+    q: "An examiner records the evidence hash as shown. What is the security problem?",
+    options: ["cp cannot copy E01 files, which must be moved with the forensic tool's export feature","SHA-256 is not accepted in court, so the examiner must use MD5 for evidence hashes","The hash is taken from the copy, so it cannot show that the copy matches the original","The hash file should be named after the case number, or it cannot be linked to the image"],
+    correct: 2, why: "The integrity hash must be taken at acquisition and checked against every copy. Hashing only the copy records whatever was copied, including any corruption.",
+    hint: "Which file was hashed?"
   },
   {
     id: 4874, rank: 0, role: "digital-forensics", type: "true-false", topic: "Prioritise: Digital Forensics", difficulty: "BEGINNER",
@@ -35499,12 +35563,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Subtract the offset."
   },
   {
-    id: 4888, rank: 1, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "INTERMEDIATE",
-    exhibit: "Risk | Likelihood | Impact | Exploited now\nNo write blockers in the field kit | 2 | 4 | No\nRetention schedule for cases missing | 5 | 3 | No\nHash values not recorded at acquisition | 4 | 4 | No\nCloud log retention too short | 4 | 1 | No",
-    q: "Compliance sweep for the logistics team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
-    options: ["Hash values not recorded at acquisition","No write blockers in the field kit","Retention schedule for cases missing","Cloud log retention too short"],
-    correct: 0, why: "Hash values not recorded at acquisition ranks first with 16 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4888, rank: 1, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "INTERMEDIATE",
+    exhibit: "events = [\n  {\"time\": \"9:58\",  \"what\": \"USB inserted\"},\n  {\"time\": \"10:02\", \"what\": \"file copied\"},\n  {\"time\": \"9:59\",  \"what\": \"user logged in\"},\n]\nfor e in sorted(events, key=lambda e: e[\"time\"]):\n    print(e[\"time\"], e[\"what\"])",
+    q: "A quick script sorts events into a timeline. Why is the output order wrong?",
+    options: ["Times are sorted as text, so 10:02 comes before 9:58 because 1 sorts before 9","The lambda reads the time field, but the sort should use the what field instead","sorted is not stable, so events with the same minute come out in a random order","The list holds dictionaries, which Python cannot sort without a custom class"],
+    correct: 0, why: "String sorting compares character by character, so '10:02' < '9:58'. Parse times into datetime objects, or zero-pad them, before sorting.",
+    hint: "How does text compare '1' and '9'?"
   },
   {
     id: 4889, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Digital Forensics", difficulty: "INTERMEDIATE",
@@ -35536,11 +35600,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Two entries break normal practice."
   },
   {
-    id: 4893, rank: 1, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "INTERMEDIATE",
-    q: "A log entry reads 09:30 local time at UTC+2. What is that time in UTC?",
-    options: ["06:30","11:30","08:30","07:30"],
-    correct: 3, why: "UTC = local − offset = 9−(+2) → 07:30. Remember: subtract the offset.",
-    hint: "Subtract the offset."
+    id: 4893, rank: 1, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "INTERMEDIATE",
+    exhibit: "# timeline builder; source log uses US dates, e.g. 03/04/2026 14:05 = 4 March\nfor line in log:\n    ts = datetime.strptime(line[:16], \"%d/%m/%Y %H:%M\")\n    events.append((ts, line[17:]))",
+    q: "A timeline script parses a US-format log as shown. What goes wrong?",
+    options: ["Seconds are not parsed, so events in the same minute will be sorted in the wrong order","The log is read line by line, so events that span two lines will be split in half","strptime cannot parse years with four digits, so every line will raise a ValueError","Day and month are swapped, so 4 March is recorded as 3 April"],
+    correct: 3, why: "The format string expects day first, but the source is month first. Dates with a day of 12 or less parse silently to the wrong date; others crash. Match the format to the source.",
+    hint: "Compare the comment's example with the format string."
   },
   {
     id: 4894, rank: 1, role: "digital-forensics", topic: "Remediation: Digital Forensics", difficulty: "INTERMEDIATE",
@@ -35550,11 +35615,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4895, rank: 1, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "INTERMEDIATE",
-    q: "A drive of 1,000 GB is imaged at a steady 120 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
-    options: ["138.9 hours","8.3 hours","2.3 hours","8333.3 hours"],
-    correct: 2, why: "1,000,000/120 = 8,333 s = 2.3 h. Remember: convert seconds to hours.",
-    hint: "Convert seconds to hours."
+    id: 4895, rank: 1, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "INTERMEDIATE",
+    exhibit: "Examiner Leila receives a hard drive with a note from the officer:\n\"Drive from suspect's PC. I plugged it into my office laptop to check it was the right one. Saw the folder 'Projects', so bagged it.\"\nThe chain of custody form shows: seized 09:00, office laptop check 10:15, bagged 10:25, received at lab 15:00.",
+    q: "What must Leila record and consider?",
+    options: ["Nothing extra, because the officer only looked at a folder name and changed nothing","That the drive cannot be examined, because an officer handled it before it reached the lab","That the hash should be taken from the officer's laptop, where the drive was first seen","That the drive was connected without a write blocker, so some data may have changed"],
+    correct: 3, why: "Attaching a drive to a normal computer can change timestamps and logs. The access must be documented, and changes around 10:15 identified, so it can be explained in court. The drive can still be examined.",
+    hint: "What happened at 10:15?"
   },
   {
     id: 4896, rank: 1, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "INTERMEDIATE",
@@ -35618,12 +35684,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Subtract the offset."
   },
   {
-    id: 4904, rank: 1, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "INTERMEDIATE",
-    exhibit: "Hash log: SHA-256 of image matches acquisition value at each stage\nImaging log: 12 read errors documented, retry results and limitation in report\nTimeline: file created 13:00 but email attaching it was sent 11:30\nLog review: no gaps; central collector hashes verified",
-    q: "Handover meeting for the support team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A file created after the email that attached it","Read errors documented in the report for the case","Matching hashes at every stage","Complete logs with verified hashes"],
-    correct: 0, why: "Timestamp inconsistency. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4904, rank: 1, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "INTERMEDIATE",
+    exhibit: "Examiner Paolo receives a phone with a chain of custody form:\n- 09:00 seized by PC Grant, bag 4471, sealed.\n- 11:30 received at station by Sgt Hale, bag 4471, seal intact.\n- 14:10 received at lab by Paolo, bag 4417, seal intact.\nThe phone inside matches the description, and nobody mentioned any problem.",
+    q: "What should Paolo do before examining the phone?",
+    options: ["Record and query the bag number mismatch, since 4471 and 4417 are not the same","Start the examination, because the seals were intact at every handover point","Re-seal the phone in a new bag numbered 4471 so that the form is consistent","Ignore it, because transposed digits on forms are common and harmless"],
+    correct: 0, why: "The bag number changed between the station and the lab. The discrepancy must be documented and explained before work starts, or the evidence's integrity can be challenged.",
+    hint: "Compare the bag numbers line by line."
   },
   {
     id: 4905, rank: 1, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "INTERMEDIATE",
@@ -35723,12 +35789,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Live and keys."
   },
   {
-    id: 4918, rank: 2, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Deleted file recovered from unallocated space with partial header\nAcquisition note: write blocker used; image taken before any analysis\nSample: attribution to 'APT-X' based only on a language string\nHash log: SHA-256 of image matches acquisition value at each stage",
-    q: "Onboarding check for the marketing team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A partly recovered deleted file","Attribution from one weak indicator","Imaging through a write blocker first","Matching hashes at every stage"],
-    correct: 1, why: "False flags. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4918, rank: 2, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "ADVANCED",
+    exhibit: "# collect suspicious files for analysis\nfor f in suspicious:\n    shutil.copy(f, f\"/case/{os.path.basename(f)}\")\nfor f in os.listdir(\"/case\"):\n    print(f, datetime.fromtimestamp(os.path.getmtime(f\"/case/{f}\")))",
+    q: "An analyst reports file modification times from the collected copies. What is the security problem?",
+    options: ["getmtime returns the access time on Linux, so the report shows when files were last read","shutil.copy does not keep the original modification time, so copies show when they were made","basename removes the folder, so files from different folders will be printed in the wrong order","fromtimestamp needs milliseconds, so every time in the report is off by a factor of 1,000"],
+    correct: 1, why: "shutil.copy copies content and permissions but not timestamps. Take times from the original or the image, or use a forensic tool that records metadata at collection.",
+    hint: "Which metadata does shutil.copy keep?"
   },
   {
     id: 4919, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Red Flag: Digital Forensics", difficulty: "ADVANCED",
@@ -35769,12 +35835,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Fix the cause, not only the symptom."
   },
   {
-    id: 4924, rank: 2, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Seizure note: phone placed in shielded bag within 2 minutes, airplane mode set\nTwo tool versions gave different item counts; difference documented and reconciled\nTimeline: email sent 11:30; attachment created 11:10 with clock offset documented\nMobile case: extraction run on phone with no notes on tool version or settings",
-    q: "Maintenance window for the claims team. Which entry in the exhibit is the strongest red flag?",
-    options: ["A phone isolated within minutes","Version difference documented and reconciled","A file created before the email, offset documented","An extraction with no tool or settings notes"],
-    correct: 3, why: "Not reproducible. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4924, rank: 2, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "ADVANCED",
+    exhibit: "data = open(\"unallocated.bin\", \"rb\").read()\nstart = data.find(b\"\\xff\\xd8\\xff\")\nend = data.find(b\"\\xff\\xd9\", start)\nopen(\"recovered.jpg\", \"wb\").write(data[start:end + 2])\nprint(\"Recovered 1 image; carving complete\")",
+    q: "A carving script reports that unallocated space held one JPEG. Why is that conclusion unsafe?",
+    options: ["JPEG files start with PNG headers in unallocated space, so the wrong signature is used","Reading the file in binary mode changes the line endings, so the image will be corrupt","find returns only the first match, so the script stops after one image and misses others","The end marker search starts at 0, so it may find an end marker before the start"],
+    correct: 2, why: "The script carves the first header only and never loops, so 'one image' reflects the code, not the evidence. Loop over every header, and note that fragmented files need more than header/footer carving.",
+    hint: "How many matches does find return?"
   },
   {
     id: 4925, rank: 2, role: "digital-forensics", type: "true-false", topic: "Prioritise: Digital Forensics", difficulty: "ADVANCED",
@@ -35799,12 +35865,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Convert seconds to hours."
   },
   {
-    id: 4928, rank: 2, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 5 | 4 | 1\nPeer review skipped on reports | 1 | 3 | 3\nMobile devices not isolated on seizure | 3 | 4 | 1\nCloud log retention too short | 2 | 4 | 1",
-    q: "Handover meeting for the HR team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["Tool versions not validated","Cloud log retention too short","Mobile devices not isolated on seizure","Peer review skipped on reports"],
-    correct: 0, why: "Tool versions not validated ranks first with 20 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4928, rank: 2, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "ADVANCED",
+    exhibit: "Analyst Hugo examines a Windows laptop in a data theft case. He finds:\n- Prefetch: 7z.exe last run 2026-04-14 22:31\n- LNK file: E:\\export\\clients.7z, accessed 2026-04-14 22:34\n- USB registry: SanDisk drive, letter E:, last connected 2026-04-14 22:29\n- The suspect says: \"I never used a USB stick at work.\"\nHugo's draft: \"Suspect compressed client files.\"",
+    q: "What additional conclusion do the artefacts support?",
+    options: ["The archive was opened from the USB drive (E:) minutes after it was connected","7-Zip was used to encrypt the archive, since prefetch shows the program was run","The suspect cannot be linked to the laptop, since the USB drive was not seized","The LNK file proves the archive was deleted from the laptop after it was copied"],
+    correct: 0, why: "The USB drive mounted as E: at 22:29, 7-Zip ran at 22:31, and a file on E: was accessed at 22:34. Together they place the archive on the USB drive, which contradicts the suspect's statement.",
+    hint: "Which drive letter does the LNK path use?"
   },
   {
     id: 4929, rank: 2, role: "digital-forensics", topic: "Root Cause: Digital Forensics", difficulty: "ADVANCED",
@@ -35835,12 +35901,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Recompute each one."
   },
   {
-    id: 4933, rank: 2, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 2 | 5 | 3\nNo legal hold procedure | 3 | 1 | 2\nRetention schedule for cases missing | 5 | 3 | 1\nUnsynchronised clocks on collection laptops | 1 | 2 | 1",
-    q: "Annual audit for the training team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
-    options: ["No legal hold procedure","Retention schedule for cases missing","Unsynchronised clocks on collection laptops","Tool versions not validated"],
-    correct: 3, why: "Tool versions not validated ranks first with 30 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4933, rank: 2, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "ADVANCED",
+    exhibit: "Analyst Yara reviews a colleague's draft report on a data theft case. It says:\n'The suspect copied the files to a USB drive at 18:42 on 5 May, as shown by the drive's first-connected time in the registry.'\nThe artefact table shows:\n- USB serial 7H3K first connected: 2026-05-05 18:42\n- USB serial 7H3K last connected: 2026-05-12 09:15\n- Files' access times: 2026-05-12 09:16 to 09:21",
+    q: "What is wrong with the draft conclusion?",
+    options: ["Registry times are always in local time, so 18:42 should be converted to UTC first","USB drives cannot be connected for a week, so the last-connected time must be wrong","The serial number should be redacted in the report to protect the suspect's privacy","The file activity matches the 12 May connection, not the first connection on 5 May"],
+    correct: 3, why: "First-connected only shows when the drive was first seen. The file access times sit right after the 12 May connection, so the copying most likely happened then.",
+    hint: "Which connection lines up with the file times?"
   },
   {
     id: 4934, rank: 2, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "ADVANCED",
@@ -35932,20 +35998,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Version control."
   },
   {
-    id: 4946, rank: 3, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Timeline: email sent 11:30; attachment created 11:10 with clock offset documented\nTwo tool versions gave different item counts; difference documented and reconciled\nReport: 'The user deliberately visited the site' based on one history entry\nTimestamp shows file modified 03:00 on a server in a different timezone, offset recorded",
-    q: "Onboarding check for the engineering team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Intent concluded from a single history entry","An odd-looking time explained by timezone","Version difference documented and reconciled","A file created before the email, offset documented"],
-    correct: 0, why: "Over-interpretation. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4946, rank: 3, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "In a harassment case, the examiner finds a message on the suspect's phone:\n'You'll regret this' sent at 23:14 to the victim's number.\nThe report states this proves the suspect sent the message. Other findings:\n- The phone had no passcode.\n- The suspect's flatmate's fingerprints were also on the device.\n- Location data puts the suspect's work badge in the office, 40 km away, at 23:10.",
+    q: "What should the examiner change in the report?",
+    options: ["Show that the phone sent it, but not who used it, given the open phone and the badge data","Remove the location data, because badge records are not digital forensic evidence and may confuse a jury","State that the flatmate sent the message, since their fingerprints were on the phone","Leave it as written, because the message was found on the suspect's own phone"],
+    correct: 0, why: "Device artefacts show what the phone did, not who held it. With no passcode, another person's prints and the badge record, the report should not attribute authorship to the suspect.",
+    hint: "Device activity or user identity?"
   },
   {
-    id: 4947, rank: 3, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsynchronised clocks on collection laptops | 3 | 3 | 75%\nTool versions not validated | 2 | 4 | 50%\nImage storage unencrypted | 2 | 3 | 75%\nNo write blockers in the field kit | 3 | 5 | 75%",
-    q: "Annual audit for the engineering team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["Unsynchronised clocks on collection laptops","No write blockers in the field kit","Image storage unencrypted","Tool versions not validated"],
-    correct: 3, why: "Tool versions not validated ranks first with 4 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4947, rank: 3, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "# convert Windows FILETIME from the registry\nft = 133500000000000000\nts = datetime.utcfromtimestamp(ft / 10_000_000)\nprint(ts)",
+    q: "A script converts a registry FILETIME as shown, and prints a date in the 2390s. What is the bug?",
+    options: ["The value should be divided by 1,000, because FILETIME counts milliseconds, not 100-nanosecond units","utcfromtimestamp ignores daylight saving, so the date is off by one hour in summer","Registry values are stored big-endian, so the bytes must be reversed before conversion","FILETIME counts from 1601, but the code treats it as counting from 1970, so the offset is missing"],
+    correct: 3, why: "FILETIME is 100-ns intervals since 1601-01-01. Subtract 11,644,473,600 seconds after dividing by 10^7 before treating it as a Unix time.",
+    hint: "When does FILETIME's count start?"
   },
   {
     id: 4948, rank: 3, role: "digital-forensics", topic: "Root Cause: Digital Forensics", difficulty: "EXPERT",
@@ -35992,12 +36058,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Find the underlying cause."
   },
   {
-    id: 4954, rank: 3, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Risk | Likelihood | Impact | Control effectiveness\nRetention schedule for cases missing | 5 | 5 | 75%\nNo write blockers in the field kit | 4 | 4 | 25%\nNo legal hold procedure | 3 | 5 | 90%\nImage storage unencrypted | 2 | 2 | 90%",
-    q: "Post-incident review for the facilities team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
-    options: ["No write blockers in the field kit","Image storage unencrypted","Retention schedule for cases missing","No legal hold procedure"],
-    correct: 0, why: "No write blockers in the field kit ranks first with 12 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4954, rank: 3, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "# examiner's workstation is set to Europe/London\nfor rec in web_logs:              # epoch seconds, from a server in Singapore\n    print(datetime.fromtimestamp(rec.epoch), rec.url)\n# report header: 'All times are UTC'",
+    q: "A report built from this script states that all times are UTC. What is the security problem?",
+    options: ["fromtimestamp uses the workstation's local zone, so summer times are an hour off UTC","Epoch seconds from Singapore are in Singapore time, so they must be shifted by eight hours","Web logs record the time the response finished, not when the request arrived at the server","fromtimestamp drops the seconds, so events in the same minute cannot be placed in order"],
+    correct: 0, why: "Epoch values are UTC already; fromtimestamp converts them to the examiner's local time, which is UTC+1 in summer. Use timezone-aware conversion to UTC and state the zone.",
+    hint: "Which time zone does fromtimestamp use by default?"
   },
   {
     id: 4955, rank: 3, role: "digital-forensics", type: "true-false", topic: "Prioritise: Digital Forensics", difficulty: "EXPERT",
@@ -36008,11 +36074,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4956, rank: 3, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "EXPERT",
-    q: "A Unix timestamp reads 1720000000. What is that in UTC?",
-    options: ["03 Jul 2024 01:46:40","03 Jul 2024 09:46:40","03 Jul 2024 14:46:40","04 Jul 2024 09:46:40"],
-    correct: 1, why: "1720000000 seconds after 1 Jan 1970 UTC = 03 Jul 2024 09:46:40.",
-    hint: "Seconds since 1970 UTC."
+    id: 4956, rank: 3, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "Examiner Sana reviews a timeline from a compromised Linux server:\n- /var/log/auth.log: last entry 03:12, then nothing until 09:00\n- /var/log/syslog: entries every few minutes through the whole night\n- ~/.bash_history for root: empty, file modified 04:47\n- The server was running all night with normal cron jobs\nA colleague concludes: \"Nobody logged in between 03:12 and 09:00.\"",
+    q: "Why is that conclusion unsafe?",
+    options: ["Syslog entries every few minutes show the server was under heavy load and dropped auth events","The gap in auth.log while syslog continued, and a history file emptied at 04:47, suggest log tampering","auth.log only records failed logins, so successful ones would never appear in it","Cron jobs write to auth.log, so the gap proves cron had stopped running overnight"],
+    correct: 1, why: "If the server was running and logging elsewhere, a silent auth.log plus a root history file cleared mid-gap point to anti-forensics. Check rotation and other sources, but do not treat the gap as proof of no logins.",
+    hint: "What else changed during the gap?"
   },
   {
     id: 4957, rank: 3, role: "digital-forensics", type: "multiple-select", topic: "Remediation: Digital Forensics", difficulty: "EXPERT",
@@ -36141,19 +36208,20 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Compare the two scores."
   },
   {
-    id: 4974, rank: 4, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCloud log retention too short | 2% | $100,000 | $80,000\nRetention schedule for cases missing | 10% | $200,000 | $20,000\nNo legal hold procedure | 5% | $1,500,000 | $300,000\nNo chain of custody for transfers | 5% | $400,000 | $300,000",
-    q: "Pre-launch assessment for the product team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
-    options: ["No legal hold procedure","Retention schedule for cases missing","No chain of custody for transfers","Cloud log retention too short"],
-    correct: 1, why: "Retention schedule for cases missing ranks first with 1 under the rule.",
-    hint: "Apply the stated rule."
+    id: 4974, rank: 4, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "Senior examiner Dev reviews a junior's memory analysis of a compromised server:\n- 'No malware found: process list is clean.'\n- Tool output also shows a network connection from PID 4120 to 45.33.12.9:8443.\n- PID 4120 does not appear in the process list.\n- The memory image was acquired with a tool run from the server's own C: drive after the incident.\n- Hash of the memory image was not recorded.",
+    q: "Which problems should Dev raise?",
+    options: ["Only the missing hash, since the analysis findings themselves are clearly sound and well supported","A hidden process with a live connection, plus a weak acquisition with no recorded hash","The port number 8443, which is reserved and cannot be used by malware","The process list, which should have been exported to a spreadsheet for review"],
+    correct: 1, why: "A connection owned by a PID missing from the process list suggests a hidden process, which contradicts 'clean'. Running the acquisition tool from the suspect drive and not hashing the image weaken reliability.",
+    hint: "What does the connection list show that the process list does not?"
   },
   {
-    id: 4975, rank: 4, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "EXPERT",
-    q: "Before review begins, 35% of a 3 million-document collection is removed as exact duplicates. At 60,000 documents a day for the whole team, about how long will review take, in days?",
-    options: ["325.0 days","32.5 days","50.0 days","17.5 days"],
-    correct: 1, why: "3,000,000×0.65 = 1,950,000; ÷60,000 = 32.5. Remember: remove duplicates first.",
-    hint: "Remove duplicates first."
+    id: 4975, rank: 4, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "REM live response on a suspect Windows server\ncopy \\\\ir-share\\tools\\winpmem.exe C:\\Windows\\Temp\\\nC:\\Windows\\Temp\\winpmem.exe C:\\Windows\\Temp\\mem.raw\ncopy C:\\Windows\\Temp\\mem.raw \\\\ir-share\\case17\\",
+    q: "A responder captures memory with these commands. What is the forensic problem?",
+    options: ["Memory should be captured after the disk image, so that the disk is not changed by the tool","The tool and a multi-gigabyte dump are written to the suspect's C: drive, overwriting disk evidence","The output is raw format, which cannot be hashed, so the capture cannot be verified","winpmem cannot run from Temp, so the capture will fail with an access denied error"],
+    correct: 1, why: "Writing to the evidence drive can overwrite deleted files and logs. Run the tool from external media and write the dump straight to external or network storage, then hash it.",
+    hint: "Which drive do these commands write to?"
   },
   {
     id: 4976, rank: 4, role: "digital-forensics", topic: "Remediation: Digital Forensics", difficulty: "EXPERT",
@@ -36235,12 +36303,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Pick two that work together."
   },
   {
-    id: 4987, rank: 4, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Deleted file recovered from unallocated space with partial header\nTwo tool versions gave different item counts; difference documented and reconciled\nReport: conclusion supported by 4 artifacts; alternative explanation tested\nDisclosure: privileged emails included in report shared with other side",
-    q: "Compliance sweep for the procurement team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Version difference documented and reconciled","Privileged material disclosed","A partly recovered deleted file","A conclusion tested against alternatives"],
-    correct: 1, why: "Privilege breach. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4987, rank: 4, role: "digital-forensics", topic: "Code Review: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "# build a set of unique evidence files from several seized devices\nseen, unique = set(), []\nfor path in all_files:\n    name = os.path.basename(path)\n    if name in seen:\n        continue\n    seen.add(name)\n    unique.append(path)",
+    q: "A script removes duplicate files before review. Why could it lose evidence?",
+    options: ["The set is checked before it is updated, so the first copy of each file is always skipped","basename keeps the file extension, so report.docx and report.DOCX are treated as different files","Different files with the same name, such as invoice.pdf, are treated as duplicates and dropped","Sets do not keep order, so the files will be reviewed in a different order from collection"],
+    correct: 2, why: "Deduplicating on name discards files whose content differs. Deduplicate on a content hash and keep every path where each file was found.",
+    hint: "What does the script compare to decide two files are the same?"
   },
   {
     id: 4988, rank: 4, role: "digital-forensics", type: "true-false", topic: "Red Flag: Digital Forensics", difficulty: "EXPERT",
@@ -36251,12 +36319,12 @@ window.CYBERQUIZ_QUESTIONS = [
     hint: "Judge it in context."
   },
   {
-    id: 4989, rank: 4, role: "digital-forensics", topic: "Red Flag: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "Imaging log: 12 read errors documented, retry results and limitation in report\nDeleted file recovered from unallocated space with partial header\nExpert report: no mention of contrary evidence found in unallocated space\nTwo tool versions gave different item counts; difference documented and reconciled",
-    q: "Tabletop exercise for the audit team. Which entry in the exhibit is the strongest red flag?",
-    options: ["Read errors documented in the report","Contrary evidence omitted from an expert report","Version difference documented and reconciled in the notes","A partly recovered deleted file"],
-    correct: 1, why: "Duty of objectivity. The other entries look routine.",
-    hint: "Look for the entry that breaks normal practice."
+    id: 4989, rank: 4, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
+    exhibit: "A senior examiner, Owen, peer-reviews a report on an employee accused of leaking designs:\n- \"The designs were emailed from the suspect's account at 14:22.\"\n- Mail server log: sent from IP 10.5.3.88 at 14:22.\n- DHCP log: 10.5.3.88 leased to host PC-114 from 08:00 to 13:00, then to PC-209 from 13:05.\n- PC-114 is the suspect's desk PC. PC-209 is a hot-desk in the shared area.\n- The suspect's account was logged in on PC-209 at 14:15 per Windows logs.",
+    q: "What should Owen require the report to state?",
+    options: ["The email came from the suspect's own desk PC, PC-114, because the IP matches","Nothing can be concluded, because DHCP logs are not accepted as forensic evidence","The email came from PC-209, a shared hot-desk where the suspect was logged in","The mail server's clock must be wrong, because the IP was leased to two hosts in one day"],
+    correct: 2, why: "At 14:22 the IP belonged to PC-209, not the suspect's desk PC. The account was logged in there, but it is a shared machine, so the report must say so and look for other proof of who was at it.",
+    hint: "Who held 10.5.3.88 at 14:22?"
   },
   {
     id: 4990, rank: 4, role: "digital-forensics", topic: "Prioritise: Digital Forensics", difficulty: "EXPERT",
