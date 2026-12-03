@@ -89,7 +89,6 @@
  * Single-answer correct positions: A=157, B=148, C=154, D=147
  * Distinct topic labels: 35
  * Topic prefixes: Prioritise 214, Fact Check 213, Red Flag 213, Root Cause 180, Remediation 180
- *
  */
 
 window.CYBERQUIZ_QUESTIONS = [
@@ -1232,7 +1231,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 159, rank: 3, role: "soc", topic: "Cloud Logging Architecture", difficulty: "EXPERT",
-    exhibit: "Provider   LogSource            Format      Retention\nAWS        CloudTrail           JSON        90d\nAzure      Activity/SignIn      JSON        30d\nGCP        Cloud Audit Logs     JSON        400d",
+    exhibit: "Provider | Log source | Format | Retention\nAWS | CloudTrail | JSON | 90d\nAzure | Activity/SignIn | JSON | 30d\nGCP | Cloud Audit Logs | JSON | 400d",
     q: "A company uses three cloud providers and wants consistent detection. What is the best design?",
     options: ["Use only the native consoles for each provider with no correlation or shared alert rules","Collect only network logs as they look the same in each cloud","Central log collection with normalised fields and shared detection logic","Separate SOC teams with different tools in each cloud"],
     correct: 2, why: "Normalisation allows common detections and cross-cloud correlation.",
@@ -1349,7 +1348,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 175, rank: 3, role: "soc", topic: "Alert Routing Review", difficulty: "EXPERT",
-    exhibit: "ROUTING RULE\nasset: pay-db-01 (CRITICAL)  -> queue: general (SLA 8h)\nasset: test-vm-77 (LOW)       -> queue: general (SLA 8h)",
+    exhibit: "Asset | Criticality | Routed to queue | SLA\npay-db-01 | CRITICAL | general | 8h\ntest-vm-77 | LOW | general | 8h",
     q: "Given these routing rules, what is the most serious problem?",
     options: ["Alerts on the critical payments server share a low-priority queue with test systems, delaying response","Routing by asset is never useful","The queue names are too long","The test server has too many alerts"],
     correct: 0, why: "The critical payments server and a low-value test machine share a queue with an 8-hour SLA, so critical alerts wait behind noise. Routing should be driven by asset criticality.",
@@ -1472,7 +1471,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 192, rank: 3, role: "soc", topic: "Pipeline Gap Exhibit", difficulty: "EXPERT",
-    exhibit: "Source             Expected EPS  Last event\nDC01 security      850           2 min ago\nVPN gateway        120           41 h ago\nEDR cloud          2,300         3 min ago\nProxy cluster      1,400         6 days ago\nO365 audit         300           1 min ago",
+    exhibit: "Source | Expected EPS | Last event\nDC01 security | 850 | 2 min ago\nVPN gateway | 120 | 41 h ago\nEDR cloud | 2,300 | 3 min ago\nProxy cluster | 1,400 | 6 days ago\nO365 audit | 300 | 1 min ago",
     q: "What does this log source health report indicate?",
     options: ["The storage tier has been upgraded this week","Several critical sources have stopped sending logs","The SIEM has too many analysts logged in","All sources are healthy, and sending data normally on schedule"],
     correct: 1, why: "Silent log sources create blind spots that can hide attacks.",
@@ -1509,7 +1508,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 197, rank: 3, role: "soc", topic: "Retention Design Exhibit", difficulty: "EXPERT",
-    exhibit: "Source              Hot  Archive  Total\nFirewall            30   335      365\nProxy               30   150      180\nAuthentication      7    0        7\nEDR telemetry       30   60       90",
+    exhibit: "Source | Hot | Archive | Total\nFirewall | 30 | 335 | 365\nProxy | 30 | 150 | 180\nAuthentication | 7 | 0 | 7\nEDR telemetry | 30 | 60 | 90",
     q: "What is the main weakness of this retention policy?",
     options: ["Retention matches the regulatory requirement","Access to the logs is restricted, and audited by the security team daily","All logs are kept in an immutable archive","Authentication logs are kept too briefly to support investigations"],
     correct: 3, why: "Many intrusions are found weeks after they start so short retention loses evidence.",
@@ -1524,7 +1523,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 199, rank: 3, role: "soc", topic: "Detection Planning", difficulty: "EXPERT",
-    exhibit: "TECHNIQUE        IMPACT  COVERED\nCredential dump  High    No\nGuest Wi-Fi brute Low    Yes\nAdware           Low     Yes\nPort scan        Low     Yes",
+    exhibit: "Technique | Impact | Covered\nCredential dump | High | No\nGuest Wi-Fi brute force | Low | Yes\nAdware | Low | Yes\nPort scan | Low | Yes",
     q: "With the data below, which detection should be built first?",
     options: ["Brute force on the guest Wi-Fi, already covered by an existing rule on the guest network","Credential dumping on servers, because it is high impact and currently uncovered","Adware on test machines","Detection of low-severity port scans"],
     correct: 1, why: "Credential dumping is high impact and has no coverage, so building that detection closes the largest gap first. The other items are low impact or already covered.",
@@ -1932,7 +1931,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 255, rank: 0, role: "pentest", topic: "Reading Nmap Output", difficulty: "BEGINNER",
-    exhibit: "PORT     STATE  SERVICE\n22/tcp   open   ssh\n80/tcp   open   http\n3306/tcp closed mysql",
+    exhibit: "Port | State | Service\n22/tcp | open | ssh\n80/tcp | open | http\n3306/tcp | closed | mysql",
     q: "What does this Nmap result show?",
     options: ["The host appears to be down as no replies came back","Ports 22 and 80 open, 3306 closed","All three ports are reported as filtered by the scanner","Only the web port is open, and the host is otherwise silent"],
     correct: 1, why: "State open means a service is listening; closed means reachable but nothing listening.",
@@ -2244,7 +2243,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 299, rank: 0, role: "pentest", topic: "Hardening Checklist Exhibit", difficulty: "BEGINNER",
-    exhibit: "Control                          Result\nAutomatic time sync              Pass\nLaptop disk encryption           Pass\nScreen lock timeout 5 min        Pass\nRemote admin open to internet    FAIL\nPatch level within 30 days       Pass",
+    exhibit: "Control | Result\nAutomatic time sync | Pass\nLaptop disk encryption | Pass\nScreen lock timeout 5 min | Pass\nRemote admin open to internet | FAIL\nPatch level within 30 days | Pass",
     q: "Which item on this checklist result needs attention first?",
     options: ["Disk encryption is enabled on laptops","Automatic time synchronisation is enabled","Remote administration open to the internet","The screen lock timeout is set to five minutes"],
     correct: 2, why: "Exposed administration is a high-risk setting that should be removed or restricted.",
@@ -2374,7 +2373,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 317, rank: 1, role: "pentest", topic: "Patch Prioritisation Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "A: web-gw-01  internet-facing  CVE-2025-0001 CVSS 9.1  exploited in the wild: yes\nB: test-app-04 internal  CVE-2024-1234 CVSS 3.1  exploited: no\nC: printer-12  internal  banner disclosure  info\nD: old-fs-02   powered off  CVE-2023-4321 CVSS 7.5",
+    exhibit: "Patch | Host | Exposure | Issue | Severity | Exploited in the wild\nA | web-gw-01 | Internet-facing | CVE-2025-0001 | CVSS 9.1 | Yes\nB | test-app-04 | Internal | CVE-2024-1234 | CVSS 3.1 | No\nC | printer-12 | Internal | Banner disclosure | Info | -\nD | old-fs-02 | Powered off | CVE-2023-4321 | CVSS 7.5 | -",
     q: "Which patch should the client deploy first according to this list?",
     options: ["The archived server that is switched off","The printer with an informational banner finding","The internet-facing server with an actively exploited flaw","The test server with a low severity cosmetic issue"],
     correct: 2, why: "Exposure plus active exploitation should drive priority.",
@@ -2475,7 +2474,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 331, rank: 1, role: "pentest", topic: "Segmentation Review Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "Rule 18  src=Users-LAN  dst=Server-LAN  svc=ANY  action=ALLOW  hits=4,208,113\nRule 19  src=Guest-WiFi dst=Server-LAN  svc=ANY  action=ALLOW  hits=11,009\nRule 99  src=ANY dst=ANY svc=ANY action=DENY",
+    exhibit: "Rule | Source | Destination | Service | Action | Hits\n18 | Users-LAN | Server-LAN | ANY | ALLOW | 4,208,113\n19 | Guest-WiFi | Server-LAN | ANY | ALLOW | 11,009\n99 | ANY | ANY | ANY | DENY | -",
     q: "What does this firewall rule review show?",
     options: ["An overly broad any-to-any rule between user, and server networks","A narrow rule that allows one port for one host on an internal network segment","A rule that blocks all traffic by default","A rule that is disabled, and logged"],
     correct: 0, why: "Any-to-any rules remove segmentation benefits.",
@@ -2648,7 +2647,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 355, rank: 2, role: "pentest", topic: "Detection Gap Exhibit", difficulty: "ADVANCED",
-    exhibit: "Technique              Executed  Logged  Alerted  Responded\nScheduled task created  yes       yes     no       no\nCredential store read   yes       no      no       no\nRemote service use      yes       yes     yes      yes\nLog clearing            yes       yes     no       no",
+    exhibit: "Technique | Executed | Logged | Alerted | Responded\nScheduled task created | yes | yes | no | no\nCredential store read | yes | no | no | no\nRemote service use | yes | yes | yes | yes\nLog clearing | yes | yes | no | no",
     q: "What does this exercise result show?",
     options: ["The exercise did not take place on the agreed day","Several simulated behaviours were not detected and need new rules","The logs were deleted before the exercise began","Every simulated behaviour was detected, and responded to within the agreed time"],
     correct: 1, why: "Undetected behaviours show where coverage is missing.",
@@ -2706,7 +2705,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 363, rank: 2, role: "pentest", topic: "Prioritisation Matrix Exhibit", difficulty: "ADVANCED",
-    exhibit: "ID  Finding             Likelihood  Impact\n 1  Weak admin MFA      High        High\n 2  Missing banner      Low         Low\n 3  Verbose error page  Medium      Low\n 4  Open file share     Medium      Medium",
+    exhibit: "ID | Finding | Likelihood | Impact\n1 | Weak admin MFA | High | High\n2 | Missing banner | Low | Low\n3 | Verbose error page | Medium | Low\n4 | Open file share | Medium | Medium",
     q: "Which finding should be fixed first using this prioritisation matrix?",
     options: ["High likelihood, and high impact","The one with low likelihood and low impact that is easy for the team to close","The one that the team happened to find last during the final day of the work","The one with the longest description as it must be the most important"],
     correct: 0, why: "High likelihood and impact create the highest risk.",
@@ -2764,7 +2763,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 371, rank: 2, role: "pentest", topic: "Retest Scope Exhibit", difficulty: "ADVANCED",
-    exhibit: "F-01 Weak admin MFA        Fixed (verified)\nF-02 Open file share       Fixed (verified)\nF-03 Outdated framework    Partially fixed: 2 of 5 apps still on old version\nF-04 Verbose errors        Not fixed",
+    exhibit: "Ref | Finding | Retest result\nF-01 | Weak admin MFA | Fixed (verified)\nF-02 | Open file share | Fixed (verified)\nF-03 | Outdated framework | Partially fixed: 2 of 5 apps still on old version\nF-04 | Verbose errors | Not fixed",
     q: "What does the retest summary in the exhibit show?",
     options: ["All findings remain open","The retest never started","Most fixes worked, but one finding is partly resolved and one is not fixed","All findings were closed without checks as the client marked them fixed in the tracker"],
     correct: 2, why: "Two findings are fixed and verified, F-03 is only partly fixed (2 of 5 apps still outdated) and F-04 is not fixed. The summary shows mixed progress, not all open or all closed.",
@@ -2915,7 +2914,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 392, rank: 2, role: "pentest", topic: "Detection Validation Report", difficulty: "ADVANCED",
-    exhibit: "Action                    Logged  Alerted\nNew admin account         yes     yes\nScheduled task created    yes     no\nRemote service use        yes     no\nSecurity log cleared      yes     yes",
+    exhibit: "Action | Logged | Alerted\nNew admin account | yes | yes\nScheduled task created | yes | no\nRemote service use | yes | no\nSecurity log cleared | yes | yes",
     q: "What does this exercise table tell the client?",
     options: ["The exercise was not carried out as planned","All simulated actions were detected, and contained quickly within the agreed response time","None of the simulated actions generated any logs","Several simulated actions were logged but never alerted on"],
     correct: 3, why: "Logged but not alerted shows a tuning gap rather than a missing log source.",
@@ -2959,7 +2958,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 398, rank: 2, role: "pentest", topic: "Vulnerability Age Exhibit", difficulty: "ADVANCED",
-    exhibit: "Severity  Open  Median age (days)  Policy (days)\nCritical  18    97                 15\nHigh      44    120                30\nMedium    130   210                90\nLow       260   300                180",
+    exhibit: "Severity | Open | Median age (days) | Policy (days)\nCritical | 18 | 97 | 15\nHigh | 44 | 120 | 30\nMedium | 130 | 210 | 90\nLow | 260 | 300 | 180",
     q: "Which conclusion does this vulnerability ageing chart support?",
     options: ["Findings are all closed within the first week","The client has no findings at all","Critical findings are not being fixed within policy","Low findings are the only ones that remain open after the most recent fixes"],
     correct: 2, why: "Many old critical items show remediation is failing.",
@@ -2995,7 +2994,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 403, rank: 3, role: "pentest", topic: "Detection Coverage Exhibit", difficulty: "EXPERT",
-    exhibit: "Tactic                 Tested  Detected\nInitial access         8       7\nExecution              10      8\nCredential access      9       2\nLateral movement       7       1\nExfiltration           5       3",
+    exhibit: "Tactic | Tested | Detected\nInitial access | 8 | 7\nExecution | 10 | 8\nCredential access | 9 | 2\nLateral movement | 7 | 1\nExfiltration | 5 | 3",
     q: "Which conclusion does this coverage map support?",
     options: ["Initial access has the strongest detection, and every other phase is equally well covered","No techniques were tested during the exercise","Every technique is fully detected and responded to","Credential, and lateral movement activity has the weakest detection"],
     correct: 3, why: "Low coverage areas should drive detection engineering priorities.",
@@ -3296,7 +3295,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 443, rank: 3, role: "pentest", topic: "Findings Trend Exhibit", difficulty: "EXPERT",
-    exhibit: "Quarter  New findings  Repeat class (access control)\nQ1       61            18\nQ2       58            22\nQ3       64            27\nQ4       60            31",
+    exhibit: "Quarter | New findings | Repeat class (access control)\nQ1 | 61 | 18\nQ2 | 58 | 22\nQ3 | 64 | 27\nQ4 | 60 | 31",
     q: "Which conclusion does this trend support?",
     options: ["The software is improving, and has no more issues since the count of findings fell","All teams have fully fixed their older findings","Testing has stopped finding anything useful","The same classes of issue keep reappearing in new releases"],
     correct: 3, why: "Repeated issue types point to missing secure development controls.",
@@ -3328,7 +3327,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 447, rank: 3, role: "pentest", topic: "Board Briefing Exhibit", difficulty: "EXPERT",
-    exhibit: "KPI                        Target  Actual\nCritical fixes in 15 days  95%     58%\nHigh fixes in 30 days      90%     71%\nTests completed            24      26\nTraining completion        98%     97%",
+    exhibit: "KPI | Target | Actual\nCritical fixes in 15 days | 95% | 58%\nHigh fixes in 30 days | 90% | 71%\nTests completed | 24 | 26\nTraining completion | 98% | 97%",
     q: "Which message from this dashboard should the board hear first?",
     options: ["The budget is unrelated to security risk","Critical fixes are late, and the exposure is growing","The number of tests is the best measure of safety for the organisation's security","All objectives are green and need no attention"],
     correct: 1, why: "Leaders need the most important risk signals first.",
@@ -3641,7 +3640,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 489, rank: 4, role: "pentest", topic: "Purple Team Metrics Exhibit", difficulty: "EXPERT",
-    exhibit: "Quarter  Techniques covered  True-positive rate\nQ1       18                  71%\nQ2       27                  58%\nQ3       34                  44%\nQ4       41                  39%",
+    exhibit: "Quarter | Techniques covered | True-positive rate\nQ1 | 18 | 71%\nQ2 | 27 | 58%\nQ3 | 34 | 44%\nQ4 | 41 | 39%",
     q: "What does this quarterly purple team trend suggest?",
     options: ["Coverage grows but alert quality falls and needs tuning","Coverage, and quality are both rising steadily in each of the four quarters","Nothing changed in any quarter","Coverage is falling while quality is rising in every one of the four quarters"],
     correct: 0, why: "More rules raised false positives, so tuning is the next step.",
@@ -4026,7 +4025,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 543, rank: 0, role: "grc", topic: "Third-Party Questionnaire Exhibit", difficulty: "BEGINNER",
-    exhibit: "Question                              Answer\nStaff background screening            Yes\nAnnual security awareness training    Yes\nBackups tested at least twice a year  Yes\nCustomer data encrypted at rest       No\nIncident notification within 72 hours Yes",
+    exhibit: "Question | Answer\nStaff background screening | Yes\nAnnual security awareness training | Yes\nBackups tested at least twice a year | Yes\nCustomer data encrypted at rest | No\nIncident notification within 72 hours | Yes",
     q: "Which answer on this supplier questionnaire is the biggest concern?",
     options: ["No encryption of customer data at rest","Annual security training is carried out","Staff are screened before employment","Backups are tested twice a year"],
     correct: 0, why: "Unencrypted customer data increases the impact of a breach at the supplier.",
@@ -4090,7 +4089,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 552, rank: 1, role: "grc", topic: "Risk Scoring Matrix", difficulty: "INTERMEDIATE",
-    exhibit: "Risk R-031 Likelihood 4 Impact 5 Score 20\nBands: 1-6 Low | 7-12 Medium | 13-18 High | 19-25 Very high",
+    exhibit: "Risk R-031 Likelihood 4 Impact 5 Score 20\nBands: 1-6 Low, 7-12 Medium, 13-18 High, 19-25 Very high",
     q: "Likelihood is rated 4 and impact is rated 5 on a 5x5 matrix. Which interpretation is correct?",
     options: ["Medium risk that is reviewed only once every few years","Low risk that can be accepted by the system administrator","Very high risk needing prompt treatment","Not scorable until the control owner has been replaced"],
     correct: 2, why: "A score of 20 on a 25-point scale sits in the top band and needs a senior decision and treatment plan.",
@@ -4381,7 +4380,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 593, rank: 1, role: "grc", topic: "Audit Finding Rating Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "Ref  Finding                                               Rating\n1    Privileged access not reviewed for 18 months           ?\n2    Two staff missed optional training                     ?\n3    Policy cover page shows old logo                       ?\n4    One meeting minute missing a date                      ?",
+    exhibit: "Ref | Finding | Rating\n1 | Privileged access not reviewed for 18 months | ?\n2 | Two staff missed optional training | ?\n3 | Policy cover page shows old logo | ?\n4 | One meeting minute missing a date | ?",
     q: "Which finding in this audit summary should be escalated first?",
     options: ["One meeting minute is missing a date, and should be corrected by the secretary soon","The policy cover page has the old logo and needs a new template from the design team","Two staff did not complete optional training that the company offers each autumn","Privileged access reviews have not been performed for 18 months"],
     correct: 3, why: "Unreviewed privileged access is a high-impact control failure.",
@@ -4403,7 +4402,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 596, rank: 1, role: "grc", topic: "Compliance Mapping Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "Requirement                       Control      Status\nAccess control policy             AC-01        Tested\nIncident response plan            IR-02        Tested\nEncryption of backups             -            -\nLogging and monitoring            LM-04        Tested",
+    exhibit: "Requirement | Control | Status\nAccess control policy | AC-01 | Tested\nIncident response plan | IR-02 | Tested\nEncryption of backups | - | -\nLogging and monitoring | LM-04 | Tested",
     q: "What does this mapping show about the control gap?",
     options: ["No control currently covers encryption of backups","The mapping covers physical security only, and says nothing about technical controls","The requirement list is incomplete, and should be reissued by the compliance team","All requirements have a tested control that the owners review once every quarter"],
     correct: 0, why: "An empty control column identifies a gap.",
@@ -4418,7 +4417,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 598, rank: 1, role: "grc", topic: "Control Owner Duties Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "ID    Control                        Owner     Last test\nAC-01 Joiner mover leaver process    HR Ops    2025-09-14\nAC-07 Privileged access review       -         2024-02-10\nBC-02 Backup restore test            IT Ops    2025-10-01\nLM-03 Log review                     -         never",
+    exhibit: "ID | Control | Owner | Last test\nAC-01 | Joiner mover leaver process | HR Ops | 2025-09-14\nAC-07 | Privileged access review | - | 2024-02-10\nBC-02 | Backup restore test | IT Ops | 2025-10-01\nLM-03 | Log review | - | never",
     q: "What is the main concern in this control register extract?",
     options: ["The register is stored in a protected system","Several controls have no named owner and no recent test","Every control has an owner, and a recent test within the agreed period","All controls are automated and monitored"],
     correct: 1, why: "Controls without owners or testing are unlikely to operate.",
@@ -4447,7 +4446,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 602, rank: 2, role: "grc", topic: "Audit Opinion on Access Review", difficulty: "ADVANCED",
-    exhibit: "Control AC-04 Quarterly access review\nSample size: 25 | Completed with evidence: 21 | Missing evidence: 4\nTolerable deviation: 0 for key controls",
+    exhibit: "Control AC-04 Quarterly access review\nSample size: 25; Completed with evidence: 21; Missing evidence: 4\nTolerable deviation: 0 for key controls",
     q: "An auditor tests 25 quarterly access reviews and finds 4 were not completed. Which conclusion is the best supported?",
     options: ["The control did not operate effectively, so report a deficiency","The control is effective as most reviews were done on time, and on schedule","The result is unknown until all four thousand users have been individually checked","No finding is needed as the sample was small, and incomplete for the whole year"],
     correct: 0, why: "A 16 percent exception rate exceeds typical tolerance, so the control operating effectiveness is rated deficient.",
@@ -4470,7 +4469,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 605, rank: 2, role: "grc", topic: "Risk Register Aging", difficulty: "ADVANCED",
-    exhibit: "ID   Risk                      Score  Owner     Due         Status\nR-02 Unpatched ERP         High   (none)    2025-06-30  Open\nR-05 Supplier no SOC 2     High   J. Patel  2025-05-31  Open - no update\nR-09 Printer firmware      Low    IT Ops    2026-12-31  Open\nR-12 Phishing exposure     Medium CFO       2026-03-31  Accepted",
+    exhibit: "ID | Risk | Score | Owner | Due | Status\nR-02 | Unpatched ERP | High | (none) | 2025-06-30 | Open\nR-05 | Supplier no SOC 2 | High | J. Patel | 2025-05-31 | Open - no update\nR-09 | Printer firmware | Low | IT Ops | 2026-12-31 | Open\nR-12 | Phishing exposure | Medium | CFO | 2026-03-31 | Accepted",
     q: "Which finding in this register extract is the biggest governance concern?",
     options: ["Two high risks past due with no owner update","A medium risk accepted by the CFO","A new risk with a draft score","A low risk with a review date scheduled for the middle of next year"],
     correct: 0, why: "Overdue high risks without ownership show that the treatment process is failing.",
@@ -4732,7 +4731,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 642, rank: 2, role: "grc", topic: "Risk Exception Exhibit", difficulty: "ADVANCED",
-    exhibit: "ID   Exception                      Owner   Expires\n11   Legacy TLS on payment API      -       2025-02-01\n12   Shared admin account           IT Ops  2025-12-31\n13   No MFA for contractor VPN      -       2025-05-15\n14   Unpatched printer firmware     Facil.  2026-01-30",
+    exhibit: "ID | Exception | Owner | Expires\n11 | Legacy TLS on payment API | - | 2025-02-01\n12 | Shared admin account | IT Ops | 2025-12-31\n13 | No MFA for contractor VPN | - | 2025-05-15\n14 | Unpatched printer firmware | Facil. | 2026-01-30",
     q: "What is the main weakness in this risk exception register?",
     options: ["It names the business owner, and a valid expiry date for every single entry","Several exceptions have expired with no review or owner","It records the compensating controls that are in place for each exception","It shows that executives approved every entry before the end of the year"],
     correct: 1, why: "Expired unowned exceptions become hidden risk.",
@@ -4761,7 +4760,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 646, rank: 2, role: "grc", topic: "Control Maturity Exhibit", difficulty: "ADVANCED",
-    exhibit: "Domain              Current  Target\nAsset management    3        3\nAccess control      4        3\nIncident response   1        3\nTraining            3        3",
+    exhibit: "Domain | Current | Target\nAsset management | 3 | 3\nAccess control | 4 | 3\nIncident response | 1 | 3\nTraining | 3 | 3",
     q: "Which area should this maturity assessment prioritise?",
     options: ["Access control which exceeds its target","Training which meets its target","Asset management which meets its target","Incident response which is far below its target"],
     correct: 3, why: "The largest gap to target should be addressed first.",
@@ -4896,7 +4895,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 665, rank: 3, role: "grc", topic: "Audit Planning", difficulty: "EXPERT",
-    exhibit: "PROCESS      RISK  LAST AUDIT\nPayments     High  2021\nOffice supplies Low 2024\nTravel       Low  2023",
+    exhibit: "Process | Risk | Last audit\nPayments | High | 2021\nOffice supplies | Low | 2024\nTravel | Low | 2023",
     q: "Which topic should the audit plan prioritise?",
     options: ["The process with the most staff","Whichever the auditor prefers","The low-risk process audited last year with no issues found on that occasion by the audit team","The high-risk third-party payment process with weak controls and no recent audit"],
     correct: 3, why: "The audit plan should be risk-based: the high-risk payments process with weak controls and a 2021 last audit comes before low-risk processes audited recently.",
@@ -5091,7 +5090,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 692, rank: 3, role: "grc", topic: "Risk Appetite Exhibit", difficulty: "EXPERT",
-    exhibit: "Metric                         Tolerance  Actual\nCritical vendors w/o review    <5%        17%\nPatch SLA breaches (critical)  <3%        2%\nPhishing click rate            <4%        3%",
+    exhibit: "Metric | Tolerance | Actual\nCritical vendors w/o review | <5% | 17%\nPatch SLA breaches (critical) | <3% | 2%\nPhishing click rate | <4% | 3%",
     q: "What does this metric report suggest about risk appetite?",
     options: ["Appetite statements are not defined and no tolerance can be checked at all","The metrics are measured in the wrong units, and cannot be compared to targets","Critical vendor risk is above the approved tolerance","All risks are inside the approved tolerance, and no escalation is needed at all"],
     correct: 2, why: "Metrics outside tolerance need escalation.",
@@ -5452,7 +5451,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 742, rank: 4, role: "grc", topic: "Residual Risk Reporting Exhibit", difficulty: "EXPERT",
-    exhibit: "Risk                     Inherent  Residual  Appetite\nRansomware on core ERP   Very high High      Medium\nSupplier data breach     High      High      Medium\nPhishing                 High      Medium    Medium\nLost laptop              Medium    Low       Medium",
+    exhibit: "Risk | Inherent | Residual | Appetite\nRansomware on core ERP | Very high | High | Medium\nSupplier data breach | High | High | Medium\nPhishing | High | Medium | Medium\nLost laptop | Medium | Low | Medium",
     q: "What should leaders note from this risk heat map summary?",
     options: ["Two severe risks remain outside appetite after treatment","No treatment has been applied to any of the risks that are on the register","All risks are inside the stated appetite, and need no further decisions from the board","The scale is inverted, and the highest numbers are the safest of the four risks"],
     correct: 0, why: "Residual risk beyond appetite needs decisions.",
@@ -5483,7 +5482,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 746, rank: 4, role: "grc", topic: "Audit Committee Exhibit", difficulty: "EXPERT",
-    exhibit: "Quarter  Open high  Overdue high\nQ1       22         4\nQ2       27         9\nQ3       31         15\nQ4       36         21",
+    exhibit: "Quarter | Open high | Overdue high\nQ1 | 22 | 4\nQ2 | 27 | 9\nQ3 | 31 | 15\nQ4 | 36 | 21",
     q: "What should the audit committee ask first about this findings status?",
     options: ["Why overdue high findings have grown and who owns them","Why the report has page numbers in the footer rather than at the top","Why the font in the table is small when most members prefer larger text","Why the meeting is in the afternoon when the board usually meets in the morning"],
     correct: 0, why: "Growing overdue items show weak remediation.",
@@ -5803,7 +5802,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 791, rank: 0, role: "security-engineering", topic: "Firewall Rule Exhibit", difficulty: "BEGINNER",
-    exhibit: "Rule 14  ALLOW  src=ANY  dst=10.0.5.20  port=ANY  proto=ANY  log=no\nRule 15  ALLOW  src=10.0.4.0/24  dst=10.0.5.20  port=5432  proto=TCP  log=yes\nRule 99  DENY   src=ANY  dst=ANY  port=ANY",
+    exhibit: "Rule | Action | Source | Destination | Port | Protocol | Logging\n14 | ALLOW | ANY | 10.0.5.20 | ANY | ANY | no\n15 | ALLOW | 10.0.4.0/24 | 10.0.5.20 | 5432 | TCP | yes\n99 | DENY | ANY | ANY | ANY | - | -",
     q: "What is wrong with this firewall rule?",
     options: ["It blocks all traffic from the internet by default","It logs the traffic that it denies","It allows any source to reach the internal server on every port","It allows only the web server to reach the database on the database port"],
     correct: 2, why: "An any-to-any allow removes the protection the firewall is meant to give.",
@@ -5832,7 +5831,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 795, rank: 0, role: "security-engineering", topic: "Vulnerability Scan Result Exhibit", difficulty: "BEGINNER",
-    exhibit: "Host            Exposure   Severity  Finding\nweb-gw-01       Internet   Critical  Remote code execution in framework 2.3\nprinter-12      Internal   Low       Banner discloses firmware version\nlab-08          Lab        Info      Port 8080 open\ntest-site       Test       Low       Certificate name mismatch",
+    exhibit: "Host | Exposure | Severity | Finding\nweb-gw-01 | Internet | Critical | Remote code execution in framework 2.3\nprinter-12 | Internal | Low | Banner discloses firmware version\nlab-08 | Lab | Info | Port 8080 open\ntest-site | Test | Low | Certificate name mismatch",
     q: "Which scan finding should be fixed first?",
     options: ["Cosmetic warning about a certificate name on a test site that only testers use","Informational note about an open port on a lab host","Low severity banner disclosure on an internal printer","Critical remote code execution flaw on an internet-facing server"],
     correct: 3, why: "The critical remote code execution flaw on an internet-facing server combines high severity with high exposure, so it is fixed first.",
@@ -5861,7 +5860,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 799, rank: 0, role: "security-engineering", topic: "Software Update Exhibit", difficulty: "BEGINNER",
-    exhibit: "Device        Type     Days since update  Critical missing\nsrv-web-03    Server   240                9\nlt-0415       Laptop   1                  0\nprn-02        Printer  7                  0\nph-0987       Phone    30                 0",
+    exhibit: "Device | Type | Days since update | Critical missing\nsrv-web-03 | Server | 240 | 9\nlt-0415 | Laptop | 1 | 0\nprn-02 | Printer | 7 | 0\nph-0987 | Phone | 30 | 0",
     q: "Which device in this update report most needs attention?",
     options: ["A server that is 240 days behind on critical updates","A phone that updated last month","A printer that updated last week to the latest firmware","A laptop that updated yesterday"],
     correct: 0, why: "Long-unpatched systems carry known weaknesses.",
@@ -6409,7 +6408,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 874, rank: 2, role: "security-engineering", topic: "TLS Scan Interpretation", difficulty: "ADVANCED",
-    exhibit: "TLS 1.3   not offered\nTLS 1.2   offered\nTLS 1.0   offered\nWeak ciphers: TLS_RSA_WITH_3DES_EDE_CBC_SHA offered",
+    exhibit: "Protocol or cipher | Status\nTLS 1.3 | not offered\nTLS 1.2 | offered\nTLS 1.0 | offered\nWeak cipher TLS_RSA_WITH_3DES_EDE_CBC_SHA | offered",
     q: "What does this scan result indicate?",
     options: ["The site is down as the scanner could not complete a request to the home page","It supports TLS 1.0 and a weak cipher, so reconfigure it","The server is secure as it supports the latest version of the protocol as well","The certificate is valid and was issued by a certificate authority that is trusted"],
     correct: 1, why: "Legacy protocols and weak ciphers are exposed and should be disabled.",
@@ -6683,7 +6682,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 912, rank: 3, role: "security-engineering", topic: "Logging Architecture", difficulty: "EXPERT",
-    exhibit: "Source        Time   Format      Retention  Immutable\nFirewall      UTC    CEF         30d        no\nIdP           local  JSON        400d       no\nEDR           UTC    JSON        90d        no\nApp servers   mixed  free text   7d         no",
+    exhibit: "Source | Time | Format | Retention | Immutable\nFirewall | UTC | CEF | 30d | no\nIdP | local | JSON | 400d | no\nEDR | UTC | JSON | 90d | no\nApp servers | mixed | free text | 7d | no",
     q: "What should the central logging architecture guarantee for security use?",
     options: ["Short retention periods to save money on storage for the logging platform","Maximum volume with no filtering at all, and every possible event is kept","Local storage on each server with manual collection by the team when needed","Integrity, retention, access control and consistent time"],
     correct: 3, why: "Logs must be trustworthy and usable to support detection and investigation.",
@@ -6913,7 +6912,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 944, rank: 3, role: "security-engineering", topic: "Data Architecture", difficulty: "EXPERT",
-    exhibit: "CLASS        EXAMPLE\nPublic       press releases\nInternal     org chart\nRestricted   card data",
+    exhibit: "Class | Example\nPublic | press releases\nInternal | org chart\nRestricted | card data",
     q: "How should the architecture treat these data classes?",
     options: ["Treat all data the same","Place restricted data in a segregated store with stronger controls and encryption by class","Store restricted data with public data","Encrypt only public data"],
     correct: 1, why: "Restricted card data needs stronger controls than public or internal data, so it belongs in a segregated, encrypted store. Treating all data alike under-protects it.",
@@ -6951,7 +6950,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 949, rank: 3, role: "security-engineering", topic: "Review Priority Exhibit", difficulty: "EXPERT",
-    exhibit: "Item                                         Rating\nInternet-facing service holds master key     Critical\nDashboard font inconsistent                  Cosmetic\nService name hard to pronounce               Cosmetic\nDiagram has no legend                        Low",
+    exhibit: "Item | Rating\nInternet-facing service holds master key | Critical\nDashboard font inconsistent | Cosmetic\nService name hard to pronounce | Cosmetic\nDiagram has no legend | Low",
     q: "Which design risk in this review should be addressed first?",
     options: ["A diagram without a legend","An internet-facing service holding the master encryption key","A service name that is hard to pronounce in meetings with customers","A dashboard with an inconsistent font"],
     correct: 1, why: "Exposed key material has the highest impact.",
@@ -7252,7 +7251,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 990, rank: 4, role: "security-engineering", topic: "Metrics for Engineering Security", difficulty: "EXPERT",
-    exhibit: "Service baseline compliance\nTeam A 92%  | median critical fix 4 days\nTeam B 61%  | median critical fix 29 days\nTeam C 78%  | median critical fix 11 days",
+    exhibit: "Team | Service baseline compliance | Median critical fix\nTeam A | 92% | 4 days\nTeam B | 61% | 29 days\nTeam C | 78% | 11 days",
     q: "Which measure best shows that engineering teams are building security in?",
     options: ["The number of security slides presented","The share of services meeting a secure baseline and the time to fix critical findings","The number of scans run","The number of meetings held"],
     correct: 1, why: "Outcome measures show the real state of the estate.",
@@ -7260,7 +7259,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 991, rank: 4, role: "security-engineering", topic: "Crypto Inventory Exhibit", difficulty: "EXPERT",
-    exhibit: "System       Use          Algorithm        Key size\nlegacy-docs  signing      RSA+SHA-1        1024\nweb-gw       TLS          ECDHE+AES-GCM    256\ndb-main      encryption   AES-256-GCM      256\nvpn          tunnel       IKEv2 AES-GCM    256",
+    exhibit: "System | Use | Algorithm | Key size\nlegacy-docs | signing | RSA+SHA-1 | 1024\nweb-gw | TLS | ECDHE+AES-GCM | 256\ndb-main | encryption | AES-256-GCM | 256\nvpn | tunnel | IKEv2 AES-GCM | 256",
     q: "Which finding in this cryptography inventory is the highest priority to replace?",
     options: ["A VPN using current recommended algorithms","A service using modern TLS with forward secrecy and strong ciphers","A legacy system signing documents with SHA-1 and 1024-bit keys","A database using AES-256 with managed keys"],
     correct: 2, why: "Weak signing algorithms undermine trust in signed data.",
@@ -7664,7 +7663,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1047, rank: 0, role: "cloud-security", topic: "Open SSH Exhibit", difficulty: "BEGINNER",
-    exhibit: "Rule  Port  Source\nweb   443   alb-sg\nssh   22    0.0.0.0/0\ndb    5432  app-sg\ndns   53    10.0.0.2/32",
+    exhibit: "Rule | Port | Source\nweb | 443 | alb-sg\nssh | 22 | 0.0.0.0/0\ndb | 5432 | app-sg\ndns | 53 | 10.0.0.2/32",
     q: "Which rule in this list is the biggest concern?",
     options: ["Database port open to the app subnet only","HTTPS open to the load balancer","DNS open to the resolver","SSH open to the entire internet"],
     correct: 3, why: "Administrative access should not be open to everyone.",
@@ -7832,7 +7831,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1070, rank: 1, role: "cloud-security", topic: "Console Access Review", difficulty: "INTERMEDIATE",
-    exhibit: "User         Policy              MFA   LastSignIn\nalice        ReadOnly            yes   2026-03-01\nsvc-batch    AdministratorAccess no    never\nbob          PowerUser           yes   2026-02-27\nold-contractor AdministratorAccess no  2025-04-02",
+    exhibit: "User | Policy | MFA | Last sign-in\nalice | ReadOnly | yes | 2026-03-01\nsvc-batch | AdministratorAccess | no | never\nbob | PowerUser | yes | 2026-02-27\nold-contractor | AdministratorAccess | no | 2025-04-02",
     q: "Which access review finding is the highest priority?",
     options: ["Admin users with no MFA and no recent sign-in","Read-only users who have MFA enabled and who sign in every week","Service roles with narrow permissions that were reviewed by the owner last month","Disabled accounts that cannot sign in and have no keys attached to them"],
     correct: 0, why: "Dormant, powerful accounts without MFA are easy targets.",
@@ -8063,7 +8062,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1102, rank: 2, role: "cloud-security", topic: "Access Key Age Finding", difficulty: "ADVANCED",
-    exhibit: "User      Key1 Age  Last Used   MFA\nci-deploy 812 days  2 days ago  no\nold-batch 1190 days never       no\nalice     41 days   today       yes",
+    exhibit: "User | Key 1 age | Last used | MFA\nci-deploy | 812 days | 2 days ago | no\nold-batch | 1190 days | never | no\nalice | 41 days | today | yes",
     q: "What is the most important remediation for this access key report?",
     options: ["Add more tags","Change the default region of the account and keep every key as it is today","Rename the users","Rotate or remove the old keys and move workloads to roles"],
     correct: 3, why: "Old, unused long-lived keys are common sources of compromise.",
@@ -8315,7 +8314,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1137, rank: 2, role: "cloud-security", topic: "Network Security", difficulty: "ADVANCED",
-    exhibit: "sg-0a1 inbound\n443   tcp 10.0.1.0/24   app-lb\n22    tcp 10.9.0.0/16   vpn\n5432  tcp 0.0.0.0/0     any",
+    exhibit: "Port (sg-0a1 inbound) | Protocol | Source | Description\n443 | tcp | 10.0.1.0/24 | app-lb\n22 | tcp | 10.9.0.0/16 | vpn\n5432 | tcp | 0.0.0.0/0 | any",
     q: "What is the main concern in this security group export?",
     options: ["DNS traffic is allowed to the internal resolver that the platform team operates","The web port is open only to the load balancer that fronts the application tier","SSH is limited to the VPN range that the network team manages, and reviews","The database port is open to the whole internet"],
     correct: 3, why: "A database reachable from any address is exposed to scanning and credential attacks.",
@@ -8323,7 +8322,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1138, rank: 2, role: "cloud-security", topic: "Unencrypted Volume Finding", difficulty: "ADVANCED",
-    exhibit: "vol-0f3  env=prod  size=500GB  encrypted=false  attached=db-prod-1\nvol-0f4  env=prod  size=200GB  encrypted=true   attached=app-prod-2",
+    exhibit: "Volume | Environment | Size | Encrypted | Attached to\nvol-0f3 | prod | 500GB | false | db-prod-1\nvol-0f4 | prod | 200GB | true | app-prod-2",
     q: "What does this configuration report show?",
     options: ["A production volume that is encrypted with a key that the customer manages itself","A volume that was deleted last week after the migration project was finished","A production volume that holds data without encryption","A volume that is attached only to a test host, and holds no real data at all"],
     correct: 2, why: "Production data volumes should be encrypted at rest.",
@@ -8591,7 +8590,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1174, rank: 3, role: "cloud-security", topic: "Network Segmentation Exhibit", difficulty: "EXPERT",
-    exhibit: "rt-dev:\n10.1.0.0/16  local\n10.2.0.0/16  pcx-dev-prod  (prod databases)\n0.0.0.0/0    igw-1\nNo network ACL restricts 10.2.0.0/16",
+    exhibit: "Destination (rt-dev) | Target | Note\n10.1.0.0/16 | local | -\n10.2.0.0/16 | pcx-dev-prod | Prod databases; no network ACL restricts this range\n0.0.0.0/0 | igw-1 | -",
     q: "What risk does this route table create?",
     options: ["The logging network is isolated from every host","The development network can reach production databases directly","The backup network is missing","The production network cannot reach the internet for software updates"],
     correct: 1, why: "Open routes between environments remove separation.",
@@ -8627,7 +8626,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1179, rank: 3, role: "cloud-security", topic: "API Gateway Exhibit", difficulty: "EXPERT",
-    exhibit: "GET /customers/{id}   authorizer=NONE   rate_limit=none\nPOST /orders          authorizer=JWT    rate_limit=100/min\nGET /health           authorizer=NONE   rate_limit=10/s",
+    exhibit: "Method and path | Authorizer | Rate limit\nGET /customers/{id} | NONE | none\nPOST /orders | JWT | 100/min\nGET /health | NONE | 10/s",
     q: "What does this gateway configuration leave open?",
     options: ["A route protected by token validation for creating orders","A route that requires mutual TLS","An unauthenticated route that returns customer records","A route with strict rate limits"],
     correct: 2, why: "A route with no authorizer exposes data to anyone.",
@@ -9027,7 +9026,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1233, rank: 4, role: "cloud-security", topic: "Policy Exception Exhibit", difficulty: "EXPERT",
-    exhibit: "EX-014 public bucket       owner=none  expires=never\nEX-022 open SSH to 0.0.0.0 owner=none  expires=never\nEX-031 no MFA for admin    owner=none  expires=never\nEX-040 unencrypted volume  owner=infra expires=2026-12-31",
+    exhibit: "Exception | Issue | Owner | Expires\nEX-014 | public bucket | none | never\nEX-022 | open SSH to 0.0.0.0 | none | never\nEX-031 | no MFA for admin | none | never\nEX-040 | unencrypted volume | infra | 2026-12-31",
     q: "What is the main issue with this exception list?",
     options: ["Exceptions are approved with an expiry date and a named owner","Many exceptions never expire and have no owner","Each exception has a named owner","Compensating controls are recorded"],
     correct: 1, why: "Permanent unowned exceptions turn into hidden risk.",
@@ -9064,7 +9063,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1238, rank: 4, role: "cloud-security", topic: "Rotation Failure Exhibit", difficulty: "EXPERT",
-    exhibit: "secret            last_rotated  used_by\nprod/db-master    612 days ago  41 services\nprod/api-signing  230 days ago  3 services\nstaging/db        4 days ago    2 services",
+    exhibit: "Secret | Last rotated | Used by\nprod/db-master | 612 days ago | 41 services\nprod/api-signing | 230 days ago | 3 services\nstaging/db | 4 days ago | 2 services",
     q: "What is the main problem shown by this secrets report?",
     options: ["Secrets are fetched at runtime by scoped roles that cannot read others","Production credentials have not rotated and one is shared widely","Old secrets are removed after each rotation, and the logs are archived","All secrets rotate on schedule, and each one has a single named owner"],
     correct: 1, why: "Stale and shared secrets increase exposure and make attribution harder.",
@@ -9115,7 +9114,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1245, rank: 4, role: "cloud-security", topic: "Regulator Evidence Exhibit", difficulty: "EXPERT",
-    exhibit: "Control                  Status   Evidence age\nEncryption at rest       Pass     1 day\nAudit logging            Pass     1 day\nQuarterly access review  Fail     214 days\nKey rotation             Pass     3 days",
+    exhibit: "Control | Status | Evidence age\nEncryption at rest | Pass | 1 day\nAudit logging | Pass | 1 day\nQuarterly access review | Fail | 214 days\nKey rotation | Pass | 3 days",
     q: "Using the assessment in the exhibit, which statement is most accurate for a board paper on compliance posture?",
     options: ["Three of four controls pass, but the 214-day-old failed access review weakens any claim of overall assurance","The environment is compliant because most of the tested controls pass in this assessment and the failures are minor","The assessment is invalid because the evidence ages differ","Key rotation passing three days ago shows access is well governed"],
     correct: 0, why: "A failed or stale access review leaves a gap that passing controls elsewhere do not offset.",
@@ -9615,7 +9614,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1315, rank: 1, role: "digital-forensics", topic: "Sparse Evidence Exhibit", difficulty: "INTERMEDIATE",
-    exhibit: "Disk /dev/sda  Size: 500 GB\nPart 1  NTFS  start 2048      size 120 GB\nPart 2  NTFS  start 251660288 size 80 GB\nUnallocated: 300 GB",
+    exhibit: "Partition (/dev/sda) | File system | Start sector | Size\nWhole disk | - | - | 500 GB\nPart 1 | NTFS | 2048 | 120 GB\nPart 2 | NTFS | 251660288 | 80 GB\nUnallocated | - | - | 300 GB",
     q: "What does this partition table suggest about the drive?",
     options: ["A fully used disk with no free space","A drive that has no partitions","A large unallocated area that may contain deleted data","A drive that is a network share"],
     correct: 2, why: "Unallocated areas can hold remnants of earlier files.",
@@ -10345,7 +10344,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1417, rank: 3, role: "digital-forensics", topic: "Evidence Retention Exhibit", difficulty: "EXPERT",
-    exhibit: "Source          Retention (days)\nFirewall        14\nAuthentication  14\nEmail gateway   365\nEndpoint EDR    90\nLegal minimum for incident evidence: 180",
+    exhibit: "Source | Retention (days)\nFirewall | 14\nAuthentication | 14\nEmail gateway | 365\nEndpoint EDR | 90\nLegal minimum for incident evidence | 180",
     q: "What problem does this retention table reveal?",
     options: ["All logs are kept for a full year and the retention has been approved by the legal team","Logs are backed up offsite","Firewall and authentication logs are kept for only 14 days","Retention is reviewed by the legal department each year and updated to the newest rule"],
     correct: 2, why: "Short retention for key logs will lose evidence.",
@@ -10566,7 +10565,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1447, rank: 3, role: "digital-forensics", topic: "Detecting Evidence Tampering Exhibit", difficulty: "EXPERT",
-    exhibit: "File: export_01.pst\nAcquired 2025-10-20  SHA-256: a71f...c3d2\nChecked   2025-10-27  SHA-256: a71f...c3d2  OK\nChecked   2025-11-05  SHA-256: 99b0...e81a  MISMATCH\nAccess log: 3 users opened file (2025-10-29)",
+    exhibit: "Event (export_01.pst) | Date | SHA-256 | Result\nAcquired | 2025-10-20 | a71f...c3d2 | -\nChecked | 2025-10-27 | a71f...c3d2 | OK\nChecked | 2025-11-05 | 99b0...e81a | MISMATCH\nAccess log | 2025-10-29 | - | 3 users opened the file",
     q: "What does this hash register comparison show?",
     options: ["All hashes matched at every check that was carried out on the file","The register was blank","Hashes are not required","One file's hash changed after the original acquisition"],
     correct: 3, why: "A changed hash means the file is no longer identical to what was acquired.",
@@ -13696,7 +13695,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1876, rank: 1, role: "generalist", topic: "Reading Firewall Rule Order", difficulty: "INTERMEDIATE",
-    exhibit: "FIREWALL RULES (processed top to bottom)\n1  ALLOW  10.0.0.0/8  ->  10.1.1.20   TCP 443\n2  DENY   any         ->  10.1.1.20   any\n3  ALLOW  any         ->  10.1.1.20   TCP 22",
+    exhibit: "Order (top to bottom) | Action | Source | Destination | Port\n1 | ALLOW | 10.0.0.0/8 | 10.1.1.20 | TCP 443\n2 | DENY | any | 10.1.1.20 | any\n3 | ALLOW | any | 10.1.1.20 | TCP 22",
     q: "A host in 203.0.113.0/24 tries to connect to 10.1.1.20 on TCP 22. What happens?",
     options: ["It is logged but allowed, by default","It is allowed by rule 3 because the port is listed","Denied by rule 2 before rule 3","It is allowed by rule 1 because the destination matches"],
     correct: 2, why: "Rules are processed from the top and the first match applies. Rule 1 does not match the source or port, and rule 2 denies everything to that host before rule 3 is evaluated.",
@@ -13726,7 +13725,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1880, rank: 1, role: "generalist", topic: "SSH Open to the Internet", difficulty: "INTERMEDIATE",
-    exhibit: "SECURITY GROUP sg-web\nINBOUND  TCP 22   from 0.0.0.0/0\nINBOUND  TCP 443  from 0.0.0.0/0",
+    exhibit: "Direction (sg-web) | Protocol | Port | Source\nINBOUND | TCP | 22 | 0.0.0.0/0\nINBOUND | TCP | 443 | 0.0.0.0/0",
     q: "Which change best reduces the risk in this security group?",
     options: ["Remove the HTTPS rule, since SSH is used for management","Allow SSH from any address but use a longer password","Change port 443 to port 22 as well, so that only one port is needed","Limit SSH to a bastion host or VPN"],
     correct: 3, why: "Management ports should not be exposed to the whole internet. Limiting them to a controlled entry point removes most automated attacks.",
@@ -13885,7 +13884,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1902, rank: 1, role: "generalist", topic: "Reading a Risk Matrix", difficulty: "INTERMEDIATE",
-    exhibit: "RISK MATRIX (score = likelihood x impact)\nLIKELIHOOD: Rare 1 | Unlikely 2 | Possible 3 | Likely 4 | Almost certain 5\nIMPACT: Minor 1 | Moderate 2 | Major 3 | Severe 4\nRISK R-14: likelihood Likely (4), impact Severe (4)\nBANDS: 1-5 Low, 6-11 Medium, 12-16 High, 17-20 Critical",
+    exhibit: "RISK MATRIX (score = likelihood x impact)\nLIKELIHOOD: Rare 1, Unlikely 2, Possible 3, Likely 4, Almost certain 5\nIMPACT: Minor 1, Moderate 2, Major 3, Severe 4\nRISK R-14: likelihood Likely (4), impact Severe (4)\nBANDS: 1-5 Low, 6-11 Medium, 12-16 High, 17-20 Critical",
     q: "What is the rating of R-14?",
     options: ["Critical, with a score of 20, in the top band","Low, with a score of 4","High, with a score of 16","Medium, with a score of 8"],
     correct: 2, why: "Likelihood 4 multiplied by impact 4 is 16, which falls in the 12-16 High band.",
@@ -13967,7 +13966,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1913, rank: 1, role: "generalist", topic: "Reading Port Scan Results", difficulty: "INTERMEDIATE",
-    exhibit: "PORT SCAN RESULT\n22/tcp   open  ssh\n80/tcp   open  http\n443/tcp  open  https\n3306/tcp open  mysql  (accessible from the internet)",
+    exhibit: "Port | State | Service | Note\n22/tcp | open | ssh | -\n80/tcp | open | http | -\n443/tcp | open | https | -\n3306/tcp | open | mysql | accessible from the internet",
     q: "Which finding should be prioritised for follow-up?",
     options: ["SSH being open, on its standard port","MySQL reachable from the internet","HTTPS being open","HTTP being open"],
     correct: 1, why: "A database service reachable from the internet is unusual and risky. The other services are normal for a web server.",
@@ -14010,7 +14009,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1919, rank: 2, role: "generalist", topic: "Stale Service Accounts", difficulty: "ADVANCED",
-    exhibit: "SERVICE ACCOUNTS (last used)\nsvc-etl         2 days ago\nsvc-legacyfax   14 months ago   (member of Domain Admins)\nsvc-backup      1 day ago\nsvc-test        9 months ago",
+    exhibit: "Service account | Last used | Note\nsvc-etl | 2 days ago | -\nsvc-legacyfax | 14 months ago | member of Domain Admins\nsvc-backup | 1 day ago | -\nsvc-test | 9 months ago | -",
     q: "What is the best action based on this review?",
     options: ["Grant svc-test Domain Admin","Disable svc-legacyfax after confirming it is unused, and review svc-test and its privileges","Delete all four accounts immediately","Increase the password length for svc-etl"],
     correct: 1, why: "An unused account with Domain Admin rights is a high-value, unmonitored target. It should be confirmed as unused and disabled, and other stale accounts reviewed.",
@@ -14018,7 +14017,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1920, rank: 2, role: "generalist", topic: "Attack Surface Reduction Rules", difficulty: "ADVANCED",
-    exhibit: "ATTACK SURFACE REDUCTION RULES\nBlock Office applications from creating child processes     : Audit\nBlock executable content from email client and webmail      : Block\nBlock credential stealing from the LSASS process            : Audit",
+    exhibit: "Attack surface reduction rule | Mode\nBlock Office applications from creating child processes | Audit\nBlock executable content from email client and webmail | Block\nBlock credential stealing from the LSASS process | Audit",
     q: "Which change gives the most protection against the Office-macro-to-shell pattern, after testing?",
     options: ["Disable all three rules to reduce user complaints","Add every Office macro to the allowlist, for convenience","Move the Office child-process rule to Block","Change the 'executable content from email' rule from Block to Audit"],
     correct: 2, why: "Audit mode only logs. Reviewing the audit data for legitimate use and then enforcing the rule blocks the behaviour that malicious documents rely on.",
@@ -14187,7 +14186,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1943, rank: 2, role: "generalist", topic: "Gateway Tool Restrictions", difficulty: "ADVANCED",
-    exhibit: "AI GATEWAY CONFIGURATION\n  rate_limit:     none\n  allowed_tools:  ALL\n  pii_filter:     off\n  log_retention:  30 days",
+    exhibit: "AI gateway setting | Value\nrate_limit | none\nallowed_tools | ALL\npii_filter | off\nlog_retention | 30 days",
     q: "Which setting change is most important for the safe use of tools by assistants?",
     options: ["Turn the PII filter off to reduce latency","Raise the rate limit so that agents can act faster, on tasks","Increase the log retention to a year","Limit tools and require approval for risky actions"],
     correct: 3, why: "Allowing every tool gives an assistant or an attacker who controls it broad capability. Limiting tools and requiring approval limits harm.",
@@ -14290,7 +14289,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1957, rank: 3, role: "generalist", topic: "Microsegmentation Rules", difficulty: "EXPERT",
-    exhibit: "APPLICATION FLOWS (observed and required)\nweb tier -> app tier  TCP 8443  (required)\napp tier -> db tier   TCP 5432  (required)\nweb tier -> db tier   TCP 5432  (observed, not required)\nall tiers -> admin jump host TCP 22  (required)",
+    exhibit: "From | To | Port | Status\nweb tier | app tier | TCP 8443 | required\napp tier | db tier | TCP 5432 | required\nweb tier | db tier | TCP 5432 | observed, not required\nall tiers | admin jump host | TCP 22 | required",
     q: "Which approach best defines microsegmentation rules for this three-tier application?",
     options: ["Allow any flow that was seen last year, without review","Allow only traffic from the internet to the database","Allow all traffic between the tiers, to avoid outages","Allow only required flows and deny the rest"],
     correct: 3, why: "Default deny with explicit allow rules for the flows that the application needs limits lateral movement between tiers.",
@@ -14746,7 +14745,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2019, rank: 0, role: "generalist", topic: "Severity Ratings", difficulty: "BEGINNER",
-    exhibit: "VULNERABILITY REPORT\nCritical: 2 | High: 9 | Medium: 31 | Low: 66\nCritical = remotely exploitable, no sign-in needed\nTARGET TIMES: Critical 48 hours, High 14 days, Medium 60 days, Low 90 days",
+    exhibit: "Severity | Open findings | Target fix time\nCritical (remotely exploitable, no sign-in needed) | 2 | 48 hours\nHigh | 9 | 14 days\nMedium | 31 | 60 days\nLow | 66 | 90 days",
     q: "According to this report, which findings should be fixed first?",
     options: ["All findings at once, with equal priority","The 66 low findings, as there are the most","The 31 medium findings","The two critical findings"],
     correct: 3, why: "Severity and the stated timescales set priority, so the critical findings come first, with the shortest deadline.",
@@ -15278,7 +15277,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2094, rank: 0, role: "generalist", topic: "Reading a Severity Rating", difficulty: "BEGINNER",
-    exhibit: "PENTEST FINDINGS\n1  Missing security header     Low       Internal\n2  SQL injection in login      Critical  Internet-facing\n3  Verbose error messages      Low       Internet-facing\n4  Outdated copyright year     Info      Internet-facing",
+    exhibit: "# | Finding | Severity | Exposure\n1 | Missing security header | Low | Internal\n2 | SQL injection in login | Critical | Internet-facing\n3 | Verbose error messages | Low | Internet-facing\n4 | Outdated copyright year | Info | Internet-facing",
     q: "Based on the report, which finding should the client fix first?",
     options: ["Finding 1, as it is listed first","Finding 3, as it has the longest description","Finding 2, because it is critical and exploitable from the internet","Finding 4, as it is the easiest to fix"],
     correct: 2, why: "Severity and exposure drive priority, so the critical internet-facing flaw outranks informational or low items.",
@@ -15430,7 +15429,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2115, rank: 1, role: "generalist", topic: "Host Firewall Rule Review", difficulty: "INTERMEDIATE",
-    exhibit: "HOST FIREWALL RULES (workstation)\nAllow  TCP 3389 (RDP)  Source: Any      Profile: All\nAllow  TCP 445  (SMB)  Source: 10.0.0.0/8\nBlock  all other inbound",
+    exhibit: "Action | Protocol | Port | Source | Profile\nAllow | TCP | 3389 (RDP) | Any | All\nAllow | TCP | 445 (SMB) | 10.0.0.0/8 | -\nBlock | all other inbound | - | - | -",
     q: "A review finds a rule on workstations allowing inbound RDP from any address. What is the best fix?",
     options: ["Disable the firewall","Remove it or restrict it to an admin jump host","Change the rule name","Leave it as users need remote access from home and from other sites"],
     correct: 1, why: "Open management ports are a common entry point for attackers, so access should be limited to a controlled source.",
@@ -15879,7 +15878,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2178, rank: 1, role: "generalist", topic: "Nmap Result Reading", difficulty: "INTERMEDIATE",
-    exhibit: "PORT    STATE  SERVICE  VERSION\n22/tcp  open   ssh      OpenSSH 5.3\n80/tcp  open   http     Apache 2.2.15\n443/tcp closed https",
+    exhibit: "Port | State | Service | Version\n22/tcp | open | ssh | OpenSSH 5.3\n80/tcp | open | http | Apache 2.2.15\n443/tcp | closed | https | -",
     q: "What does the scan result suggest about the host?",
     options: ["The host runs no services and is safe to ignore","The host is offline","All ports are filtered","An outdated web server and SSH are exposed"],
     correct: 3, why: "Open ports with identifiable versions give testers targets for checking known vulnerabilities and weak configurations.",
@@ -16207,7 +16206,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2223, rank: 2, role: "generalist", topic: "Timeline Reconstruction", difficulty: "ADVANCED",
-    exhibit: "FW log:   2026-11-03 14:02:11 (UTC)   outbound 203.0.113.9\nAD log:   2026-11-03 09:01:55 (EST)   logon user=m.reed\nEDR log:  2026-11-03 14:01:50 (UTC+0)  powershell -enc ...",
+    exhibit: "Source | Timestamp | Time zone | Event\nFirewall | 2026-11-03 14:02:11 | UTC | outbound 203.0.113.9\nAD | 2026-11-03 09:01:55 | EST | logon user=m.reed\nEDR | 2026-11-03 14:01:50 | UTC+0 | powershell -enc ...",
     q: "An analyst builds a timeline from logs in different time zones. What is the main pitfall?",
     options: ["Misaligned timestamps leading to wrong event order","Logs become encrypted when they are moved between time zones","Users complain about speed while the analyst collects the data","Too much disk space is used when logs are converted to one format"],
     correct: 0, why: "Normalising to a common time standard avoids false conclusions about sequence and causation.",
@@ -16345,7 +16344,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2242, rank: 2, role: "generalist", topic: "DNS Log Hunting", difficulty: "ADVANCED",
-    exhibit: "DNS FREQUENCY (last 24h)\nupdate.microsoft.com        14,882 hosts\nnews-cdn-sync[.]top            2 hosts   (registered 3 days ago)\nmail.corp.example           5,420 hosts",
+    exhibit: "Domain | Hosts querying (24h) | Note\nupdate.microsoft.com | 14,882 | -\nnews-cdn-sync[.]top | 2 | registered 3 days ago\nmail.corp.example | 5,420 | -",
     q: "Which DNS hunt is most likely to uncover a newly registered command-and-control domain?",
     options: ["Look for rarely seen domains queried by few hosts that were registered days ago","Look for any query from a server","Look for the most popular domains","Look for internal host names"],
     correct: 0, why: "New and rare domains with low prevalence are a common pattern for attacker infrastructure.",
@@ -17067,7 +17066,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2343, rank: 3, role: "generalist", topic: "SBOM Operational Use", difficulty: "EXPERT",
-    exhibit: "SBOM QUERY: component = log-lib, version < 2.17\nMatches: billing-api 2.14 | report-svc 2.12 | auth-gw 2.17.1 (ok)\nUnknown (no SBOM): legacy-crm",
+    exhibit: "SBOM QUERY: component = log-lib, version < 2.17\nMatches: billing-api 2.14; report-svc 2.12; auth-gw 2.17.1 (ok)\nUnknown (no SBOM): legacy-crm",
     q: "How does a software bill of materials help during a new critical library vulnerability?",
     options: ["It lets teams quickly find which products include the affected component","It patches the vulnerable library automatically across every product that uses it","It encrypts the source code, and nobody can read the affected component","It removes the vulnerability from the product by rewriting the library"],
     correct: 0, why: "An inventory of components turns a scramble into a query.",
@@ -17197,7 +17196,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2361, rank: 3, role: "generalist", topic: "Ransomware Recovery Architecture", difficulty: "EXPERT",
-    exhibit: "RECOVERY PLAN\nTier 0: identity (AD) rebuild  - RTO 8h\nTier 1: ERP, email           - RTO 24h\nTier 2: file shares          - RTO 72h\nLast restore test: never",
+    exhibit: "Tier | Systems | RTO | Last restore test\n0 | Identity (AD) rebuild | 8h | never\n1 | ERP, email | 24h | never\n2 | File shares | 72h | never",
     q: "Which recovery design best shortens ransomware recovery time?",
     options: ["Tiered restoration with tested immutable backups and a clean recovery environment","Restore everything at once on the old network to save time on planning","Rebuild every system from memory using the notes of the senior engineers","Pay the ransom first, and restore only if the decryptor does not work"],
     correct: 0, why: "Prioritised, tested restoration in a clean environment prevents reinfection and speeds critical services.",
@@ -17227,7 +17226,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2365, rank: 3, role: "generalist", topic: "Control Governance", difficulty: "EXPERT",
-    exhibit: "CONTROL  OWNER  EVIDENCE\nC-14     -      none\nC-15     -      last year",
+    exhibit: "Control | Owner | Evidence\nC-14 | - | none\nC-15 | - | last year",
     q: "Control register entries have no owner or evidence. What should be done?",
     options: ["Wait for the next audit to identify which controls need owners","Make the security team the owner of every control in the register","Assign a named accountable owner for each control with evidence expectations","Remove the controls without owners, since nobody operates them"],
     correct: 2, why: "Controls with no owner or current evidence are not accountable. Assign a named owner to each control with evidence expectations.",
@@ -17271,7 +17270,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2371, rank: 3, role: "generalist", topic: "Governance and Risk", difficulty: "EXPERT",
-    exhibit: "COMPLIANCE MATRIX\nISO 27001: 93 controls | SOC 2: 64 | PCI DSS: 251 reqs | NIS2 | GDPR\nOverlap analysis: 71% of requirements map to the same 88 internal controls",
+    exhibit: "COMPLIANCE MATRIX\nISO 27001: 93 controls; SOC 2: 64; PCI DSS: 251 reqs; NIS2; GDPR\nOverlap analysis: 71% of requirements map to the same 88 internal controls",
     q: "How should a multinational choose which frameworks to align to?",
     options: ["Pick the cheapest framework on the market, and apply it in every region","Ignore the regulators in each country, and follow one single global standard everywhere","Create unrelated sets of controls per country with no shared structure","Map to a unifying control set and satisfy specific legal requirements per region"],
     correct: 3, why: "A common control set avoids duplicated work while local laws are met by additions.",
@@ -17315,7 +17314,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2377, rank: 3, role: "generalist", topic: "Detection Engineering for Endpoints", difficulty: "EXPERT",
-    exhibit: "DETECTION COVERAGE (ATT&CK)\nT1059 Command Scripting   covered (3 rules)\nT1003 Credential Dumping  covered (2 rules)\nT1021 Remote Services     NOT covered\nT1053 Scheduled Tasks     partial (1 rule)",
+    exhibit: "Technique | Name | Detection coverage\nT1059 | Command Scripting | covered (3 rules)\nT1003 | Credential Dumping | covered (2 rules)\nT1021 | Remote Services | NOT covered\nT1053 | Scheduled Tasks | partial (1 rule)",
     q: "Which approach produces the most durable endpoint detections?",
     options: ["Detect only IP addresses seen in the most recent campaigns","Detect techniques and behaviours mapped to ATT&CK","Detect only file hashes taken from the latest public threat reports","Detect only file names that match known malicious samples"],
     correct: 1, why: "Indicators change quickly while behaviours are harder for attackers to alter.",
@@ -18067,7 +18066,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2479, rank: 4, role: "generalist", topic: "Kubernetes RBAC Review", difficulty: "EXPERT",
-    exhibit: "kubectl get clusterrolebinding -o wide\nNAME          ROLE                      SUBJECTS\nweb-frontend  ClusterRole/cluster-admin  ServiceAccount/default/web (pod exposed via LoadBalancer)",
+    exhibit: "Binding | Role | Subjects\nweb-frontend | ClusterRole/cluster-admin | ServiceAccount/default/web (pod exposed via LoadBalancer)",
     q: "Which finding in a cluster represents the most serious privilege issue?",
     options: ["An unused namespace that was left in the cluster after a project was cancelled","A label typo on a deployment that has no effect on its permissions","A service account bound to cluster-admin used by an internet-facing pod","A pod with a very long name that is difficult to read in the console"],
     correct: 2, why: "A compromised pod with cluster-admin gives control of the cluster.",
@@ -18419,7 +18418,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2528, rank: 1, role: "generalist", type: "true-false", topic: "Endpoint and Malware", difficulty: "INTERMEDIATE",
-    exhibit: "Patch list:\nweb-gw-01  internet-facing  exploited in the wild: yes  CVSS 9.1\ntest-app-04 internal lab   exploited: no          CVSS 9.1",
+    exhibit: "Host | Exposure | Exploited in the wild | CVSS\nweb-gw-01 | internet-facing | yes | 9.1\ntest-app-04 | internal lab | no | 9.1",
     q: "True or False: In this scenario the internet-facing server should be patched before the internal test server.",
     options: ["False","True"],
     correct: 1, why: "Exposure and active exploitation raise priority.",
@@ -25661,7 +25660,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3552, rank: 3, role: "generalist", topic: "Incident Trigger Exhibit", difficulty: "EXPERT",
-    exhibit: "Metric        Target  Actual\nTime to detect  4h      19h\nTime to contain 6h      5h\nIncidents/month n/a     7",
+    exhibit: "Metric | Target | Actual\nTime to detect | 4h | 19h\nTime to contain | 6h | 5h\nIncidents/month | n/a | 7",
     q: "Given these metrics, which conclusion is most defensible?",
     options: ["The incident count alone shows that the controls are failing","Everything is on target, so no investment is needed","Detection is slow relative to the target, so improving telemetry coverage is justified","Containment is the main problem, because it is the largest number shown anywhere in the table"],
     correct: 2, why: "Compare actuals to targets before drawing conclusions.",
@@ -25768,7 +25767,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3567, rank: 4, role: "generalist", topic: "Investment Prioritisation Exhibit", difficulty: "EXPERT",
-    exhibit: "Option  Cost   Annual loss reduced\nA       120k   150k\nB       40k    120k\nC       20k    25k\nD       200k   160k",
+    exhibit: "Option | Cost | Annual loss reduced\nA | 120k | 150k\nB | 40k | 120k\nC | 20k | 25k\nD | 200k | 160k",
     q: "Using the table, which investment gives the best risk reduction per cost?",
     options: ["Option A, because it has the highest total cost on the table","Option C, because it has the lowest loss reduction of all","Option D, because it is the newest technology on the list","Option B, because it removes the most loss per unit of cost"],
     correct: 3, why: "Option B removes the most expected loss for each unit spent; comparing loss reduced to cost, not the absolute size of either, gives the best value.",
@@ -26189,7 +26188,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 3626, rank: 3, role: "soc", topic: "Telemetry Gap Exhibit", difficulty: "EXPERT",
-    exhibit: "Source          Last event\nDC01            2 min ago\nVPN-GW          3 days ago\nPayroll-DB      11 days ago\nProxy           1 min ago",
+    exhibit: "Source | Last event\nDC01 | 2 min ago\nVPN-GW | 3 days ago\nPayroll-DB | 11 days ago\nProxy | 1 min ago",
     q: "Which conclusion is best supported by this onboarding report?",
     options: ["Detection coverage is complete because events are arriving","All sources are healthy, because the SIEM platform itself is running without errors","The silent sources are low value and can be ignored","Several critical sources are silent, so detections depending on them are blind"],
     correct: 3, why: "VPN-GW has been silent for 3 days and Payroll-DB for 11, so some sources have stopped sending logs and coverage is not complete.",
