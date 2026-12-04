@@ -559,3 +559,10 @@ body.terminal-mode .site-search-overlay .site-search-header h2::after {
 .site-search-overlay .site-search-clear[hidden] {
     display: none;
 }
+
+/* Performance: pause looping animations while the search window is closed */
+.site-search-overlay:not(.active) *,
+.site-search-overlay:not(.active) *::before,
+.site-search-overlay:not(.active) *::after {
+    animation-play-state: paused !important;
+}

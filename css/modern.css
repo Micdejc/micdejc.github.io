@@ -154,8 +154,6 @@ body:not(.terminal-mode)::before {
         radial-gradient(42rem 32rem at 12% -6%, var(--aurora-1), transparent 70%),
         radial-gradient(36rem 30rem at 92% 8%, var(--aurora-2), transparent 70%),
         radial-gradient(40rem 34rem at 60% 110%, var(--aurora-3), transparent 70%);
-    filter: saturate(1.1);
-    animation: auroraDrift 26s ease-in-out infinite alternate;
 }
 
 body:not(.terminal-mode)::after {
@@ -167,11 +165,6 @@ body:not(.terminal-mode)::after {
     mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 85%);
 }
 
-@keyframes auroraDrift {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    50%  { transform: translate3d(-2%, 2%, 0) scale(1.05); }
-    100% { transform: translate3d(2%, -1%, 0) scale(1.02); }
-}
 
 
 /* ============================
@@ -231,8 +224,8 @@ body:not(.terminal-mode) .nav-inner {
     background: var(--nav);
     border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
     border-radius: 18px;
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -279,8 +272,6 @@ body:not(.terminal-mode) .utility-menu {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
     box-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.4);
     animation: menuIn 0.22s var(--ease-out);
 }
@@ -328,8 +319,6 @@ body:not(.terminal-mode) .search-toggle {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 16px;
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
         animation: menuIn 0.25s var(--ease-out);
     }
 
@@ -373,9 +362,7 @@ body:not(.terminal-mode) .eyebrow {
     margin-bottom: 28px;
     border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
     border-radius: 999px;
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--glass-strong);
     color: var(--primary);
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -391,14 +378,30 @@ body:not(.terminal-mode) .eyebrow::before {
     flex: 0 0 8px;
     border-radius: 50%;
     background: #22c55e;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-    animation: livePulse 2.2s ease-out infinite;
 }
 
-@keyframes livePulse {
-    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-    70%  { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+/* Pulse ring: animates transform/opacity only (GPU), three times */
+body:not(.terminal-mode) .eyebrow {
+    position: relative;
+}
+
+body:not(.terminal-mode) .eyebrow::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: #22c55e;
+    pointer-events: none;
+    animation: livePing 2.2s ease-out 3;
+}
+
+@keyframes livePing {
+    from { transform: scale(1); opacity: 0.55; }
+    to   { transform: scale(2.8); opacity: 0; }
 }
 
 body:not(.terminal-mode) h1 {
@@ -415,14 +418,9 @@ body:not(.terminal-mode) .gradient {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gradientShift 8s ease-in-out infinite alternate;
     padding-bottom: 0.08em;
 }
 
-@keyframes gradientShift {
-    from { background-position: 0% 50%; }
-    to   { background-position: 100% 50%; }
-}
 
 body:not(.terminal-mode) .hero-description {
     font-size: 1.1rem;
@@ -441,8 +439,6 @@ body:not(.terminal-mode) .profile-card {
     background: var(--glass);
     border: 1px solid var(--border);
     border-radius: 28px;
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
     box-shadow:
         0 30px 60px -30px rgba(15, 23, 42, 0.35),
         0 0 0 1px color-mix(in srgb, var(--surface) 40%, transparent) inset;
@@ -486,20 +482,10 @@ body:not(.terminal-mode) .profile-image {
     padding: 4px;
     border: 0;
     background:
-        conic-gradient(from var(--ring-angle, 0deg), #6366f1, #a855f7, #22d3ee, #6366f1);
-    animation: ringSpin 6s linear infinite;
+        conic-gradient(from 210deg, #6366f1, #a855f7, #22d3ee, #6366f1);
     box-shadow: 0 18px 40px -16px var(--glow);
 }
 
-@property --ring-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes ringSpin {
-    to { --ring-angle: 360deg; }
-}
 
 body:not(.terminal-mode) .profile-card h3 {
     font-size: 1.2rem;
@@ -546,15 +532,26 @@ body:not(.terminal-mode) .hero::after {
     translate: -50% 0;
     border: 2px solid color-mix(in srgb, var(--muted) 55%, transparent);
     border-radius: 12px;
-    background:
-        radial-gradient(circle, var(--primary) 2.5px, transparent 3px) 50% 8px / 6px 6px no-repeat;
-    animation: scrollCue 2s ease-in-out infinite;
     opacity: 0.8;
 }
 
+body:not(.terminal-mode) .hero::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 50px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.8;
+    animation: scrollCue 2s ease-in-out 3;
+}
+
 @keyframes scrollCue {
-    0%, 100% { background-position: 50% 8px; }
-    50%      { background-position: 50% 18px; }
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(10px); }
 }
 
 
@@ -610,10 +607,8 @@ body:not(.terminal-mode) .btn-primary:hover::after {
 
 body:not(.terminal-mode) .btn-secondary {
     color: var(--text);
-    background: var(--glass);
+    background: var(--glass-strong);
     border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 body:not(.terminal-mode) .btn-secondary:hover {
@@ -630,9 +625,7 @@ body:not(.terminal-mode) .btn-disabled {
 body:not(.terminal-mode) .load-more-btn,
 body:not(.terminal-mode) .news-page-btn {
     border-radius: 12px;
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--glass-strong);
     transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -711,8 +704,6 @@ body:not(.terminal-mode) :is(
         var(--glass);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
     box-shadow: var(--shadow);
     isolation: isolate;
     transition:
@@ -1032,9 +1023,7 @@ body:not(.terminal-mode) .news-archive {
 
 body:not(.terminal-mode) .news-search {
     border-radius: 12px;
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--glass-strong);
 }
 
 body:not(.terminal-mode) .news-search:focus-within {
@@ -1342,8 +1331,6 @@ body:not(.terminal-mode) footer::before {
 body:not(.terminal-mode) .back-to-top {
     border-radius: 14px;
     background: var(--glass-strong);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 14px 30px -14px var(--glow);
 }
 
@@ -1401,7 +1388,8 @@ body:not(.terminal-mode) .back-to-top:hover {
         margin-inline: auto;
     }
 
-    body:not(.terminal-mode) .hero::after {
+    body:not(.terminal-mode) .hero::after,
+    body:not(.terminal-mode) .hero::before {
         display: none;
     }
 
@@ -1454,8 +1442,8 @@ body:not(.terminal-mode) .back-to-top:hover {
     body:not(.terminal-mode)::before,
     body:not(.terminal-mode) .gradient,
     body:not(.terminal-mode) .profile-image,
-    body:not(.terminal-mode) .eyebrow::before,
-    body:not(.terminal-mode) .hero::after {
+    body:not(.terminal-mode) .eyebrow::after,
+    body:not(.terminal-mode) .hero::before {
         animation: none !important;
     }
 

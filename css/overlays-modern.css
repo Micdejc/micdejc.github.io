@@ -1173,3 +1173,19 @@ body.dark .calendar-modal [data-cat="cyber"]         { --cat: #22d3ee; }
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* ============================
+   PERFORMANCE
+   The game and calendar windows are hidden with visibility, not
+   removed, so pause their looping animations while they are closed.
+   ============================ */
+
+.game-modal:not(.is-open) *,
+.game-modal:not(.is-open) *::before,
+.game-modal:not(.is-open) *::after,
+.calendar-modal:not(.open) *,
+.calendar-modal:not(.open) *::before,
+.calendar-modal:not(.open) *::after {
+    animation-play-state: paused !important;
+}

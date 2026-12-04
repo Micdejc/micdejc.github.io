@@ -102,9 +102,7 @@ body.terminal-mode::before {
     inset: 0;
     z-index: 1100;
     pointer-events: none;
-    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
-    mix-blend-mode: multiply;
-    opacity: 0.55;
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
 }
 
 /* Digital rain canvas (created by js/overlays-fx.js) */
@@ -710,7 +708,7 @@ body.terminal-mode .timeline-item::before {
 }
 
 body.terminal-mode .timeline-item:first-child::before {
-    animation: tPulse 1.6s ease-in-out infinite;
+    animation: tPulse 1.6s ease-in-out 4;
 }
 
 @keyframes tPulse {
