@@ -1625,25 +1625,24 @@ body.cyberquiz-modal-open {
  */
 
 .cyberquiz-root .cq-email-scenario {
-    margin: 14px 0 18px;
-    padding: 16px 18px;
+    margin: 16px 0 20px;
+    padding: 18px 20px;
 
     border: 1px solid var(--border);
-    /*border-left: 4px solid var(--primary);*/
-    border-left: 8px solid var(--primary);
+    border-left: 6px solid var(--primary);
     border-radius: 12px;
 
     background: var(--surface);
     color: var(--text);
-
+    
     font-family:
-        ui-monospace,
-        SFMono-Regular,
+        "SFMono-Regular",
         Consolas,
+        "Liberation Mono",
         monospace;
 
-    font-size: 0.84rem;
-    line-height: 1.7;
+    font-size: 0.90rem;
+    line-height: 1.75;
 
     /* Preserve line breaks in the sample output. */
     /*white-space: pre-wrap;
@@ -1664,7 +1663,7 @@ body.cyberquiz-modal-open {
     font-family: system-ui, sans-serif;
     font-size: 0.68rem;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.11em;
 }
 
 .cyberquiz-root .cq-code-output {
@@ -1673,9 +1672,15 @@ body.cyberquiz-modal-open {
     min-width: 0;
     margin: 0;
     padding: 0;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 0.84rem;
-    line-height: 1.7;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+    font-size: 0.90rem;
+    line-height: 1.75;
 }
 
 /* Line numbers */
@@ -1683,13 +1688,16 @@ body.cyberquiz-modal-open {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    padding-right: 12px;
-    margin-right: 14px;
+    padding-right: 14px;
+    margin-right: 16px;
     border-right: 1px solid var(--border);
     color: var(--muted);
-    opacity: 0.7;
+    opacity: 0.8;
     text-align: right;
     user-select: none;
+    
+    font-size: 0.85rem;
+    line-height: inherit;
 }
 
 .cyberquiz-root .cq-line-numbers span {
@@ -1700,10 +1708,6 @@ body.cyberquiz-modal-open {
 .cyberquiz-root .cq-code-content {
     flex: 1;
     min-width: 0;
-    /*
-    margin: 0;
-    padding: 0;
-    */
     margin: 0 !important;
     padding: 0 !important;
     color: var(--text);
@@ -1727,15 +1731,20 @@ body.cyberquiz-modal-open {
 
 .cyberquiz-root .cq-exhibit-table {
     width: 100%;
+    min-width: 480px;
     border-collapse: collapse;
-    font-size: 13px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    
     text-align: left;
 }
 
 .cyberquiz-root .cq-exhibit-table th, 
 .cyberquiz-root .cq-exhibit-table td {
-    padding: 11px 14px;
+    padding: 12px 14px;
     border: 1px solid var(--border);
+    vertical-align: top;
 }
 
 .cyberquiz-root .cq-exhibit-table th {
@@ -2651,6 +2660,33 @@ body.cyberquiz-modal-open {
         max-width: 95%;
         padding: 9px 12px;
     }
+
+    .cyberquiz-root .cq-email-scenario {
+        padding: 16px 18px;
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+    .cyberquiz-root .cq-code-output {
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+    .cyberquiz-root .cq-line-numbers {
+        padding-right: 12px;
+        margin-right: 14px;
+        font-size: 0.84rem;
+    }
+
+    .cyberquiz-root .cq-exhibit-table {
+        font-size: 0.86rem;
+        line-height: 1.55;
+    }
+
+    .cyberquiz-root .cq-exhibit-table th,
+    .cyberquiz-root .cq-exhibit-table td {
+        padding: 11px 12px;
+    }
 }
 
 /* =========================================================
@@ -2884,6 +2920,32 @@ body.cyberquiz-modal-open {
 
     .cyberquiz-root .cq-stats {
         gap: 0px;
+    }
+
+    .cyberquiz-root .cq-email-scenario {
+        padding: 15px;
+        font-size: 0.86rem;
+        line-height: 1.7;
+    }
+
+    .cyberquiz-root .cq-code-output {
+        font-size: 0.86rem;
+        line-height: 1.7;
+    }
+
+    .cyberquiz-root .cq-line-numbers {
+        padding-right: 10px;
+        margin-right: 12px;
+        font-size: 0.82rem;
+    }
+
+    .cyberquiz-root .cq-exhibit-table {
+        font-size: 0.84rem;
+    }
+
+    .cyberquiz-root .cq-exhibit-table th,
+    .cyberquiz-root .cq-exhibit-table td {
+        padding: 10px 11px;
     }
 }
 
