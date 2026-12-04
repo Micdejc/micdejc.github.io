@@ -1,0 +1,1015 @@
+/* =====================================================================
+   CYBERQUIZZY — FX ENGINE
+   ---------------------------------------------------------------------
+   Game-feel layer for CyberQuizzy. It listens to the events emitted by
+   js/cyberquiz.js (cq:start, cq:question, cq:pick, cq:answer, cq:hint,
+   cq:finish, cq:exit) and adds presentation only:
+
+   - role cards on the career screen
+   - focus mode while a mission is running
+   - mission briefing with a 3-2-1 countdown
+   - HUD: answer timer, streak flame, hint credits
+   - segmented progress bar (green / red per answer)
+   - question transitions, XP pop-ups, particle bursts, combo banners
+   - synthesised sound effects with a mute toggle
+   - keyboard shortcuts (A–E or 1–5, H, Enter)
+   - result screen with grade ring, stars, answer review and count-ups
+   - rank-up overlay
+
+   It never changes XP, streaks, credits or saved progress.
+   ===================================================================== */
+
+(function () {
+
+    "use strict";
+
+    const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const MUTE_KEY = "cqSoundMuted";
+
+    let root, modal, dialog, fxLayer;
+    let mission = null;          // { total, results[], times[], daily, ... }
+    let qStart = 0;              // timestamp when the current question became answerable
+    let qAnswered = false;
+    let timerId = null;
+    let briefingOpen = false;
+    let lastStreak = 0;
+    let bypassNext = false;
+
+
+    /* =========================================================
+       SMALL HELPERS
+       ========================================================= */
+
+    const $ = (sel, scope = root) => scope ? scope.querySelector(sel) : null;
+    const $$ = (sel, scope = root) => scope ? Array.from(scope.querySelectorAll(sel)) : [];
+
+    function el(tag, className, html) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (html != null) node.innerHTML = html;
+        return node;
+    }
+
+    function restartClass(node, className) {
+        if (!node) return;
+        node.classList.remove(className);
+        void node.offsetWidth;
+        node.classList.add(className);
+    }
+
+    function formatTime(ms) {
+        const total = Math.max(0, Math.floor(ms / 1000));
+        const m = String(Math.floor(total / 60)).padStart(2, "0");
+        const s = String(total % 60).padStart(2, "0");
+        return `${m}:${s}`;
+    }
+
+    function countUp(node, to, { prefix = "", suffix = "", duration = 1100 } = {}) {
+        if (!node) return;
+        if (REDUCED || !Number.isFinite(to)) {
+            node.textContent = `${prefix}${to}${suffix}`;
+            return;
+        }
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            node.textContent = `${prefix}${Math.round(to * eased)}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }
+
+    const ICONS = {
+        clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+        flame: '<svg class="cq-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c4.4 0 7-3.1 7-7.1 0-2.7-1.5-5-4-7.1.2 2.3-1 3.4-2 4.1C12.5 7.5 10.2 4.5 8 2c.2 4-1 6.1-2.4 8.2C4.5 12 4 13.5 4 15c0 4 3.2 7 8 7Z"/></svg>',
+        bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/></svg>',
+        soundOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+        soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>'
+    };
+
+
+    /* =========================================================
+       SOUND ENGINE (Web Audio, no files)
+       ========================================================= */
+
+    const Sound = (() => {
+        let ctx = null;
+        let master = null;
+        let muted = false;
+
+        try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (e) { /* storage unavailable */ }
+
+        function ensure() {
+            if (muted) return null;
+            if (!ctx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                ctx = new AC();
+                master = ctx.createGain();
+                master.gain.value = 0.16;
+                master.connect(ctx.destination);
+            }
+            if (ctx.state === "suspended") ctx.resume();
+            return ctx;
+        }
+
+        function tone(freq, { at = 0, dur = 0.14, type = "sine", vol = 1, slide = 0 } = {}) {
+            const c = ensure();
+            if (!c) return;
+            const t = c.currentTime + at;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(gain).connect(master);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+
+        return {
+            get muted() { return muted; },
+            setMuted(value) {
+                muted = value;
+                try { localStorage.setItem(MUTE_KEY, value ? "1" : "0"); } catch (e) { /* ignore */ }
+            },
+            click()   { tone(880, { dur: 0.05, type: "square", vol: 0.25 }); },
+            select()  { tone(660, { dur: 0.07, type: "triangle", vol: 0.5 }); },
+            correct() {
+                tone(523.25, { dur: 0.12, type: "triangle" });
+                tone(659.25, { at: 0.08, dur: 0.12, type: "triangle" });
+                tone(783.99, { at: 0.16, dur: 0.22, type: "triangle" });
+            },
+            wrong() {
+                tone(220, { dur: 0.18, type: "sawtooth", vol: 0.45, slide: -80 });
+                tone(160, { at: 0.12, dur: 0.24, type: "sawtooth", vol: 0.4, slide: -60 });
+            },
+            tick()    { tone(740, { dur: 0.09, type: "square", vol: 0.35 }); },
+            go()      { tone(1046.5, { dur: 0.25, type: "square", vol: 0.4 }); tone(1318.5, { at: 0.06, dur: 0.25, type: "triangle", vol: 0.4 }); },
+            zap()     { tone(1200, { dur: 0.25, type: "sawtooth", vol: 0.25, slide: -900 }); },
+            combo() {
+                [659.25, 783.99, 987.77, 1318.5].forEach((f, i) =>
+                    tone(f, { at: i * 0.06, dur: 0.12, type: "square", vol: 0.3 }));
+            },
+            coin()    { tone(987.77, { dur: 0.08, type: "square", vol: 0.3 }); tone(1318.5, { at: 0.07, dur: 0.2, type: "square", vol: 0.3 }); },
+            finish(good) {
+                const notes = good ? [523.25, 659.25, 783.99, 1046.5] : [392, 349.23, 329.63];
+                notes.forEach((f, i) => tone(f, { at: i * 0.12, dur: 0.28, type: "triangle", vol: 0.7 }));
+            },
+            levelUp() {
+                [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) =>
+                    tone(f, { at: i * 0.1, dur: 0.35, type: i % 2 ? "triangle" : "square", vol: 0.45 }));
+            }
+        };
+    })();
+
+
+    /* =========================================================
+       PARTICLES & POP-UPS
+       ========================================================= */
+
+    // Read a colour token from the current theme (see css/cyberquiz-arena.css).
+    function tok(name, fallback = "#2ee6d6") {
+        if (!modal) return fallback;
+        const value = getComputedStyle(modal).getPropertyValue(name).trim();
+        return value || fallback;
+    }
+
+    function centerOf(node) {
+        const r = node.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+    }
+
+    function burst(x, y, { count = 18, colors = null, spread = 120 } = {}) {
+        colors = colors || [tok("--cq-green")];
+        if (REDUCED || !fxLayer) return;
+        for (let i = 0; i < count; i++) {
+            const s = el("i", "cq-spark");
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const dist = spread * (0.45 + Math.random() * 0.75);
+            s.style.left = `${x}px`;
+            s.style.top = `${y}px`;
+            s.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+            s.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+            s.style.setProperty("--rot", `${Math.random() * 540 - 270}deg`);
+            s.style.setProperty("--c", colors[i % colors.length]);
+            fxLayer.appendChild(s);
+            setTimeout(() => s.remove(), 900);
+        }
+    }
+
+    function pop(x, y, text, variant = "") {
+        if (!fxLayer) return;
+        const p = el("div", `cq-xp-pop ${variant}`.trim());
+        p.textContent = text;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        fxLayer.appendChild(p);
+        setTimeout(() => p.remove(), 1400);
+    }
+
+    function comboBanner(streak) {
+        if (!fxLayer) return;
+        fxLayer.querySelectorAll(".cq-combo").forEach(n => n.remove());
+        const labels = { 3: "ON FIRE", 5: "UNSTOPPABLE", 10: "LEGENDARY" };
+        const label = labels[streak] || (streak >= 15 ? "GODLIKE" : "ON A ROLL");
+        const b = el("div", "cq-combo", `🔥 ${streak}x STREAK<small>${label}</small>`);
+        fxLayer.appendChild(b);
+        setTimeout(() => b.remove(), 1700);
+    }
+
+
+    /* =========================================================
+       SETUP
+       ========================================================= */
+
+    function setup() {
+        modal = root.closest(".cyberquiz-modal");
+        dialog = root.closest(".cyberquiz-dialog");
+        if (!modal || !dialog) return;
+
+        root.classList.add("cq-fx");
+
+        fxLayer = el("div", "cq-fx-layer");
+        fxLayer.setAttribute("aria-hidden", "true");
+        modal.appendChild(fxLayer);
+
+        buildSoundToggle();
+        buildRoleCards();
+        watchMissionMode();
+        watchStatBumps();
+        buildShortcuts();
+        bindEvents();
+        bindKeyboard();
+        bindNextTransition();
+    }
+
+
+    /* ---------- Sound toggle ---------- */
+
+    function buildSoundToggle() {
+        const wrap = el("div", "cq-fx-controls");
+        const btn = el("button", "cq-fx-iconbtn");
+        btn.type = "button";
+
+        const paint = () => {
+            btn.innerHTML = Sound.muted ? ICONS.soundOff : ICONS.soundOn;
+            btn.setAttribute("aria-pressed", String(Sound.muted));
+            btn.setAttribute("aria-label", Sound.muted ? "Turn sound on" : "Turn sound off");
+            btn.title = Sound.muted ? "Sound off" : "Sound on";
+        };
+
+        btn.addEventListener("click", () => {
+            Sound.setMuted(!Sound.muted);
+            paint();
+            if (!Sound.muted) Sound.select();
+        });
+
+        paint();
+        wrap.appendChild(btn);
+        dialog.appendChild(wrap);
+    }
+
+
+    /* ---------- Role cards ---------- */
+
+    const ROLE_INFO = {
+        "generalist": "Broad defence",
+        "soc": "Detect & respond",
+        "pentest": "Offensive security",
+        "grc": "Risk & policy",
+        "security-engineering": "Build secure systems",
+        "cloud-security": "Protect the cloud",
+        "digital-forensics": "Investigate incidents"
+    };
+
+    function buildRoleCards() {
+        const select = $("#cq-career-role");
+        const anchor = $(".cq-career-description");
+        if (!select || !anchor) return;
+
+        const grid = el("div", "cq-role-grid");
+        grid.setAttribute("role", "group");
+        grid.setAttribute("aria-label", "Career pathways");
+
+        Array.from(select.options)
+            .filter(o => o.value && !o.disabled)
+            .forEach((option, i) => {
+                const text = option.textContent.trim();
+                const firstSpace = text.indexOf(" ");
+                const emoji = firstSpace > 0 ? text.slice(0, firstSpace) : "🛡️";
+                const name = firstSpace > 0 ? text.slice(firstSpace + 1) : text;
+
+                const card = el("button", "cq-role-card", `
+                    <span class="cq-role-emoji" aria-hidden="true">${emoji}</span>
+                    <span class="cq-role-name"></span>
+                    <span class="cq-role-code">${ROLE_INFO[option.value] || "Cyber pathway"}</span>
+                `);
+                card.type = "button";
+                card.dataset.role = option.value;
+                card.style.setProperty("--i", i);
+                card.setAttribute("aria-pressed", "false");
+                card.querySelector(".cq-role-name").textContent = name;
+
+                card.addEventListener("click", () => {
+                    select.value = option.value;
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
+                    sync();
+                    Sound.select();
+                    const c = centerOf(card.querySelector(".cq-role-emoji"));
+                    burst(c.x, c.y, { count: 12, colors: [tok("--primary"), tok("--accent"), tok("--cq-blue")], spread: 70 });
+                });
+
+                card.addEventListener("pointermove", (e) => {
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+                });
+
+                grid.appendChild(card);
+            });
+
+        function sync() {
+            grid.querySelectorAll(".cq-role-card").forEach(card => {
+                card.setAttribute("aria-pressed", String(card.dataset.role === select.value));
+            });
+        }
+
+        select.addEventListener("change", sync);
+        anchor.parentNode.insertBefore(grid, anchor);
+
+        // Re-sync whenever the career screen is shown again (e.g. after a reset).
+        const screen = $("#cq-career-screen");
+        if (screen) {
+            new MutationObserver(sync).observe(screen, { attributes: true, attributeFilter: ["hidden"] });
+        }
+
+        const start = $("#cq-career-start");
+        start?.addEventListener("click", () => Sound.go());
+
+        sync();
+    }
+
+
+    /* ---------- Focus mode while a mission is open ---------- */
+
+    function watchMissionMode() {
+        const quiz = $("#quiz");
+        if (!quiz) return;
+
+        const apply = () => {
+            const inMission = !quiz.classList.contains("hidden");
+            const was = root.classList.contains("cq-in-mission");
+            root.classList.toggle("cq-in-mission", inMission);
+
+            if (inMission && !was) {
+                dialog.scrollTop = 0;
+            }
+            if (!inMission && was) {
+                stopTimer();
+                closeOverlays();
+            }
+        };
+
+        new MutationObserver(apply).observe(quiz, { attributes: true, attributeFilter: ["class"] });
+        apply();
+    }
+
+
+    /* ---------- Bump animation when a dashboard stat changes ---------- */
+
+    function watchStatBumps() {
+        ["xp", "credits", "streak", "dailystrk", "hero-done", "hero-correct", "hero-accuracy", "hero-xp", "hero-streak", "hero-daily"]
+            .forEach(id => {
+                const node = $(`#${id}`);
+                if (!node) return;
+                node.dataset.fxValue = node.textContent;
+                new MutationObserver(() => {
+                    const value = node.textContent;
+                    if (value !== node.dataset.fxValue) {
+                        node.dataset.fxValue = value;
+                        restartClass(node, "cq-bump");
+                    }
+                }).observe(node, { childList: true, characterData: true, subtree: true });
+            });
+    }
+
+
+    /* ---------- Keyboard shortcut legend ---------- */
+
+    function buildShortcuts() {
+        const foot = $(".cq-quiz-foot");
+        if (!foot) return;
+        const legend = el("div", "cq-shortcuts", `
+            <span><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer</span>
+            <span><kbd>H</kbd> hint</span>
+            <span><kbd>Enter</kbd> next</span>
+        `);
+        legend.setAttribute("aria-hidden", "true");
+        foot.insertAdjacentElement("afterend", legend);
+    }
+
+
+    /* =========================================================
+       MISSION FLOW
+       ========================================================= */
+
+    function buildHud() {
+        const head = $(".cq-quiz-head");
+        const counter = $("#counter");
+        if (!head || !counter || head.querySelector(".cq-hud-timer")) return;
+
+        const timer = el("span", "cq-hud-chip cq-hud-timer", `${ICONS.clock}<b>00:00</b>`);
+        timer.title = "Time on this question";
+        const streak = el("span", "cq-hud-chip cq-hud-streak", `${ICONS.flame}<b>0</b>`);
+        streak.title = "Current streak";
+        const credits = el("span", "cq-hud-chip cq-hud-credits", `${ICONS.bulb}<b>0</b>`);
+        credits.title = "Hint credits";
+
+        head.insertBefore(timer, counter);
+        head.insertBefore(streak, counter);
+        head.insertBefore(credits, counter);
+    }
+
+    function setHud({ streak, credits } = {}) {
+        if (Number.isFinite(streak)) {
+            const chip = $(".cq-hud-streak");
+            if (chip) {
+                chip.querySelector("b").textContent = streak;
+                chip.classList.toggle("is-hot", streak >= 3);
+            }
+        }
+        if (Number.isFinite(credits)) {
+            const chip = $(".cq-hud-credits b");
+            if (chip) chip.textContent = credits;
+        }
+    }
+
+    function buildSegments(total, startIndex) {
+        $(".cq-segments")?.remove();
+        const track = $(".cq-thin-track");
+        if (!track) return;
+
+        const bar = el("div", "cq-segments");
+        bar.style.setProperty("--n", total);
+        bar.setAttribute("aria-hidden", "true");
+
+        for (let i = 0; i < total; i++) {
+            const seg = el("span", "cq-seg");
+            if (i < startIndex) seg.classList.add("is-done");
+            bar.appendChild(seg);
+        }
+
+        track.insertAdjacentElement("afterend", bar);
+    }
+
+    function segment(i) {
+        return $$(".cq-seg")[i];
+    }
+
+    function startTimer() {
+        stopTimer();
+        qStart = performance.now();
+        qAnswered = false;
+        const label = $(".cq-hud-timer b");
+        if (label) label.textContent = "00:00";
+        timerId = setInterval(() => {
+            if (qAnswered || briefingOpen) return;
+            if (label) label.textContent = formatTime(performance.now() - qStart);
+        }, 250);
+    }
+
+    function stopTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = null;
+    }
+
+    /* ---------- Mission briefing + countdown ---------- */
+
+    function closeOverlays() {
+        modal?.querySelectorAll(".cq-overlay").forEach(o => o.remove());
+        briefingOpen = false;
+    }
+
+    function briefing(detail) {
+        if (REDUCED) return;
+
+        closeOverlays();
+        briefingOpen = true;
+
+        const title = detail.daily
+            ? "Daily Challenge"
+            : (detail.roleTitle || `${detail.rankName} mission`);
+
+        const tag = detail.daily
+            ? "DAILY CHALLENGE"
+            : `${String(detail.rankName).toUpperCase()} · MISSION BRIEFING`;
+
+        const mode = detail.practice ? "Practice mode · no XP" : "XP enabled";
+        const remaining = detail.total - (detail.startIndex || 0);
+
+        const R = 66;
+        const C = 2 * Math.PI * R;
+
+        const overlay = el("div", "cq-overlay", `
+            <div class="cq-brief" role="status" aria-live="assertive">
+                <span class="cq-brief-tag">${tag}</span>
+                <h3></h3>
+                <p>${remaining} question${remaining === 1 ? "" : "s"} · ${mode}</p>
+                <div class="cq-count">
+                    <svg viewBox="0 0 150 150" aria-hidden="true">
+                        <circle class="track" cx="75" cy="75" r="${R}"/>
+                        <circle class="bar" cx="75" cy="75" r="${R}"
+                            stroke-dasharray="${C}" stroke-dashoffset="0"/>
+                    </svg>
+                    <span class="cq-count-num">3</span>
+                </div>
+                <small>CLICK OR PRESS ANY KEY TO SKIP</small>
+            </div>
+        `);
+        overlay.querySelector("h3").textContent = title;
+        modal.appendChild(overlay);
+
+        const num = overlay.querySelector(".cq-count-num");
+        const bar = overlay.querySelector(".bar");
+        const steps = ["3", "2", "1", "GO"];
+        let step = 0;
+        let ended = false;
+        let stepTimer;
+
+        const finish = () => {
+            if (ended) return;
+            ended = true;
+            clearTimeout(stepTimer);
+            document.removeEventListener("keydown", onKey, true);
+            overlay.classList.add("is-leaving");
+            setTimeout(() => overlay.remove(), 280);
+            briefingOpen = false;
+            startTimer();
+            $("#answers .answer")?.focus({ preventScroll: true });
+        };
+
+        const onKey = (e) => {
+            if (e.key === "Escape") return; // let the modal close
+            e.preventDefault();
+            e.stopPropagation();
+            finish();
+        };
+
+        const tick = () => {
+            if (ended) return;
+            num.textContent = steps[step];
+            restartClass(num, "tick");
+            bar.style.transition = step === 0 ? "none" : "stroke-dashoffset 0.6s cubic-bezier(.16,1,.3,1)";
+            bar.style.strokeDashoffset = `${(C * step) / 3}`;
+
+            if (steps[step] === "GO") {
+                Sound.go();
+                stepTimer = setTimeout(finish, 520);
+                return;
+            }
+
+            Sound.tick();
+            step++;
+            stepTimer = setTimeout(tick, 680);
+        };
+
+        overlay.addEventListener("click", finish);
+        document.addEventListener("keydown", onKey, true);
+        setTimeout(tick, 380);
+    }
+
+    /* ---------- Per-question presentation ---------- */
+
+    function decorateQuestion(detail) {
+        const view = $("#question-view");
+        const diff = $("#difficulty");
+        if (diff) diff.dataset.level = String(detail.difficulty || "").toUpperCase();
+
+        $$("#answers .answer").forEach((btn, i) => {
+            btn.style.setProperty("--i", i);
+            if (!btn.querySelector(".cq-kbd")) {
+                const k = el("span", "cq-kbd", String.fromCharCode(65 + i));
+                k.setAttribute("aria-hidden", "true");
+                btn.appendChild(k);
+            }
+        });
+
+        $(".cq-hint")?.classList.remove("cq-hint-used");
+
+        if (view) {
+            view.classList.remove("cq-q-leave");
+            restartClass(view, "cq-q-enter");
+        }
+    }
+
+    /* ---------- Animate the outgoing question before Next ---------- */
+
+    function bindNextTransition() {
+        root.addEventListener("click", (e) => {
+            const next = e.target.closest && e.target.closest("#next");
+            if (!next || next.disabled || bypassNext || REDUCED) return;
+
+            e.stopPropagation();
+            e.preventDefault();
+
+            Sound.click();
+            const view = $("#question-view");
+            view?.classList.remove("cq-q-enter");
+            view?.classList.add("cq-q-leave");
+
+            setTimeout(() => {
+                view?.classList.remove("cq-q-leave");
+                bypassNext = true;
+                next.click();
+                bypassNext = false;
+            }, 210);
+        }, true);
+    }
+
+
+    /* =========================================================
+       GAME EVENTS
+       ========================================================= */
+
+    function bindEvents() {
+
+        root.addEventListener("cq:start", (e) => {
+            const d = e.detail;
+            mission = {
+                total: d.total,
+                results: new Array(d.total).fill(null),
+                times: [],
+                daily: d.daily,
+                startIndex: d.startIndex || 0,
+                bestStreakThisRun: 0
+            };
+            lastStreak = 0;
+
+            buildHud();
+            buildSegments(d.total, d.startIndex || 0);
+            clearResultExtras();
+            briefing(d);
+        });
+
+        root.addEventListener("cq:question", (e) => {
+            const d = e.detail;
+            if (!mission) return;
+
+            $$(".cq-seg").forEach((seg, i) => seg.classList.toggle("is-active", i === d.index && !seg.classList.contains("is-right") && !seg.classList.contains("is-wrong")));
+            setHud({ streak: d.streak, credits: d.credits });
+            lastStreak = d.streak;
+            decorateQuestion(d);
+
+            if (!briefingOpen) startTimer();
+            else stopTimer();
+        });
+
+        root.addEventListener("cq:pick", (e) => {
+            const btn = $(`#answers [data-option="${e.detail.option}"]`);
+            if (!btn) return;
+            const c = centerOf(btn.querySelector(".letter") || btn);
+            if (e.detail.correct) {
+                Sound.select();
+                burst(c.x, c.y, { count: 10, spread: 60 });
+            } else {
+                Sound.wrong();
+            }
+            pop(c.x, c.r.top, `${e.detail.remaining} more to pick`, "is-info");
+        });
+
+        root.addEventListener("cq:answer", (e) => {
+            const d = e.detail;
+            qAnswered = true;
+            stopTimer();
+
+            const elapsed = performance.now() - qStart;
+            if (mission) {
+                mission.results[d.index] = d.correct;
+                mission.times.push(elapsed);
+                if (d.streak > mission.bestStreakThisRun) mission.bestStreakThisRun = d.streak;
+            }
+
+            const seg = segment(d.index);
+            if (seg) {
+                seg.classList.remove("is-active");
+                seg.classList.add(d.correct ? "is-right" : "is-wrong");
+            }
+
+            const panel = $("#quiz");
+            const lastPicked = $(`#answers [data-option="${d.selected[d.selected.length - 1]}"]`);
+            const anchor = lastPicked || $("#answers");
+            const c = anchor ? centerOf(anchor) : { x: innerWidth / 2, y: innerHeight / 2, r: { top: innerHeight / 2 } };
+
+            if (d.correct) {
+                Sound.correct();
+                restartClass(panel, "cq-flash-right");
+                burst(c.x - c.r.width * 0.3 || c.x, c.y, { count: 22, colors: [tok("--cq-green"), tok("--primary"), tok("--cq-blue")], spread: 140 });
+                pop(c.x, c.r.top, d.xp > 0 ? `+${d.xp} XP` : (d.eligible ? "Correct!" : "Correct · practice"));
+
+                const isCombo = d.eligible && d.streak >= 3 && (d.streak === 3 || d.streak % 5 === 0);
+                if (isCombo) {
+                    setTimeout(() => { comboBanner(d.streak); Sound.combo(); }, 260);
+                }
+                if (d.creditEarned) {
+                    setTimeout(() => { pop(c.x + 70, c.r.top - 10, "+1 HINT", "is-info"); Sound.coin(); }, 520);
+                }
+            } else {
+                Sound.wrong();
+                restartClass(panel, "cq-flash-wrong");
+                burst(c.x, c.y, { count: 10, colors: [tok("--cq-red"), tok("--cq-pink")], spread: 70 });
+                pop(c.x, c.r.top, lastStreak >= 3 && d.eligible ? "Streak lost" : "Miss", "is-miss");
+
+                d.correctOptions.forEach(opt => {
+                    const btn = $(`#answers [data-option="${opt}"]`);
+                    btn?.classList.add("cq-reveal");
+                });
+            }
+
+            setHud({ streak: d.streak });
+            lastStreak = d.streak;
+
+            // Speed + XP meta inside the feedback box.
+            const feedback = $("#feedback");
+            if (feedback && !feedback.querySelector(".cq-feedback-meta")) {
+                const secs = elapsed / 1000;
+                const speed = secs <= 6 ? "⚡ LIGHTNING" : secs <= 15 ? "🚀 QUICK" : "🧠 CONSIDERED";
+                const meta = el("div", "cq-feedback-meta");
+                meta.innerHTML = `<span>⏱ ${secs.toFixed(1)}s</span><span>${speed}</span>` +
+                    (d.eligible && d.streak >= 2 ? `<span>🔥 ${d.streak} streak</span>` : "");
+                feedback.appendChild(meta);
+            }
+
+            $("#next")?.focus({ preventScroll: true });
+        });
+
+        root.addEventListener("cq:hint", (e) => {
+            Sound.zap();
+            setHud({ credits: e.detail.credits });
+            $(".cq-hint")?.classList.add("cq-hint-used");
+            const hintBtn = $("#hint-button");
+            if (hintBtn) {
+                const c = centerOf(hintBtn);
+                burst(c.x, c.y, { count: 12, colors: [tok("--cq-gold"), tok("--cq-orange")], spread: 70 });
+                pop(c.x, c.r.top, "−1 credit", "is-info");
+            }
+        });
+
+        root.addEventListener("cq:finish", (e) => {
+            stopTimer();
+            const d = e.detail;
+            enhanceResult(d);
+            Sound.finish(d.strong);
+
+            if (d.rankUp) {
+                setTimeout(() => rankUp(d), 2500);
+            }
+        });
+
+        root.addEventListener("cq:exit", () => {
+            stopTimer();
+            closeOverlays();
+            mission = null;
+        });
+    }
+
+
+    /* =========================================================
+       RESULT SCREEN
+       ========================================================= */
+
+    function clearResultExtras() {
+        $$(".cq-fx-added").forEach(n => n.remove());
+    }
+
+    function grade(pct) {
+        if (pct >= 100) return "S";
+        if (pct >= 80) return "A";
+        if (pct >= 60) return "B";
+        if (pct >= 40) return "C";
+        return "D";
+    }
+
+    function enhanceResult(d) {
+        const result = $("#result");
+        if (!result) return;
+
+        clearResultExtras();
+
+        const pct = d.percentage;
+        const R = 70;
+        const C = 2 * Math.PI * R;
+
+        // Grade ring
+        const ring = el("div", "cq-ring cq-fx-added", `
+            <svg viewBox="0 0 168 168" aria-hidden="true">
+                <defs>
+                    <linearGradient id="cqRingGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" style="stop-color: var(--primary)"/>
+                        <stop offset="55%" style="stop-color: var(--cq-blue)"/>
+                        <stop offset="100%" style="stop-color: var(--accent)"/>
+                    </linearGradient>
+                </defs>
+                <circle class="track" cx="84" cy="84" r="${R}"/>
+                <circle class="bar" cx="84" cy="84" r="${R}"
+                    stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+            </svg>
+            <div class="cq-ring-center">
+                <span class="cq-ring-grade">${grade(pct)}</span>
+                <span class="cq-ring-pct">${pct}% accuracy</span>
+            </div>
+        `);
+        ring.setAttribute("role", "img");
+        ring.setAttribute("aria-label", `Grade ${grade(pct)}, ${pct}% accuracy`);
+
+        // Stars
+        const starsOn = d.perfect ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+        const stars = el("div", "cq-stars cq-fx-added");
+        stars.setAttribute("aria-label", `${starsOn} of 3 stars`);
+        for (let i = 0; i < 3; i++) {
+            const s = el("span", `cq-star${i < starsOn ? " on" : ""}`, ICONS.star);
+            s.style.setProperty("--i", i);
+            stars.appendChild(s);
+        }
+
+        const overline = result.querySelector(".cq-overline");
+        result.insertBefore(ring, overline);
+        result.insertBefore(stars, overline);
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            const bar = ring.querySelector(".bar");
+            bar.style.strokeDashoffset = `${C * (1 - pct / 100)}`;
+        }));
+
+        // Answer review strip
+        if (mission) {
+            const review = el("div", "cq-review cq-fx-added");
+            review.setAttribute("aria-label", "Answer review");
+            mission.results.forEach((r, i) => {
+                const chip = el("span", r === true ? "r" : r === false ? "w" : "n", String(i + 1));
+                chip.style.setProperty("--i", i);
+                chip.title = r === true ? `Question ${i + 1}: correct` : r === false ? `Question ${i + 1}: incorrect` : `Question ${i + 1}: earlier session`;
+                review.appendChild(chip);
+            });
+            $("#result-summary")?.insertAdjacentElement("afterend", review);
+
+            // Extra stat: average answer time
+            const stats = result.querySelector(".cq-result-stats");
+            if (stats && mission.times.length) {
+                const avg = mission.times.reduce((a, b) => a + b, 0) / mission.times.length / 1000;
+                const box = el("div", "cq-fx-added", `<strong>${avg.toFixed(1)}s</strong><span>Avg time</span>`);
+                stats.appendChild(box);
+                stats.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+            }
+        }
+
+        // Count-ups
+        countUp($("#result-score"), pct, { suffix: "%" });
+        countUp($("#result-xp"), d.xp, { prefix: "+" });
+
+        // Sparkle burst behind the ring for strong results
+        if (d.strong) {
+            setTimeout(() => {
+                const c = centerOf(ring);
+                burst(c.x, c.y, { count: 30, colors: [tok("--primary"), tok("--accent"), tok("--cq-gold"), tok("--cq-green")], spread: 190 });
+            }, 900);
+        }
+    }
+
+
+    /* =========================================================
+       RANK-UP OVERLAY
+       ========================================================= */
+
+    function rankUp(d) {
+        if (!modal || !root.classList.contains("cq-in-mission")) return;
+        closeOverlays();
+
+        const overlay = el("div", "cq-overlay", `
+            <div class="cq-rankup" role="dialog" aria-modal="true" aria-label="Rank unlocked">
+                <div class="cq-rankup-rays" aria-hidden="true"></div>
+                <div class="cq-rankup-emblem">${d.newRankSvg || ""}</div>
+                <div class="cq-rankup-kicker">RANK UNLOCKED · LEVEL ${d.newRankIndex + 1}</div>
+                <h3></h3>
+                <p></p>
+                <button type="button" class="cq-primary">Claim rank</button>
+            </div>
+        `);
+        overlay.style.setProperty("--rc", d.newRankColor || "#2ee6d6");
+        overlay.querySelector("h3").textContent = d.newRankName;
+        overlay.querySelector("p").textContent = d.newRankTitle
+            ? `New career title: ${d.newRankTitle}. Tougher scenarios await.`
+            : "Tougher scenarios await. Keep building your expertise.";
+
+        const close = () => {
+            overlay.classList.add("is-leaving");
+            setTimeout(() => overlay.remove(), 280);
+        };
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay || e.target.closest("button")) close();
+        });
+
+        modal.appendChild(overlay);
+        Sound.levelUp();
+
+        setTimeout(() => {
+            const emblem = overlay.querySelector(".cq-rankup-emblem");
+            if (emblem) {
+                const c = centerOf(emblem);
+                burst(c.x, c.y, { count: 40, colors: [d.newRankColor || tok("--primary"), tok("--accent"), tok("--cq-gold")], spread: 240 });
+            }
+        }, 500);
+
+        overlay.querySelector("button")?.focus({ preventScroll: true });
+    }
+
+
+    /* =========================================================
+       KEYBOARD SHORTCUTS
+       ========================================================= */
+
+    function bindKeyboard() {
+        document.addEventListener("keydown", (e) => {
+            if (!modal?.classList.contains("is-open")) return;
+            if (!root.classList.contains("cq-in-mission") || briefingOpen) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            const tag = (e.target.tagName || "").toLowerCase();
+            if (tag === "input" || tag === "textarea" || tag === "select") return;
+            if (modal.querySelector(".cq-overlay")) return;
+
+            const questionVisible = !$("#question-view")?.classList.contains("hidden");
+            const key = e.key.toLowerCase();
+
+            if (questionVisible) {
+                let idx = -1;
+                if (/^[a-e]$/.test(key)) idx = key.charCodeAt(0) - 97;
+                else if (/^[1-5]$/.test(key)) idx = Number(key) - 1;
+
+                if (idx >= 0) {
+                    const btn = $$("#answers .answer")[idx];
+                    if (btn && !btn.disabled) {
+                        e.preventDefault();
+                        btn.click();
+                    }
+                    return;
+                }
+
+                if (key === "h") {
+                    const hint = $("#hint-button");
+                    if (hint && !hint.disabled) {
+                        e.preventDefault();
+                        hint.click();
+                    }
+                    return;
+                }
+            }
+
+            if (key === "enter" || key === "arrowright") {
+                // Let Enter activate a focused button natively.
+                if (key === "enter" && tag === "button" && e.target.id !== "next") return;
+
+                const target = questionVisible ? $("#next") : $("#continue");
+                if (target && !target.disabled && (questionVisible || key === "enter")) {
+                    e.preventDefault();
+                    target.click();
+                }
+            }
+        });
+    }
+
+
+    /* =========================================================
+       BOOT — wait for the component to be injected by main.js
+       ========================================================= */
+
+    function tryBoot() {
+        const found = document.getElementById("cyberquiz-root");
+        if (!found || found.dataset.fxReady === "true") return !!found;
+        root = found;
+        root.dataset.fxReady = "true";
+        setup();
+        return true;
+    }
+
+    function boot() {
+        if (tryBoot()) return;
+        const observer = new MutationObserver(() => {
+            if (tryBoot()) observer.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+    } else {
+        boot();
+    }
+
+})();

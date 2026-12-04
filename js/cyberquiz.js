@@ -23,6 +23,16 @@ export function initCyberQuiz() {
     // Find elements belonging to CyberQuizzy only.
     const $ = id => root.querySelector(`#${id}`);
 
+    // Broadcast game events for the visual/sound layer (js/cyberquiz-fx.js).
+    // Listeners only react; they never change scores or progress.
+    const emit = (name, detail = {}) => {
+        try {
+            root.dispatchEvent(new CustomEvent(`cq:${name}`, { detail }));
+        } catch (error) {
+            console.warn('[CyberQuizzy] event error', error);
+        }
+    };
+
     // ========================================
     // AVAILABLE CAREER ROLES
     // ========================================
@@ -1236,6 +1246,18 @@ export function initCyberQuiz() {
                 : RANKS[rankNumber].name.toUpperCase()
             }${ROLE === 'generalist' ? '' : ` · ${ROLE.toUpperCase()}`} MISSION`;
 
+        emit('start', {
+            daily,
+            total: mission.length,
+            startIndex: index,
+            rankIndex: rankNumber,
+            rankName: RANKS[rankNumber].name,
+            rankColor: RANKS[rankNumber].color,
+            role: ROLE,
+            roleTitle: getCareerTitle(rankNumber, ROLE),
+            practice: !missionRewardEligible && !daily
+        });
+
         renderQuestion();
 
         $('quiz').scrollIntoView({
@@ -1440,6 +1462,16 @@ export function initCyberQuiz() {
             state.credits > 0
                 ? 'Spend 1 credit to reveal a clue or remove two incorrect options.'
                 : 'No hint credits left. Earn more by completing missions.';
+
+        emit('question', {
+            index,
+            total: mission.length,
+            type: question.type || 'single',
+            difficulty: question.difficulty,
+            topic: question.topic,
+            credits: state.credits,
+            streak: state.streak
+        });
     }
 
     /* =====================================================
@@ -1483,7 +1515,14 @@ export function initCyberQuiz() {
             }
     
             // Wait until the required number of options is selected.
-            if (selected.length < question.correct.length) return;
+            if (selected.length < question.correct.length) {
+                emit('pick', {
+                    option: optionNumber,
+                    correct: isCorrectOption,
+                    remaining: question.correct.length - selected.length
+                });
+                return;
+            }
     
             // The answer is correct only if all correct options were selected.
             const correct =
@@ -1575,6 +1614,9 @@ export function initCyberQuiz() {
         const eligibleForRewards =
             missionRewardEligible &&
             question.rank === missionRank;
+
+        let answerXP = 0;
+        const creditsBefore = state.credits;
         
         if (correct) {
             sessionCorrect++;
@@ -1620,6 +1662,7 @@ export function initCyberQuiz() {
         
                 state.xp += earned;
                 sessionXP += earned;
+                answerXP = earned;
 
                 /*
                 $('feedback').textContent =
@@ -1671,6 +1714,20 @@ export function initCyberQuiz() {
         ) {
             state.credits = Math.min(9, state.credits + 1);
         }
+
+        emit('answer', {
+            correct,
+            xp: answerXP,
+            eligible: eligibleForRewards,
+            streak: state.streak,
+            creditEarned: state.credits > creditsBefore,
+            index,
+            total: mission.length,
+            selected: [...selectedOptions],
+            correctOptions: Array.isArray(question.correct)
+                ? [...question.correct]
+                : [question.correct]
+        });
 
         // Save Daily Challenge progress for resuming later.
         if (mode === 'daily') {
@@ -1740,6 +1797,8 @@ export function initCyberQuiz() {
     
         saveState();
         updateUI();
+
+        emit('hint', { credits: state.credits });
     }
 
 
@@ -1927,6 +1986,23 @@ export function initCyberQuiz() {
        
         const currentRankIndex = rankIndex();
         const hasStarted = state.startedRanks?.includes(currentRankIndex) ?? false;
+
+        emit('finish', {
+            percentage,
+            xp: sessionXP,
+            bonus,
+            correct: sessionCorrect,
+            total: mission.length,
+            perfect: isPerfect,
+            strong: isStrong,
+            daily: mode === 'daily',
+            rankUp: currentRankIndex > missionRank && !hasStarted,
+            newRankIndex: currentRankIndex,
+            newRankName: RANKS[currentRankIndex].name,
+            newRankColor: RANKS[currentRankIndex].color,
+            newRankSvg: RANKS[currentRankIndex].svg,
+            newRankTitle: getCareerTitle(currentRankIndex, ROLE)
+        });
 
         // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
         if (currentRankIndex > missionRank && !hasStarted) {
@@ -2385,6 +2461,7 @@ export function initCyberQuiz() {
 
     $('exit').addEventListener('click', () => {
         $('quiz').classList.add('hidden');
+        emit('exit', { reason: 'exit' });
 
         $('journey').scrollIntoView({
             behavior: 'smooth'
@@ -2393,6 +2470,7 @@ export function initCyberQuiz() {
 
     $('continue').addEventListener('click', () => {
         $('quiz').classList.add('hidden');
+        emit('exit', { reason: 'continue' });
 
         $('journey').scrollIntoView({
             behavior: 'smooth'
