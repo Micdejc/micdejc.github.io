@@ -733,6 +733,10 @@ export function initCyberQuiz() {
         careerStart.addEventListener('click', () => {
             if (!ROLE) return;
 
+            // Stop career description animation
+            document.querySelector('.cq-career-description')
+                ?.classList.add('cq-career-started');
+
             state.role = ROLE;
             saveState();
             showQuizInterface();
