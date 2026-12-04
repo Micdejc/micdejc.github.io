@@ -8,6 +8,8 @@
  *   no type: single answer, 4 options, correct is one index
  *   exhibit: plain text with line breaks (log excerpt, configuration, policy line, code snippet, table or command output);
  *            tables use " | " between columns on every line, with a header row first;
+ *            prose (emails, messages, notes, quoted text) is written one sentence per line; code, logs,
+ *            configuration, DNS records and list items are kept line for line as they would appear;
  *            story questions (topic prefix "Story") hold a short narrative of 40-90 words, written one
  *            sentence per line (list items and timestamped log lines stay whole, one per line); the answer
  *            depends on noticing specific details in it (attention-to-detail questions)
@@ -3153,7 +3155,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 421, rank: 3, role: "pentest", topic: "Containment Playbook Exhibit", difficulty: "EXPERT",
-    exhibit: "Playbook: Suspected malware on endpoint\n1. Confirm alert\n2. Disconnect host from the network\n3. Re-image the host\n4. Close the ticket\nOwners: SOC L2. Escalation: none defined",
+    exhibit: "Playbook: Suspected malware on endpoint\n1. Confirm alert\n2. Disconnect host from the network\n3. Re-image the host\n4. Close the ticket\nOwners: SOC L2.\nEscalation: none defined",
     q: "What is the main weakness in this containment playbook?",
     options: ["It lists the contact details of the incident team members for every shift of the week","No step to preserve evidence before isolating hosts","It names decision makers for isolation, and defines how serious each incident level is","It defines severity levels"],
     correct: 1, why: "Evidence preservation should be built into containment.",
@@ -10172,7 +10174,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1390, rank: 2, role: "digital-forensics", topic: "Privacy and Data Protection", difficulty: "ADVANCED",
-    exhibit: "Scene note 11:20: Server found with suspicious process. Technician rebooted to 'clear the problem' at 11:35.\nMemory image: not captured\nDisk image: taken 14:10 after reboot",
+    exhibit: "Scene note 11:20: Server found with suspicious process.\nTechnician rebooted to 'clear the problem' at 11:35.\nMemory image: not captured\nDisk image: taken 14:10 after reboot",
     q: "What is the concern in this evidence note?",
     options: ["Volatile data was lost because the machine was rebooted before collection","A custody form was completed","The memory image was hashed, and stored securely with its hash recorded in the case notes","A write blocker was used for the disk"],
     correct: 0, why: "The technician rebooted the server at 11:35 before memory was captured, so volatile data such as running processes and connections was lost.",
@@ -10734,7 +10736,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1467, rank: 4, role: "digital-forensics", topic: "Cloud Provider Response Exhibit", difficulty: "EXPERT",
-    exhibit: "Reply from provider (2025-11-10): 'We retain management API logs for 30 days. Requests for earlier periods cannot be fulfilled.'\nIncident start (estimated): 2025-08-14\nCustomer-held audit trail: not enabled",
+    exhibit: "Reply from provider (2025-11-10): 'We retain management API logs for 30 days.\nRequests for earlier periods cannot be fulfilled.'\nIncident start (estimated): 2025-08-14\nCustomer-held audit trail: not enabled",
     q: "What does this provider reply imply for the case?",
     options: ["All logs are kept for ten years and can be supplied","The logs are public","Logs older than 30 days are no longer available","The provider has no logs"],
     correct: 2, why: "Short provider retention limits what can be recovered.",
@@ -11018,7 +11020,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1506, rank: 1, role: "generalist", topic: "Phishing Triage", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: IT Support <support@company-security.example>\nSUBJECT: Urgent: Your account will be suspended\n\nYour mailbox will be disabled within 30 minutes. Verify your account immediately using the link below to avoid losing access.\n\nLINK: https://company-security.example/verify",
+    exhibit: "FROM: IT Support <support@company-security.example>\nSUBJECT: Urgent: Your account will be suspended\n\nYour mailbox will be disabled within 30 minutes.\nVerify your account immediately using the link below to avoid losing access.\n\nLINK: https://company-security.example/verify",
     q: "What is the safest response to this email?",
     options: ["Click the link because the message appears to come from the IT Support team","Verify the request through a trusted IT channel and report the email","Reply with your password to confirm your identity","Forward the message to colleagues to check whether they also received it"],
     correct: 1, why: "Urgency and threats of account suspension are common phishing tactics. Verify the request independently and report the suspicious message.",
@@ -11026,7 +11028,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1507, rank: 1, role: "generalist", topic: "Payroll Phishing", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Payroll Team <payroll@company-payroll.example>\nSUBJECT: Action required: Salary payment issue\n\nWe could not process your latest salary payment. Open the attached document and enter your employee login details to release your payment.",
+    exhibit: "FROM: Payroll Team <payroll@company-payroll.example>\nSUBJECT: Action required: Salary payment issue\n\nWe could not process your latest salary payment.\nOpen the attached document and enter your employee login details to release your payment.",
     q: "Which is the strongest warning sign in this message?",
     options: ["It mentions payroll and a problem with processing a salary payment","It was received during normal working hours on a weekday morning","It refers to a payment issue affecting the employee's latest salary","It asks for login details through an unexpected attachment"],
     correct: 3, why: "Unexpected attachments that request credentials can be used to steal login details. Verify the issue with payroll through a trusted channel.",
@@ -11034,7 +11036,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1508, rank: 1, role: "generalist", topic: "Document-Sharing Phishing", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Cloud Storage <sharing@cloud-files.example>\nSUBJECT: A document has been shared with you\n\nA colleague has shared a confidential document. Sign in immediately to review it. The document will be deleted in 10 minutes.\n\nLINK: https://cloud-files.example/document",
+    exhibit: "FROM: Cloud Storage <sharing@cloud-files.example>\nSUBJECT: A document has been shared with you\n\nA colleague has shared a confidential document.\nSign in immediately to review it.\nThe document will be deleted in 10 minutes.\n\nLINK: https://cloud-files.example/document",
     q: "What should you do before opening the shared document?",
     options: ["Verify the sharing request through a trusted channel","Sign in immediately to stop the document being deleted","Disable your browser's security protections so the page loads","Enter your credentials because the email mentions a colleague"],
     correct: 0, why: "Unexpected document-sharing messages can be used to steal credentials. Verify the request and access the service through its known official address.",
@@ -11042,7 +11044,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1509, rank: 2, role: "generalist", topic: "Business Email Compromise", difficulty: "ADVANCED",
-    exhibit: "FROM: Managing Director <director@company-payments.example>\nSUBJECT: Confidential: Urgent supplier payment\n\nI am in a meeting and cannot take calls. Please transfer £8,750 to the supplier account below today. Keep this confidential until the payment is complete.",
+    exhibit: "FROM: Managing Director <director@company-payments.example>\nSUBJECT: Confidential: Urgent supplier payment\n\nI am in a meeting and cannot take calls.\nPlease transfer £8,750 to the supplier account below today.\nKeep this confidential until the payment is complete.",
     q: "What is the most appropriate action?",
     options: ["Make the transfer because the request appears to come from a senior executive","Reply to the same email asking whether the payment is really urgent","Transfer a smaller amount first to test whether the account is genuine","Follow payment verification procedures using an independent channel"],
     correct: 3, why: "Business email compromise exploits authority, urgency and secrecy. Verify payment requests independently and follow the organisation's approval procedures.",
@@ -11050,7 +11052,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1510, rank: 2, role: "generalist", topic: "Credential Theft", difficulty: "ADVANCED",
-    exhibit: "FROM: Security Notifications <alerts@account-protection.example>\nSUBJECT: Unusual sign-in detected\n\nWe detected an unfamiliar sign-in to your account. Use the link below to review the activity and secure your account. If you do not act now, access may be restricted.\n\nLINK: https://account-protection.example/review",
+    exhibit: "FROM: Security Notifications <alerts@account-protection.example>\nSUBJECT: Unusual sign-in detected\n\nWe detected an unfamiliar sign-in to your account.\nUse the link below to review the activity and secure your account.\nIf you do not act now, access may be restricted.\n\nLINK: https://account-protection.example/review",
     q: "How should you investigate this notification safely?",
     options: ["Open the link and enter your password so the alert page can confirm the activity","Go to the service through its official app or website and review activity","Ignore every account security notification because most are fake","Send your password to the sender so they can investigate the sign-in"],
     correct: 1, why: "Security alerts can be genuine or fraudulent. Avoid unexpected links and check your account using the official app or a known website address.",
@@ -11817,7 +11819,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1618, rank: 1, role: "generalist", topic: "Malicious Documents", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Accounts <invoices@supplier-billing.example>\nSUBJECT: Overdue invoice\n\nPlease see the attached invoice. If the document appears blank, click 'Enable Content' to view it.",
+    exhibit: "FROM: Accounts <invoices@supplier-billing.example>\nSUBJECT: Overdue invoice\n\nPlease see the attached invoice.\nIf the document appears blank, click 'Enable Content' to view it.",
     q: "Why is the instruction to 'Enable Content' a warning sign?",
     options: ["It is always required before any document can be read safely on any computer","It only changes how the document looks on screen","Enabling content can let embedded macros run and fetch more malware","It automatically scans the file for known threats first"],
     correct: 2, why: "Malicious documents often rely on macros or active content to execute code once the user enables it.",
@@ -12438,7 +12440,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1705, rank: 1, role: "generalist", topic: "Email Header Analysis", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Parcel Service <noreply@parcel-delivery.example>\nREPLY-TO: refunds@mail-collect.example\nSUBJECT: Redelivery fee required\nRECEIVED-FROM: mail.shipping-update.example (203.0.113.45)\nSPF: fail (smtp.mailfrom=billing@shipping-update.example)\nDKIM: none\nDMARC: fail (p=none, header.from=parcel-delivery.example)\n\nYour parcel could not be delivered. Pay a £1.99 redelivery fee within 24 hours.\n\nLINK: https://parcel-fee.example/pay",
+    exhibit: "FROM: Parcel Service <noreply@parcel-delivery.example>\nREPLY-TO: refunds@mail-collect.example\nSUBJECT: Redelivery fee required\nRECEIVED-FROM: mail.shipping-update.example (203.0.113.45)\nSPF: fail (smtp.mailfrom=billing@shipping-update.example)\nDKIM: none\nDMARC: fail (p=none, header.from=parcel-delivery.example)\n\nYour parcel could not be delivered.\nPay a £1.99 redelivery fee within 24 hours.\n\nLINK: https://parcel-fee.example/pay",
     q: "Based on these message headers, what is the best assessment?",
     options: ["Legitimate, because the display name and From address appear to belong to the parcel service","Legitimate but low risk, because the DMARC policy is none so the message was accepted","Likely spoofed: SPF and DMARC failed, there is no DKIM and the Reply-To differs","Cannot be assessed unless someone opens the attachment"],
     correct: 2, why: "SPF and DMARC failures, no DKIM signature and a Reply-To on an unrelated domain point to a spoofed message. A p=none policy only means the failure was not enforced.",
@@ -12502,7 +12504,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1713, rank: 1, role: "generalist", topic: "Deceptive Link Domains", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Microsoft 365 Team <no-reply@m365-notify.example>\nSUBJECT: Password expires today\n\nYour password expires in 2 hours. Select the link below to keep your current password.\n\nLINK TEXT: https://login.microsoftonline.com\nLINK TARGET: https://login.microsoftonline.com.secure-verify.example/session",
+    exhibit: "FROM: Microsoft 365 Team <no-reply@m365-notify.example>\nSUBJECT: Password expires today\n\nYour password expires in 2 hours.\nSelect the link below to keep your current password.\n\nLINK TEXT: https://login.microsoftonline.com\nLINK TARGET: https://login.microsoftonline.com.secure-verify.example/session",
     q: "Why is the link in this email dangerous even though the visible text shows a genuine Microsoft address?",
     options: ["The registered domain is secure-verify.example; the Microsoft name is only a subdomain","The visible text is too short to be a valid address, so the browser will block the page automatically","Links inside emails always download a file instead of opening a web page","The link uses HTTPS, and HTTPS pages are always fake"],
     correct: 0, why: "The part of the address just before the final domain suffix decides who controls the site. Here that is secure-verify.example, not Microsoft.",
@@ -13085,7 +13087,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1788, rank: 4, role: "generalist", topic: "Legacy ERP Risk Options", difficulty: "EXPERT",
-    exhibit: "RISK: legacy ERP (end of life) with internet-facing portal. Likelihood: high. Impact: £4m.\nOPTION 1: replace ERP, £2.5m, 18 months\nOPTION 2: WAF, segmentation and monitoring, £300k, 3 months (likelihood falls to medium)\nOPTION 3: cyber insurance, £120k a year (excludes unpatched systems)",
+    exhibit: "RISK: legacy ERP (end of life) with internet-facing portal.\nLikelihood: high.\nImpact: £4m.\nOPTION 1: replace ERP, £2.5m, 18 months\nOPTION 2: WAF, segmentation and monitoring, £300k, 3 months (likelihood falls to medium)\nOPTION 3: cyber insurance, £120k a year (excludes unpatched systems)",
     q: "What is the BEST recommendation to the board?",
     options: ["Accept the risk and wait until the replacement budget has been approved","Apply the interim controls now and fund the replacement on a roadmap","Fund the replacement as the single action and add interim controls only if it is delayed","Buy the insurance policy and treat the risk as fully transferred"],
     correct: 1, why: "Replacing the ERP is the right long-term answer, but it leaves the exposure unaddressed for 18 months. Interim controls reduce likelihood now at modest cost. The insurance excludes unpatched systems, so it does not transfer this risk.",
@@ -13093,7 +13095,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1789, rank: 4, role: "generalist", topic: "Data Extortion Response", difficulty: "EXPERT",
-    exhibit: "FROM: Data Broker <x7q2@anon-mail.example>\nSUBJECT: Your customer database\n\nWe hold your customer database. Pay 20 BTC within 72 hours or we publish it. Proof attached: 50 records.\n\nATTACHMENT: sample_50.csv",
+    exhibit: "FROM: Data Broker <x7q2@anon-mail.example>\nSUBJECT: Your customer database\n\nWe hold your customer database.\nPay 20 BTC within 72 hours or we publish it.\nProof attached: 50 records.\n\nATTACHMENT: sample_50.csv",
     q: "What is the BEST first step after receiving this extortion email?",
     options: ["Pay quickly to avoid publication of the data and the reputational and regulatory damage that would follow for the whole company","Ignore the message because it is probably a bluff","Verify the sample against your data and escalate to the crisis team and legal counsel","Start the incident process: verify the sample, preserve evidence, close the access path and involve legal and law enforcement"],
     correct: 3, why: "Verifying the sample and escalating are both right, but the extortion claim implies an unknown access path that may still be open. The full incident process also preserves evidence and engages law enforcement.",
@@ -13185,7 +13187,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1801, rank: 0, role: "generalist", topic: "Smishing Delivery Fee", difficulty: "BEGINNER",
-    exhibit: "SMS FROM: +44 7700 900123\nRoyal Parcel: your parcel is on hold. Pay a £1.45 fee within 12 hours at https://royalparcel-redeliver.example or it will be returned.",
+    exhibit: "SMS FROM: +44 7700 900123\nRoyal Parcel: your parcel is on hold.\nPay a £1.45 fee within 12 hours at https://royalparcel-redeliver.example or it will be returned.",
     q: "What should you do with this text message?",
     options: ["Do not tap the link; check the parcel through the carrier's official app, because the link may be fake","Tap the link and pay quickly because the fee is small","Forward the text to friends so that they can pay too","Reply STOP so that the sender removes your number"],
     correct: 0, why: "Unexpected delivery-fee texts are a common scam. Tapping the link or replying confirms a live number, so check delivery through the carrier's own app or site.",
@@ -13221,7 +13223,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1806, rank: 0, role: "generalist", topic: "Fake Support Pop-up", difficulty: "BEGINNER",
-    exhibit: "BROWSER POP-UP\nWARNING! Your computer is infected with 7 viruses.\nCall Microsoft Support now: 0800 000 1234\nDo not close this window.",
+    exhibit: "BROWSER POP-UP\nWARNING!\nYour computer is infected with 7 viruses.\nCall Microsoft Support now: 0800 000 1234\nDo not close this window.",
     q: "What should you do when you see this message?",
     options: ["Click 'Scan now' inside the pop-up","Call the number immediately","Allow the caller remote access so that they can fix the problem, as real support staff would ask","Close the browser without calling the number, then tell IT, because the warning is a scam"],
     correct: 3, why: "Pop-ups that claim your computer is infected and give a phone number are scams designed to get remote access or payment. Close the window and report it.",
@@ -13632,7 +13634,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 1864, rank: 1, role: "generalist", topic: "Reply-Chain Bank Details", difficulty: "INTERMEDIATE",
-    exhibit: "FROM: Maria Costa <m.costa@suppIier-ltd.example>\nSUBJECT: RE: RE: Invoice 5521 - updated bank details\n\nHi, please see the amended invoice attached. Our bank has changed, so please use the account below for today's payment.\n\nSort code 20-45-87   Account 31209988",
+    exhibit: "FROM: Maria Costa <m.costa@suppIier-ltd.example>\nSUBJECT: RE: RE: Invoice 5521 - updated bank details\n\nHi, please see the amended invoice attached.\nOur bank has changed, so please use the account below for today's payment.\n\nSort code 20-45-87   Account 31209988",
     q: "What is the BEST action?",
     options: ["Pay as requested because the email is part of an existing thread","Hold the payment and escalate to your manager and finance control","Verify the change by calling the supplier on a number held on file, then follow the payment-change procedure","Pay half to the old account and half to the new one"],
     correct: 2, why: "Holding the payment and escalating is sensible, but the change still has to be verified through an independent, known contact. The sender domain also uses a capital I in place of a lower-case l.",
@@ -14661,7 +14663,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2004, rank: 0, role: "generalist", topic: "New Device Sign-in Alert", difficulty: "BEGINNER",
-    exhibit: "FROM: Security <no-reply@accounts.company.example>\nSUBJECT: New sign-in to your account\n\nWe noticed a sign-in from Chrome on Windows in Madrid, Spain at 03:12.\nIf this was you, no action is needed. If not, secure your account here:\nhttps://accounts.company.example/security",
+    exhibit: "FROM: Security <no-reply@accounts.company.example>\nSUBJECT: New sign-in to your account\n\nWe noticed a sign-in from Chrome on Windows in Madrid, Spain at 03:12.\nIf this was you, no action is needed.\nIf not, secure your account here:\nhttps://accounts.company.example/security",
     q: "You are in the UK and did not sign in from Spain. What should you do?",
     options: ["Wait to see whether it happens again, before doing anything","Go to the account through your usual route","Reply asking them to cancel the sign-in, and wait for an answer","Ignore it as the message says no action is needed"],
     correct: 1, why: "A sign-in you did not make suggests someone has your password, so act at once, using your own route and not the link in the message.",
@@ -14719,7 +14721,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2012, rank: 0, role: "generalist", topic: "Fake Job Offer", difficulty: "BEGINNER",
-    exhibit: "LINKEDIN MESSAGE\nFROM: Talent Team (Brightpath Global)\n\nHi, we reviewed your profile. We have a remote role paying £6,500 a month, no interview needed.\nTo start, send a photo of your passport and your bank details to hr-recruit@careers-offer.example today.",
+    exhibit: "LINKEDIN MESSAGE\nFROM: Talent Team (Brightpath Global)\n\nHi, we reviewed your profile.\nWe have a remote role paying £6,500 a month, no interview needed.\nTo start, send a photo of your passport and your bank details to hr-recruit@careers-offer.example today.",
     q: "What is the safest response to this message?",
     options: ["Ask them to phone you and give them your number, and they can explain","Send nothing, check the company on its official site","Send a photo of your passport as the pay is high, then ask for a contract","Send only your bank details and keep the passport back"],
     correct: 1, why: "Unsolicited offers that quickly ask for identity documents and bank details are a common route to identity theft and fraud.",
@@ -14946,7 +14948,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2044, rank: 0, role: "generalist", topic: "Unknown Vendor Invoice", difficulty: "BEGINNER",
-    exhibit: "FROM: Accounts <accounts@brightpay-services.example>\nSUBJECT: Invoice 88213 overdue\n\nPlease find the overdue invoice attached. Pay today to avoid a late fee of £45.\n\nATTACHMENT: Invoice_88213.html",
+    exhibit: "FROM: Accounts <accounts@brightpay-services.example>\nSUBJECT: Invoice 88213 overdue\n\nPlease find the overdue invoice attached.\nPay today to avoid a late fee of £45.\n\nATTACHMENT: Invoice_88213.html",
     q: "You do not recognise this supplier. What should you do?",
     options: ["Reply asking which colleague ordered the service, and you can confirm it","Pay a small amount to settle any doubt, while you check","Open the attachment to see what the invoice is for, in a protected view","Leave the attachment unopened and report the email"],
     correct: 3, why: "An unexpected invoice from an unknown supplier with a web-page attachment is a common lure; opening it or paying could expose credentials or money.",
@@ -15068,7 +15070,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2061, rank: 0, role: "generalist", topic: "Password-Protected ZIP Attachment", difficulty: "BEGINNER",
-    exhibit: "FROM: Remittance <noreply@payments-notice.example>\nSUBJECT: Remittance advice\n\nPlease see the attached remittance advice.\nThe file is protected for your security. Password: 4471\n\nATTACHMENT: remittance.zip",
+    exhibit: "FROM: Remittance <noreply@payments-notice.example>\nSUBJECT: Remittance advice\n\nPlease see the attached remittance advice.\nThe file is protected for your security.\nPassword: 4471\n\nATTACHMENT: remittance.zip",
     q: "Why is a password-protected ZIP file from an unknown sender a warning sign?",
     options: ["A password makes a file safe to open","ZIP files can only contain pictures","Senders always give the password in a second email","The password can stop email scanners from inspecting the contents"],
     correct: 3, why: "Attackers protect archives with passwords so that security scanners cannot inspect them, then give the password in the message.",
@@ -15373,7 +15375,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2104, rank: 1, role: "generalist", topic: "Executive Gift Card Request", difficulty: "INTERMEDIATE",
-    exhibit: "From: Martin Cole (CFO) <m.cole.office@mail-gtw.com>\nTo: Finance Assistant\nSubject: Quick favour\n\nI'm in a meeting; buy $2,000 in gift cards and send me the codes. Keep it quiet.",
+    exhibit: "From: Martin Cole (CFO) <m.cole.office@mail-gtw.com>\nTo: Finance Assistant\nSubject: Quick favour\n\nI'm in a meeting; buy $2,000 in gift cards and send me the codes.\nKeep it quiet.",
     q: "The CFO emails, 'I'm in a meeting; buy $2,000 in gift cards and send me the codes. Keep it quiet.' What is the BEST response?",
     options: ["Buy the cards and ask for reimbursement","Buy a smaller amount first, to see what happens","Verify by phone using a known number","Reply to the email asking if it is really them"],
     correct: 2, why: "Replying to the same address can reach the attacker, so verification must use a separate known channel and the attempt should be reported.",
@@ -18342,7 +18344,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2514, rank: 0, role: "generalist", topic: "Acronym: DoS (D)", difficulty: "BEGINNER",
-    exhibit: "Monitoring alert: web-01 receiving 48,000 requests/s from 3,200 sources; service unavailable to users. Alert type: DoS",
+    exhibit: "Monitoring alert: web-01 receiving 48,000 requests/s from 3,200 sources; service unavailable to users.\nAlert type: DoS",
     q: "In the acronym DoS, what does the letter 'D' stand for?",
     options: ["Delivery","Data","Denial","Detection"],
     correct: 2, why: "A denial of service attack aims to make a service unavailable.",
@@ -18563,7 +18565,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 2544, rank: 2, role: "generalist", topic: "Risk and Resilience Basics", difficulty: "ADVANCED",
-    exhibit: "Support contract excerpt: 'Critical incidents will receive a first response within 30 minutes. Service availability target 99.9%.' (document type: SLA)",
+    exhibit: "Support contract excerpt: 'Critical incidents will receive a first response within 30 minutes.\nService availability target 99.9%.' (document type: SLA)",
     q: "A cloud provider's contract promises 99.9% uptime. What does this allow the customer to expect?",
     options: ["About 43 minutes of downtime a month before the commitment is missed, with remedies defined in the agreement","Compensation for any security incident","About 9 hours of downtime a month","No downtime at all"],
     correct: 0, why: "99.9% allows about 43 minutes of downtime in a 30-day month before the commitment is missed, with remedies defined in the agreement. It does not cover security incidents.",
@@ -31161,7 +31163,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4300, rank: 0, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTest log 10:20: latency noticed, tester paused, client contact called, resumed at 10:50\nRetest result: 'Fixed' based on a version banner; no functional check recorded\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only",
+    exhibit: "Finding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTest log 10:20: latency noticed, tester paused, client contact called, resumed at 10:50\nRetest result: 'Fixed' based on a version banner; no functional check recorded\nRules of engagement: Scope 10.0.0.0/24.\nTester log: scanned 10.0.0.0/24 only",
     q: "Pre-launch assessment for the HR team. Which entry in the exhibit is the strongest red flag?",
     options: ["A well evidenced finding naming the asset","Scanning only the agreed range","A pause and call when latency appeared","A fix confirmed only from a banner"],
     correct: 3, why: "Banners can mislead. The other entries look routine.",
@@ -31169,7 +31171,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4301, rank: 0, role: "pentest", type: "multiple-select", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24. Tester log: scanned 10.0.5.0/24 (not in scope)\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24.\nTester log: scanned 10.0.5.0/24 (not in scope)\nRules of engagement: Scope 10.0.0.0/24.\nTester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
     q: "Post-incident review for the product team. Which TWO entries in the exhibit are red flags?",
     options: ["A critical finding with no evidence or asset named","A summary matching the findings","Scanning only the agreed range","A fix verified by inspection and retry","Scanning a network outside the agreed scope"],
     correct: [0,4], why: "Vague findings cannot be verified or fixed. Out-of-scope testing breaches authorisation.",
@@ -31235,7 +31237,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4310, rank: 0, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Test log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nScoping notes: provider permission obtained and attached for SaaS testing\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only",
+    exhibit: "Test log 14:05: production DB latency 12s after tester scan; testing continues, client not told\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nScoping notes: provider permission obtained and attached for SaaS testing\nRules of engagement: Scope 10.0.0.0/24.\nTester log: scanned 10.0.0.0/24 only",
     q: "Onboarding check for the procurement team. Which entry in the exhibit is the strongest red flag?",
     options: ["A well evidenced finding naming the asset","Scanning only the agreed range","Provider permission obtained before testing began, as the provider requires","Continuing after production slowed without telling the client"],
     correct: 3, why: "Safety stop conditions ignored. The other entries look routine.",
@@ -31354,7 +31356,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4326, rank: 1, role: "pentest", type: "true-false", topic: "Red Flag: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Evidence handling: files stored in encrypted container, client retention 90 days\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)",
+    exhibit: "Evidence handling: files stored in encrypted container, client retention 90 days\nRules of engagement: Scope 10.0.0.0/24.\nTester log: scanned 10.0.0.0/24 only\nFinding F-04: Critical - 'Server is insecure' (no evidence, no asset named)",
     q: "True or false: the entry described as \"scanning only the agreed range\" is a red flag.",
     options: ["False","True"],
     correct: 0, why: "Scanning only the agreed range (10.0.0.0/24) is within scope, so it is not a red flag.",
@@ -31369,7 +31371,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4328, rank: 1, role: "pentest", topic: "Red Flag: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24. Tester log: scanned 10.0.5.0/24 (not in scope)\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
+    exhibit: "Executive summary: 3 High findings with themes and recommended priorities\nRules of engagement: Scope = 10.0.0.0/24.\nTester log: scanned 10.0.5.0/24 (not in scope)\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully",
     q: "Post-incident review for the logistics team. Which entry in the exhibit is the strongest red flag?",
     options: ["A fix verified by inspection and retry","Scanning a network outside the agreed scope","A summary matching the findings","A well evidenced finding naming the asset clearly"],
     correct: 1, why: "Out-of-scope testing breaches authorisation. The other entries look routine.",
@@ -31512,7 +31514,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4347, rank: 2, role: "pentest", type: "multiple-select", topic: "Red Flag: Security Testing", difficulty: "ADVANCED",
-    exhibit: "Scan volume: 9,000 requests in 30 minutes against test environment\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTester VM: client data stored on unencrypted laptop, no retention plan\nRules of engagement: Scope 10.0.0.0/24. Tester log: scanned 10.0.0.0/24 only\nScoping call notes: third-party SaaS in scope; no permission from the provider recorded",
+    exhibit: "Scan volume: 9,000 requests in 30 minutes against test environment\nFinding F-07: High - missing patch on app server APP02, evidence screenshot, steps, fix advice\nTester VM: client data stored on unencrypted laptop, no retention plan\nRules of engagement: Scope 10.0.0.0/24.\nTester log: scanned 10.0.0.0/24 only\nScoping call notes: third-party SaaS in scope; no permission from the provider recorded",
     q: "Handover meeting for the marketing team. Which TWO entries in the exhibit are red flags?",
     options: ["High request volume against a test environment","Testing a third-party service with no provider permission","A well evidenced finding naming the asset","Client data held unencrypted with no retention plan","Scanning only the agreed range"],
     correct: [1,3], why: "Data handling failure. Third parties may need their own authorisation.",
@@ -31774,7 +31776,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4382, rank: 3, role: "pentest", type: "multiple-select", topic: "Red Flag: Security Testing", difficulty: "EXPERT",
-    exhibit: "Credentials found on share were reported, not used; screenshot redacted\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully\nReport: client disputes rating; both views recorded, method explained\nSponsor email: 'Please downgrade the three criticals before the board meeting.' No supporting evidence offered\nProvider contract: same team tests and fixes the systems, and signs off remediation",
+    exhibit: "Credentials found on share were reported, not used; screenshot redacted\nRetest: Fixed; configuration inspected and attack path retried unsuccessfully\nReport: client disputes rating; both views recorded, method explained\nSponsor email: 'Please downgrade the three criticals before the board meeting.'\nNo supporting evidence offered\nProvider contract: same team tests and fixes the systems, and signs off remediation",
     q: "Quarterly review for the engineering team. Which TWO entries in the exhibit are red flags?",
     options: ["A request to downgrade findings without evidence","One team testing and verifying its own fixes","A fix verified by inspection and retry","Found credentials reported but not used","A disputed rating handled openly"],
     correct: [0,1], why: "Lack of independence. Independence pressure.",
@@ -35212,7 +35214,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4841, rank: 4, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
-    exhibit: "The head of cloud, Stefan, receives a compliance dashboard: '98% of resources compliant.'\nDrilling down, he finds:\n- 2,450 resources assessed; 49 non-compliant.\n- Of the 49: 3 are public database snapshots in the production account.\n- The scanner excludes accounts tagged 'sandbox'. Six accounts tagged 'sandbox' hold copies of the production customer database, created for a load test in May.",
+    exhibit: "The head of cloud, Stefan, receives a compliance dashboard: '98% of resources compliant.'\nDrilling down, he finds:\n- 2,450 resources assessed; 49 non-compliant.\n- Of the 49: 3 are public database snapshots in the production account.\n- The scanner excludes accounts tagged 'sandbox', and six accounts with that tag hold copies of the production customer database, created for a load test in May.",
     q: "What should Stefan take from these details?",
     options: ["The 98% figure is a strong result that shows the cloud estate is well controlled","The two percent that fail are only minor issues that can safely wait for the next quarterly review","The sandbox tag is the only problem, so the copied data can stay where it is for now","The headline hides public production snapshots and unscanned customer data in sandboxes"],
     correct: 3, why: "A high percentage can conceal a few severe failures, and the exclusion rule leaves real customer data unmonitored. Fix the public snapshots now and bring the sandbox copies into scope or delete them.",
@@ -36321,7 +36323,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4989, rank: 4, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "A senior examiner, Owen, peer-reviews a report on an employee accused of leaking designs:\n- \"The designs were emailed from the suspect's account at 14:22.\"\n- Mail server log: sent from IP 10.5.3.88 at 14:22.\n- DHCP log: 10.5.3.88 leased to host PC-114 from 08:00 to 13:00, then to PC-209 from 13:05.\n- PC-114 is the suspect's desk PC. PC-209 is a hot-desk in the shared area.\n- The suspect's account was logged in on PC-209 at 14:15 per Windows logs.",
+    exhibit: "A senior examiner, Owen, peer-reviews a report on an employee accused of leaking designs:\n- \"The designs were emailed from the suspect's account at 14:22.\"\n- Mail server log: sent from IP 10.5.3.88 at 14:22.\n- DHCP log: 10.5.3.88 leased to host PC-114 from 08:00 to 13:00, then to PC-209 from 13:05.\n- PC-114 is the suspect's desk PC; PC-209 is a hot-desk in the shared area.\n- The suspect's account was logged in on PC-209 at 14:15 per Windows logs.",
     q: "What should Owen require the report to state?",
     options: ["The email came from the suspect's own desk PC, PC-114, because the IP matches","Nothing can be concluded, because DHCP logs are not accepted as forensic evidence","The email came from PC-209, a shared hot-desk where the suspect was logged in","The mail server's clock must be wrong, because the IP was leased to two hosts in one day"],
     correct: 2, why: "At 14:22 the IP belonged to PC-209, not the suspect's desk PC. The account was logged in there, but it is a shared machine, so the report must say so and look for other proof of who was at it.",
