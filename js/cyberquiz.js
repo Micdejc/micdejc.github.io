@@ -2201,6 +2201,16 @@ export function initCyberQuiz() {
 
         //toast('Progress reset.');
 
+        // Restart career description animation
+        const careerDescription = document.querySelector('.cq-career-description');
+
+        if (careerDescription) {
+            careerDescription.classList.remove('cq-career-started');
+        
+            // Restart CSS animation
+            void careerDescription.offsetWidth;
+        }
+
         showCareerSelection();
     }
 
