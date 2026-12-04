@@ -723,7 +723,7 @@ export function initCyberQuiz() {
                 item => item.role === ROLE
             );
 
-            careerDescription.textContent = career
+            careerDescription.innerHTML  = career
                 ? `Start your journey as <strong>${career.title}</strong>: ${career.description}`
                 : 'Career information unavailable.';
 
