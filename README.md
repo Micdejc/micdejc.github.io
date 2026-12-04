@@ -1142,7 +1142,8 @@ The visual design is applied by two files that load after everything else:
 
 Fonts: Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), loaded from Google Fonts in `index.html`.
 
-To return to the previous look, remove the `css/modern.css` link and the `js/modern.js` script from `index.html`.
+**To return to the previous look, remove the `css/modern.css` link and the `js/modern.js` script from `index.html`. Alternatively, 
+use `old_index.html` together with `js/old_cyberquiz.js`.**
 
 ---
 
