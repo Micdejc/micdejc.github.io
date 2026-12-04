@@ -125,13 +125,20 @@ Visit Google Search console to make your site visible: https://search.google.com
     <!-- Modern design layer (load last) -->
     <link rel="stylesheet" href="css/modern.css">
 
-    <!-- CyberQuizzy arena theme (load after cyberquiz.css) -->
-    <link rel="stylesheet" href="css/cyberquiz-arena.css">
-
-    <!-- Modern game & calendar windows, modern Terminal Mode -->
-    <link rel="stylesheet" href="css/overlays-modern.css">
+    <!-- Modern Terminal Mode (needed at first paint when Terminal Mode is saved) -->
     <link rel="stylesheet" href="css/terminal-modern.css">
-    <link rel="stylesheet" href="css/search-modern.css">
+
+    <!--
+        Styles for windows that only open on demand (CyberQuizzy, DLN game,
+        calendar, search) are fetched after the page has loaded, together
+        with their effect scripts (see the loader at the end of <body>),
+        so they do not compete with the page's own files.
+    -->
+    <noscript>
+        <link rel="stylesheet" href="css/cyberquiz-arena.css">
+        <link rel="stylesheet" href="css/overlays-modern.css">
+        <link rel="stylesheet" href="css/search-modern.css">
+    </noscript>
     
 
 </head>
@@ -254,8 +261,47 @@ Visit Google Search console to make your site visible: https://search.google.com
     <script type="module" src="js/features.js"></script>
     <script src="js/utility-dropdowns.js" defer></script>
     <script src="js/modern.js" defer></script>
-    <script src="js/cyberquiz-fx.js" defer></script>
-    <script src="js/overlays-fx.js" defer></script>
+    <!--
+        Effects for CyberQuizzy, the game, calendar, search and Terminal Mode
+        are only needed after the page is ready, so they load once it has.
+    -->
+    <script>
+        (function () {
+            var loaded = false;
+
+            function loadExtras() {
+                if (loaded) return;
+                loaded = true;
+
+                ["css/cyberquiz-arena.css", "css/overlays-modern.css", "css/search-modern.css"]
+                    .forEach(function (href) {
+                        var link = document.createElement("link");
+                        link.rel = "stylesheet";
+                        link.href = href;
+                        document.head.appendChild(link);
+                    });
+
+                ["js/cyberquiz-fx.js", "js/overlays-fx.js"].forEach(function (src) {
+                    var script = document.createElement("script");
+                    script.src = src;
+                    script.async = true;
+                    document.body.appendChild(script);
+                });
+            }
+
+            // Normally after the page has loaded…
+            if (document.readyState === "complete") loadExtras();
+            else window.addEventListener("load", loadExtras);
+
+            // …or straight away if a window is opened or a key is pressed first.
+            ["pointerdown", "keydown"].forEach(function (type) {
+                window.addEventListener(type, loadExtras, { once: true, capture: true });
+            });
+
+            // Opening CyberQuizzy directly from a link (#cyberquizzy) needs its styles now.
+            if (location.hash === "#cyberquizzy") loadExtras();
+        })();
+    </script>
 
     <!-- For visitor stats monitoring. Please visit https://www.goatcounter.com/, and sign in to https://micdejc.goatcounter.com/user/new! -->
     <script data-goatcounter="https://micdejc.goatcounter.com/count"
