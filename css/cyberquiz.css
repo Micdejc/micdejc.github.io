@@ -1234,7 +1234,7 @@ body.cyberquiz-modal-open {
 }
 
 /* Stop animation after starting journey */
-.cq-career-started .cq-career-description {
+.cq-career-description.cq-career-started {
     animation: none;
 }
 
