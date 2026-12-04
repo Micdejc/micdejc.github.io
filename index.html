@@ -95,7 +95,7 @@ Visit Google Search console to make your site visible: https://search.google.com
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet"
     >
 
@@ -121,6 +121,17 @@ Visit Google Search console to make your site visible: https://search.google.com
     <link rel="stylesheet" href="css/cyberquiz.css">
 
     <link rel="stylesheet" href="css/cookie.css">
+
+    <!-- Modern design layer (load last) -->
+    <link rel="stylesheet" href="css/modern.css">
+
+    <!-- CyberQuizzy arena theme (load after cyberquiz.css) -->
+    <link rel="stylesheet" href="css/cyberquiz-arena.css">
+
+    <!-- Modern game & calendar windows, modern Terminal Mode -->
+    <link rel="stylesheet" href="css/overlays-modern.css">
+    <link rel="stylesheet" href="css/terminal-modern.css">
+    <link rel="stylesheet" href="css/search-modern.css">
     
 
 </head>
@@ -242,6 +253,9 @@ Visit Google Search console to make your site visible: https://search.google.com
     <script src="js/search.js"></script>
     <script type="module" src="js/features.js"></script>
     <script src="js/utility-dropdowns.js" defer></script>
+    <script src="js/modern.js" defer></script>
+    <script src="js/cyberquiz-fx.js" defer></script>
+    <script src="js/overlays-fx.js" defer></script>
 
     <!-- For visitor stats monitoring. Please visit https://www.goatcounter.com/, and sign in to https://micdejc.goatcounter.com/user/new! -->
     <script data-goatcounter="https://micdejc.goatcounter.com/count"

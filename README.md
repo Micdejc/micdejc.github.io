@@ -64,7 +64,12 @@ micdejc.github.io/
 │   ├── cyberquiz.css
 │   ├── cookie.css
 │   ├── testimonials.css
-│   └── search.css
+│   ├── search.css
+│   ├── modern.css              (NEW) site-wide modern design & theme colours
+│   ├── cyberquiz-arena.css     (NEW) CyberQuizzy arena theme
+│   ├── overlays-modern.css     (NEW) DLN game & calendar windows
+│   ├── terminal-modern.css     (NEW) modern Terminal Mode
+│   └── search-modern.css       (NEW) search command palette
 │
 ├── js/
 │   ├── main.js
@@ -78,7 +83,10 @@ micdejc.github.io/
 │   ├── blog-posts.js
 │   ├── daily-tips.js
 │   ├── blog-data.txt
-│   └── search.js
+│   ├── search.js
+│   ├── modern.js               (NEW) scroll reveal, card spotlight, progress bar
+│   ├── cyberquiz-fx.js         (NEW) CyberQuizzy animations, sounds & shortcuts
+│   └── overlays-fx.js          (NEW) DLN radar, calendar colours, terminal boot & rain, search keys
 │
 ├── assets/
 │   ├── favicon.png
@@ -1127,3 +1135,40 @@ The goal is to keep the website easy to maintain as the number of publications, 
 © Michael Tchuindjang. All rights reserved.
 
 All original content, website design, visual elements, branding, graphics, and source code contained in this repository are the intellectual property of Michael Tchuindjang.
+
+---
+
+## Design Layer
+
+The visual design is applied by two files that load after everything else:
+
+- `css/modern.css`: colour tokens for the Light, Dark-Light and Dark themes, plus the floating glass navigation, aurora background, gradient typography, glowing cards and responsive tweaks. Terminal Mode is left untouched.
+- `js/modern.js`: scroll-progress bar, scroll-reveal animations, the mouse-follow spotlight on cards and the tilt on the hero profile card. It respects `prefers-reduced-motion`.
+
+Fonts: Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), loaded from Google Fonts in `index.html`.
+
+To return to the previous look, remove the `css/modern.css` link and the `js/modern.js` script from `index.html`.
+
+---
+
+## CyberQuizzy Arena
+
+CyberQuizzy has its own "cyber range" look and game effects, layered on top of the existing game. It follows the site theme (Light, Dark-Light or Dark; Terminal Mode uses Dark):
+
+- `css/cyberquiz-arena.css`: the arena theme, with one colour-token set per site theme at the top of the file, role cards, mission HUD, answer states, result screen and overlays.
+- `js/cyberquiz-fx.js`: mission briefing with a 3-2-1 countdown, focus mode during missions, answer timer, segmented progress bar, XP pop-ups, particle bursts, streak combos, synthesised sound effects (with a mute button), keyboard shortcuts (A–E or 1–5, H for hint, Enter for next), graded result ring with stars, and the rank-up overlay.
+- `js/cyberquiz.js` emits events (`cq:start`, `cq:question`, `cq:pick`, `cq:answer`, `cq:hint`, `cq:finish`, `cq:exit`) that the FX layer listens to. Scoring, XP, streaks, credits and saved progress are unchanged.
+
+To return to the previous CyberQuizzy look, remove the `css/cyberquiz-arena.css` link and the `js/cyberquiz-fx.js` script from `index.html`.
+
+---
+
+## Games, Calendar & Terminal Mode
+
+- `css/overlays-modern.css`: modern, theme-aware windows for the DLN game and the Events & Holidays calendar (and the holiday notification), built on the site theme colours from `css/modern.css`.
+- `css/terminal-modern.css`: the modern Terminal Mode: phosphor palette, JetBrains Mono, window title bars with traffic lights, powerline prompt, glowing headings, CRT scanlines and vignette.
+- `js/overlays-fx.js`: the DLN range radar and guess history, stat and win/lose animations, calendar category colours and entrance animation, the digital-rain background and the boot sequence shown when Terminal Mode is switched on.
+
+- `css/search-modern.css`: the site search as an animated, theme-aware command palette (Ctrl/⌘ K). `js/overlays-fx.js` adds arrow-key navigation, Enter to open the highlighted result and the keyboard-hints footer.
+
+Game rules, scores, search results and saved data are unchanged. To return to the previous look, remove these stylesheet links and the `js/overlays-fx.js` script from `index.html`.
