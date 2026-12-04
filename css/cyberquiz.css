@@ -1206,6 +1206,9 @@ body.cyberquiz-modal-open {
     background: var(--surface-alt);
     border: 1px solid var(--border);
     border-radius: 10px;
+
+    /* Subtle entrance animation */
+    animation: careerDescriptionIn 0.4s ease-out both;
 }
 
 .cq-career-description p {
@@ -1213,6 +1216,26 @@ body.cyberquiz-modal-open {
     color: var(--muted);
     font-size: .85rem;
     line-height: 1.6;
+}
+
+/* Description entrance */
+@keyframes careerDescriptionIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .cq-career-description {
+        animation: none;
+    }
 }
 
 .cq-career-start {
