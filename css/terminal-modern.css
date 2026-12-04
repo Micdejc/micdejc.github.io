@@ -1,0 +1,883 @@
+/* =====================================================================
+   MODERN TERMINAL MODE
+   ---------------------------------------------------------------------
+   Loaded after css/terminal.css and css/modern.css. Turns Terminal
+   Mode into a modern terminal emulator look: phosphor palette,
+   JetBrains Mono, window title bars with traffic lights, a powerline
+   prompt, glowing headings, CRT scanlines and vignette. The digital
+   rain canvas and the boot sequence are added by js/overlays-fx.js.
+
+   Remove the <link> to this file to return to the previous terminal.
+   ===================================================================== */
+
+
+/* ============================
+   PALETTE
+   Site tokens are remapped so every component (including the game
+   and calendar windows) picks up the terminal colours.
+   ============================ */
+
+body.terminal-mode {
+    --t-bg: #05070b;
+    --t-panel: #0a0e14;
+    --t-panel-2: #0e131b;
+    --t-bar: #121822;
+    --t-line: rgba(74, 246, 154, 0.16);
+    --t-line-strong: rgba(74, 246, 154, 0.45);
+    --t-green: #4af69a;
+    --t-green-dim: #2fbf72;
+    --t-cyan: #5ce1e6;
+    --t-amber: #ffb86b;
+    --t-magenta: #ff79c6;
+    --t-blue: #82aaff;
+    --t-text: #cdd6e0;
+    --t-muted: #6f7f8f;
+    --t-glow: rgba(74, 246, 154, 0.35);
+    --t-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    --bg: var(--t-bg);
+    --surface: var(--t-panel);
+    --surface-alt: var(--t-panel-2);
+    --text: var(--t-text);
+    --muted: var(--t-muted);
+    --border: var(--t-line);
+    --primary: var(--t-green);
+    --primary-dark: #8dffc0;
+    --accent: var(--t-cyan);
+    --nav: rgba(5, 7, 11, 0.86);
+    --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+    --glass: var(--t-panel);
+    --glass-strong: var(--t-panel);
+    --glow: var(--t-glow);
+    --grid-line: rgba(74, 246, 154, 0.05);
+    --aurora-1: rgba(74, 246, 154, 0.10);
+    --aurora-2: rgba(92, 225, 230, 0.08);
+    --aurora-3: rgba(255, 121, 198, 0.06);
+    --brand-gradient: linear-gradient(120deg, #4af69a 0%, #5ce1e6 100%);
+
+    background: var(--t-bg);
+    color: var(--t-text);
+    font-family: var(--t-mono);
+    font-feature-settings: "calt" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.terminal-mode ::selection {
+    background: var(--t-green);
+    color: #031a0d;
+}
+
+body.terminal-mode h1,
+body.terminal-mode h2,
+body.terminal-mode h3,
+body.terminal-mode h4,
+body.terminal-mode .logo,
+body.terminal-mode button,
+body.terminal-mode input,
+body.terminal-mode select {
+    font-family: var(--t-mono);
+}
+
+
+/* ============================
+   CRT ATMOSPHERE
+   ============================ */
+
+/* Vignette + phosphor glow behind content */
+body.terminal-mode::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(70% 50% at 50% 0%, rgba(74, 246, 154, 0.08), transparent 70%),
+        radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* Scanlines over the page (below modals) */
+body.terminal-mode::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+}
+
+/* Digital rain canvas (created by js/overlays-fx.js) */
+.t-rain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.16;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.25) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+body:not(.terminal-mode) .t-rain {
+    display: none;
+}
+
+
+/* ============================
+   TYPOGRAPHY & COLOUR RESET
+   (terminal.css forces blue on everything)
+   ============================ */
+
+body.terminal-mode p,
+body.terminal-mode span,
+body.terminal-mode li,
+body.terminal-mode .section-intro,
+body.terminal-mode .hero-description,
+body.terminal-mode .about-text p,
+body.terminal-mode .research-card p,
+body.terminal-mode .publication p,
+body.terminal-mode .news-content p,
+body.terminal-mode .project p,
+body.terminal-mode .timeline-item p,
+body.terminal-mode .service p,
+body.terminal-mode .feature-content p {
+    color: var(--t-text);
+}
+
+body.terminal-mode .section-intro,
+body.terminal-mode .stat span,
+body.terminal-mode .award span,
+body.terminal-mode .profile-link span,
+body.terminal-mode footer,
+body.terminal-mode footer span {
+    color: var(--t-muted);
+}
+
+body.terminal-mode strong {
+    color: var(--t-cyan);
+    font-weight: 600;
+}
+
+body.terminal-mode h1,
+body.terminal-mode h2,
+body.terminal-mode h3 {
+    color: #e9f5ee;
+    letter-spacing: -0.02em;
+}
+
+body.terminal-mode h3 {
+    color: var(--t-green);
+    text-shadow: 0 0 12px rgba(74, 246, 154, 0.25);
+}
+
+body.terminal-mode a:hover {
+    color: var(--t-green);
+}
+
+
+/* ============================
+   NAVIGATION — terminal title bar
+   ============================ */
+
+body.terminal-mode nav {
+    background: var(--nav);
+    border-bottom: 1px solid var(--t-line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(74, 246, 154, 0.06), 0 10px 30px -20px rgba(0, 0, 0, 0.9);
+}
+
+body.terminal-mode .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    color: var(--t-green);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-shadow: 0 0 10px var(--t-glow);
+}
+
+body.terminal-mode .logo::before {
+    content: "";
+    width: 46px;
+    height: 12px;
+    flex: 0 0 46px;
+    margin-right: 14px;
+    background:
+        radial-gradient(circle at 6px 6px, #ff5f57 5px, transparent 5.5px),
+        radial-gradient(circle at 23px 6px, #febc2e 5px, transparent 5.5px),
+        radial-gradient(circle at 40px 6px, #28c840 5px, transparent 5.5px);
+}
+
+body.terminal-mode .logo span {
+    color: var(--t-green);
+    -webkit-text-fill-color: currentColor;
+    background: none;
+}
+
+body.terminal-mode .logo::after {
+    content: "";
+    width: 9px;
+    height: 1.1em;
+    margin-left: 4px;
+    background: var(--t-green);
+    box-shadow: 0 0 8px var(--t-glow);
+    animation: tBlink 1.05s steps(1) infinite;
+}
+
+body.terminal-mode .nav-links a,
+body.terminal-mode .nav-dropdown details > summary {
+    color: var(--t-text);
+    font-size: 0.82rem;
+    border-radius: 6px;
+}
+
+body.terminal-mode .nav-links > li > a::before,
+body.terminal-mode .nav-dropdown details > summary::before {
+    content: "./";
+    color: var(--t-muted);
+}
+
+body.terminal-mode .nav-dropdown details > summary:hover,
+body.terminal-mode .nav-dropdown details[open] > summary,
+body.terminal-mode .nav-links > li > a:hover {
+    background: rgba(74, 246, 154, 0.08);
+    color: var(--t-green);
+}
+
+body.terminal-mode .nav-dropdown-menu,
+body.terminal-mode .utility-menu {
+    background: var(--t-panel);
+    border: 1px solid var(--t-line-strong);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9), 0 0 30px -12px var(--t-glow);
+}
+
+body.terminal-mode .nav-dropdown-menu a:hover,
+body.terminal-mode .utility-menu > button:hover,
+body.terminal-mode .utility-menu > button:focus-visible {
+    background: rgba(74, 246, 154, 0.1);
+    color: var(--t-green);
+}
+
+body.terminal-mode .utility-menu-toggle,
+body.terminal-mode .search-toggle,
+body.terminal-mode .mobile-menu-toggle {
+    border: 1px solid var(--t-line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--t-text);
+}
+
+body.terminal-mode .utility-menu-toggle:hover,
+body.terminal-mode .search-toggle:hover,
+body.terminal-mode .mobile-menu-toggle:hover {
+    border-color: var(--t-green);
+    color: var(--t-green);
+}
+
+body.terminal-mode .utility-menu > button,
+body.terminal-mode .utility-menu > button span {
+    color: var(--t-text);
+}
+
+@media (max-width: 900px) {
+    body.terminal-mode .nav-links.mobile-open {
+        background: var(--t-panel);
+        border-color: var(--t-line-strong);
+    }
+
+    body.terminal-mode .logo::before {
+        display: none;
+    }
+
+    body.terminal-mode .mobile-menu-toggle {
+        flex: 0 0 40px;
+    }
+}
+
+
+/* ============================
+   HERO
+   ============================ */
+
+body.terminal-mode .eyebrow {
+    color: var(--t-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+}
+
+body.terminal-mode .eyebrow::before {
+    content: "// ";
+    color: var(--t-green-dim);
+}
+
+body.terminal-mode h1 {
+    color: #eaf6ef;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0 24px rgba(74, 246, 154, 0.15);
+}
+
+body.terminal-mode .gradient {
+    position: relative;
+    display: inline-block;
+    background: none;
+    color: var(--t-green);
+    -webkit-text-fill-color: var(--t-green);
+    text-shadow: 0 0 18px var(--t-glow), 0 0 2px var(--t-green);
+    animation: tGlitch 7s steps(1) infinite;
+}
+
+@keyframes tGlitch {
+    0%, 92%, 100% { transform: none; text-shadow: 0 0 18px var(--t-glow), 0 0 2px var(--t-green); }
+    93% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: 3px 0 var(--t-magenta), -3px 0 var(--t-cyan); }
+    94% { transform: translate(3px, -1px); text-shadow: -3px 0 var(--t-magenta), 3px 0 var(--t-cyan); }
+    95% { transform: translate(-1px, 0) skewX(4deg); text-shadow: 2px 0 var(--t-cyan); }
+    96% { transform: none; }
+}
+
+/* Powerline-style prompt */
+body.terminal-mode .terminal-command {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--t-mono) !important;
+    font-size: 1.1rem;
+}
+
+body.terminal-mode .terminal-command .terminal-prompt {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    margin: 0;
+    padding: 0 22px 0 12px;
+    background: linear-gradient(90deg, var(--t-green), var(--t-cyan)) !important;
+    color: #031a0d !important;
+    -webkit-text-fill-color: #031a0d !important;
+    font-size: 0.86rem;
+    font-weight: 700 !important;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 0 22px -4px var(--t-glow);
+}
+
+body.terminal-mode .terminal-command #terminalCommand {
+    color: #eaf6ef !important;
+    -webkit-text-fill-color: #eaf6ef !important;
+    font-weight: 600 !important;
+}
+
+body.terminal-mode .typing-cursor::after,
+body.terminal-mode .terminal-command #terminalCommand.typing-cursor::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: 4px;
+    vertical-align: -0.2em;
+    background: var(--t-green) !important;
+    color: transparent !important;
+    box-shadow: 0 0 10px var(--t-glow);
+    animation: tBlink 1s steps(1) infinite;
+}
+
+body.terminal-mode .console-intro {
+    font-family: var(--t-mono);
+}
+
+body.terminal-mode .hero-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--t-text);
+}
+
+body.terminal-mode .hero-description strong {
+    color: var(--t-cyan);
+}
+
+/* Profile card as a terminal window */
+body.terminal-mode .profile-card {
+    border-radius: 12px;
+}
+
+body.terminal-mode .profile-card h3 {
+    color: var(--t-green);
+}
+
+body.terminal-mode .profile-image {
+    border: 2px solid var(--t-line-strong);
+    box-shadow: 0 0 0 6px rgba(74, 246, 154, 0.06), 0 0 30px -6px var(--t-glow);
+    filter: saturate(0.9) contrast(1.05);
+}
+
+body.terminal-mode .socials a {
+    border-radius: 6px;
+    border-color: var(--t-line);
+    color: var(--t-text);
+}
+
+body.terminal-mode .socials a:hover {
+    border-color: var(--t-green);
+    color: var(--t-green);
+    box-shadow: 0 0 16px -4px var(--t-glow);
+}
+
+
+/* ============================
+   SECTIONS
+   ============================ */
+
+body.terminal-mode section,
+body.terminal-mode section:nth-child(even) {
+    background: transparent;
+}
+
+body.terminal-mode .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--t-cyan);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+}
+
+body.terminal-mode .section-number::before {
+    content: "michael@portfolio:~$ cd";
+    color: var(--t-green);
+    text-transform: none;
+}
+
+body.terminal-mode h2 {
+    color: #eaf6ef;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(74, 246, 154, 0.12);
+}
+
+body.terminal-mode .section-header h2::before {
+    content: none;
+    display: none;
+}
+
+body.terminal-mode .section-header h2::after,
+body.terminal-mode .contact-box h2::after {
+    content: "_";
+    margin-left: 4px;
+    color: var(--t-green);
+    text-shadow: 0 0 10px var(--t-glow);
+    animation: tBlink 1.1s steps(1) infinite;
+}
+
+
+/* ============================
+   CARDS — terminal windows
+   ============================ */
+
+body.terminal-mode .research-card,
+body.terminal-mode .flagship,
+body.terminal-mode .project,
+body.terminal-mode .service,
+body.terminal-mode .award,
+body.terminal-mode .feature-card,
+body.terminal-mode .contact-box,
+body.terminal-mode .profile-card,
+body.terminal-mode .testimonial,
+body.terminal-mode .blog-card {
+    position: relative;
+    border: 1px solid var(--t-line);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 16px 14px, #ff5f57 4.5px, transparent 5px),
+        radial-gradient(circle at 32px 14px, #febc2e 4.5px, transparent 5px),
+        radial-gradient(circle at 48px 14px, #28c840 4.5px, transparent 5px),
+        linear-gradient(var(--t-bar) 0 28px, var(--t-line) 28px 29px, transparent 29px),
+        var(--t-panel);
+    padding-top: 50px;
+    box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.9);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
+}
+
+body.terminal-mode .flagship,
+body.terminal-mode .contact-box {
+    padding-top: 64px;
+}
+
+body.terminal-mode .stat,
+body.terminal-mode .publication,
+body.terminal-mode .news-card,
+body.terminal-mode .profile-link,
+body.terminal-mode .feature {
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+    background: var(--t-panel);
+    box-shadow: none;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
+}
+
+body.terminal-mode .news-list .news-card {
+    border: 0;
+    border-bottom: 1px solid var(--t-line);
+    border-radius: 0;
+    background: transparent;
+}
+
+body.terminal-mode .research-card:hover,
+body.terminal-mode .project:hover,
+body.terminal-mode .service:hover,
+body.terminal-mode .award:hover,
+body.terminal-mode .feature-card:hover,
+body.terminal-mode .blog-card:hover,
+body.terminal-mode .stat:hover,
+body.terminal-mode .publication:hover,
+body.terminal-mode .profile-link:hover,
+body.terminal-mode .news-featured .news-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--t-line-strong);
+    box-shadow: 0 0 0 1px rgba(74, 246, 154, 0.12), 0 0 34px -10px var(--t-glow), 0 20px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+body.terminal-mode .research-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--t-line-strong);
+    border-radius: 8px;
+    background: rgba(74, 246, 154, 0.06);
+    filter: saturate(0.6);
+}
+
+body.terminal-mode .stat strong {
+    color: var(--t-green);
+}
+
+body.terminal-mode .flagship .feature strong,
+body.terminal-mode .award strong,
+body.terminal-mode .profile-link strong {
+    color: var(--t-green);
+}
+
+body.terminal-mode .flagship-label,
+body.terminal-mode .feature-type,
+body.terminal-mode .eyebrow,
+body.terminal-mode .news-date,
+body.terminal-mode .publication-year,
+body.terminal-mode .timeline-year {
+    color: var(--t-amber);
+    letter-spacing: 0.06em;
+}
+
+body.terminal-mode .publication {
+    border-left: 3px solid var(--t-green);
+}
+
+body.terminal-mode .profile-link > svg {
+    color: var(--t-green);
+}
+
+/* Tags as hashtags */
+body.terminal-mode .tag,
+body.terminal-mode .project-tag {
+    border: 1px solid var(--t-line-strong);
+    border-radius: 4px;
+    background: rgba(74, 246, 154, 0.06);
+    color: var(--t-green);
+}
+
+body.terminal-mode .tag::before {
+    content: "#";
+    opacity: 0.6;
+}
+
+/* Links */
+body.terminal-mode .text-link,
+body.terminal-mode .feature-link {
+    color: var(--t-cyan);
+    text-decoration: underline dotted rgba(92, 225, 230, 0.5);
+    text-underline-offset: 4px;
+}
+
+body.terminal-mode .text-link:hover,
+body.terminal-mode .feature-link:hover {
+    color: var(--t-green);
+    text-decoration-color: var(--t-green);
+}
+
+
+/* ============================
+   BUTTONS
+   ============================ */
+
+body.terminal-mode .btn,
+body.terminal-mode .load-more-btn,
+body.terminal-mode .news-page-btn {
+    border-radius: 6px;
+    font-family: var(--t-mono);
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.terminal-mode .btn-primary {
+    background: var(--t-green);
+    color: #031a0d;
+    border: 1px solid var(--t-green);
+    box-shadow: 0 0 24px -6px var(--t-glow);
+}
+
+body.terminal-mode .btn-primary:hover {
+    background: #8dffc0;
+    color: #031a0d;
+    box-shadow: 0 0 34px -4px var(--t-glow);
+    transform: translateY(-2px);
+}
+
+body.terminal-mode .btn-primary::before {
+    content: "$";
+    margin-right: 8px;
+    opacity: 0.6;
+}
+
+/* Game and calendar windows use the terminal font too */
+body.terminal-mode .game-modal,
+body.terminal-mode .calendar-modal {
+    --ov-display: var(--t-mono);
+    --ov-mono: var(--t-mono);
+    --ov-radius: 14px;
+}
+
+body.terminal-mode .btn-secondary,
+body.terminal-mode .load-more-btn,
+body.terminal-mode .news-page-btn {
+    background: transparent;
+    color: var(--t-green);
+    border: 1px solid var(--t-line-strong);
+}
+
+body.terminal-mode .btn-secondary:hover,
+body.terminal-mode .load-more-btn:hover,
+body.terminal-mode .news-page-btn:hover:not(:disabled) {
+    background: rgba(74, 246, 154, 0.08);
+    color: var(--t-green);
+    border-color: var(--t-green);
+    box-shadow: 0 0 20px -6px var(--t-glow);
+}
+
+body.terminal-mode .news-filter-btn {
+    border-radius: 4px;
+    border-color: var(--t-line);
+    color: var(--t-text);
+    font-family: var(--t-mono);
+}
+
+body.terminal-mode .news-filter-btn[aria-pressed="true"] {
+    background: var(--t-green);
+    border-color: var(--t-green);
+    color: #031a0d;
+}
+
+body.terminal-mode .news-search,
+body.terminal-mode .blog-filter select,
+body.terminal-mode input[type="search"],
+body.terminal-mode input[type="text"] {
+    border-radius: 6px;
+    border-color: var(--t-line);
+    background: var(--t-panel);
+    color: var(--t-text);
+}
+
+
+/* ============================
+   TIMELINE
+   ============================ */
+
+body.terminal-mode .timeline {
+    border-left: 1px dashed var(--t-line-strong);
+}
+
+body.terminal-mode .timeline-item::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--t-green);
+    box-shadow: 0 0 12px var(--t-glow);
+}
+
+body.terminal-mode .timeline-item:first-child::before {
+    animation: tPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tPulse {
+    50% { box-shadow: 0 0 0 6px rgba(74, 246, 154, 0.15), 0 0 20px var(--t-glow); }
+}
+
+
+/* ============================
+   FOOTER, BACK TO TOP, PROGRESS
+   ============================ */
+
+body.terminal-mode footer {
+    border-top: 1px solid var(--t-line);
+    font-size: 0.74rem;
+}
+
+body.terminal-mode footer .footer-inner > span:first-child::before {
+    content: "[exit 0] ";
+    color: var(--t-green);
+}
+
+body.terminal-mode .back-to-top {
+    border-radius: 6px;
+    border-color: var(--t-line-strong);
+    background: var(--t-panel);
+    color: var(--t-green);
+    box-shadow: 0 0 20px -8px var(--t-glow);
+}
+
+body.terminal-mode .scroll-progress {
+    background: linear-gradient(90deg, var(--t-green), var(--t-cyan));
+    box-shadow: 0 0 12px var(--t-glow);
+}
+
+
+/* ============================
+   BOOT SEQUENCE (js/overlays-fx.js)
+   ============================ */
+
+.t-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(24px, 8vh, 90px) 20px 20px;
+    background:
+        radial-gradient(70% 60% at 50% 30%, rgba(74, 246, 154, 0.08), transparent 70%),
+        #030507;
+    color: #cdd6e0;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+    line-height: 1.8;
+    cursor: pointer;
+    animation: tBootIn 0.2s ease both;
+}
+
+.t-boot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px);
+}
+
+.t-boot.is-leaving {
+    animation: tBootOut 0.45s ease forwards;
+}
+
+@keyframes tBootIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes tBootOut {
+    0%   { opacity: 1; transform: none; filter: none; }
+    40%  { opacity: 1; transform: scaleY(0.012); filter: brightness(3); }
+    100% { opacity: 0; transform: scaleY(0.002) scaleX(0.4); filter: brightness(4); }
+}
+
+.t-boot-window {
+    width: min(720px, 100%);
+}
+
+.t-boot-line {
+    white-space: pre-wrap;
+    animation: tLine 0.12s ease both;
+}
+
+.t-boot-line .ok   { color: #4af69a; }
+.t-boot-line .info { color: #5ce1e6; }
+.t-boot-line .warn { color: #ffb86b; }
+.t-boot-line .dim  { color: #6f7f8f; }
+
+@keyframes tLine {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.t-boot-banner {
+    margin: 18px 0 6px;
+    color: #4af69a;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 20px rgba(74, 246, 154, 0.6);
+    animation: tGranted 0.6s steps(2) both;
+}
+
+.t-boot-banner::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 8px;
+    vertical-align: -0.12em;
+    background: #4af69a;
+    animation: tBlink 0.8s steps(1) infinite;
+}
+
+@keyframes tGranted {
+    0%   { opacity: 0; transform: translateX(-4px); }
+    50%  { opacity: 1; transform: translateX(3px); text-shadow: 3px 0 #ff79c6, -3px 0 #5ce1e6; }
+    100% { opacity: 1; transform: none; }
+}
+
+.t-boot-bar {
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background: rgba(74, 246, 154, 0.12);
+    overflow: hidden;
+}
+
+.t-boot-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #4af69a, #5ce1e6);
+    box-shadow: 0 0 12px rgba(74, 246, 154, 0.7);
+    transition: width 0.18s linear;
+}
+
+.t-boot-skip {
+    margin-top: 18px;
+    color: #6f7f8f;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+}
+
+
+/* ============================
+   KEYFRAMES & MOTION
+   ============================ */
+
+@keyframes tBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.terminal-mode *,
+    body.terminal-mode *::before,
+    body.terminal-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .t-rain {
+        display: none;
+    }
+}

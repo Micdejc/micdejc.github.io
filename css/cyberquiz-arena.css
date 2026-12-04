@@ -1,0 +1,2547 @@
+/* =====================================================================
+   CYBERQUIZZY — ARENA THEME
+   ---------------------------------------------------------------------
+   Loaded after css/cyberquiz.css. Gives CyberQuizzy its own dark,
+   neon "cyber range" identity (independent of the site theme) and
+   styles the elements added by js/cyberquiz-fx.js: role cards, mission
+   HUD, segmented progress, combo banners, XP pop-ups, countdown,
+   result ring and rank-up overlay.
+
+   Every rule is scoped to .cyberquiz-modal. Remove the <link> to this
+   file and the js/cyberquiz-fx.js script to restore the old design.
+   ===================================================================== */
+
+
+/* ============================
+   1. TOKENS
+   CyberQuizzy follows the site theme: light (default),
+   body.dark-light and body.dark. Terminal Mode uses the dark set.
+   ============================ */
+
+/* Shared, theme-independent tokens */
+.cyberquiz-modal {
+    --cq-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --cq-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --cq-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --cq-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- LIGHT (default) ---------- */
+.cyberquiz-modal {
+    --bg: #f5f7fc;
+    --surface: #ffffff;
+    --surface-alt: #eef2f9;
+    --text: #0b1220;
+    --muted: #5a6680;
+    --border: rgba(15, 23, 42, 0.1);
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --accent: #7c3aed;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 16px 36px -22px rgba(15, 23, 42, 0.28);
+
+    --cq-green: #059669;
+    --cq-red: #e11d48;
+    --cq-gold: #d97706;
+    --cq-pink: #db2777;
+    --cq-orange: #ea580c;
+    --cq-blue: #2563eb;
+    --cq-ink: #334155;
+
+    --cq-green-ink: #065f46;
+    --cq-red-ink: #9f1239;
+    --cq-gold-ink: #92400e;
+    --cq-orange-ink: #c2410c;
+    --cq-violet-ink: #6d28d9;
+    --cq-on-green: #ffffff;
+    --cq-on-red: #ffffff;
+    --cq-on-gold: #ffffff;
+    --cq-primary-contrast: #ffffff;
+
+    --cq-sunk: #f3f6fb;
+    --cq-raised: #ffffff;
+    --cq-panel-top: #ffffff;
+    --cq-panel-bot: #f8fafd;
+    --cq-shade: #0f172a;
+    --cq-backdrop-c: #0f172a;
+    --cq-scrim-c: #f5f7fc;
+    --cq-exhibit: #f8fafc;
+    --cq-code: #0f5f4f;
+    --cq-scanline: transparent;
+    --cq-highlight: rgba(255, 255, 255, 0.8);
+
+    --cq-glow: rgba(13, 148, 136, 0.3);
+    --cq-grad: linear-gradient(120deg, #0d9488 0%, #2563eb 55%, #7c3aed 100%);
+    --cq-grad-gold: linear-gradient(120deg, #f59e0b 0%, #ea580c 100%);
+
+    color-scheme: light;
+}
+
+/* ---------- DARK-LIGHT ---------- */
+body.dark-light .cyberquiz-modal {
+    --bg: #e2e6ef;
+    --surface: #eef1f7;
+    --surface-alt: #d9dee9;
+    --text: #141a2e;
+    --muted: #4a5370;
+    --border: rgba(20, 26, 46, 0.14);
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --accent: #6d28d9;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.07), 0 18px 38px -22px rgba(15, 23, 42, 0.35);
+
+    --cq-green: #047857;
+    --cq-red: #be123c;
+    --cq-gold: #b45309;
+    --cq-pink: #be185d;
+    --cq-orange: #c2410c;
+    --cq-blue: #1d4ed8;
+    --cq-ink: #334155;
+
+    --cq-green-ink: #064e3b;
+    --cq-red-ink: #881337;
+    --cq-gold-ink: #78350f;
+    --cq-orange-ink: #9a3412;
+    --cq-violet-ink: #5b21b6;
+
+    --cq-sunk: #e6eaf2;
+    --cq-raised: #f2f4f9;
+    --cq-panel-top: #f2f4f9;
+    --cq-panel-bot: #e9edf4;
+    --cq-scrim-c: #e2e6ef;
+    --cq-exhibit: #eef1f7;
+    --cq-code: #0b4f43;
+    --cq-highlight: rgba(255, 255, 255, 0.55);
+
+    --cq-glow: rgba(15, 118, 110, 0.3);
+    --cq-grad: linear-gradient(120deg, #0f766e 0%, #1d4ed8 55%, #6d28d9 100%);
+}
+
+/* ---------- DARK (also used by Terminal Mode) ---------- */
+body.dark .cyberquiz-modal,
+body.terminal-mode .cyberquiz-modal {
+    --bg: #04070d;
+    --surface: #0a101b;
+    --surface-alt: #0f1726;
+    --text: #e7eef9;
+    --muted: #8a97b1;
+    --border: rgba(140, 170, 255, 0.13);
+    --primary: #2ee6d6;
+    --primary-dark: #7af5ea;
+    --accent: #a78bfa;
+    --shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8);
+
+    --cq-green: #34f5a0;
+    --cq-red: #ff4d6d;
+    --cq-gold: #ffc65c;
+    --cq-pink: #ff6fb5;
+    --cq-orange: #ff8a4c;
+    --cq-blue: #5ab8ff;
+    --cq-ink: #8caaff;
+
+    --cq-green-ink: #d6ffec;
+    --cq-red-ink: #ffdbe3;
+    --cq-gold-ink: #ffe2a8;
+    --cq-orange-ink: #ffb07a;
+    --cq-violet-ink: #c9b8ff;
+    --cq-on-green: #032316;
+    --cq-on-red: #2a0610;
+    --cq-on-gold: #2a1a00;
+    --cq-primary-contrast: #021614;
+
+    --cq-sunk: #080d17;
+    --cq-raised: #0f1726;
+    --cq-panel-top: #101828;
+    --cq-panel-bot: #0a101b;
+    --cq-shade: #000000;
+    --cq-backdrop-c: #010308;
+    --cq-scrim-c: #020409;
+    --cq-exhibit: #03060b;
+    --cq-code: #b9f5df;
+    --cq-scanline: rgba(255, 255, 255, 0.018);
+    --cq-highlight: rgba(255, 255, 255, 0.03);
+
+    --cq-glow: rgba(46, 230, 214, 0.35);
+    --cq-grad: linear-gradient(120deg, #2ee6d6 0%, #5ab8ff 50%, #a78bfa 100%);
+    --cq-grad-gold: linear-gradient(120deg, #ffd27a 0%, #ff9f43 100%);
+
+    color-scheme: dark;
+}
+
+
+/* ============================
+   2. MODAL SHELL
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-backdrop {
+    background:
+        radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%),
+        color-mix(in srgb, var(--cq-backdrop-c) 82%, transparent);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+.cyberquiz-modal.is-open .cyberquiz-backdrop {
+    animation: cqaFade 0.35s ease both;
+}
+
+.cyberquiz-modal .cyberquiz-dialog {
+    width: min(1080px, 100%);
+    border-radius: 26px;
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+        0 40px 120px -40px color-mix(in srgb, var(--primary) 35%, transparent),
+        0 30px 80px -30px color-mix(in srgb, var(--cq-shade) 90%, transparent);
+    scrollbar-color: color-mix(in srgb, var(--primary) 35%, transparent) transparent;
+}
+
+.cyberquiz-modal.is-open .cyberquiz-dialog {
+    animation: cqaDialogIn 0.55s var(--cq-ease) both;
+}
+
+@keyframes cqaFade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes cqaDialogIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+
+.cyberquiz-modal .cyberquiz-modal-close {
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--cq-raised) 80%, transparent);
+    color: var(--muted);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.3s var(--cq-ease), color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.cyberquiz-modal .cyberquiz-modal-close:hover {
+    color: var(--cq-red);
+    border-color: color-mix(in srgb, var(--cq-red) 50%, transparent);
+    background: color-mix(in srgb, var(--cq-red) 8%, transparent);
+    transform: rotate(90deg);
+}
+
+/* Arena backdrop inside the dialog: glows, grid and scanlines */
+.cyberquiz-modal .cyberquiz-root {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(18px, 3.4vw, 34px);
+    border: 0;
+    border-radius: 26px;
+    background:
+        radial-gradient(700px 380px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        radial-gradient(600px 400px at 100% 10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+        radial-gradient(800px 500px at 50% 120%, color-mix(in srgb, var(--cq-blue) 7%, transparent), transparent 70%),
+        linear-gradient(color-mix(in srgb, var(--cq-ink) 4.5%, transparent) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, color-mix(in srgb, var(--cq-ink) 4.5%, transparent) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--bg);
+    font-family: "Inter", system-ui, sans-serif;
+    overflow: visible;
+}
+
+.cyberquiz-modal .cyberquiz-root::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, var(--cq-scanline) 0 1px, transparent 1px 3px);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-modal {
+    background: transparent;
+}
+
+.cyberquiz-modal .cyberquiz-root h1,
+.cyberquiz-modal .cyberquiz-root h2,
+.cyberquiz-modal .cyberquiz-root h3,
+.cyberquiz-modal .cyberquiz-root h4 {
+    font-family: var(--cq-display);
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.cyberquiz-modal .cyberquiz-root strong {
+    color: inherit;
+}
+
+
+/* ============================
+   3. HEADER
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .cq-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 60px 22px 2px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-game-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    box-shadow: 0 0 30px -6px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-game-icon::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 22px;
+    border: 1px dashed color-mix(in srgb, var(--primary) 35%, transparent);
+    animation: cqaSpin 18s linear infinite;
+}
+
+.cyberquiz-modal .cq-game-icon img {
+    width: 38px;
+    height: 38px;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 50%, transparent));
+}
+
+@keyframes cqaSpin { to { transform: rotate(360deg); } }
+
+.cyberquiz-modal .cyberquiz-root .cq-header h1 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    background: var(--cq-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-header p {
+    margin: 8px 0 0;
+    font-family: var(--cq-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-header p::before {
+    content: "> ";
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-header p::after {
+    content: "_";
+    margin-left: 2px;
+    color: var(--primary);
+    animation: cqaBlink 1s steps(1) infinite;
+}
+
+@keyframes cqaBlink { 50% { opacity: 0; } }
+
+/* Glitch on hover */
+.cyberquiz-modal .cyberquiz-root .cq-header:hover h1 {
+    animation: cqaGlitch 0.6s steps(2) 1;
+}
+
+@keyframes cqaGlitch {
+    0%   { transform: translate(0); text-shadow: none; }
+    20%  { transform: translate(-2px, 1px); }
+    40%  { transform: translate(2px, -1px); }
+    60%  { transform: translate(-1px, 0); }
+    100% { transform: translate(0); }
+}
+
+/* Header controls added by FX (sound toggle) */
+.cyberquiz-modal .cq-fx-controls {
+    position: absolute;
+    top: 16px;
+    right: 64px;
+    z-index: 30;
+    display: flex;
+    gap: 8px;
+}
+
+.cyberquiz-modal .cq-fx-iconbtn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--cq-raised) 80%, transparent);
+    color: var(--muted);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: color 0.2s, border-color 0.2s, transform 0.3s var(--cq-ease);
+}
+
+.cyberquiz-modal .cq-fx-iconbtn:hover {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    transform: translateY(-2px);
+}
+
+.cyberquiz-modal .cq-fx-iconbtn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.cyberquiz-modal .cq-fx-iconbtn[aria-pressed="true"] {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+
+/* ============================
+   4. SHARED SURFACES & BUTTONS
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .cq-container,
+.cyberquiz-modal .cq-daily-tip,
+.cyberquiz-modal .cyberquiz-root .cq-overview-stats,
+.cyberquiz-modal .cyberquiz-root .cq-welcome-grid {
+    position: relative;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cq-panel-top) 75%, transparent), color-mix(in srgb, var(--cq-panel-bot) 75%, transparent));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 1px 0 var(--cq-highlight) inset, var(--shadow);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-overline,
+.cyberquiz-modal .cyberquiz-root .cq-stats-section-title,
+.cyberquiz-modal .cyberquiz-root .level-num,
+.cyberquiz-modal .cyberquiz-root .cq-mission-tag,
+.cyberquiz-modal .cyberquiz-root .cq-counter,
+.cyberquiz-modal .cq-tip-label {
+    font-family: var(--cq-mono);
+    letter-spacing: 0.12em;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary,
+.cyberquiz-modal .cq-career-start {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cq-grad);
+    background-size: 160% 100%;
+    color: var(--cq-primary-contrast);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px var(--cq-glow), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+    transition: transform 0.3s var(--cq-ease), box-shadow 0.3s, background-position 0.5s, filter 0.2s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary::after,
+.cyberquiz-modal .cq-career-start::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--cq-ease);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary:hover:not(:disabled),
+.cyberquiz-modal .cq-career-start:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--cq-grad);
+    background-size: 160% 100%;
+    background-position: 100% 0;
+    box-shadow: 0 18px 40px -12px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary:hover:not(:disabled)::after,
+.cyberquiz-modal .cq-career-start:hover:not(:disabled)::after {
+    transform: translateX(120%);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary:active:not(:disabled),
+.cyberquiz-modal .cq-career-start:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-primary:disabled,
+.cyberquiz-modal .cq-career-start:disabled {
+    background: color-mix(in srgb, var(--cq-ink) 8%, transparent);
+    color: color-mix(in srgb, var(--text) 35%, transparent);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary-primary {
+    background: color-mix(in srgb, var(--cq-raised) 90%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    box-shadow: 0 12px 30px -16px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary-primary::after {
+    display: none;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary {
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--cq-gold) 40%, transparent);
+    background: color-mix(in srgb, var(--cq-gold) 8%, transparent);
+    color: var(--cq-gold);
+    font-weight: 700;
+    transition: transform 0.25s var(--cq-ease), background 0.2s, box-shadow 0.25s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--cq-gold) 16%, transparent);
+    color: var(--cq-gold);
+    border-color: var(--cq-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--cq-gold) 60%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-secondary:disabled {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--cq-raised) 70%, transparent);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-text-button:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root button:focus-visible,
+.cyberquiz-modal .cyberquiz-root select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ============================
+   5. CAREER PATHWAY SCREEN
+   ============================ */
+
+.cyberquiz-modal .cq-career-screen {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        radial-gradient(500px 260px at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--cq-panel-top) 80%, transparent), color-mix(in srgb, var(--cq-panel-bot) 80%, transparent));
+    animation: cqaRise 0.6s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cq-career-heading {
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cyberquiz-modal .cq-career-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+    font-size: 1.6rem;
+}
+
+.cyberquiz-modal .cq-career-heading h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    line-height: 1.05;
+}
+
+.cyberquiz-modal .cq-career-heading p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-career-select-wrapper select {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* When FX builds role cards, the select stays in the DOM for the game
+   logic and screen readers but is visually replaced. */
+.cyberquiz-modal .cq-fx .cq-career-select-wrapper {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.cyberquiz-modal .cq-role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cyberquiz-modal .cq-role-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 128px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--cq-raised) 70%, transparent);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    opacity: 0;
+    animation: cqaRise 0.55s var(--cq-ease) forwards;
+    animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+    transition: transform 0.35s var(--cq-ease), border-color 0.25s, box-shadow 0.35s, background 0.25s;
+}
+
+.cyberquiz-modal .cq-role-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.cyberquiz-modal .cq-role-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow: 0 18px 40px -20px var(--cq-glow);
+}
+
+.cyberquiz-modal .cq-role-card:hover::before {
+    opacity: 1;
+}
+
+.cyberquiz-modal .cq-role-card[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 14%, transparent), color-mix(in srgb, var(--cq-raised) 85%, transparent));
+    box-shadow: 0 0 0 1px var(--primary) inset, 0 18px 44px -18px var(--cq-glow);
+}
+
+.cyberquiz-modal .cq-role-card[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021614' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 13px no-repeat,
+        var(--primary);
+    animation: cqaPop 0.4s var(--cq-spring);
+}
+
+.cyberquiz-modal .cq-role-emoji {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--cq-ink) 8%, transparent);
+    border: 1px solid var(--border);
+    font-size: 1.35rem;
+    transition: transform 0.4s var(--cq-spring);
+}
+
+.cyberquiz-modal .cq-role-card:hover .cq-role-emoji,
+.cyberquiz-modal .cq-role-card[aria-pressed="true"] .cq-role-emoji {
+    transform: scale(1.1) rotate(-6deg);
+}
+
+.cyberquiz-modal .cq-role-name {
+    font-family: var(--cq-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.cyberquiz-modal .cq-role-code {
+    font-family: var(--cq-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.cyberquiz-modal .cq-career-description {
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-career-description strong {
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cq-career-start {
+    width: 100%;
+    margin-top: 18px;
+    min-height: 56px;
+    font-size: 1rem;
+}
+
+.cyberquiz-modal .cq-career-start:not(:disabled) {
+    animation: cqaReady 2.4s ease-in-out infinite;
+}
+
+@keyframes cqaReady {
+    0%, 100% { box-shadow: 0 10px 30px -10px var(--cq-glow); }
+    50%      { box-shadow: 0 10px 44px -6px var(--cq-glow), 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent); }
+}
+
+
+/* ============================
+   6. DASHBOARD
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .cq-modal > .cq-container:first-child {
+    animation: cqaRise 0.6s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-badge {
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    font-family: var(--cq-mono);
+    font-weight: 700;
+    box-shadow: 0 8px 24px -8px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-heading h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-intro p,
+.cyberquiz-modal .cyberquiz-root .cq-heading p {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-share-button {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--cq-raised) 80%, transparent);
+    color: var(--text);
+}
+
+.cyberquiz-modal .cq-share-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cq-share-menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+/* Tip of the day */
+.cyberquiz-modal .cq-daily-tip {
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--cq-gold) 22%, transparent);
+    background:
+        radial-gradient(400px 200px at 100% 0%, color-mix(in srgb, var(--cq-gold) 12%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--cq-panel-top) 80%, transparent), color-mix(in srgb, var(--cq-panel-bot) 80%, transparent));
+}
+
+.cyberquiz-modal .cq-tip-icon {
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-gold) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cq-gold) 30%, transparent);
+    box-shadow: 0 0 24px -8px color-mix(in srgb, var(--cq-gold) 70%, transparent);
+}
+
+.cyberquiz-modal .cq-tip-heading h3 {
+    color: var(--cq-gold);
+    font-family: var(--cq-mono);
+    letter-spacing: 0.14em;
+}
+
+.cyberquiz-modal .cq-tip-label {
+    border-color: color-mix(in srgb, var(--cq-gold) 35%, transparent);
+    color: var(--cq-gold);
+    background: color-mix(in srgb, var(--cq-gold) 6%, transparent);
+}
+
+.cyberquiz-modal .cq-tip-content h4 {
+    font-size: 1.15rem;
+}
+
+.cyberquiz-modal .cq-tip-content p {
+    color: var(--muted);
+}
+
+/* Stats */
+.cyberquiz-modal .cyberquiz-root .cq-stat-card {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    overflow: hidden;
+    transition: transform 0.35s var(--cq-ease), border-color 0.25s, box-shadow 0.35s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-card::before {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.6;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    box-shadow: 0 16px 34px -20px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-card strong {
+    font-family: var(--cq-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-icon {
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 45%, transparent));
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-correct .cq-stat-icon { color: var(--cq-green); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--cq-green) 45%, transparent)); }
+.cyberquiz-modal .cyberquiz-root .cq-personal-best:nth-child(1) .cq-stat-icon { color: var(--accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 50%, transparent)); }
+.cyberquiz-modal .cyberquiz-root .cq-personal-best:nth-child(2) .cq-stat-icon { color: #ff8a4c; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--cq-orange) 50%, transparent)); }
+.cyberquiz-modal .cyberquiz-root .cq-personal-best:nth-child(3) .cq-stat-icon { color: var(--cq-gold); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--cq-gold) 50%, transparent)); }
+
+.cyberquiz-modal .cyberquiz-root .cq-tooltip-trigger {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--cq-ink) 8%, transparent);
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-tooltip-message {
+    background: var(--surface-alt);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    color: var(--text);
+}
+
+/* Rank panel */
+.cyberquiz-modal .cyberquiz-root .cq-welcome-grid {
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+    background:
+        radial-gradient(500px 240px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--cq-panel-top) 85%, transparent), color-mix(in srgb, var(--cq-panel-bot) 85%, transparent));
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-overline {
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-rank-title span {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    color: var(--primary);
+    text-shadow: 0 0 14px var(--primary);
+    animation: cqaFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes cqaFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-welcome-copy h2 {
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-progress-track {
+    height: 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cq-ink) 8%, transparent);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-progress-track span {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-width: 6px;
+    border-radius: inherit;
+    background:
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 8px, transparent 8px 16px),
+        var(--cq-grad);
+    background-size: 22px 22px, 100% 100%;
+    box-shadow: 0 0 16px var(--cq-glow);
+    animation: cqaStripes 1s linear infinite;
+    transition: width 1.1s var(--cq-ease);
+}
+
+@keyframes cqaStripes {
+    to { background-position: 22px 0, 0 0; }
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-progress-label {
+    font-family: var(--cq-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    transition: transform 0.3s var(--cq-ease), border-color 0.25s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat span {
+    font-family: var(--cq-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat strong {
+    font-family: var(--cq-display);
+    font-size: 1.45rem;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Value bump when a stat changes (class set by FX) */
+.cyberquiz-modal .cq-bump {
+    animation: cqaBump 0.6s var(--cq-spring);
+}
+
+@keyframes cqaBump {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.3); color: var(--primary); text-shadow: 0 0 16px var(--primary); }
+    100% { transform: scale(1); }
+}
+
+/* Start actions */
+.cyberquiz-modal .cyberquiz-root .cq-start-actions {
+    gap: 12px;
+}
+
+.cyberquiz-modal .cyberquiz-root #start:not(:disabled) {
+    animation: cqaReady 2.4s ease-in-out infinite;
+}
+
+.cyberquiz-modal .cyberquiz-root #daily:not(:disabled) {
+    border-color: color-mix(in srgb, var(--cq-gold) 40%, transparent);
+    color: var(--cq-gold);
+    background: color-mix(in srgb, var(--cq-gold) 7%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root #daily:not(:disabled):hover {
+    background: color-mix(in srgb, var(--cq-gold) 14%, transparent);
+    color: var(--cq-gold);
+    border-color: var(--cq-gold);
+    box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--cq-gold) 60%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root #daily:disabled {
+    background: color-mix(in srgb, var(--cq-ink) 5%, transparent);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root #reset:hover:not(:disabled) {
+    color: var(--cq-red);
+    border-color: color-mix(in srgb, var(--cq-red) 45%, transparent);
+    background: color-mix(in srgb, var(--cq-red) 6%, transparent);
+    box-shadow: none;
+}
+
+/* Career level cards */
+.cyberquiz-modal .cyberquiz-root .cq-section-head h2 {
+    font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-section-head p {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .career-levels {
+    gap: 12px;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cq-panel-top) 85%, transparent), color-mix(in srgb, var(--cq-sunk) 85%, transparent));
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.4s var(--cq-ease), border-color 0.3s, box-shadow 0.4s;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 34px;
+    width: 140px;
+    height: 140px;
+    translate: -50% 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rank-c, var(--primary)) 30%, transparent), transparent 70%);
+    opacity: 0.55;
+    transition: opacity 0.3s;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.unlocked:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    box-shadow: 0 24px 50px -24px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.unlocked:hover::before {
+    opacity: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.current {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary) inset, 0 20px 50px -24px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.current::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--cqa-angle, 0deg), transparent 0 70%, var(--primary) 85%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: cqaOrbit 3.5s linear infinite;
+    pointer-events: none;
+}
+
+@property --cqa-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes cqaOrbit {
+    to { --cqa-angle: 360deg; }
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.locked {
+    opacity: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.locked > *:not(button) {
+    opacity: 0.45;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.locked .rank-emblem {
+    filter: grayscale(1) brightness(0.7);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-num {
+    color: var(--muted);
+    font-size: 0.64rem;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.current .level-num {
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cyberquiz-root .emblem.rank-emblem svg {
+    filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--cq-shade) 50%, transparent));
+    transition: transform 0.5s var(--cq-spring);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.unlocked:hover .rank-emblem svg {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card .threshold {
+    font-family: var(--cq-mono);
+    font-size: 0.72rem;
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.locked .threshold {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card button {
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--cq-ink) 6%, transparent);
+    color: var(--text);
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card.unlocked button:hover:not(:disabled),
+.cyberquiz-modal .cyberquiz-root .level-card.current button {
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    border-color: transparent;
+}
+
+.cyberquiz-modal .cyberquiz-root .level-card button:disabled {
+    background: transparent;
+    color: var(--muted);
+}
+
+/* Bottom panels */
+.cyberquiz-modal .cyberquiz-root .cq-tile-icon {
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-tile-icon.cq-gold {
+    background: color-mix(in srgb, var(--cq-gold) 10%, transparent);
+    border-color: color-mix(in srgb, var(--cq-gold) 30%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-rules li {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--cq-sunk) 60%, transparent);
+    border-radius: 14px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-rules b {
+    color: var(--text);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-rules span,
+.cyberquiz-modal .cyberquiz-root .cq-note,
+.cyberquiz-modal .cyberquiz-root .cq-panel-title p {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .badge {
+    border-color: var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--cq-sunk) 60%, transparent);
+    transition: transform 0.35s var(--cq-ease), border-color 0.25s;
+}
+
+.cyberquiz-modal .cyberquiz-root .badge:not(.earned) {
+    opacity: 0.5;
+    filter: grayscale(0.7);
+}
+
+.cyberquiz-modal .cyberquiz-root .badge.earned {
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--cq-sunk) 60%, transparent));
+}
+
+.cyberquiz-modal .cyberquiz-root .badge.earned .badge-icon {
+    text-shadow: 0 0 16px currentColor;
+}
+
+.cyberquiz-modal .cyberquiz-root .badge:hover {
+    transform: translateY(-3px);
+}
+
+.cyberquiz-modal .cyberquiz-root .badge small {
+    font-family: var(--cq-mono);
+}
+
+
+/* ============================
+   7. MISSION (FOCUS MODE)
+   root gets .cq-in-mission from FX while a mission is open
+   ============================ */
+
+.cyberquiz-modal .cq-in-mission .cq-header,
+.cyberquiz-modal .cq-in-mission .cq-modal > :not(#quiz) {
+    display: none !important;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-quiz-panel {
+    margin-top: 0;
+    padding: clamp(18px, 3vw, 30px);
+    border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    background:
+        radial-gradient(600px 300px at 50% -10%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--cq-raised) 90%, transparent), color-mix(in srgb, var(--cq-sunk) 90%, transparent));
+}
+
+.cyberquiz-modal .cq-in-mission .cq-quiz-panel {
+    animation: cqaRise 0.5s var(--cq-ease) both;
+}
+
+/* Wrong-answer screen flash / correct glow */
+.cyberquiz-modal .cq-quiz-panel.cq-flash-wrong {
+    animation: cqaFlashWrong 0.55s ease;
+}
+
+.cyberquiz-modal .cq-quiz-panel.cq-flash-right {
+    animation: cqaFlashRight 0.7s ease;
+}
+
+@keyframes cqaFlashWrong {
+    0%   { box-shadow: 0 0 0 0 transparent; }
+    20%  { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cq-red) 80%, transparent), 0 0 60px -10px color-mix(in srgb, var(--cq-red) 60%, transparent); transform: translateX(-6px); }
+    40%  { transform: translateX(5px); }
+    60%  { transform: translateX(-3px); }
+    80%  { transform: translateX(2px); }
+    100% { box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+
+@keyframes cqaFlashRight {
+    0%   { box-shadow: 0 0 0 0 transparent; }
+    30%  { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cq-green) 70%, transparent), 0 0 70px -10px color-mix(in srgb, var(--cq-green) 55%, transparent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* HUD row */
+.cyberquiz-modal .cyberquiz-root .cq-quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-right: 96px;
+    margin-bottom: 16px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-mission-tag {
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--primary);
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-counter {
+    margin-left: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.cyberquiz-modal .cq-hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    color: var(--text);
+    font-family: var(--cq-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.cyberquiz-modal .cq-hud-chip svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+}
+
+.cyberquiz-modal .cq-hud-timer svg {
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cq-hud-streak {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-hud-streak.is-hot {
+    border-color: color-mix(in srgb, var(--cq-orange) 55%, transparent);
+    color: var(--cq-orange-ink);
+    box-shadow: 0 0 20px -6px color-mix(in srgb, var(--cq-orange) 70%, transparent);
+}
+
+.cyberquiz-modal .cq-hud-streak.is-hot .cq-flame {
+    animation: cqaFlame 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes cqaFlame {
+    from { transform: scale(1) rotate(-4deg); }
+    to   { transform: scale(1.18) rotate(4deg); }
+}
+
+.cyberquiz-modal .cq-hud-credits svg {
+    color: var(--cq-gold);
+}
+
+/* Segmented progress (replaces the thin bar) */
+.cyberquiz-modal .cq-fx .cq-thin-track {
+    display: none;
+}
+
+.cyberquiz-modal .cq-segments {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 5), 1fr);
+    gap: 6px;
+    margin: 0 0 24px;
+}
+
+.cyberquiz-modal .cq-seg {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cq-ink) 10%, transparent);
+    overflow: hidden;
+}
+
+.cyberquiz-modal .cq-seg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.6s var(--cq-ease), background 0.3s;
+}
+
+.cyberquiz-modal .cq-seg.is-active::after {
+    transform: scaleX(1);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 25%, transparent), color-mix(in srgb, var(--primary) 65%, transparent), color-mix(in srgb, var(--primary) 25%, transparent));
+    background-size: 200% 100%;
+    animation: cqaScan 1.4s linear infinite;
+}
+
+.cyberquiz-modal .cq-seg.is-right::after {
+    transform: scaleX(1);
+    background: var(--cq-green);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--cq-green) 70%, transparent);
+}
+
+.cyberquiz-modal .cq-seg.is-wrong::after {
+    transform: scaleX(1);
+    background: var(--cq-red);
+}
+
+.cyberquiz-modal .cq-seg.is-done::after {
+    transform: scaleX(1);
+    background: color-mix(in srgb, var(--cq-ink) 45%, transparent);
+}
+
+@keyframes cqaScan {
+    to { background-position: -200% 0; }
+}
+
+/* Question */
+.cyberquiz-modal .cyberquiz-root .cq-pills {
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-topic,
+.cyberquiz-modal .cyberquiz-root .cq-difficulty {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: var(--cq-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-topic {
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--cq-violet-ink);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-difficulty {
+    --d: var(--cq-green);
+    border: 1px solid color-mix(in srgb, var(--d) 40%, transparent);
+    background: color-mix(in srgb, var(--d) 12%, transparent);
+    color: var(--d);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-difficulty[data-level="INTERMEDIATE"] { --d: var(--cq-blue); }
+.cyberquiz-modal .cyberquiz-root .cq-difficulty[data-level="ADVANCED"]     { --d: var(--cq-gold); }
+.cyberquiz-modal .cyberquiz-root .cq-difficulty[data-level="EXPERT"]       { --d: var(--cq-pink); }
+
+.cyberquiz-modal .cyberquiz-root .cq-difficulty::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+    vertical-align: 1px;
+}
+
+.cyberquiz-modal .cyberquiz-root #question {
+    margin: 0 0 6px;
+    font-family: var(--cq-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    max-width: 46ch;
+}
+
+.cyberquiz-modal .cq-q-enter #question,
+.cyberquiz-modal .cq-q-enter .cq-pills,
+.cyberquiz-modal .cq-q-enter .cq-email-scenario,
+.cyberquiz-modal .cq-q-enter > .cq-muted {
+    animation: cqaRise 0.5s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cq-q-enter #question { animation-delay: 40ms; }
+.cyberquiz-modal .cq-q-enter .cq-email-scenario { animation-delay: 90ms; }
+.cyberquiz-modal .cq-q-enter > .cq-muted { animation-delay: 120ms; }
+
+.cyberquiz-modal .cq-q-leave #question,
+.cyberquiz-modal .cq-q-leave .cq-pills,
+.cyberquiz-modal .cq-q-leave .cq-answers,
+.cyberquiz-modal .cq-q-leave .cq-email-scenario {
+    animation: cqaLeave 0.22s ease-in both;
+}
+
+@keyframes cqaLeave {
+    to { opacity: 0; transform: translateX(-24px); filter: blur(3px); }
+}
+
+.cyberquiz-modal .cyberquiz-root #question-view > .cq-muted {
+    font-size: 0.85rem;
+}
+
+/* Exhibit: terminal window */
+.cyberquiz-modal .cyberquiz-root .cq-email-scenario {
+    position: relative;
+    padding: 40px 0 0;
+    border: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--cq-exhibit);
+    overflow: hidden;
+    box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--cq-shade) 90%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-email-scenario::before {
+    content: "EXHIBIT";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 32px;
+    margin: 0;
+    padding: 0 0 0 72px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(circle at 18px 16px, #ff5f57 5px, transparent 5.5px),
+        radial-gradient(circle at 36px 16px, #febc2e 5px, transparent 5.5px),
+        radial-gradient(circle at 54px 16px, #28c840 5px, transparent 5.5px),
+        color-mix(in srgb, var(--cq-ink) 5%, transparent);
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-code-output,
+.cyberquiz-modal .cyberquiz-root .cq-table-output {
+    padding: 14px 16px 16px;
+    background: transparent;
+    border: 0;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-code-content {
+    color: var(--cq-code);
+    font-family: var(--cq-mono);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-line-numbers {
+    color: color-mix(in srgb, var(--cq-ink) 35%, transparent);
+    border-color: var(--border);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-exhibit-table {
+    font-family: var(--cq-mono);
+    font-size: 0.8rem;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-exhibit-table th {
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-exhibit-table td {
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-exhibit-table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--cq-ink) 3%, transparent);
+}
+
+/* Answers */
+.cyberquiz-modal .cyberquiz-root .cq-answers {
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer {
+    min-height: 58px;
+    padding: 14px 48px 14px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-raised) 75%, transparent);
+    color: var(--text);
+    font-size: 0.95rem;
+    overflow: hidden;
+    transition: transform 0.25s var(--cq-ease), border-color 0.2s, background 0.2s, box-shadow 0.25s, opacity 0.3s;
+}
+
+.cyberquiz-modal .cq-q-enter .cq-answers .answer {
+    animation: cqaRise 0.5s var(--cq-ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 140ms);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+    transform: translateX(-101%);
+    transition: transform 0.45s var(--cq-ease);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:hover:not(:disabled) {
+    transform: translateX(4px);
+    border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    background: color-mix(in srgb, var(--cq-raised) 90%, transparent);
+    box-shadow: 0 10px 30px -18px var(--cq-glow);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:hover:not(:disabled)::before {
+    transform: translateX(0);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:active:not(:disabled) {
+    transform: translateX(4px) scale(0.99);
+}
+
+.cyberquiz-modal .cyberquiz-root .letter {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--cq-ink) 7%, transparent);
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.3s var(--cq-spring);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:hover:not(:disabled) .letter {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+    transform: scale(1.08);
+}
+
+/* Keyboard key hint shown by FX */
+.cyberquiz-modal .cq-kbd {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    translate: 0 -50%;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.64rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:hover:not(:disabled) .cq-kbd {
+    opacity: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:disabled .cq-kbd {
+    display: none;
+}
+
+/* Correct / wrong states */
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct {
+    border-color: var(--cq-green);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cq-green) 16%, transparent), color-mix(in srgb, var(--cq-green) 4%, transparent));
+    color: var(--cq-green-ink);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cq-green) 50%, transparent) inset, 0 14px 40px -18px color-mix(in srgb, var(--cq-green) 70%, transparent);
+    opacity: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct .letter {
+    border-color: var(--cq-green);
+    background: var(--cq-green);
+    color: var(--cq-on-green);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong {
+    border-color: var(--cq-red);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cq-red) 16%, transparent), color-mix(in srgb, var(--cq-red) 4%, transparent));
+    color: var(--cq-red-ink);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cq-red) 45%, transparent) inset;
+    opacity: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong .letter {
+    border-color: var(--cq-red);
+    background: var(--cq-red);
+    color: var(--cq-on-red);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct::after,
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong::after {
+    color: inherit;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer:disabled:not(.correct):not(.wrong) {
+    opacity: 0.45;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.eliminated {
+    opacity: 0.25;
+    text-decoration: line-through;
+    filter: grayscale(1);
+    animation: cqaZap 0.5s ease;
+}
+
+@keyframes cqaZap {
+    0%   { filter: none; transform: none; }
+    30%  { filter: brightness(2) hue-rotate(-40deg); transform: translateX(3px) skewX(-6deg); }
+    60%  { transform: translateX(-3px) skewX(4deg); }
+    100% { filter: grayscale(1); transform: none; }
+}
+
+.cyberquiz-modal .answer.answer-correct {
+    animation: cqaCorrect 0.6s var(--cq-spring);
+}
+
+@keyframes cqaCorrect {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+
+.cyberquiz-modal .answer.answer-wrong {
+    animation: cqaShake 0.45s ease-in-out;
+}
+
+@keyframes cqaShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+/* Pulse the right answer when the player missed it */
+.cyberquiz-modal .answer.cq-reveal {
+    animation: cqaReveal 1.2s ease-in-out 2;
+}
+
+@keyframes cqaReveal {
+    0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cq-green) 50%, transparent) inset; }
+    50%      { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cq-green) 90%, transparent) inset, 0 0 30px -4px color-mix(in srgb, var(--cq-green) 70%, transparent); }
+}
+
+/* True / false big tiles */
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer {
+    min-height: 120px;
+    padding: 18px;
+    font-family: var(--cq-display);
+    font-size: 1.15rem;
+}
+
+/* Hint */
+.cyberquiz-modal .cyberquiz-root .cq-hint {
+    margin-top: 18px;
+    border: 1px dashed color-mix(in srgb, var(--cq-gold) 30%, transparent);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--cq-gold) 4%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-hint-copy b {
+    color: var(--cq-gold);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-hint-copy p {
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-hint.cq-hint-used {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--cq-gold) 50%, transparent);
+    background: color-mix(in srgb, var(--cq-gold) 8%, transparent);
+    animation: cqaRise 0.4s var(--cq-ease);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-hint.cq-hint-used .cq-hint-copy p {
+    color: var(--cq-gold-ink);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-bulb {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cq-gold) 70%, transparent));
+}
+
+/* Feedback */
+.cyberquiz-modal .cyberquiz-root .cq-quiz-foot {
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cyberquiz-modal .cq-feedback {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-left-width: 3px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.cyberquiz-modal .cq-feedback.is-correct {
+    border-color: color-mix(in srgb, var(--cq-green) 35%, transparent);
+    border-left-color: var(--cq-green);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cq-green) 10%, transparent), color-mix(in srgb, var(--cq-sunk) 70%, transparent));
+    color: var(--cq-green-ink);
+    animation: cqaRise 0.45s var(--cq-ease);
+}
+
+.cyberquiz-modal .cq-feedback.is-wrong {
+    border-color: color-mix(in srgb, var(--cq-red) 35%, transparent);
+    border-left-color: var(--cq-red);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cq-red) 10%, transparent), color-mix(in srgb, var(--cq-sunk) 70%, transparent));
+    color: var(--cq-red-ink);
+    animation: cqaRise 0.45s var(--cq-ease);
+}
+
+.cyberquiz-modal .cq-feedback.is-tip {
+    border-left-color: var(--primary);
+}
+
+.cyberquiz-modal .cq-feedback-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.cyberquiz-modal .cq-feedback-meta span {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--cq-ink) 8%, transparent);
+    color: var(--text);
+    font-family: var(--cq-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+}
+
+.cyberquiz-modal .cyberquiz-root #next:not(:disabled) {
+    animation: cqaNextReady 1.6s ease-in-out infinite;
+}
+
+@keyframes cqaNextReady {
+    0%, 100% { box-shadow: 0 10px 30px -10px var(--cq-glow); }
+    50%      { box-shadow: 0 10px 40px -6px var(--cq-glow), 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent); }
+}
+
+.cyberquiz-modal .cq-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+}
+
+.cyberquiz-modal .cq-shortcuts kbd {
+    padding: 1px 6px;
+    margin-right: 4px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    font-family: inherit;
+    color: var(--text);
+}
+
+
+/* ============================
+   8. FLOATING FEEDBACK (XP pop, bursts, combo)
+   ============================ */
+
+.cyberquiz-modal .cq-fx-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cyberquiz-modal .cq-xp-pop {
+    position: fixed;
+    translate: -50% -50%;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cq-green);
+    color: var(--cq-on-green);
+    font-family: var(--cq-display);
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--cq-green) 80%, transparent);
+    animation: cqaXp 1.3s var(--cq-ease) forwards;
+}
+
+.cyberquiz-modal .cq-xp-pop.is-miss {
+    background: var(--cq-red);
+    color: var(--cq-on-red);
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--cq-red) 80%, transparent);
+}
+
+.cyberquiz-modal .cq-xp-pop.is-info {
+    background: var(--cq-gold);
+    color: var(--cq-on-gold);
+    box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--cq-gold) 80%, transparent);
+}
+
+@keyframes cqaXp {
+    0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
+    18%  { opacity: 1; transform: translateY(-6px) scale(1.1); }
+    30%  { transform: translateY(-12px) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(0.95); }
+}
+
+.cyberquiz-modal .cq-spark {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--c, var(--cq-green));
+    box-shadow: 0 0 10px var(--c, var(--cq-green));
+    animation: cqaSpark 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes cqaSpark {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(var(--rot, 180deg)); }
+}
+
+.cyberquiz-modal .cq-combo {
+    position: fixed;
+    left: 50%;
+    top: 22%;
+    translate: -50% 0;
+    padding: 14px 26px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #ff8a4c, #ff4d6d 60%, #ff6fb5);
+    color: #fff;
+    font-family: var(--cq-display);
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 20px 60px -15px color-mix(in srgb, var(--cq-red) 80%, transparent);
+    animation: cqaCombo 1.6s var(--cq-spring) forwards;
+}
+
+.cyberquiz-modal .cq-combo small {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--cq-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    opacity: 0.9;
+}
+
+@keyframes cqaCombo {
+    0%   { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+    18%  { opacity: 1; transform: scale(1.12) rotate(2deg); }
+    30%  { transform: scale(1) rotate(0); }
+    80%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9) translateY(-20px); }
+}
+
+
+/* ============================
+   9. OVERLAYS (countdown, rank-up)
+   ============================ */
+
+.cyberquiz-modal .cq-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+        color-mix(in srgb, var(--cq-scrim-c) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    animation: cqaFade 0.25s ease both;
+}
+
+.cyberquiz-modal .cq-overlay.is-leaving {
+    animation: cqaFade 0.3s ease reverse both;
+}
+
+.cyberquiz-modal .cq-brief {
+    text-align: center;
+    color: var(--text);
+}
+
+.cyberquiz-modal .cq-brief-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 18px;
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--primary);
+    font-family: var(--cq-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    animation: cqaRise 0.4s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cq-brief h3 {
+    margin: 0 0 6px;
+    font-family: var(--cq-display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    animation: cqaRise 0.45s var(--cq-ease) 0.05s both;
+}
+
+.cyberquiz-modal .cq-brief p {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.8rem;
+    animation: cqaRise 0.45s var(--cq-ease) 0.1s both;
+}
+
+.cyberquiz-modal .cq-count {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.cyberquiz-modal .cq-count svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.cyberquiz-modal .cq-count circle {
+    fill: none;
+    stroke-width: 6;
+}
+
+.cyberquiz-modal .cq-count .track { stroke: color-mix(in srgb, var(--cq-ink) 12%, transparent); }
+
+.cyberquiz-modal .cq-count .bar {
+    stroke: var(--primary);
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px var(--primary));
+}
+
+.cyberquiz-modal .cq-count-num {
+    font-family: var(--cq-display);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--cq-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cyberquiz-modal .cq-count-num.tick {
+    animation: cqaTick 0.6s var(--cq-spring);
+}
+
+@keyframes cqaTick {
+    0%   { opacity: 0; transform: scale(1.8); filter: blur(6px); }
+    100% { opacity: 1; transform: scale(1); filter: none; }
+}
+
+.cyberquiz-modal .cq-brief small {
+    display: block;
+    margin-top: 26px;
+    color: var(--muted);
+    font-family: var(--cq-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+}
+
+/* Rank-up */
+.cyberquiz-modal .cq-rankup {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    padding: 40px 30px 30px;
+    border: 1px solid color-mix(in srgb, var(--rc, var(--primary)) 50%, transparent);
+    border-radius: 28px;
+    background:
+        radial-gradient(300px 200px at 50% 0%, color-mix(in srgb, var(--rc, var(--primary)) 30%, transparent), transparent 70%),
+        var(--surface);
+    text-align: center;
+    color: var(--text);
+    box-shadow: 0 40px 100px -30px color-mix(in srgb, var(--rc, var(--primary)) 70%, transparent);
+    animation: cqaRankIn 0.8s var(--cq-spring) both;
+    cursor: default;
+}
+
+@keyframes cqaRankIn {
+    from { opacity: 0; transform: scale(0.6) translateY(30px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.cyberquiz-modal .cq-rankup-rays {
+    position: absolute;
+    left: 50%;
+    top: 100px;
+    width: 420px;
+    height: 420px;
+    translate: -50% -50%;
+    z-index: -1;
+    background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc, var(--primary)) 22%, transparent) 0 8deg, transparent 8deg 22deg);
+    -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
+    mask: radial-gradient(circle, #000 20%, transparent 70%);
+    animation: cqaSpin 14s linear infinite;
+    pointer-events: none;
+}
+
+.cyberquiz-modal .cq-rankup-emblem {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 0 30px color-mix(in srgb, var(--rc, var(--primary)) 80%, transparent));
+    animation: cqaEmblem 1.1s var(--cq-spring) 0.2s both;
+}
+
+.cyberquiz-modal .cq-rankup-emblem svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes cqaEmblem {
+    0%   { opacity: 0; transform: scale(0.2) rotate(-200deg); }
+    100% { opacity: 1; transform: none; }
+}
+
+.cyberquiz-modal .cq-rankup-kicker {
+    font-family: var(--cq-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--rc, var(--primary));
+}
+
+.cyberquiz-modal .cq-rankup h3 {
+    margin: 8px 0 6px;
+    font-family: var(--cq-display);
+    font-size: 2.4rem;
+    line-height: 1.05;
+}
+
+.cyberquiz-modal .cq-rankup p {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-rankup button {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px -10px var(--cq-glow);
+    transition: transform 0.3s var(--cq-ease), box-shadow 0.3s;
+}
+
+.cyberquiz-modal .cq-rankup button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px var(--cq-glow);
+}
+
+
+/* ============================
+   10. RESULT SCREEN
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .cq-result {
+    padding: 10px 0 4px;
+    text-align: center;
+    animation: cqaRise 0.6s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-icon {
+    display: none;
+}
+
+.cyberquiz-modal .cq-fx-hide-icon .cq-result-icon {
+    display: none !important;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 6px 0 4px;
+}
+
+.cyberquiz-modal .cq-ring {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin: 4px auto 14px;
+}
+
+.cyberquiz-modal .cq-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.cyberquiz-modal .cq-ring circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.cyberquiz-modal .cq-ring .track {
+    stroke: color-mix(in srgb, var(--cq-ink) 10%, transparent);
+}
+
+.cyberquiz-modal .cq-ring .bar {
+    stroke: url(#cqRingGrad);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.6s var(--cq-ease);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 60%, transparent));
+}
+
+.cyberquiz-modal .cq-ring-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.cyberquiz-modal .cq-ring-grade {
+    font-family: var(--cq-display);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--cq-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: cqaTick 0.7s var(--cq-spring) 1.1s both;
+}
+
+.cyberquiz-modal .cq-ring-pct {
+    margin-top: 4px;
+    font-family: var(--cq-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cq-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cyberquiz-modal .cq-star {
+    width: 34px;
+    height: 34px;
+    color: color-mix(in srgb, var(--cq-ink) 15%, transparent);
+    transition: color 0.3s;
+}
+
+.cyberquiz-modal .cq-star.on {
+    color: var(--cq-gold);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cq-gold) 70%, transparent));
+    animation: cqaStar 0.6s var(--cq-spring) both;
+    animation-delay: calc(1.2s + var(--i) * 0.22s);
+}
+
+@keyframes cqaStar {
+    0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats {
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div {
+    padding: 16px 10px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--cq-sunk) 70%, transparent);
+    animation: cqaRise 0.5s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(1) { animation-delay: 0.3s; }
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(2) { animation-delay: 0.4s; }
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(3) { animation-delay: 0.5s; }
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(4) { animation-delay: 0.6s; }
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats strong {
+    font-family: var(--cq-display);
+    font-size: 1.6rem;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(2) strong {
+    color: var(--cq-green);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--cq-green) 45%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-stats span {
+    font-family: var(--cq-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-message {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-sunk) 60%, transparent);
+    color: var(--muted);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-result-message strong {
+    color: var(--primary);
+}
+
+/* Answer review strip on result */
+.cyberquiz-modal .cq-review {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 6px;
+}
+
+.cyberquiz-modal .cq-review span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-family: var(--cq-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    animation: cqaPop 0.4s var(--cq-spring) both;
+    animation-delay: calc(0.7s + var(--i) * 70ms);
+}
+
+.cyberquiz-modal .cq-review .r { background: color-mix(in srgb, var(--cq-green) 15%, transparent); color: var(--cq-green); border: 1px solid color-mix(in srgb, var(--cq-green) 40%, transparent); }
+.cyberquiz-modal .cq-review .w { background: color-mix(in srgb, var(--cq-red) 12%, transparent); color: var(--cq-red); border: 1px solid color-mix(in srgb, var(--cq-red) 40%, transparent); }
+.cyberquiz-modal .cq-review .n { background: color-mix(in srgb, var(--cq-ink) 6%, transparent); color: var(--muted); border: 1px solid var(--border); }
+
+
+/* ============================
+   11. TOAST & CONFETTI LAYER
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .cq-toast {
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-panel-bot) 95%, transparent);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 20px 50px -20px var(--cq-glow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ============================
+   12. SHARED KEYFRAMES
+   ============================ */
+
+@keyframes cqaRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes cqaPop {
+    0%   { opacity: 0; transform: scale(0.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* ============================
+   13. RESPONSIVE
+   ============================ */
+
+@media (max-width: 700px) {
+    .cyberquiz-modal .cyberquiz-dialog {
+        border-radius: 20px;
+    }
+
+    .cyberquiz-modal .cyberquiz-root {
+        border-radius: 20px;
+    }
+
+    .cyberquiz-modal .cyberquiz-root .cq-header {
+        padding-right: 100px;
+    }
+
+    .cyberquiz-modal .cyberquiz-root .cq-game-icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+    .cyberquiz-modal .cq-game-icon img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cyberquiz-modal .cq-role-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .cyberquiz-modal .cq-role-card {
+        min-height: 112px;
+        padding: 14px;
+    }
+
+    .cyberquiz-modal .cyberquiz-root .cq-quiz-head {
+        padding-right: 0;
+        padding-top: 44px;
+    }
+
+    .cyberquiz-modal .cq-shortcuts {
+        display: none;
+    }
+
+    .cyberquiz-modal .cyberquiz-root #question {
+        font-size: 1.2rem;
+    }
+
+    .cyberquiz-modal .cyberquiz-root .cq-answers .answer {
+        padding-right: 14px;
+    }
+
+    .cyberquiz-modal .cq-kbd {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .cyberquiz-modal .cq-role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cyberquiz-modal .cq-role-card {
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+
+/* ============================
+   14. REDUCED MOTION
+   ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .cyberquiz-modal *,
+    .cyberquiz-modal *::before,
+    .cyberquiz-modal *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .cyberquiz-modal .cq-role-card,
+    .cyberquiz-modal .cq-q-enter .cq-answers .answer {
+        opacity: 1;
+    }
+}
+
+
+/* ============================
+   15. RANK COLOURS FOR LEVEL CARDS
+   ============================ */
+
+.cyberquiz-modal .cyberquiz-root .level-card:nth-child(1) { --rank-c: #38c8ff; }
+.cyberquiz-modal .cyberquiz-root .level-card:nth-child(2) { --rank-c: #43e5a4; }
+.cyberquiz-modal .cyberquiz-root .level-card:nth-child(3) { --rank-c: #8b9cff; }
+.cyberquiz-modal .cyberquiz-root .level-card:nth-child(4) { --rank-c: #ffbf57; }
+.cyberquiz-modal .cyberquiz-root .level-card:nth-child(5) { --rank-c: #ff7da9; }
+
+
+/* ============================
+   16. LIGHT-THEME REFINEMENTS
+   ============================ */
+
+/* A softer page dim behind the dialog in the light themes */
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-backdrop {
+    background:
+        radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        rgba(15, 23, 42, 0.42);
+}
+
+/* Lighter dialog shadow and border */
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-dialog {
+    border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+    box-shadow:
+        0 40px 100px -40px rgba(15, 23, 42, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Neon text glows read as blur on light backgrounds */
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-root .cq-rank-title span,
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-root .badge.earned .badge-icon {
+    text-shadow: none;
+}
+
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-root .cq-stat-icon {
+    filter: none;
+}
+
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cyberquiz-root .cq-result-stats div:nth-child(2) strong {
+    text-shadow: none;
+}
+
+/* Keep the tip-of-the-day sparkle panel bright in light themes */
+body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
+    background:
+        radial-gradient(400px 200px at 100% 0%, color-mix(in srgb, var(--cq-gold) 12%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--cq-panel-top), var(--cq-panel-bot));
+}

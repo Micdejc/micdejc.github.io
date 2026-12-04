@@ -1,0 +1,1175 @@
+/* =====================================================================
+   MODERN OVERLAYS — DLN GAME & EVENTS CALENDAR
+   ---------------------------------------------------------------------
+   Loaded after css/game.css, css/calendar.css and css/modern.css.
+   Uses the site theme tokens from css/modern.css (--surface, --glass,
+   --brand-gradient, --primary, --glow …) so both windows follow the
+   Light, Dark-Light and Dark themes automatically. Also styles the
+   elements added by js/overlays-fx.js (range radar, guess history,
+   category colours).
+
+   Remove the <link> to this file and the js/overlays-fx.js script to
+   restore the previous look.
+   ===================================================================== */
+
+
+/* ============================
+   SHARED
+   ============================ */
+
+.game-modal,
+.calendar-modal {
+    --ov-radius: 28px;
+    --ov-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ov-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ov-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ov-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --ov-good: #10b981;
+    --ov-bad: #f43f5e;
+    --ov-warm: #f59e0b;
+    --ov-cool: #3b82f6;
+}
+
+body.dark .game-modal,
+body.dark .calendar-modal {
+    --ov-good: #34d399;
+    --ov-bad: #fb7185;
+    --ov-warm: #fbbf24;
+    --ov-cool: #60a5fa;
+}
+
+/* Backdrops: theme-tinted dim + blur */
+.game-modal .game-modal-backdrop,
+.calendar-modal .calendar-overlay {
+    background:
+        radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+        color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+body.dark .game-modal .game-modal-backdrop,
+body.dark .calendar-modal .calendar-overlay {
+    background:
+        radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+        rgba(2, 4, 10, 0.72);
+}
+
+/* Window shells */
+.game-modal .game-modal-content,
+.calendar-modal .calendar-panel {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--ov-radius);
+    background:
+        radial-gradient(520px 260px at 0% 0%, var(--aurora-1, transparent), transparent 70%),
+        radial-gradient(480px 260px at 100% 0%, var(--aurora-2, transparent), transparent 70%),
+        var(--surface);
+    box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 40%, transparent) inset,
+        0 40px 100px -40px rgba(15, 23, 42, 0.5);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+    transition: transform 0.55s var(--ov-ease), opacity 0.4s ease;
+}
+
+body.dark .game-modal .game-modal-content,
+body.dark .calendar-modal .calendar-panel {
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 40px 120px -40px var(--glow),
+        0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.game-modal .game-modal-content {
+    transform: translateY(28px) scale(0.95);
+    opacity: 0;
+}
+
+.game-modal.is-open .game-modal-content {
+    transform: none;
+    opacity: 1;
+}
+
+.calendar-modal .calendar-panel {
+    transform: translateY(28px) scale(0.95);
+    opacity: 0;
+}
+
+.calendar-modal.open .calendar-panel {
+    transform: none;
+    opacity: 1;
+}
+
+/* Close buttons */
+.game-modal .game-modal-close,
+.calendar-modal .calendar-close {
+    top: 18px;
+    right: 18px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.35s var(--ov-ease), color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.game-modal .game-modal-close:hover,
+.calendar-modal .calendar-close:hover {
+    color: var(--ov-bad);
+    border-color: color-mix(in srgb, var(--ov-bad) 45%, transparent);
+    background: color-mix(in srgb, var(--ov-bad) 8%, var(--surface));
+    transform: rotate(90deg);
+}
+
+@keyframes ovRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes ovPop {
+    0%   { opacity: 0; transform: scale(0.4); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* =====================================================================
+   DLN GAME
+   ===================================================================== */
+
+.game-modal .game-modal-content {
+    width: min(600px, 100%);
+    padding: clamp(20px, 4vw, 32px);
+}
+
+.game-modal .game-modal-header {
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-right: 52px;
+}
+
+.game-modal .game-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 17px;
+    background: var(--brand-gradient);
+    font-size: 1.6rem;
+    box-shadow: 0 12px 30px -12px var(--glow);
+    animation: ovFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes ovFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-4px) rotate(-4deg); }
+}
+
+.game-modal .game-modal-header h2 {
+    font-family: var(--ov-display);
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+}
+
+.game-modal .game-modal-header p {
+    margin-top: 6px;
+    color: var(--muted);
+    opacity: 1;
+    font-size: 0.92rem;
+}
+
+.game-modal .dln-container {
+    position: relative;
+    padding: clamp(18px, 3.5vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        linear-gradient(var(--grid-line, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, var(--grid-line, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+        color-mix(in srgb, var(--surface-alt) 45%, var(--surface));
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.game-modal .dln-heading {
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.game-modal .dln-badge {
+    display: grid;
+    place-items: center;
+    min-width: 50px;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand-gradient);
+    color: #fff;
+    font-family: var(--ov-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    box-shadow: 0 8px 20px -10px var(--glow);
+}
+
+body.dark .game-modal .dln-badge {
+    color: #0b1020;
+}
+
+.game-modal .dln-heading h3 {
+    font-family: var(--ov-display);
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+.game-modal .dln-heading p,
+.game-modal .dln-introduction p,
+.game-modal .dln-subtle {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.game-modal .dln-screen {
+    animation: ovRise 0.45s var(--ov-ease);
+}
+
+.game-modal .dln-saved-game {
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+}
+
+/* Buttons */
+.game-modal .dln-primary-button {
+    position: relative;
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--brand-gradient);
+    background-size: 160% 100%;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 12px 30px -12px var(--glow), 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+    transition: transform 0.3s var(--ov-ease), box-shadow 0.3s, background-position 0.5s;
+}
+
+body.dark .game-modal .dln-primary-button {
+    color: #0b1020;
+}
+
+.game-modal .dln-primary-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ov-ease);
+}
+
+.game-modal .dln-primary-button:hover:not(:disabled) {
+    background: var(--brand-gradient);
+    background-size: 160% 100%;
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -14px var(--glow);
+}
+
+.game-modal .dln-primary-button:hover:not(:disabled)::after {
+    transform: translateX(120%);
+}
+
+.game-modal .dln-primary-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.game-modal .dln-secondary-button,
+.game-modal .dln-primary-button.dln-secondary-button {
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: none;
+    transition: transform 0.3s var(--ov-ease), color 0.2s, border-color 0.2s, box-shadow 0.3s;
+}
+
+.game-modal .dln-secondary-button::after {
+    display: none;
+}
+
+.game-modal .dln-secondary-button:hover:not(:disabled) {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -16px var(--glow);
+}
+
+.game-modal .dln-secondary-button:disabled {
+    opacity: 0.5;
+}
+
+.game-modal .hint-button {
+    border-color: color-mix(in srgb, var(--ov-warm) 45%, var(--border));
+    color: var(--ov-warm);
+    background: color-mix(in srgb, var(--ov-warm) 8%, var(--surface));
+}
+
+.game-modal .hint-button:hover:not(:disabled) {
+    color: var(--ov-warm);
+    border-color: var(--ov-warm);
+    background: color-mix(in srgb, var(--ov-warm) 14%, var(--surface));
+}
+
+/* Level display */
+.game-modal .dln-level-display {
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.game-modal .dln-level-display > span:first-child {
+    font-family: var(--ov-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+}
+
+.game-modal .dln-level-display > strong {
+    font-family: var(--ov-display);
+    font-size: clamp(3rem, 9vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 20px var(--glow));
+}
+
+.game-modal .dln-level-display > strong.ov-bump {
+    animation: ovLevel 0.7s var(--ov-spring);
+}
+
+@keyframes ovLevel {
+    0%   { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+}
+
+.game-modal .dln-stage-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--ov-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px -10px currentColor;
+}
+
+body.dark .game-modal .dln-stage-badge.beginner     { color: #f3c79c; background: rgba(205, 127, 50, 0.16); border-color: rgba(205, 127, 50, 0.5); }
+body.dark .game-modal .dln-stage-badge.intermediate { color: #d6dde6; background: rgba(192, 200, 212, 0.12); border-color: rgba(192, 200, 212, 0.45); }
+body.dark .game-modal .dln-stage-badge.advanced     { color: #ffd76a; background: rgba(255, 196, 0, 0.12); border-color: rgba(255, 196, 0, 0.45); }
+
+.game-modal .dln-instruction {
+    margin: 10px 0 0;
+    font-family: var(--ov-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Stats */
+.game-modal .dln-stats {
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.game-modal .dln-stat {
+    position: relative;
+    padding: 14px 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    overflow: hidden;
+    transition: transform 0.35s var(--ov-ease), border-color 0.25s, box-shadow 0.35s;
+}
+
+.game-modal .dln-stat::before {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 0;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--brand-gradient);
+    opacity: 0.7;
+}
+
+.game-modal .dln-stat:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+    box-shadow: 0 16px 30px -20px var(--glow);
+}
+
+.game-modal .dln-stat-label > span {
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.game-modal .dln-stat strong {
+    font-family: var(--ov-display);
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.game-modal .dln-stat strong.ov-bump {
+    animation: ovStatBump 0.6s var(--ov-spring);
+}
+
+@keyframes ovStatBump {
+    35% { transform: scale(1.3); color: var(--primary); }
+}
+
+.game-modal .dln-stat-help {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--muted);
+}
+
+/* Feedback */
+.game-modal .dln-feedback {
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.game-modal .dln-feedback.show {
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    /* Hold the final state so messages (including hints) stay readable */
+    opacity: 1;
+    transform: none;
+    animation: ovRise 0.35s var(--ov-ease) both;
+}
+
+.game-modal .dln-feedback.low      { --fb: var(--ov-cool); }
+.game-modal .dln-feedback.high     { --fb: var(--ov-warm); }
+.game-modal .dln-feedback.success  { --fb: var(--ov-good); }
+.game-modal .dln-feedback.record   { --fb: #a855f7; }
+.game-modal .dln-feedback.failure,
+.game-modal .dln-feedback.invalid  { --fb: var(--ov-bad); }
+
+.game-modal .dln-feedback.show[class*=" "] {
+    border-color: color-mix(in srgb, var(--fb, var(--primary)) 35%, var(--border));
+    border-left-color: var(--fb, var(--primary));
+    background: color-mix(in srgb, var(--fb, var(--primary)) 9%, var(--surface));
+    color: var(--text);
+}
+
+/* Number input */
+.game-modal .dln-input-group label {
+    font-family: var(--ov-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.game-modal .dln-input,
+.game-modal .dln-number-input {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+.game-modal .dln-number-input {
+    min-height: 64px;
+    font-family: var(--ov-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.04em;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.game-modal .dln-number-input::-webkit-outer-spin-button,
+.game-modal .dln-number-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.game-modal .dln-number-input::placeholder {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.game-modal .dln-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent), 0 10px 30px -14px var(--glow);
+}
+
+.game-modal .dln-input.shake {
+    border-color: var(--ov-bad);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ov-bad) 18%, transparent);
+}
+
+/* Range radar (added by js/overlays-fx.js) */
+.game-modal .ov-radar {
+    margin: 16px 0 4px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+.game-modal .ov-radar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: var(--ov-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.game-modal .ov-radar-head b {
+    font-family: var(--ov-display);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    color: var(--primary);
+}
+
+.game-modal .ov-radar-track {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    overflow: visible;
+}
+
+.game-modal .ov-radar-window {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background:
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px),
+        var(--brand-gradient);
+    background-size: 17px 17px, 100% 100%;
+    box-shadow: 0 0 18px var(--glow);
+    animation: ovStripes 1s linear infinite;
+    transition: left 0.7s var(--ov-ease), width 0.7s var(--ov-ease);
+}
+
+@keyframes ovStripes {
+    to { background-position: 17px 0, 0 0; }
+}
+
+.game-modal .ov-radar-mark {
+    position: absolute;
+    top: -6px;
+    width: 2px;
+    height: 26px;
+    translate: -1px 0;
+    border-radius: 2px;
+    background: var(--mk, var(--muted));
+    animation: ovPop 0.45s var(--ov-spring);
+}
+
+.game-modal .ov-radar-mark.low  { --mk: var(--ov-cool); }
+.game-modal .ov-radar-mark.high { --mk: var(--ov-warm); }
+.game-modal .ov-radar-mark.hit  { --mk: var(--ov-good); width: 4px; translate: -2px 0; box-shadow: 0 0 14px var(--ov-good); }
+
+.game-modal .ov-radar-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-family: var(--ov-mono);
+    font-size: 0.66rem;
+    color: var(--muted);
+}
+
+.game-modal .ov-history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 0;
+    margin-top: 10px;
+}
+
+.game-modal .ov-history:empty {
+    display: none;
+}
+
+.game-modal .ov-guess {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border: 1px solid color-mix(in srgb, var(--gc, var(--muted)) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gc, var(--muted)) 10%, transparent);
+    color: var(--gc, var(--muted));
+    font-family: var(--ov-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    animation: ovPop 0.4s var(--ov-spring);
+}
+
+.game-modal .ov-guess.low  { --gc: var(--ov-cool); }
+.game-modal .ov-guess.high { --gc: var(--ov-warm); }
+.game-modal .ov-guess.hit  { --gc: var(--ov-good); }
+
+/* Pinned hint clue (stays for the whole level) */
+.game-modal .ov-hint-pin {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px dashed color-mix(in srgb, #a855f7 50%, var(--border));
+    border-radius: 12px;
+    background: color-mix(in srgb, #a855f7 8%, var(--surface));
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.5;
+    animation: ovRise 0.4s var(--ov-ease) both;
+}
+
+.game-modal .ov-hint-pin[hidden] {
+    display: none;
+}
+
+.game-modal .ov-hint-pin small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-family: var(--ov-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* Celebration flash on the game window */
+.game-modal .game-modal-content.ov-win {
+    animation: ovWin 0.9s ease;
+}
+
+.game-modal .game-modal-content.ov-lose {
+    animation: ovLose 0.5s ease;
+}
+
+@keyframes ovWin {
+    30% { box-shadow: 0 0 0 2px var(--ov-good), 0 0 80px -10px var(--ov-good); }
+}
+
+@keyframes ovLose {
+    20% { transform: translateX(-8px); box-shadow: 0 0 0 2px var(--ov-bad); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+}
+
+/* Result */
+.game-modal .dln-result {
+    padding: 22px 6px 6px;
+}
+
+.game-modal .dln-result-icon {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 10px;
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    font-size: 2.8rem;
+    box-shadow: 0 20px 40px -20px var(--glow);
+}
+
+.game-modal .dln-result h3 {
+    font-family: var(--ov-display);
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+}
+
+.game-modal .dln-result p {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* Sparks (shared) */
+.ov-spark {
+    position: fixed;
+    z-index: 10080;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    pointer-events: none;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+    animation: ovSpark 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes ovSpark {
+    0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3); }
+}
+
+
+/* =====================================================================
+   EVENTS & HOLIDAYS CALENDAR
+   ===================================================================== */
+
+.calendar-modal .calendar-panel {
+    width: min(94vw, 760px);
+    max-height: 88vh;
+    padding: clamp(20px, 4vw, 34px);
+}
+
+.calendar-modal .calendar-header {
+    margin-bottom: 20px;
+    padding-right: 52px;
+}
+
+.calendar-modal .calendar-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ov-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--primary);
+}
+
+.calendar-modal .calendar-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ov-good);
+    animation: ovLive 2.2s ease-out infinite;
+}
+
+@keyframes ovLive {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ov-good) 60%, transparent); }
+    70%  { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.calendar-modal .calendar-today {
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--muted);
+    font-family: var(--ov-mono);
+    font-size: 0.7rem;
+}
+
+.calendar-modal .calendar-header h2 {
+    font-family: var(--ov-display);
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--text) 40%, color-mix(in srgb, var(--text) 50%, var(--primary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Search */
+.calendar-modal .calendar-search-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, transform 0.3s var(--ov-ease);
+}
+
+.calendar-modal .calendar-search-toggle:hover {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    transform: translateY(-2px);
+}
+
+.calendar-modal .calendar-search-input {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.calendar-modal .calendar-search-input:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.calendar-modal .calendar-search-status {
+    font-family: var(--ov-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+/* Greeting */
+.calendar-modal .calendar-greeting {
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    border-radius: 18px;
+    background:
+        radial-gradient(300px 140px at 100% 0%, var(--aurora-3, transparent), transparent 70%),
+        color-mix(in srgb, var(--primary) 7%, var(--surface));
+    animation: ovRise 0.5s var(--ov-ease);
+}
+
+/* Next event: hero card */
+.calendar-modal .calendar-next-event {
+    position: relative;
+    padding: clamp(18px, 3vw, 24px);
+    margin-bottom: 26px;
+    border: 1px solid transparent;
+    border-radius: 22px;
+    background:
+        radial-gradient(400px 200px at 100% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%) padding-box,
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--brand-gradient) border-box;
+    box-shadow: 0 24px 50px -30px var(--glow);
+    animation: ovRise 0.55s var(--ov-ease);
+}
+
+.calendar-modal .calendar-next-event-heading strong {
+    font-family: var(--ov-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.calendar-modal .calendar-next-event-heading-icon {
+    color: var(--primary);
+}
+
+.calendar-modal .calendar-next-event-date-tile,
+.calendar-modal .calendar-event-date-tile {
+    border: 0;
+    border-radius: 16px;
+    background: var(--brand-gradient);
+    color: #fff;
+    box-shadow: 0 12px 26px -12px var(--glow);
+}
+
+body.dark .calendar-modal .calendar-next-event-date-tile,
+body.dark .calendar-modal .calendar-event-date-tile {
+    color: #0b1020;
+}
+
+.calendar-modal .calendar-next-event-date-tile *,
+.calendar-modal .calendar-event-date-tile * {
+    color: inherit;
+}
+
+.calendar-modal .calendar-next-event-date-tile {
+    min-width: 76px;
+    min-height: 86px;
+}
+
+.calendar-modal .calendar-next-event .calendar-next-event-day,
+.calendar-modal .calendar-event-day {
+    font-family: var(--ov-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.calendar-modal .calendar-next-event .calendar-next-event-day {
+    font-size: 2rem;
+}
+
+.calendar-modal .calendar-next-event-month,
+.calendar-modal .calendar-event-month {
+    font-family: var(--ov-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    opacity: 0.9;
+}
+
+.calendar-modal .calendar-next-event-icon,
+.calendar-modal .calendar-event-icon {
+    opacity: 0.85;
+}
+
+.calendar-modal .calendar-next-event-name {
+    font-family: var(--ov-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+}
+
+.calendar-modal .calendar-next-event-description,
+.calendar-modal .calendar-event-description {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.calendar-modal .calendar-next-event-countdown {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--brand-gradient);
+    color: #fff;
+    font-family: var(--ov-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px -10px var(--glow);
+}
+
+body.dark .calendar-modal .calendar-next-event-countdown {
+    color: #0b1020;
+}
+
+.calendar-modal .calendar-next-event-countdown * {
+    color: inherit;
+}
+
+.calendar-modal .calendar-next-event-full-date,
+.calendar-modal .calendar-next-event-position {
+    font-family: var(--ov-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.calendar-modal .calendar-event-nav-button {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--text);
+    transition: color 0.2s, border-color 0.2s, transform 0.3s var(--ov-ease);
+}
+
+.calendar-modal .calendar-event-nav-button:not(:disabled):hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* Event list as a timeline */
+.calendar-modal .calendar-events {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    padding-left: 22px;
+}
+
+.calendar-modal .calendar-events::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent) 60%, transparent);
+    opacity: 0.6;
+}
+
+.calendar-modal .calendar-event {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ov-ease), border-color 0.25s, box-shadow 0.4s;
+}
+
+.calendar-modal .calendar-event::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--cat, var(--primary));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cat, var(--primary)) 15%, transparent);
+}
+
+.calendar-modal .calendar-event:hover {
+    transform: translateX(4px);
+    border-color: color-mix(in srgb, var(--cat, var(--primary)) 45%, var(--border));
+    box-shadow: 0 20px 40px -24px var(--glow);
+}
+
+.calendar-modal .calendar-event.ov-in {
+    animation: ovRise 0.5s var(--ov-ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.calendar-modal .calendar-event-date-tile {
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(140deg, var(--cat, var(--primary)), color-mix(in srgb, var(--cat, var(--primary)) 40%, transparent)) border-box;
+    border: 2px solid transparent;
+    color: var(--cat, var(--primary));
+    box-shadow: none;
+}
+
+body.dark .calendar-modal .calendar-event-date-tile {
+    color: var(--cat, var(--primary));
+}
+
+.calendar-modal .calendar-event-name {
+    font-family: var(--ov-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+}
+
+.calendar-modal .calendar-event-meta {
+    font-family: var(--ov-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.calendar-modal .calendar-event-countdown {
+    color: var(--cat, var(--primary));
+    font-weight: 700;
+}
+
+/* Category chips — colour set by js/overlays-fx.js via data-cat */
+.calendar-modal .calendar-event-category,
+.calendar-modal .calendar-next-event-category {
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--cat, var(--primary)) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cat, var(--primary)) 10%, transparent);
+    color: var(--cat, var(--primary));
+    font-family: var(--ov-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.calendar-modal [data-cat="bank"]          { --cat: #3b82f6; }
+.calendar-modal [data-cat="international"] { --cat: #0d9488; }
+.calendar-modal [data-cat="cultural"]      { --cat: #db2777; }
+.calendar-modal [data-cat="christian"]     { --cat: #7c3aed; }
+.calendar-modal [data-cat="muslim"]        { --cat: #059669; }
+.calendar-modal [data-cat="jewish"]        { --cat: #4f46e5; }
+.calendar-modal [data-cat="hindu"]         { --cat: #ea580c; }
+.calendar-modal [data-cat="cyber"]         { --cat: #0891b2; }
+
+body.dark .calendar-modal [data-cat="bank"]          { --cat: #60a5fa; }
+body.dark .calendar-modal [data-cat="international"] { --cat: #2dd4bf; }
+body.dark .calendar-modal [data-cat="cultural"]      { --cat: #f472b6; }
+body.dark .calendar-modal [data-cat="christian"]     { --cat: #a78bfa; }
+body.dark .calendar-modal [data-cat="muslim"]        { --cat: #34d399; }
+body.dark .calendar-modal [data-cat="jewish"]        { --cat: #818cf8; }
+body.dark .calendar-modal [data-cat="hindu"]         { --cat: #fb923c; }
+body.dark .calendar-modal [data-cat="cyber"]         { --cat: #22d3ee; }
+
+.calendar-modal .calendar-empty,
+.calendar-modal .calendar-next-empty,
+.calendar-modal .calendar-loading,
+.calendar-modal .calendar-error {
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    color: var(--muted);
+}
+
+/* Holiday notification toast */
+.holiday-notification {
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    color: var(--text);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 24px 60px -24px var(--glow), 0 10px 30px -15px rgba(15, 23, 42, 0.35);
+}
+
+.holiday-notification .holiday-notification-icon {
+    border-radius: 14px;
+    background: var(--brand-gradient);
+    box-shadow: 0 10px 24px -12px var(--glow);
+}
+
+.holiday-notification .holiday-notification-content strong {
+    font-family: var(--ov-display);
+    letter-spacing: -0.01em;
+}
+
+.holiday-notification .holiday-notification-close {
+    border-radius: 10px;
+}
+
+
+/* ============================
+   RESPONSIVE & MOTION
+   ============================ */
+
+@media (max-width: 600px) {
+    .game-modal .game-modal-content,
+    .calendar-modal .calendar-panel {
+        border-radius: 22px;
+    }
+
+    .calendar-modal .calendar-events {
+        padding-left: 16px;
+    }
+
+    .calendar-modal .calendar-events::before {
+        left: 3px;
+    }
+
+    .calendar-modal .calendar-event::before {
+        left: -18px;
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-modal *,
+    .calendar-modal *,
+    .holiday-notification {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

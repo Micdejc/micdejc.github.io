@@ -1,0 +1,1472 @@
+/* =====================================================================
+   MODERN DESIGN LAYER
+   ---------------------------------------------------------------------
+   Loaded after every other stylesheet. It redefines the colour tokens
+   for the three themes and adds the visual layer: aurora background,
+   glass navigation, gradient type, glowing cards, mouse spotlight,
+   scroll reveal and a scroll-progress bar.
+
+   Everything visual is scoped to body:not(.terminal-mode) so Terminal
+   Mode keeps its own look. Delete the <link> to this file (and the
+   js/modern.js script) to return to the previous design.
+   ===================================================================== */
+
+
+/* ============================
+   DESIGN TOKENS
+   ============================ */
+
+:root {
+    --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --bg: #f5f6fb;
+    --surface: #ffffff;
+    --surface-alt: #eef0f8;
+    --text: #0b1020;
+    --muted: #586179;
+    --border: #e3e6f0;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --accent: #0891b2;
+    --accent-2: #c026d3;
+    --nav: rgba(255, 255, 255, 0.72);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.9);
+    --glow: rgba(79, 70, 229, 0.22);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --aurora-1: rgba(99, 102, 241, 0.20);
+    --aurora-2: rgba(6, 182, 212, 0.16);
+    --aurora-3: rgba(217, 70, 239, 0.12);
+    --brand-gradient: linear-gradient(120deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.dark-light {
+    --bg: #e4e7f0;
+    --surface: #f2f4f9;
+    --surface-alt: #d9dde9;
+    --text: #141a2e;
+    --muted: #4a5370;
+    --border: #cbd1e0;
+    --primary: #4338ca;
+    --primary-dark: #3730a3;
+    --accent: #0e7490;
+    --accent-2: #a21caf;
+    --nav: rgba(236, 239, 246, 0.75);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 14px 34px -14px rgba(15, 23, 42, 0.2);
+
+    --glass: rgba(242, 244, 249, 0.7);
+    --glass-strong: rgba(242, 244, 249, 0.92);
+    --glow: rgba(67, 56, 202, 0.22);
+    --grid-line: rgba(20, 26, 46, 0.06);
+    --aurora-1: rgba(79, 70, 229, 0.18);
+    --aurora-2: rgba(14, 116, 144, 0.16);
+    --aurora-3: rgba(162, 28, 175, 0.1);
+    --brand-gradient: linear-gradient(120deg, #4338ca 0%, #6d28d9 45%, #0e7490 100%);
+}
+
+body.dark {
+    --bg: #05070e;
+    --surface: #0b101c;
+    --surface-alt: #121a2b;
+    --text: #eef1fb;
+    --muted: #95a0bb;
+    --border: #1b2336;
+    --primary: #8b93ff;
+    --primary-dark: #a9b0ff;
+    --accent: #22d3ee;
+    --accent-2: #e879f9;
+    --nav: rgba(8, 11, 20, 0.62);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 40px -18px rgba(0, 0, 0, 0.7);
+
+    --glass: rgba(14, 19, 33, 0.62);
+    --glass-strong: rgba(12, 17, 30, 0.9);
+    --glow: rgba(139, 147, 255, 0.28);
+    --grid-line: rgba(148, 163, 255, 0.06);
+    --aurora-1: rgba(99, 102, 241, 0.28);
+    --aurora-2: rgba(34, 211, 238, 0.16);
+    --aurora-3: rgba(217, 70, 239, 0.16);
+    --brand-gradient: linear-gradient(120deg, #a5b4fc 0%, #c084fc 45%, #22d3ee 100%);
+}
+
+
+/* ============================
+   BASE
+   ============================ */
+
+body:not(.terminal-mode) {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
+    color: inherit;
+}
+
+/* Slim themed scrollbar */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
+
+body:not(.terminal-mode) h1,
+body:not(.terminal-mode) h2,
+body:not(.terminal-mode) h3,
+body:not(.terminal-mode) .logo {
+    font-family: var(--font-display);
+}
+
+body:not(.terminal-mode) h3 {
+    letter-spacing: -0.02em;
+}
+
+body:not(.terminal-mode) strong {
+    color: var(--text);
+    font-weight: 650;
+}
+
+
+/* ============================
+   AMBIENT BACKGROUND
+   Aurora glows + fading grid, fixed behind the page
+   ============================ */
+
+body:not(.terminal-mode)::before,
+body:not(.terminal-mode)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body:not(.terminal-mode)::before {
+    background:
+        radial-gradient(42rem 32rem at 12% -6%, var(--aurora-1), transparent 70%),
+        radial-gradient(36rem 30rem at 92% 8%, var(--aurora-2), transparent 70%),
+        radial-gradient(40rem 34rem at 60% 110%, var(--aurora-3), transparent 70%);
+    filter: saturate(1.1);
+    animation: auroraDrift 26s ease-in-out infinite alternate;
+}
+
+body:not(.terminal-mode)::after {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 85%);
+}
+
+@keyframes auroraDrift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-2%, 2%, 0) scale(1.05); }
+    100% { transform: translate3d(2%, -1%, 0) scale(1.02); }
+}
+
+
+/* ============================
+   SCROLL PROGRESS (element added by js/modern.js)
+   ============================ */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 1200;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+    background: var(--brand-gradient);
+    box-shadow: 0 0 12px var(--glow);
+    pointer-events: none;
+}
+
+body.terminal-mode .scroll-progress {
+    background: #3b82f6;
+    box-shadow: none;
+}
+
+
+/* ============================
+   NAVIGATION — floating glass bar
+   ============================ */
+
+/* The <nav> lives inside the #navigation wrapper, which stopped
+   position: sticky from working. Making the wrapper sticky fixes it. */
+#navigation {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+body:not(.terminal-mode) #navigation {
+    top: 12px;
+    margin-top: 12px;
+}
+
+body:not(.terminal-mode) nav {
+    position: relative;
+    top: auto;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body:not(.terminal-mode) .nav-inner {
+    min-height: 62px;
+    padding: 0 10px 0 22px;
+    background: var(--nav);
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-radius: 18px;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+body:not(.terminal-mode).is-scrolled .nav-inner {
+    border-color: var(--border);
+    box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.45);
+}
+
+body:not(.terminal-mode) .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+body:not(.terminal-mode) .logo span {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body:not(.terminal-mode) .nav-links {
+    gap: 4px;
+}
+
+body:not(.terminal-mode) .nav-dropdown details > summary,
+body:not(.terminal-mode) .nav-links > li > a {
+    border-radius: 10px;
+    color: color-mix(in srgb, var(--text) 82%, transparent);
+}
+
+body:not(.terminal-mode) .nav-dropdown details > summary:hover,
+body:not(.terminal-mode) .nav-dropdown details[open] > summary,
+body:not(.terminal-mode) .nav-links > li > a:hover {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+}
+
+/* Menus sit inside the blurred nav bar, where a second backdrop blur
+   has no effect, so they use a solid surface instead. */
+body:not(.terminal-mode) .nav-dropdown-menu,
+body:not(.terminal-mode) .utility-menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.4);
+    animation: menuIn 0.22s var(--ease-out);
+}
+
+@keyframes menuIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+body:not(.terminal-mode) .nav-dropdown-menu a:hover,
+body:not(.terminal-mode) .nav-dropdown-menu a:focus-visible,
+body:not(.terminal-mode) .utility-menu > button:hover,
+body:not(.terminal-mode) .utility-menu > button:focus-visible,
+body:not(.terminal-mode) .utility-menu .theme-option.active {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+}
+
+body:not(.terminal-mode) .utility-menu-toggle {
+    border-radius: 11px;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--surface-alt) 70%, transparent);
+}
+
+body:not(.terminal-mode) .utility-menu-toggle:hover,
+body:not(.terminal-mode) .utility-menu-toggle[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+    border-color: transparent;
+}
+
+body:not(.terminal-mode) .search-toggle {
+    border-radius: 11px;
+}
+
+@media (max-width: 900px) {
+    body:not(.terminal-mode) .nav-inner {
+        padding: 0 8px 0 10px;
+        border-radius: 16px;
+    }
+
+    body:not(.terminal-mode) .nav-links.mobile-open {
+        top: calc(100% + 8px);
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        animation: menuIn 0.25s var(--ease-out);
+    }
+
+    body:not(.terminal-mode) .nav-dropdown-menu {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        animation: none;
+    }
+
+    body:not(.terminal-mode) .mobile-menu-toggle {
+        flex: 0 0 40px;
+        border-radius: 12px;
+    }
+}
+
+
+/* ============================
+   HERO
+   ============================ */
+
+body:not(.terminal-mode) .hero {
+    position: relative;
+    min-height: calc(100vh - 86px);
+    padding: 72px 0 96px;
+}
+
+body:not(.terminal-mode) .hero-grid {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 64px;
+}
+
+/* Eyebrow becomes a status pill with a live pulse */
+body:not(.terminal-mode) .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px 7px 12px;
+    margin-bottom: 28px;
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: 0 6px 20px -12px var(--glow);
+}
+
+body:not(.terminal-mode) .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    animation: livePulse 2.2s ease-out infinite;
+}
+
+@keyframes livePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+    70%  { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+body:not(.terminal-mode) h1 {
+    font-size: clamp(3.2rem, 8vw, 6.6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    margin-bottom: 30px;
+}
+
+body:not(.terminal-mode) .gradient {
+    background: var(--brand-gradient);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 8s ease-in-out infinite alternate;
+    padding-bottom: 0.08em;
+}
+
+@keyframes gradientShift {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+}
+
+body:not(.terminal-mode) .hero-description {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    max-width: 680px;
+}
+
+body:not(.terminal-mode) .hero-description strong {
+    font-weight: 600;
+}
+
+/* Profile card — glass, with a rotating gradient ring around the photo */
+body:not(.terminal-mode) .profile-card {
+    position: relative;
+    padding: 38px 30px 30px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow:
+        0 30px 60px -30px rgba(15, 23, 42, 0.35),
+        0 0 0 1px color-mix(in srgb, var(--surface) 40%, transparent) inset;
+    transform-style: preserve-3d;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.4s ease;
+    isolation: isolate;
+}
+
+body:not(.terminal-mode) .profile-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--brand-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0.55;
+}
+
+body:not(.terminal-mode) .profile-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 220px;
+    height: 220px;
+    translate: -50% 0;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent 70%);
+    filter: blur(10px);
+}
+
+body:not(.terminal-mode) .profile-image {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    padding: 4px;
+    border: 0;
+    background:
+        conic-gradient(from var(--ring-angle, 0deg), #6366f1, #a855f7, #22d3ee, #6366f1);
+    animation: ringSpin 6s linear infinite;
+    box-shadow: 0 18px 40px -16px var(--glow);
+}
+
+@property --ring-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes ringSpin {
+    to { --ring-angle: 360deg; }
+}
+
+body:not(.terminal-mode) .profile-card h3 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+body:not(.terminal-mode) .profile-card p {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+body:not(.terminal-mode) .socials {
+    gap: 8px;
+    margin-top: 24px;
+}
+
+body:not(.terminal-mode) .socials a {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    border-color: var(--border);
+    transition: transform 0.3s var(--ease-out), color 0.2s ease, border-color 0.2s ease, box-shadow 0.3s ease, background 0.2s ease;
+}
+
+body:not(.terminal-mode) .socials a:hover {
+    color: #fff;
+    background: var(--brand-gradient);
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -10px var(--glow);
+}
+
+/* Scroll cue under the hero */
+body:not(.terminal-mode) .hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    width: 22px;
+    height: 36px;
+    translate: -50% 0;
+    border: 2px solid color-mix(in srgb, var(--muted) 55%, transparent);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle, var(--primary) 2.5px, transparent 3px) 50% 8px / 6px 6px no-repeat;
+    animation: scrollCue 2s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+@keyframes scrollCue {
+    0%, 100% { background-position: 50% 8px; }
+    50%      { background-position: 50% 18px; }
+}
+
+
+/* ============================
+   BUTTONS
+   ============================ */
+
+body:not(.terminal-mode) .btn {
+    position: relative;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body:not(.terminal-mode) .btn-primary {
+    color: #fff;
+    background: var(--brand-gradient);
+    background-size: 160% 100%;
+    border: 0;
+    box-shadow: 0 10px 26px -10px var(--glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+body.dark:not(.terminal-mode) .btn-primary {
+    color: #0b1020;
+}
+
+body:not(.terminal-mode) .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease-out);
+}
+
+body:not(.terminal-mode) .btn-primary:hover {
+    background: var(--brand-gradient);
+    background-size: 160% 100%;
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -12px var(--glow);
+}
+
+body:not(.terminal-mode) .btn-primary:hover::after {
+    transform: translateX(120%);
+}
+
+body:not(.terminal-mode) .btn-secondary {
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body:not(.terminal-mode) .btn-secondary:hover {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -16px var(--glow);
+}
+
+body:not(.terminal-mode) .btn-disabled {
+    opacity: 0.45;
+}
+
+body:not(.terminal-mode) .load-more-btn,
+body:not(.terminal-mode) .news-page-btn {
+    border-radius: 12px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body:not(.terminal-mode) .load-more-btn:hover {
+    box-shadow: 0 14px 30px -16px var(--glow);
+}
+
+
+/* ============================
+   SECTIONS & HEADINGS
+   ============================ */
+
+body:not(.terminal-mode) section {
+    padding: clamp(44px, 5vw, 76px) 0;
+    scroll-margin-top: 90px;
+}
+
+body:not(.terminal-mode) .section-header {
+    margin-bottom: 52px;
+}
+
+body:not(.terminal-mode) .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--primary);
+}
+
+body:not(.terminal-mode) .section-number::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-gradient);
+}
+
+body:not(.terminal-mode) h2 {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    margin-top: 14px;
+    max-width: 24ch;
+}
+
+body:not(.terminal-mode) .contact-box h2,
+body:not(.terminal-mode) .research-statement h2 {
+    max-width: none;
+}
+
+body:not(.terminal-mode) .section-intro {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-top: 18px;
+}
+
+
+/* ============================
+   SHARED CARD SURFACE
+   Glass + gradient edge on hover + mouse spotlight (--mx/--my from JS)
+   ============================ */
+
+body:not(.terminal-mode) :is(
+    .stat, .research-card, .flagship, .feature, .project, .profile-link,
+    .award, .service, .feature-card, .testimonial, .blog-card,
+    .news-featured .news-card, .contact-box, .publication
+) {
+    position: relative;
+    background:
+        radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px),
+            color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%),
+        var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+    transition:
+        transform 0.45s var(--ease-out),
+        box-shadow 0.45s var(--ease-out),
+        border-color 0.3s ease;
+}
+
+/* Gradient hairline that fades in on hover */
+body:not(.terminal-mode) :is(
+    .stat, .research-card, .flagship, .feature, .project, .profile-link,
+    .award, .service, .feature-card, .blog-card,
+    .news-featured .news-card, .publication
+)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--brand-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+body:not(.terminal-mode) :is(
+    .stat, .research-card, .project, .profile-link,
+    .award, .service, .feature-card, .blog-card, .publication
+):hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 30px 60px -28px var(--glow), var(--shadow);
+}
+
+body:not(.terminal-mode) :is(
+    .stat, .research-card, .flagship, .feature, .project, .profile-link,
+    .award, .service, .feature-card, .blog-card,
+    .news-featured .news-card, .publication
+):hover::after {
+    opacity: 1;
+}
+
+
+/* ============================
+   ABOUT
+   ============================ */
+
+body:not(.terminal-mode) .about-grid {
+    gap: 56px;
+    align-items: start;
+}
+
+body:not(.terminal-mode) .about-text p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+body:not(.terminal-mode) .stats {
+    gap: 14px;
+    position: sticky;
+    top: 100px;
+}
+
+body:not(.terminal-mode) .stat {
+    padding: 22px 22px 22px 24px;
+    overflow: hidden;
+}
+
+body:not(.terminal-mode) .stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--brand-gradient);
+}
+
+body:not(.terminal-mode) .stat strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+
+/* ============================
+   RESEARCH STATEMENT
+   ============================ */
+
+body:not(.terminal-mode) .research-statement {
+    position: relative;
+    padding: clamp(12px, 2vw, 24px) clamp(8px, 4vw, 48px);
+}
+
+body:not(.terminal-mode) .research-statement blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--text) 55%, var(--primary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body:not(.terminal-mode) .research-statement .research-quote-mark {
+    font-family: var(--font-display);
+    font-size: 120px;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.85;
+}
+
+body:not(.terminal-mode) .research-statement p {
+    font-size: 1.05rem;
+    margin-top: 34px;
+}
+
+
+/* ============================
+   RESEARCH / MENTORSHIP CARDS
+   ============================ */
+
+body:not(.terminal-mode) .research-grid {
+    gap: 20px;
+}
+
+body:not(.terminal-mode) .research-card {
+    padding: 32px;
+    border-radius: 20px;
+}
+
+body:not(.terminal-mode) .research-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-radius: 15px;
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--brand-gradient) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 10px 24px -14px var(--glow);
+    transition: transform 0.45s var(--ease-out);
+}
+
+body:not(.terminal-mode) .research-card:hover .research-icon {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+body:not(.terminal-mode) .research-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+body:not(.terminal-mode) .research-card p {
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+
+/* ============================
+   FLAGSHIP
+   ============================ */
+
+body:not(.terminal-mode) .flagship {
+    gap: 44px;
+    padding: clamp(26px, 4vw, 48px);
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+body:not(.terminal-mode) .flagship::before {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 340px;
+    height: 340px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--aurora-1), transparent 70%);
+    pointer-events: none;
+}
+
+body:not(.terminal-mode) .flagship-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+}
+
+body:not(.terminal-mode) .flagship h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+body:not(.terminal-mode) .flagship .feature {
+    padding: 18px 18px 18px 20px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--surface-alt) 55%, transparent);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: transform 0.35s var(--ease-out), background 0.3s ease;
+}
+
+body:not(.terminal-mode) .flagship .feature:hover {
+    transform: translateX(4px);
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+}
+
+body:not(.terminal-mode) .tag,
+body:not(.terminal-mode) .project-tag {
+    padding: 5px 11px;
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+
+/* ============================
+   PUBLICATIONS
+   ============================ */
+
+body:not(.terminal-mode) .publication {
+    padding: 26px 28px 26px 32px;
+    margin-bottom: 16px;
+    border-left: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+body:not(.terminal-mode) .publication::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--brand-gradient);
+}
+
+body:not(.terminal-mode) .publication:hover {
+    transform: translateX(6px);
+}
+
+body:not(.terminal-mode) .publication-year,
+body:not(.terminal-mode) .timeline-year,
+body:not(.terminal-mode) .news-date,
+body:not(.terminal-mode) .feature-type {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+}
+
+body:not(.terminal-mode) .publication h3 {
+    font-size: 1.18rem;
+    line-height: 1.4;
+}
+
+body:not(.terminal-mode) .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+body:not(.terminal-mode) .text-link:hover {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    transform: translateY(-1px);
+}
+
+
+/* ============================
+   NEWS
+   ============================ */
+
+body:not(.terminal-mode) .news-featured .news-card {
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+body:not(.terminal-mode) .news-featured .news-card > img {
+    transition: transform 0.9s var(--ease-out);
+}
+
+body:not(.terminal-mode) .news-featured .news-card:hover > img {
+    transform: scale(1.04);
+}
+
+body:not(.terminal-mode) .news-featured .news-content h3 {
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    letter-spacing: -0.03em;
+}
+
+body:not(.terminal-mode) .news-archive {
+    border-top-color: var(--border);
+}
+
+body:not(.terminal-mode) .news-search {
+    border-radius: 12px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body:not(.terminal-mode) .news-search:focus-within {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+body:not(.terminal-mode) .news-filter-btn {
+    background: var(--glass);
+    transition: all 0.25s var(--ease-out);
+}
+
+body:not(.terminal-mode) .news-filter-btn[aria-pressed="true"] {
+    background: var(--brand-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 20px -10px var(--glow);
+}
+
+body.dark:not(.terminal-mode) .news-filter-btn[aria-pressed="true"] {
+    color: #0b1020;
+}
+
+body:not(.terminal-mode) .news-list .news-card {
+    padding: 22px 16px;
+    margin: 0 -16px;
+    border-radius: 16px;
+    border-bottom-color: var(--border);
+    transition: background 0.3s ease;
+}
+
+body:not(.terminal-mode) .news-list .news-card:hover {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+body:not(.terminal-mode) .news-list .news-card > img {
+    border-radius: 12px;
+    transition: transform 0.6s var(--ease-out);
+}
+
+body:not(.terminal-mode) .news-list .news-card:hover > img {
+    transform: scale(1.04) rotate(-1deg);
+}
+
+
+/* ============================
+   PROJECTS / SERVICE / AWARDS
+   ============================ */
+
+body:not(.terminal-mode) .project,
+body:not(.terminal-mode) .service,
+body:not(.terminal-mode) .award {
+    padding: 28px;
+    border-radius: 20px;
+}
+
+body:not(.terminal-mode) .service h3,
+body:not(.terminal-mode) .project h3 {
+    font-size: 1.2rem;
+}
+
+body:not(.terminal-mode) .award {
+    padding-left: 70px;
+}
+
+body:not(.terminal-mode) .award::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 28px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='m8.5 14-1.5 8 5-3 5 3-1.5-8'/%3E%3C/svg%3E") center / 17px no-repeat,
+        var(--brand-gradient);
+    box-shadow: 0 8px 18px -8px var(--glow);
+}
+
+body:not(.terminal-mode) .award strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+body:not(.terminal-mode) .service-grid,
+body:not(.terminal-mode) .project-grid,
+body:not(.terminal-mode) .awards {
+    gap: 18px;
+}
+
+/* Numbered service cards */
+body:not(.terminal-mode) .service-grid {
+    counter-reset: service;
+}
+
+body:not(.terminal-mode) .service {
+    counter-increment: service;
+}
+
+body:not(.terminal-mode) .service::before {
+    content: "0" counter(service);
+    display: block;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+}
+
+
+/* ============================
+   PROFILE LINKS
+   ============================ */
+
+body:not(.terminal-mode) .profile-links {
+    gap: 14px;
+}
+
+body:not(.terminal-mode) .profile-link {
+    padding: 24px 16px;
+    border-radius: 18px;
+    gap: 4px;
+}
+
+body:not(.terminal-mode) .profile-link > svg {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 10px;
+    color: var(--primary);
+    transition: transform 0.45s var(--ease-out);
+}
+
+body:not(.terminal-mode) .profile-link:hover > svg {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+
+/* ============================
+   TIMELINE
+   ============================ */
+
+body:not(.terminal-mode) .timeline {
+    position: relative;
+    border-left: 0;
+    margin-left: 10px;
+}
+
+body:not(.terminal-mode) .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent) 60%, transparent);
+}
+
+body:not(.terminal-mode) .timeline-item {
+    padding: 0 0 44px 40px;
+}
+
+body:not(.terminal-mode) .timeline-item::before {
+    left: -6px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--bg);
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 14%, transparent), 0 0 18px var(--glow);
+    transition: transform 0.4s var(--ease-out), background 0.3s ease;
+}
+
+body:not(.terminal-mode) .timeline-item:hover::before {
+    transform: scale(1.25);
+    background: var(--primary);
+}
+
+body:not(.terminal-mode) .timeline-item h3 {
+    font-size: 1.3rem;
+    margin: 8px 0 8px;
+}
+
+body:not(.terminal-mode) .timeline-item p {
+    max-width: 760px;
+    line-height: 1.75;
+}
+
+
+/* ============================
+   FEATURES / BLOG / TESTIMONIALS
+   ============================ */
+
+body:not(.terminal-mode) .feature-card {
+    border-radius: 22px;
+}
+
+body:not(.terminal-mode) .feature-logo {
+    border-radius: 14px;
+    background: #fff;
+    border-color: var(--border);
+}
+
+body:not(.terminal-mode) .feature-content h3 {
+    font-size: 1.3rem;
+}
+
+body:not(.terminal-mode) .blog-card {
+    border-radius: 20px;
+}
+
+body:not(.terminal-mode) .testimonial {
+    border-radius: 26px;
+    padding: clamp(26px, 4vw, 48px);
+}
+
+body:not(.terminal-mode) .testimonial-avatar {
+    border: 3px solid transparent;
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--brand-gradient) border-box;
+    box-shadow: 0 14px 30px -14px var(--glow);
+}
+
+body:not(.terminal-mode) .testimonial blockquote {
+    line-height: 1.7;
+}
+
+body:not(.terminal-mode) .testimonial-quote-mark {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* ============================
+   CONTACT
+   ============================ */
+
+body:not(.terminal-mode) .contact-box {
+    padding: clamp(48px, 7vw, 96px) clamp(22px, 5vw, 60px);
+    border-radius: 32px;
+    overflow: hidden;
+    background:
+        radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%),
+            color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%),
+        radial-gradient(60% 80% at 0% 100%, var(--aurora-2), transparent 70%),
+        radial-gradient(60% 80% at 100% 0%, var(--aurora-3), transparent 70%),
+        var(--glass);
+}
+
+body:not(.terminal-mode) .contact-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+body:not(.terminal-mode) .contact-box h2 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    margin-inline: auto;
+}
+
+body:not(.terminal-mode) .contact-box p {
+    font-size: 1.06rem;
+    margin: 22px auto 34px;
+}
+
+
+/* ============================
+   FOOTER & BACK TO TOP
+   ============================ */
+
+body:not(.terminal-mode) footer {
+    position: relative;
+    margin-top: 40px;
+    padding: 34px 0 40px;
+    border-top: 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+}
+
+body:not(.terminal-mode) footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(1150px, 92%);
+    height: 1px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, color-mix(in srgb, var(--primary) 50%, var(--border)) 50%, var(--border) 80%, transparent);
+}
+
+body:not(.terminal-mode) .back-to-top {
+    border-radius: 14px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 30px -14px var(--glow);
+}
+
+body:not(.terminal-mode) .back-to-top:hover {
+    color: #fff;
+    background: var(--brand-gradient);
+    border-color: transparent;
+}
+
+
+/* ============================
+   SCROLL REVEAL (classes set by js/modern.js)
+   ============================ */
+
+.reveal-ready body:not(.terminal-mode) .reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+        opacity 0.9s var(--ease-out),
+        translate 0.9s var(--ease-out),
+        transform 0.45s var(--ease-out),
+        box-shadow 0.45s var(--ease-out),
+        border-color 0.3s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+.reveal-ready body:not(.terminal-mode) .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+@media (max-width: 900px) {
+    body:not(.terminal-mode) .hero {
+        min-height: 0;
+        padding: 48px 0 80px;
+    }
+
+    body:not(.terminal-mode) .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    body:not(.terminal-mode) .stats {
+        position: static;
+    }
+
+    body:not(.terminal-mode) .profile-card {
+        max-width: 440px;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    body:not(.terminal-mode) .hero::after {
+        display: none;
+    }
+
+    body:not(.terminal-mode) h2 {
+        max-width: none;
+    }
+}
+
+@media (max-width: 500px) {
+    body:not(.terminal-mode) .nav-inner {
+        gap: 8px;
+        padding: 0 6px;
+    }
+
+    body:not(.terminal-mode) .nav-controls {
+        gap: 2px;
+    }
+
+    body:not(.terminal-mode) .utility-menu-toggle {
+        gap: 2px;
+        padding: 8px 6px;
+    }
+
+    body:not(.terminal-mode) .eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
+        line-height: 1.5;
+    }
+
+    body:not(.terminal-mode) h1 {
+        font-size: 3.1rem;
+    }
+
+    body:not(.terminal-mode) .award {
+        padding-left: 24px;
+        padding-top: 72px;
+    }
+
+    body:not(.terminal-mode) .publication {
+        padding: 22px 20px 22px 24px;
+    }
+}
+
+
+/* ============================
+   REDUCED MOTION
+   ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+    body:not(.terminal-mode)::before,
+    body:not(.terminal-mode) .gradient,
+    body:not(.terminal-mode) .profile-image,
+    body:not(.terminal-mode) .eyebrow::before,
+    body:not(.terminal-mode) .hero::after {
+        animation: none !important;
+    }
+
+    .reveal-ready body:not(.terminal-mode) .reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    body:not(.terminal-mode) :is(.stat, .research-card, .project, .profile-link,
+        .award, .service, .feature-card, .blog-card, .publication):hover {
+        transform: none;
+    }
+}
