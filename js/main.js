@@ -857,11 +857,7 @@ function typeText(
  *
  * Type "whoami"
  *       ↓
- * Display consoleText1 instantly
- *       ↓
- * 800 ms pause
- *       ↓
- * Display consoleText2 instantly
+ * Display consoleText1 and consoleText2 instantly
  *       ↓
  * 4000 ms reading pause
  *       ↓
@@ -938,60 +934,51 @@ function startConsoleAnimation() {
 
         if (!document.body.classList.contains("terminal-mode")) return;
 
-        // 2. DISPLAY FIRST DESCRIPTION.
+        // 2. DISPLAY BOTH DESCRIPTION.
         textElement1.innerHTML = originalHTML1;
+        textElement2.innerHTML = originalHTML2;
 
-        // 3. WAIT 800 MS BEFORE SECOND DESCRIPTION.
+        // 3. WAIT 4 SECONDS AFTER BOTH DESCRIPTIONS APPEAR.
         animationDelayTimer = setTimeout(function () {
-
-            if (!document.body.classList.contains("terminal-mode")) return;
-
-            // 4. DISPLAY SECOND DESCRIPTION.
-            textElement2.innerHTML = originalHTML2;
-
-            // 5. WAIT 4 SECONDS AFTER BOTH DESCRIPTIONS APPEAR.
-            animationDelayTimer = setTimeout(function () {
-
-                if (!document.body.classList.contains("terminal-mode")) return;
-
-                // 6. CLEAR WHOAMI.
-                commandElement.textContent = "";
-
-                // 7. WAIT 600 MS.
-                animationDelayTimer = setTimeout(function () {
-
-                    if (!document.body.classList.contains("terminal-mode")) return;
-
-                    // 8. TYPE CLEAR.
-                    typeText(commandElement, "clear", 150, function () {
-
-                        if (!document.body.classList.contains("terminal-mode")) return;
-
-                        // 9. CLEAR BOTH DESCRIPTIONS.
-                        textElement1.innerHTML = "";
-                        textElement2.innerHTML = "";
-
-
-                        // 10. CLEAR CLEAR COMMAND.
-                        commandElement.textContent = "";
-
-                        // 11. WAIT 1 SECOND.
-                        animationDelayTimer = setTimeout(function () {
-
-                            if (!document.body.classList.contains("terminal-mode")) return;
-
-                            // 12. RESTART ANIMATION.
-                            startConsoleAnimation();
-
-                        }, 1000);
-
-                    });
-
-                }, 600);
-
-            }, 4000);
-
-        }, 800);
+   
+             if (!document.body.classList.contains("terminal-mode")) return;
+   
+             // 4. CLEAR WHOAMI.
+             commandElement.textContent = "";
+   
+             // 5. WAIT 600 MS.
+             animationDelayTimer = setTimeout(function () {
+   
+                 if (!document.body.classList.contains("terminal-mode")) return;
+   
+                 // 6. TYPE CLEAR.
+                 typeText(commandElement, "clear", 150, function () {
+   
+                     if (!document.body.classList.contains("terminal-mode")) return;
+   
+                     // 7. CLEAR BOTH DESCRIPTIONS.
+                     textElement1.innerHTML = "";
+                     textElement2.innerHTML = "";
+   
+   
+                     // 8. CLEAR CLEAR COMMAND.
+                     commandElement.textContent = "";
+   
+                     // 9. WAIT 1 SECOND.
+                     animationDelayTimer = setTimeout(function () {
+   
+                         if (!document.body.classList.contains("terminal-mode")) return;
+   
+                         // 10. RESTART ANIMATION.
+                         startConsoleAnimation();
+   
+                     }, 1000);
+   
+                 });
+   
+             }, 600);
+   
+         }, 4000);
 
     });
 
