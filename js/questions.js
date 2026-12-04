@@ -1,6 +1,8 @@
 /*
  * CyberQuiz question bank (5000 questions, ids 1-5000)
  *
+ * NOTE IMPORTANT: SOME QUESTIONS (IDS:3251, 3750, 4068, 4453) USE THE DATE OF 2027 AS DATE FOR FUTURE EVENTS SO THINK TO UPDATE THOSE QUESTIONS WHEN THE DATE 2027 IS REACHED
+ *
  * Required properties: id, rank, role, topic, difficulty, q, options, correct, why, hint
  * Optional: type, exhibit
  *   type 'true-false': options are always ["False","True"]; correct is 1 (True) or 0 (False)
