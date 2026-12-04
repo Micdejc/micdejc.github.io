@@ -8,7 +8,8 @@
  *   no type: single answer, 4 options, correct is one index
  *   exhibit: plain text with line breaks (log excerpt, configuration, policy line, code snippet, table or command output);
  *            tables use " | " between columns on every line, with a header row first;
- *            story questions (topic prefix "Story") hold a short narrative of 40-90 words, and the answer
+ *            story questions (topic prefix "Story") hold a short narrative of 40-90 words, written one
+ *            sentence per line (list items and timestamped log lines stay whole, one per line); the answer
  *            depends on noticing specific details in it (attention-to-detail questions)
  *
  * Roles (7): generalist, soc, pentest, grc, security-engineering, cloud-security, digital-forensics
@@ -28978,7 +28979,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4010, rank: 0, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "BEGINNER",
-    exhibit: "Kwame arrives at the office at 08:55. A man in a hi-vis jacket is waiting at the locked side door, holding a large box with both hands.\n\"Morning! Printer delivery for the second floor,\" he says. \"Could you badge me in? My hands are full.\"\nKwame notices the box has no courier label, and the visitor sign-in desk is at the main entrance around the corner.",
+    exhibit: "Kwame arrives at the office at 08:55.\nA man in a hi-vis jacket is waiting at the locked side door, holding a large box with both hands.\n\"Morning!\nPrinter delivery for the second floor,\" he says.\n\"Could you badge me in?\nMy hands are full.\"\nKwame notices the box has no courier label, and the visitor sign-in desk is at the main entrance around the corner.",
     q: "What should Kwame do?",
     options: ["Hold the door open, then follow the man upstairs to make sure he goes only to the second floor","Badge him in, because he is clearly carrying a delivery and the box looks too heavy to put down","Ask the man for the name of the person who ordered the printer, then let him in if it sounds right","Politely direct him to the main entrance to sign in at reception, and not let him in himself"],
     correct: 3, why: "Letting someone in on your badge (tailgating) bypasses visitor controls. A real delivery can sign in at reception; the missing label and the side door are warning signs.",
@@ -29008,7 +29009,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4014, rank: 0, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "BEGINNER",
-    exhibit: "Amira works on reception. At 08:40 her phone buzzes with a text: \"Your verification code is 482913. Never share this code with anyone.\"\nA minute later the desk phone rings. The caller says he is Tom from IT, greets her by name and mentions her manager, Priya. \"We're finishing your mailbox upgrade,\" he says. \"The tool just texted you a code. Read it back to me and you're all done.\"\nAmira can hear typing in the background. The queue at the desk is growing.",
+    exhibit: "Amira works on reception.\nAt 08:40 her phone buzzes with a text: \"Your verification code is 482913.\nNever share this code with anyone.\"\nA minute later the desk phone rings.\nThe caller says he is Tom from IT, greets her by name and mentions her manager, Priya.\n\"We're finishing your mailbox upgrade,\" he says.\n\"The tool just texted you a code.\nRead it back to me and you're all done.\"\nAmira can hear typing in the background.\nThe queue at the desk is growing.",
     q: "What should Amira do?",
     options: ["Read out the code, since the caller knew both her name and her manager's name","Ask the caller to email the request first, so that she has the instruction in writing","Give the code, then change her password straight afterwards in case of any problem","Refuse to share the code, end the call and report it to the IT service desk"],
     correct: 3, why: "The text itself says never to share the code, and real IT staff do not need it. Knowing names is easy from public sources; the call is an attempt to take over her account.",
@@ -29143,7 +29144,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4032, rank: 1, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Sofia gets a pop-up in her browser while reading the news:\n\"WARNING! Your PC is infected with 5 viruses. Call Microsoft Support now on 0800 123 4567. Do not close this window or your files will be deleted.\"\nThe pop-up fills the screen and plays a loud alarm. Her company's antivirus icon in the taskbar shows a green tick.",
+    exhibit: "Sofia gets a pop-up in her browser while reading the news:\n\"WARNING!\nYour PC is infected with 5 viruses.\nCall Microsoft Support now on 0800 123 4567.\nDo not close this window or your files will be deleted.\"\nThe pop-up fills the screen and plays a loud alarm.\nHer company's antivirus icon in the taskbar shows a green tick.",
     q: "What should Sofia do?",
     options: ["Close the browser without calling, then report the pop-up to the IT service desk","Run every antivirus scan she can find online to double-check the result before calling anyone","Leave the window open and wait for the antivirus to remove the 5 viruses on its own","Call the number quickly, since it is a free 0800 number and the warning says files will be deleted"],
     correct: 0, why: "Real security warnings do not come as browser pop-ups with phone numbers. Her own antivirus shows no problem. This is a tech-support scam; close the browser and report it.",
@@ -29174,7 +29175,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4036, rank: 1, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "INTERMEDIATE",
-    exhibit: "Ben, who works in accounts, gets an email from \"Dana Okafor, CEO\" at 16:52 on Friday:\n\"Ben, I'm boarding a flight and need a favour. We're closing a confidential acquisition and the seller wants a deposit today. Please send 18,500 GBP to the account below. Don't loop in finance, it's under NDA. I'll sort the paperwork Monday.\"\nThe signature block looks right. The reply-to address is dana.okafor@company-group-holdings.com. Ben's company uses company.co.uk.",
+    exhibit: "Ben, who works in accounts, gets an email from \"Dana Okafor, CEO\" at 16:52 on Friday:\n\"Ben, I'm boarding a flight and need a favour.\nWe're closing a confidential acquisition and the seller wants a deposit today.\nPlease send 18,500 GBP to the account below.\nDon't loop in finance, it's under NDA.\nI'll sort the paperwork Monday.\"\nThe signature block looks right.\nThe reply-to address is dana.okafor@company-group-holdings.com.\nBen's company uses company.co.uk.",
     q: "Which detail most clearly shows this is a fraud attempt?",
     options: ["The email arrived late on a Friday, when most staff would already be thinking about the weekend","The CEO says she is boarding a flight and will deal with the paperwork on Monday morning","Replies go to a different domain from the company's own, and Ben is told to bypass finance","The amount requested is just under 20,000 GBP, which is a common approval threshold"],
     correct: 2, why: "Urgency and timing are common, but the decisive signs are replies going to a look-alike external domain and an instruction to skip normal checks. Ben should verify by phone using a known number.",
@@ -29363,7 +29364,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4061, rank: 2, role: "generalist", type: "multiple-select", topic: "Story: Security Fundamentals", difficulty: "ADVANCED",
-    exhibit: "Marta works from a café. She connects to the Wi-Fi network \"CafeLuna_Free\". The menu board says the network is \"CafeLuna-Guest\" with password luna2026.\nWhen she opens her webmail, the browser shows: \"Your connection is not private. NET::ERR_CERT_AUTHORITY_INVALID\". There is a button to \"Proceed anyway\".",
+    exhibit: "Marta works from a café.\nShe connects to the Wi-Fi network \"CafeLuna_Free\".\nThe menu board says the network is \"CafeLuna-Guest\" with password luna2026.\nWhen she opens her webmail, the browser shows: \"Your connection is not private.\nNET::ERR_CERT_AUTHORITY_INVALID\".\nThere is a button to \"Proceed anyway\".",
     q: "Which TWO details suggest Marta should disconnect?",
     options: ["The network name differs from the one on the menu board","The café uses a password that is printed on a public board","The browser warns that the certificate is not trusted","Webmail is being opened from a public place, not from home","The webmail page loads more slowly than it does at home"],
     correct: [0,2], why: "A look-alike network name and a certificate error together point to an evil twin access point trying to intercept traffic. Disconnect and use the real network with a VPN, or mobile data.",
@@ -29416,7 +29417,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4068, rank: 2, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "ADVANCED",
-    exhibit: "Leo finds a USB stick in the staff car park. It has a printed label: \"Salary review 2027 - CONFIDENTIAL\". He's curious, because pay rises are announced next week.\nAt his desk he notices the company laptop has a sticker saying \"Report lost devices to IT on ext. 4400\". His colleague Sara says: \"Just plug it in, the antivirus will catch anything bad. Then you can see who it belongs to.\"",
+    exhibit: "Leo finds a USB stick in the staff car park.\nIt has a printed label: \"Salary review 2027 - CONFIDENTIAL\".\nHe's curious, because pay rises are announced next week.\nAt his desk he notices the company laptop has a sticker saying \"Report lost devices to IT on ext. 4400\".\nHis colleague Sara says: \"Just plug it in, the antivirus will catch anything bad.\nThen you can see who it belongs to.\"",
     q: "What is the safest action for Leo?",
     options: ["Plug it into a spare personal laptop at home so that the company network is not exposed","Hand it to IT without plugging it in anywhere, using the extension on the sticker","Plug it in briefly to read the owner's name, then return it to them directly","Throw it away, since anything found in a car park could be harmful to the business"],
     correct: 1, why: "Dropped drives with tempting labels are a classic baiting attack, and antivirus does not stop every malicious device. Give it to IT unopened so it can be examined safely.",
@@ -29629,7 +29630,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4096, rank: 3, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Grace leads a small charity. On Monday she reads three things:\n1. A volunteer reports that the shared donations spreadsheet is set to \"Anyone with the link can view\" and the link was pasted into a public event page last month.\n2. The office printer's firmware is two versions behind.\n3. A staff member's screen-lock timeout is 15 minutes instead of the policy's 10.\nThe spreadsheet holds donor names, home addresses and gift amounts.",
+    exhibit: "Grace leads a small charity.\nOn Monday she reads three things:\n1. A volunteer reports that the shared donations spreadsheet is set to \"Anyone with the link can view\" and the link was pasted into a public event page last month.\n2. The office printer's firmware is two versions behind.\n3. A staff member's screen-lock timeout is 15 minutes instead of the policy's 10.\nThe spreadsheet holds donor names, home addresses and gift amounts.",
     q: "Which issue should Grace deal with first?",
     options: ["The donations spreadsheet, because personal data is publicly reachable through a posted link","The printer firmware, because unpatched devices are the most common way into small networks","The screen-lock timeout, because it breaks written policy and an auditor would flag it","All three equally, so that nobody can say one area of security was ignored this week"],
     correct: 0, why: "Public exposure of donors' personal data is a live breach risk with legal consequences. Remove link access, check access logs and assess notification; the others are lower risk.",
@@ -29667,7 +29668,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4101, rank: 3, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "Hassan manages IT for a 20-person firm. On Tuesday he reads:\n1. A vendor advisory: \"Critical flaw in FileBridge 4.x, exploited in the wild. Fixed in 4.7.2.\"\n2. His asset list: FileBridge 4.7.1 runs on the server FS-01, reachable from the internet.\n3. A note from a colleague: \"Don't worry, we patched FileBridge last month.\"\nThe change log shows last month's patch moved FileBridge from 4.6.9 to 4.7.1.",
+    exhibit: "Hassan manages IT for a 20-person firm.\nOn Tuesday he reads:\n1. A vendor advisory: \"Critical flaw in FileBridge 4.x, exploited in the wild, fixed in 4.7.2.\"\n2. His asset list: FileBridge 4.7.1 runs on the server FS-01, reachable from the internet.\n3. A note from a colleague: \"Don't worry, we patched FileBridge last month.\"\nThe change log shows last month's patch moved FileBridge from 4.6.9 to 4.7.1.",
     q: "What should Hassan conclude?",
     options: ["FS-01 is safe, because the colleague confirmed that FileBridge was patched last month","FS-01 is still vulnerable, because 4.7.1 is below the fixed version 4.7.2","FS-01 is safe, because the advisory only covers version 4.x and the server runs 4.7","The asset list must be wrong, because a patched server cannot still be running 4.7.1"],
     correct: 1, why: "Last month's patch was real but older than the fix. The fixed version is 4.7.2, so an internet-facing 4.7.1 is exposed to an exploited flaw and needs patching now.",
@@ -29792,7 +29793,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4118, rank: 4, role: "generalist", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "The office manager, Lin, asks for help after a supplier's email:\n\"Hi Lin, we've changed bank. Please use the new details from today for invoice INV-2209 (£42,300). Our accounts team can confirm on 020 7946 0321.\"\nThe email comes from the supplier's real address and continues an existing thread about INV-2209. The supplier's contract file lists their phone number as 020 7946 0000.\nLin says: \"It's from their real address, so I called the number in the email and they confirmed.\"",
+    exhibit: "The office manager, Lin, asks for help after a supplier's email:\n\"Hi Lin, we've changed bank.\nPlease use the new details from today for invoice INV-2209 (£42,300).\nOur accounts team can confirm on 020 7946 0321.\"\nThe email comes from the supplier's real address and continues an existing thread about INV-2209.\nThe supplier's contract file lists their phone number as 020 7946 0000.\nLin says: \"It's from their real address, so I called the number in the email and they confirmed.\"",
     q: "What is the key weakness in Lin's check?",
     options: ["The email went to Lin rather than accounts, so she had no authority to act on it","She did not check that the invoice number matches one already in the accounts system","She called the number given in the email, which the attacker controls, instead of the number on file","The amount is under £50,000, so the payment should have gone to a second approver anyway"],
     correct: 2, why: "A compromised mailbox can send genuine-looking emails in real threads, so the email cannot be used to verify itself. Call back on the number already held on file (0000, not 0321).",
@@ -29822,7 +29823,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4122, rank: 4, role: "generalist", type: "multiple-select", topic: "Story: Security Fundamentals", difficulty: "EXPERT",
-    exhibit: "At 02:10 the IT manager, Raj, is woken by an alert: \"Mass file renames on FS-01\". He connects remotely and sees files ending in .lck appearing in the Finance share.\nThe server's last backup job reports \"Success\" at 01:00. The backup target is a network share on the same domain, \\\\BK-01\\nightly, mapped with the domain admin account.\nIn the event log, a domain admin logon to FS-01 came from the reception PC at 01:47, while the receptionist's shift ended at 18:00.",
+    exhibit: "At 02:10 the IT manager, Raj, is woken by an alert: \"Mass file renames on FS-01\".\nHe connects remotely and sees files ending in .lck appearing in the Finance share.\nThe server's last backup job reports \"Success\" at 01:00.\nThe backup target is a network share on the same domain, \\\\BK-01\\nightly, mapped with the domain admin account.\nIn the event log, a domain admin logon to FS-01 came from the reception PC at 01:47, while the receptionist's shift ended at 18:00.",
     q: "Which TWO details are most important to Raj's next decisions?",
     options: ["The backup job reported Success at 01:00, so files can definitely be restored","A domain admin logged on from the reception PC at 01:47, hours after the shift ended","The new files end in .lck, which tells Raj exactly which ransomware family it is","The alert fired at 02:10, which shows the monitoring is working exactly as it was designed to","The backups sit on a domain share reached with the same admin account the attacker may hold"],
     correct: [1,4], why: "The out-of-hours admin logon from reception points to a compromised privileged account, and backups reachable with that account may be encrypted or deleted too. A Success status alone does not prove backups are safe.",
@@ -30127,7 +30128,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4163, rank: 0, role: "soc", topic: "Story: Security Operations", difficulty: "BEGINNER",
-    exhibit: "Nadia, a junior analyst, reviews an alert: \"Impossible travel\". The user, j.moss, signed in from Manchester at 09:02 and from Lagos at 09:20.\nShe checks the sign-in details. The Manchester sign-in used the company laptop and passed MFA. The Lagos sign-in used a browser on Linux, and the MFA result says \"Approved by push\".\nJ. Moss is in the office today, according to the badge system.",
+    exhibit: "Nadia, a junior analyst, reviews an alert: \"Impossible travel\".\nThe user, j.moss, signed in from Manchester at 09:02 and from Lagos at 09:20.\nShe checks the sign-in details.\nThe Manchester sign-in used the company laptop and passed MFA.\nThe Lagos sign-in used a browser on Linux, and the MFA result says \"Approved by push\".\nJ. Moss is in the office today, according to the badge system.",
     q: "What is the most important conclusion for Nadia?",
     options: ["The user approved an MFA push they did not start, so the account is likely compromised","Lagos traffic often comes from VPN providers, so the alert can be closed as benign","Both sign-ins passed MFA, so neither of them could have been made by an attacker","The badge system is unreliable, so the location data in the alert should be ignored"],
     correct: 0, why: "The user is in the office yet a push from an unknown Linux browser was approved, which suggests MFA fatigue or a mistaken approval. Revoke sessions and contact the user.",
@@ -30316,7 +30317,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4188, rank: 1, role: "soc", topic: "Story: Security Operations", difficulty: "INTERMEDIATE",
-    exhibit: "Ollie is on the morning shift. His queue shows:\n- A1: 'Malware detected and quarantined' on a kiosk PC in the lobby (EDR action: blocked).\n- A2: 'Multiple failed logins' for a test account that was disabled last year.\n- A3: 'New inbox rule' for the CFO: forward all mail containing 'invoice' to an external Gmail address, created at 03:14.\n- A4: 'Certificate expires in 30 days' on the intranet.",
+    exhibit: "Ollie is on the morning shift.\nHis queue shows:\n- A1: 'Malware detected and quarantined' on a kiosk PC in the lobby (EDR action: blocked).\n- A2: 'Multiple failed logins' for a test account that was disabled last year.\n- A3: 'New inbox rule' for the CFO: forward all mail containing 'invoice' to an external Gmail address, created at 03:14.\n- A4: 'Certificate expires in 30 days' on the intranet.",
     q: "Which alert should Ollie investigate first?",
     options: ["A1, because malware on any device in the lobby must always be handled first","A2, because repeated failed logins usually mean an attacker is close to getting in","A4, because an expired certificate would stop staff using the intranet next month","A3, because a hidden forwarding rule on an executive mailbox suggests account takeover"],
     correct: 3, why: "A forwarding rule created at night on the CFO's mailbox is a strong sign of business email compromise in progress. A1 was blocked, A2 targets a disabled account and A4 is weeks away.",
@@ -30567,7 +30568,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4221, rank: 2, role: "soc", topic: "Story: Security Operations", difficulty: "ADVANCED",
-    exhibit: "During an investigation, analyst Meera builds a timeline for host HR-LAP-22:\n09:14 user opens 'CV_Jordan.docx' from email\n09:15 winword.exe starts powershell.exe -enc JABz...\n09:15 powershell.exe connects to 185.220.101.4:443\n09:31 EDR raises 'Suspicious PowerShell'\n09:40 Meera's ticket says: 'Contained at 09:40. Initial access: phishing at 09:31.'",
+    exhibit: "During an investigation, analyst Meera builds a timeline for host HR-LAP-22:\n09:14 user opens 'CV_Jordan.docx' from email\n09:15 winword.exe starts powershell.exe -enc JABz...\n09:15 powershell.exe connects to 185.220.101.4:443\n09:31 EDR raises 'Suspicious PowerShell'\n09:40 Meera's ticket says: 'Contained at 09:40; initial access: phishing at 09:31.'",
     q: "What error is in Meera's ticket?",
     options: ["The initial access time should be 09:14, when the document was opened, not the alert time","PowerShell connecting on port 443 is normal web traffic, so it should not be in the timeline","Containment cannot happen within ten minutes, so the 09:40 time must be wrong","CV documents are a normal part of HR work, so the email was not the initial access"],
     correct: 0, why: "Initial access is when the attacker's code first ran, not when detection fired. Recording the alert time hides 17 minutes of attacker activity that must be scoped.",
@@ -30649,7 +30650,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4232, rank: 3, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
-    exhibit: "A threat hunter, Kofi, is told: 'The attacker only touched the web server. We rebuilt it on Tuesday, so we're clean.'\nReviewing logs, he notes:\n- Tuesday 11:00: web server rebuilt from a golden image.\n- Tuesday 13:25: service account svc-web, whose password was not changed, logs on to the database server from the new web server.\n- Wednesday 02:00: svc-web runs a scheduled task on the database server named 'UpdateCheck'.\nNobody on the team created that task.",
+    exhibit: "A threat hunter, Kofi, is told: 'The attacker only touched the web server.\nWe rebuilt it on Tuesday, so we're clean.'\nReviewing logs, he notes:\n- Tuesday 11:00: web server rebuilt from a golden image.\n- Tuesday 13:25: service account svc-web, whose password was not changed, logs on to the database server from the new web server.\n- Wednesday 02:00: svc-web runs a scheduled task on the database server named 'UpdateCheck'.\nNobody on the team created that task.",
     q: "What should Kofi conclude?",
     options: ["The rebuild fixed the problem, because a golden image cannot contain attacker tools","The task name UpdateCheck shows it was created by the vendor's patch system","The attacker likely still holds svc-web and has persistence on the database server","Database servers are not reachable from the internet, so they could not be affected"],
     correct: 2, why: "Rebuilding the host did not reset the compromised service account, which was then used to plant an unknown scheduled task. Rotate credentials and investigate the database server.",
@@ -30882,7 +30883,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4263, rank: 4, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
-    exhibit: "The SOC lead, Hana, reviews last night's incident report. It says:\n'02:05 Ransomware note found on FILE-03. 02:20 FILE-03 isolated. Spread contained: EDR shows no encryption on other hosts. Root cause: user opened a phishing attachment at 01:50 on FILE-03.'\nAppendix B lists EDR coverage: 412 of 470 servers. FILE-03 is a file server with no interactive users. The VPN log shows an admin session from an unmanaged device at 01:38.",
+    exhibit: "The SOC lead, Hana, reviews last night's incident report.\nIt says:\n'02:05 Ransomware note found on FILE-03.\n02:20 FILE-03 isolated.\nSpread contained: EDR shows no encryption on other hosts.\nRoot cause: user opened a phishing attachment at 01:50 on FILE-03.'\nAppendix B lists EDR coverage: 412 of 470 servers.\nFILE-03 is a file server with no interactive users.\nThe VPN log shows an admin session from an unmanaged device at 01:38.",
     q: "Which flaws in the report should Hana challenge?",
     options: ["EDR is only on 412 of 470 servers, and no user would open email on a file server","The ransom note was found at 02:05, so the timeline should start then, not at 01:38","The isolation took fifteen minutes, which is outside the agreed target for ransomware cases","Ransomware notes are usually decoys, so encryption has probably not really happened"],
     correct: 0, why: "'No encryption elsewhere' only covers hosts with EDR, and a file server is an unlikely phishing target; the 01:38 VPN session from an unmanaged device is a better lead for the real entry point.",
@@ -31026,7 +31027,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4282, rank: 4, role: "soc", topic: "Story: Security Operations", difficulty: "EXPERT",
-    exhibit: "The SOC lead, Rafael, reviews a containment decision from last night:\n- 01:10 ransomware precursor seen on FS-02 (file server): mass reads, shadow copy deletion attempt.\n- 01:12 analyst isolates FS-02 from the network via EDR.\n- 01:15 alert: same precursor on BK-01, the backup server. Analyst notes: \"Backups are critical, not isolating, monitoring only.\"\n- 01:40 BK-01 backup catalog encrypted.\n- The account used on both hosts: svc_backup, a domain admin.",
+    exhibit: "The SOC lead, Rafael, reviews a containment decision from last night:\n- 01:10 ransomware precursor seen on FS-02 (file server): mass reads, shadow copy deletion attempt.\n- 01:12 analyst isolates FS-02 from the network via EDR.\n- 01:15 alert: same precursor on BK-01, the backup server.\n- 01:15 analyst notes: \"Backups are critical, not isolating, monitoring only.\"\n- 01:40 BK-01 backup catalog encrypted.\n- The account used on both hosts: svc_backup, a domain admin.",
     q: "What was the critical gap in the response?",
     options: ["Isolating FS-02 too early, before the analyst had collected a full memory image of the server","Not deleting the shadow copies on FS-02 first, to stop the attacker from using them","Not paging the backup vendor at 01:15, since they own the backup software on BK-01","Leaving BK-01 online and not disabling svc_backup, the admin account used on both hosts"],
     correct: 3, why: "The same compromised domain admin account was active on the backup server. Not containing BK-01 or disabling svc_backup let the attacker destroy the recovery path, which matters more than uptime.",
@@ -31069,7 +31070,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4288, rank: 0, role: "pentest", topic: "Story: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Tester Nia is on an approved internal test. The rules of engagement say:\n- In scope: 10.40.0.0/24\n- Testing window: Mon–Fri, 18:00–23:00\n- No denial-of-service tests\nOn Tuesday at 16:30, her manager messages: \"Client's keen, can you start the scan now so we get ahead?\"",
+    exhibit: "Tester Nia is on an approved internal test.\nThe rules of engagement say:\n- In scope: 10.40.0.0/24\n- Testing window: Mon–Fri, 18:00–23:00\n- No denial-of-service tests\nOn Tuesday at 16:30, her manager messages: \"Client's keen, can you start the scan now so we get ahead?\"",
     q: "What should Nia do?",
     options: ["Wait until 18:00, or get written approval from the client to change the window first","Start a slow scan only, since a gentle scan before the window cannot cause any harm","Run the scan against a smaller part of the range to stay within the spirit of the rules","Start the scan, since her manager asked and the client is keen to see results early"],
     correct: 0, why: "The rules of engagement set the testing window. Testing outside it is unauthorised unless the client agrees in writing; a manager's message does not change the agreement.",
@@ -31242,7 +31243,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4311, rank: 0, role: "pentest", topic: "Story: Security Testing", difficulty: "BEGINNER",
-    exhibit: "Elena starts an approved external test on Monday. The rules of engagement list the scope as 203.0.113.0/24 and say testing runs from 09:00 to 17:00.\nAt 08:30 a colleague messages: 'The client's new site went live at shop.client-example.com. It resolves to 198.51.100.40. Scan it as well, they'd want to know.'",
+    exhibit: "Elena starts an approved external test on Monday.\nThe rules of engagement list the scope as 203.0.113.0/24 and say testing runs from 09:00 to 17:00.\nAt 08:30 a colleague messages: 'The client's new site went live at shop.client-example.com.\nIt resolves to 198.51.100.40.\nScan it as well, they'd want to know.'",
     q: "What should Elena do about the new site?",
     options: ["Leave it until the client confirms in writing that it is added to the scope","Scan it now, before 09:00, so that it does not interfere with the agreed window","Scan it lightly, because a single scan of a public website causes no harm at all","Include it, because the client's own domain name is automatically in scope"],
     correct: 0, why: "The new site's IP is outside the authorised range. Testing it without written approval could be unlawful and might hit a third-party host.",
@@ -31423,7 +31424,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4335, rank: 1, role: "pentest", type: "multiple-select", topic: "Story: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Tester Sam writes up a test of an online booking system. His notes say:\n- Changed booking ID 1042 to 1043 in the URL and saw another customer's name, phone and trip details.\n- Login page reveals 'unknown user' vs 'wrong password'.\n- Server header shows nginx/1.24.\n- Session cookie lacks the HttpOnly flag.\n- Password reset link valid for 30 days and works more than once.\nThe client has budget to fix two issues this sprint.",
+    exhibit: "Tester Sam writes up a test of an online booking system.\nHis notes say:\n- Changed booking ID 1042 to 1043 in the URL and saw another customer's name, phone and trip details.\n- Login page reveals 'unknown user' vs 'wrong password'.\n- Server header shows nginx/1.24.\n- Session cookie lacks the HttpOnly flag.\n- Password reset link valid for 30 days and works more than once.\nThe client has budget to fix two issues this sprint.",
     q: "Which TWO findings should Sam recommend fixing first?",
     options: ["The server header shows the exact nginx version number","The login page reveals whether a user name exists in the system","The session cookie is missing the HttpOnly flag","Changing the booking ID shows other customers' personal data","Reset links last 30 days and can be used more than once"],
     correct: [3,4], why: "Direct access to other customers' data and reusable long-lived reset links both allow real compromise of people's data and accounts. The others are lower-impact hardening items.",
@@ -31474,7 +31475,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4342, rank: 1, role: "pentest", type: "multiple-select", topic: "Story: Security Testing", difficulty: "INTERMEDIATE",
-    exhibit: "Tester Omar reviews a login page. His notes:\n- Wrong user name: \"Invalid username.\" Response time 40 ms.\n- Right user name, wrong password: \"Invalid password.\" Response time 310 ms.\n- After 5 wrong passwords: no lockout, no CAPTCHA.\n- Password reset page: \"If this email exists, we've sent a link.\"",
+    exhibit: "Tester Omar reviews a login page.\nHis notes:\n- Wrong user name: \"Invalid username\" (response time 40 ms).\n- Right user name, wrong password: \"Invalid password\" (response time 310 ms).\n- After 5 wrong passwords: no lockout, no CAPTCHA.\n- Password reset page: \"If this email exists, we've sent a link.\"",
     q: "Which TWO findings should Omar report?",
     options: ["The different error messages let attackers confirm which user names exist","The password reset message is too vague and could confuse genuine users","Five wrong passwords do not trigger any lockout or rate limit","The login page loads in under 50 ms, which suggests no input validation","The reset page should send a link even if the email does not exist"],
     correct: [0,2], why: "Distinct messages (and timing) allow user enumeration, and no lockout allows brute force. The reset page's generic message is the correct design.",
@@ -31496,7 +31497,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4345, rank: 2, role: "pentest", topic: "Story: Security Testing", difficulty: "ADVANCED",
-    exhibit: "During an internal test, Kenji finds a Jenkins server at 10.1.4.20. His notes:\n- /script console reachable without login\n- Server runs as user 'jenkins', which is in the local Administrators group\n- Build nodes store AWS keys for the production account in credentials\n- Scope document: \"All 10.1.0.0/16 hosts in scope. Production AWS accounts OUT of scope.\"",
+    exhibit: "During an internal test, Kenji finds a Jenkins server at 10.1.4.20.\nHis notes:\n- /script console reachable without login\n- Server runs as user 'jenkins', which is in the local Administrators group\n- Build nodes store AWS keys for the production account in credentials\n- Scope document: \"All 10.1.0.0/16 hosts in scope; production AWS accounts OUT of scope.\"",
     q: "How should Kenji proceed?",
     options: ["Use the script console to dump the AWS keys and try them on production, to prove impact","Prove code execution with a harmless command; report the keys but do not use them","Use the console to add a new Jenkins admin account, so the client can see the risk clearly","Skip the finding, because the Jenkins server holds production data that is out of scope"],
     correct: 1, why: "Jenkins is in scope, so showing unauthenticated code execution with a harmless command is fine. The production AWS account is out of scope, so he reports the exposed keys without using them and tells the client promptly.",
@@ -31519,7 +31520,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4348, rank: 2, role: "pentest", topic: "Story: Security Testing", difficulty: "ADVANCED",
-    exhibit: "During an internal test, Priya finds a file share named 'IT-Tools' readable by all staff. Inside is deploy.ps1, which contains:\n$cred = 'CORP\\svc-deploy', 'Spring2025!'\nShe checks the directory: svc-deploy is a member of 'Server Admins'. The rules of engagement allow credential use for proof, but forbid changes to production systems.\nThe client's contact is on leave until Thursday.",
+    exhibit: "During an internal test, Priya finds a file share named 'IT-Tools' readable by all staff.\nInside is deploy.ps1, which contains:\n$cred = 'CORP\\svc-deploy', 'Spring2025!'\nShe checks the directory: svc-deploy is a member of 'Server Admins'.\nThe rules of engagement allow credential use for proof, but forbid changes to production systems.\nThe client's contact is on leave until Thursday.",
     q: "What is the best next step for Priya?",
     options: ["Use the account to install a backdoor, so that access is kept until the contact returns","Delete the script from the share herself so that nobody else can read the password","Confirm the account works with a harmless read-only check, record it and report it urgently","Ignore it, because passwords found in old scripts are always out of date by the time of a test"],
     correct: 2, why: "A read-only check proves impact within the rules; deleting files or installing anything changes production. A plaintext admin password readable by everyone warrants urgent reporting through the escalation route.",
@@ -31972,7 +31973,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4409, rank: 4, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
-    exhibit: "Final report review for a web app test. The executive summary says: 'No critical issues. The application is secure for launch.'\nDetail section finding W-04 (rated Medium): 'Stored XSS in the support chat. Script runs in the agent console.'\nAppendix A notes: 'Agent console users have admin rights to issue refunds and change customer emails.'\nAppendix C: 'Testing of the refunds API was out of scope.'",
+    exhibit: "Final report review for a web app test.\nThe executive summary says: 'No critical issues.\nThe application is secure for launch.'\nDetail section finding W-04 (rated Medium): 'Stored XSS in the support chat.\nScript runs in the agent console.'\nAppendix A notes: 'Agent console users have admin rights to issue refunds and change customer emails.'\nAppendix C: 'Testing of the refunds API was out of scope.'",
     q: "What is the most important correction to the report?",
     options: ["W-04 should be rated Low, because the script only runs in an internal console","Appendix C should be removed, because out-of-scope notes confuse executive readers and dilute the summary","W-04 should be raised: script in an admin console can issue refunds and take over accounts","The summary is fine, because Medium findings never block a launch decision"],
     correct: 2, why: "The XSS fires in a console whose users can change customer emails and issue refunds, so its real impact is critical. The summary and rating understate the risk, and the out-of-scope API means impact is unverified, not absent.",
@@ -32010,7 +32011,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4414, rank: 4, role: "pentest", topic: "Story: Security Testing", difficulty: "EXPERT",
-    exhibit: "A lead tester, Ade, reviews a junior's critical finding before the report goes out:\n\"CRITICAL: SQL injection in /api/orders?id=. Proof: the request id=5' returned HTTP 500.\"\nAde re-tests:\n- id=5' → 500\n- id=5'' → 500\n- id=abc → 500\n- id=5 AND 1=1 → 500\n- id=5 → 200\nApplication logs for the 500s: \"ValueError: invalid literal for int()\".",
+    exhibit: "A lead tester, Ade, reviews a junior's critical finding before the report goes out:\n\"CRITICAL: SQL injection in /api/orders?id=.\nProof: the request id=5' returned HTTP 500.\"\nAde re-tests:\n- id=5' → 500\n- id=5'' → 500\n- id=abc → 500\n- id=5 AND 1=1 → 500\n- id=5 → 200\nApplication logs for the 500s: \"ValueError: invalid literal for int()\".",
     q: "What should Ade do with the finding?",
     options: ["Keep it as critical, because a 500 error on a quote is the standard sign of SQL injection","Raise it to a breach, because the error message reveals the backend is written in Python","Keep it but change the proof, using id=5 AND 1=1 to show the database runs injected logic","Downgrade it: any non-number fails an int() parse before the database is reached"],
     correct: 3, why: "Every non-numeric value fails the same way, including the escaped quote, and the logs show an int() conversion error. That points to input validation, not SQL injection; at most report verbose errors.",
@@ -32301,7 +32302,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4453, rank: 0, role: "grc", topic: "Story: Governance and Risk", difficulty: "BEGINNER",
-    exhibit: "Zainab checks a cloud vendor before the team signs up. Their website says:\n\"We take security seriously. ISO 27001 certified.\"\nShe asks for the certificate. It shows:\n- Organisation: CloudNest Holdings Ltd\n- Scope: \"Corporate office IT and HR systems\"\n- Valid until: 30 June 2027\nThe service her team would use is CloudNest's hosted file platform.",
+    exhibit: "Zainab checks a cloud vendor before the team signs up.\nTheir website says:\n\"We take security seriously.\nISO 27001 certified.\"\nShe asks for the certificate.\nIt shows:\n- Organisation: CloudNest Holdings Ltd\n- Scope: \"Corporate office IT and HR systems\"\n- Valid until: 30 June 2027\nThe service her team would use is CloudNest's hosted file platform.",
     q: "What should Zainab note?",
     options: ["The certificate's scope covers office IT and HR, not the file platform her team would use","The certificate is valid until 2027, so the platform is covered for the whole contract","The organisation name includes Holdings, so the certificate belongs to a different company","ISO 27001 does not apply to cloud services, so the certificate is not relevant at all"],
     correct: 0, why: "A certificate only covers what is in its scope. This one does not include the hosted platform, so it gives no assurance for the service being bought.",
@@ -32317,7 +32318,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4455, rank: 0, role: "grc", topic: "Story: Governance and Risk", difficulty: "BEGINNER",
-    exhibit: "Fatima reviews a new supplier for payroll processing. Their brochure says: 'ISO 27001 certified.' The certificate attached to their questionnaire shows:\nScope: Sales office, Leeds. Expiry: 14 March 2024.\nToday is 2 December 2026, and payroll processing happens in their Glasgow data centre.",
+    exhibit: "Fatima reviews a new supplier for payroll processing.\nTheir brochure says: 'ISO 27001 certified.'\nThe certificate attached to their questionnaire shows:\nScope: Sales office, Leeds.\nExpiry: 14 March 2024.\nToday is 2 December 2026, and payroll processing happens in their Glasgow data centre.",
     q: "What should Fatima conclude about the certificate?",
     options: ["It is acceptable evidence, because ISO 27001 certification always applies to the whole company and all of its sites","It gives no assurance here: it expired and covers a different site from the one processing payroll","It is fine for one more year, because certificates have a grace period after expiry","It proves the data centre is secure, because certification bodies check every site"],
     correct: 1, why: "A certificate only covers its stated scope and validity period. This one expired in 2024 and covers a sales office, not the Glasgow processing site.",
@@ -32377,7 +32378,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4463, rank: 1, role: "grc", topic: "Story: Governance and Risk", difficulty: "INTERMEDIATE",
-    exhibit: "At the quarterly risk meeting, the IT manager presents: 'Risk R-17, unsupported database server, is now within appetite. Residual rating: Low.'\nThe register shows R-17's treatment plan: 'Migrate to supported version by June.' Status: 'Not started.' The only change since last quarter is a new note: 'Owner changed from IT manager to Head of Sales.'\nAppetite for unsupported systems is 'Low'.",
+    exhibit: "At the quarterly risk meeting, the IT manager presents: 'Risk R-17, unsupported database server, is now within appetite.\nResidual rating: Low.'\nThe register shows R-17's treatment plan: 'Migrate to supported version by June.'\nStatus: 'Not started.'\nThe only change since last quarter is a new note: 'Owner changed from IT manager to Head of Sales.'\nAppetite for unsupported systems is 'Low'.",
     q: "What should the risk manager challenge?",
     options: ["Nothing, because the owner is allowed to re-rate risks whenever they choose","The rating fell from its previous level although no treatment has started at all","The owner change, because sales staff can never own technology risks","The appetite statement, because a Low appetite is unrealistic for any business running older systems"],
     correct: 1, why: "A residual rating can only drop when controls change. Here the plan has not started, so lowering the rating hides an unchanged risk.",
@@ -32469,7 +32470,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4475, rank: 1, role: "grc", topic: "Story: Governance and Risk", difficulty: "INTERMEDIATE",
-    exhibit: "At a risk workshop, the asset owner presents:\n\"Risk R-31: customer database not encrypted at rest. Likelihood 2, Impact 5, Score 10 (Medium). Treatment: Accept. Owner: IT Manager.\"\nThe risk appetite statement says: \"Any risk with Impact 5 must be treated or escalated to the board, whatever its score.\"\nThe IT manager signed the acceptance.",
+    exhibit: "At a risk workshop, the asset owner presents:\n\"Risk R-31: customer database not encrypted at rest.\nLikelihood 2, Impact 5, Score 10 (Medium).\nTreatment: Accept.\nOwner: IT Manager.\"\nThe risk appetite statement says: \"Any risk with Impact 5 must be treated or escalated to the board, whatever its score.\"\nThe IT manager signed the acceptance.",
     q: "What is the governance problem?",
     options: ["The score of 10 is wrong, because likelihood and impact should be added, not multiplied","An Impact 5 risk was accepted at manager level, though the appetite says it must be treated or go to the board","The risk should be transferred to an insurer, because encryption is too expensive for the firm","The risk owner should be the CISO, because only security staff may own security risks"],
     correct: 1, why: "The appetite statement overrides the score for Impact 5 risks. Accepting it locally breaks the agreed escalation rule, whatever the overall rating.",
@@ -32564,7 +32565,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4488, rank: 2, role: "grc", topic: "Story: Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "An auditor, Chen, samples access reviews. The evidence for Q3 is a spreadsheet with 240 users, each marked 'Approved' by the finance manager.\nThe file's properties show it was created at 16:41 and every row was approved by 16:43. The review covers users in finance, HR and engineering. The policy says reviews must be done by each user's line manager.",
+    exhibit: "An auditor, Chen, samples access reviews.\nThe evidence for Q3 is a spreadsheet with 240 users, each marked 'Approved' by the finance manager.\nThe file's properties show it was created at 16:41 and every row was approved by 16:43.\nThe review covers users in finance, HR and engineering.\nThe policy says reviews must be done by each user's line manager.",
     q: "What does this evidence most suggest?",
     options: ["The review was rubber-stamped by one person outside policy, so it gives little assurance","The review was efficient, because 240 approvals in two minutes shows the tooling is working well","The evidence is complete, because every one of the users in scope was approved","The finance manager should own all access reviews, since finance is audited most"],
     correct: 0, why: "Approving 240 users across three departments in two minutes, by one person who is not their line manager, indicates no real review took place.",
@@ -32588,7 +32589,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4491, rank: 2, role: "grc", topic: "Story: Governance and Risk", difficulty: "ADVANCED",
-    exhibit: "An auditor, Pieter, tests the leavers process. Policy: \"Access removed within 24 hours of leaving.\"\nSample from HR and the identity system:\n- A. Shah: left 3 Mar 17:00; AD disabled 4 Mar 09:10\n- B. Novak: left 10 Mar 17:00; AD disabled 10 Mar 17:30; last VPN login 12 Mar 22:14\n- C. Ruiz: left 21 Mar 17:00; AD disabled 21 Mar 16:55\nThe IT team says: \"All three were disabled within 24 hours. Control effective.\"",
+    exhibit: "An auditor, Pieter, tests the leavers process.\nPolicy: \"Access removed within 24 hours of leaving.\"\nSample from HR and the identity system:\n- A. Shah: left 3 Mar 17:00; AD disabled 4 Mar 09:10\n- B. Novak: left 10 Mar 17:00; AD disabled 10 Mar 17:30; last VPN login 12 Mar 22:14\n- C. Ruiz: left 21 Mar 17:00; AD disabled 21 Mar 16:55\nThe IT team says: \"All three were disabled within 24 hours.\nControl effective.\"",
     q: "What should Pieter flag?",
     options: ["A. Shah, because the account was disabled the next morning rather than on the day","C. Ruiz, because disabling an account before the leaving time breaks the policy","B. Novak's VPN login two days after AD was disabled, so the VPN does not use the disabled account","Nothing, because all three accounts were disabled within the 24-hour window"],
     correct: 2, why: "Disabling AD on time did not stop B. Novak's VPN access, so the VPN probably uses separate credentials. The control is not effective even though the AD timestamps look fine.",
@@ -32787,7 +32788,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4518, rank: 3, role: "grc", topic: "Story: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "The DPO, Elif, reviews a report on a lost laptop:\n- Lost: Fri 21:00. Reported to IT: Mon 09:00.\n- Device held a spreadsheet with 3,200 customers' names, addresses and dates of birth.\n- Disk encryption: \"BitLocker enabled\" per the asset system.\n- Recovery check: BitLocker status shows \"Suspended\" since a firmware update two weeks ago.\nThe report concludes: \"Encrypted device; no notification needed.\"",
+    exhibit: "The DPO, Elif, reviews a report on a lost laptop:\n- Lost: Fri 21:00; reported to IT: Mon 09:00.\n- Device held a spreadsheet with 3,200 customers' names, addresses and dates of birth.\n- Disk encryption: \"BitLocker enabled\" per the asset system.\n- Recovery check: BitLocker status shows \"Suspended\" since a firmware update two weeks ago.\nThe report concludes: \"Encrypted device; no notification needed.\"",
     q: "Why is the conclusion unsafe?",
     options: ["BitLocker is not accepted by regulators, so only third-party encryption counts as protection","Spreadsheets are not personal data unless they include financial or health information","The loss was reported on a Monday, so the 72-hour clock has already run out and nothing can be done","Suspended BitLocker leaves the key readable, so the data was not protected when lost"],
     correct: 3, why: "While BitLocker is suspended, the key is stored in clear and the disk can be read. The 'encrypted' basis for no notification fails, so the breach must be assessed and probably notified.",
@@ -33108,7 +33109,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4561, rank: 4, role: "grc", topic: "Story: Governance and Risk", difficulty: "EXPERT",
-    exhibit: "The CISO, Tomás, reviews a cyber insurance renewal form drafted by IT:\n- Q7: \"MFA enforced on all remote access?\" Draft answer: Yes.\n- Q9: \"Offline or immutable backups tested in the last 6 months?\" Draft answer: Yes.\nSupporting notes:\n- VPN: MFA on. Legacy Citrix gateway for 30 contractors: password only, retiring Q3.\n- Backups: immutable storage enabled in May; last restore test: 14 months ago.",
+    exhibit: "The CISO, Tomás, reviews a cyber insurance renewal form drafted by IT:\n- Q7 \"MFA enforced on all remote access?\": draft answer Yes.\n- Q9 \"Offline or immutable backups tested in the last 6 months?\": draft answer Yes.\nSupporting notes:\n- VPN: MFA on; legacy Citrix gateway for 30 contractors: password only, retiring Q3.\n- Backups: immutable storage enabled in May; last restore test: 14 months ago.",
     q: "What should Tomás do before signing?",
     options: ["Answer No to Q7 and Q9 or explain the exceptions, since the notes show both answers are inaccurate","Sign as drafted, since both controls are mostly in place and the gaps will soon be closed","Remove the contractor gateway from the asset list, so Q7 can be answered Yes truthfully","Answer Q9 Yes and Q7 No, since immutable backups were turned on within the last six months"],
     correct: 0, why: "The Citrix gateway is remote access without MFA, and no restore test happened in 6 months. Misstating controls can void the policy at claim time, so the answers must be corrected or the exceptions disclosed.",
@@ -33246,7 +33247,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4579, rank: 0, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "BEGINNER",
-    exhibit: "Junior developer Femi is fixing a bug in the login page. He pastes the error into a public AI chat site to get help:\n\"Traceback ... psycopg2.OperationalError: FATAL: password authentication failed for user 'prod_admin' (host=db-prod-01.acme.internal, password='Rv8!kq2Z')\"\nThe company's acceptable use policy says: \"Do not paste source code or credentials into external services.\"",
+    exhibit: "Junior developer Femi is fixing a bug in the login page.\nHe pastes the error into a public AI chat site to get help:\n\"Traceback ... psycopg2.OperationalError: FATAL: password authentication failed for user 'prod_admin' (host=db-prod-01.acme.internal, password='Rv8!kq2Z')\"\nThe company's acceptable use policy says: \"Do not paste source code or credentials into external services.\"",
     q: "What is the most important action now?",
     options: ["Delete the chat from the AI site's history, which removes the password from the service","Report it so the prod_admin password is rotated, as it has left the company","Change the error handler so that future errors no longer print the database password","Ask the AI site for help fixing the bug, since the password has already been shared anyway"],
     correct: 1, why: "The password has left the company, and deleting the chat cannot guarantee it is gone. Rotate the credential first; fixing the error handler that prints it is the next step.",
@@ -33366,7 +33367,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4595, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Story: Security Engineering", difficulty: "BEGINNER",
-    exhibit: "Developer Ana opens a pull request titled 'Small fix: typo in README'. The diff shows:\n- README.md: 'recieve' changed to 'receive'\n- .github/workflows/release.yml: a new step that downloads https://raw.githubusercontent.com/ana-tools/x/main/s.sh with curl and pipes it straight into bash\n- package-lock.json: 400 lines changed\nThe PR description says 'Just a typo, should be a quick approve.' Ana's account was created four days ago.",
+    exhibit: "Developer Ana opens a pull request titled 'Small fix: typo in README'.\nThe diff shows:\n- README.md: 'recieve' changed to 'receive'\n- .github/workflows/release.yml: a new step that downloads https://raw.githubusercontent.com/ana-tools/x/main/s.sh with curl and pipes it straight into bash\n- package-lock.json: 400 lines changed\nThe PR description says 'Just a typo, should be a quick approve.'\nAna's account was created four days ago.",
     q: "Which TWO details should make the reviewer stop and look closer?",
     options: ["The README spelling change from 'recieve' to 'receive'","The PR title describes it as a small fix","The description asks the reviewer for a quick approval before the end of the day","A new release step pipes a remote script straight into bash","Hundreds of lockfile lines changed in a 'typo' pull request"],
     correct: [3,4], why: "A typo fix should not touch the release pipeline or dependency lockfile. A remote script in the release job and unexplained lockfile changes can slip malicious code into builds.",
@@ -33509,7 +33510,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4614, rank: 1, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "INTERMEDIATE",
-    exhibit: "Marco is asked to approve a change. The ticket reads: 'Enable debug logging on the payments API for a week to find a timeout bug.'\nThe sample log attached shows:\n2026-11-30 10:02:11 DEBUG request body: {\"card\":\"4111111111111111\",\"cvv\":\"123\",\"amount\":49.99}\nLogs are shipped to a shared analytics platform that 60 staff can search.",
+    exhibit: "Marco is asked to approve a change.\nThe ticket reads: 'Enable debug logging on the payments API for a week to find a timeout bug.'\nThe sample log attached shows:\n2026-11-30 10:02:11 DEBUG request body: {\"card\":\"4111111111111111\",\"cvv\":\"123\",\"amount\":49.99}\nLogs are shipped to a shared analytics platform that 60 staff can search.",
     q: "What should Marco do?",
     options: ["Approve it, because a week of debug logging is short and helps fix a real bug","Approve it, but ask the team to delete the logs afterwards when the bug is fixed","Approve it, because only internal staff can search the shared analytics platform","Reject it as written: the logs would capture full card numbers and CVVs for many users"],
     correct: 3, why: "The sample shows card data and CVVs being logged, which is prohibited and widely readable. Debug logging must mask sensitive fields or be scoped to non-sensitive data.",
@@ -33608,7 +33609,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4627, rank: 1, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "INTERMEDIATE",
-    exhibit: "Engineer Rosa reviews a pull request titled \"Bump dependencies\". The diff changes package.json:\n- \"left-pad-utils\": \"2.1.0\" → \"2.1.0\"\n- \"express\": \"4.19.2\" → \"4.19.2\"\n- \"colours-js\": (new) \"1.0.3\"\nThe PR description says no new packages. colours-js has 12 downloads and was published yesterday. The popular package is named colors.",
+    exhibit: "Engineer Rosa reviews a pull request titled \"Bump dependencies\".\nThe diff changes package.json:\n- \"left-pad-utils\": \"2.1.0\" → \"2.1.0\"\n- \"express\": \"4.19.2\" → \"4.19.2\"\n- \"colours-js\": (new) \"1.0.3\"\nThe PR description says no new packages.\ncolours-js has 12 downloads and was published yesterday.\nThe popular package is named colors.",
     q: "What is the most serious issue Rosa should flag?",
     options: ["The PR does not upgrade express, so the title \"Bump dependencies\" is misleading","left-pad-utils should be removed, because packages with left-pad in the name are unsafe","A new, little-used package with a name close to colors was added, though the PR says none were","The versions should use ^ ranges, so the project picks up future fixes automatically"],
     correct: 2, why: "Nothing was actually bumped, and the only real change is a new package that looks like typosquatting. It contradicts the PR description and needs to be rejected and investigated.",
@@ -33696,7 +33697,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4639, rank: 2, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "A team designs a password reset flow. The design doc says:\n1. User enters email; we send a 6-digit code.\n2. Code valid for 15 minutes.\n3. User enters the code and a new password.\n4. Rate limit: 5 code attempts per minute, per IP address.\n5. Codes are not invalidated after a failed attempt.\nThe team says: \"1 million combinations and 15 minutes means brute force is impossible.\"",
+    exhibit: "A team designs a password reset flow.\nThe design doc says:\n1. User enters email; we send a 6-digit code.\n2. Code valid for 15 minutes.\n3. User enters the code and a new password.\n4. Rate limit: 5 code attempts per minute, per IP address.\n5. Codes are not invalidated after a failed attempt.\nThe team says: \"1 million combinations and 15 minutes means brute force is impossible.\"",
     q: "Which detail undermines the team's claim most?",
     options: ["A 15-minute expiry is too long, so codes should expire after one minute instead","Six digits gives only 10,000 combinations, so the code space is too small","Sending codes by email is weaker than SMS, so the flow should use text messages","The rate limit is per IP, so an attacker with many IPs can try far more codes in 15 minutes"],
     correct: 3, why: "Limiting by IP lets an attacker spread guesses across many addresses, so 1 million codes can be covered within 15 minutes. Limit attempts per account and lock the code after a few failures.",
@@ -33711,7 +33712,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4641, rank: 2, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "ADVANCED",
-    exhibit: "A platform team publishes a 'secure base image' for all services. The release notes say: 'Hardened, runs as non-root, scanned with zero critical CVEs.'\nThe Dockerfile ends with:\nUSER app\nCOPY --chown=root:root entrypoint.sh /\nUSER root\nENTRYPOINT [\"/entrypoint.sh\"]\nThe scan report attached is dated eight months ago.",
+    exhibit: "A platform team publishes a 'secure base image' for all services.\nThe release notes say: 'Hardened, runs as non-root, scanned with zero critical CVEs.'\nThe Dockerfile ends with:\nUSER app\nCOPY --chown=root:root entrypoint.sh /\nUSER root\nENTRYPOINT [\"/entrypoint.sh\"]\nThe scan report attached is dated eight months ago.",
     q: "What is wrong with the team's claims?",
     options: ["Copying the entrypoint as root is the only problem, and it has no effect at run time","The final USER line switches back to root, and the scan is too old to support the claim","Using an ENTRYPOINT instead of CMD means the image cannot be scanned for vulnerabilities","Nothing, because the earlier USER app line is enough to make containers non-root"],
     correct: 1, why: "The last USER instruction wins, so containers run as root. An eight-month-old scan says nothing about vulnerabilities published since.",
@@ -33913,7 +33914,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4668, rank: 3, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "EXPERT",
-    exhibit: "An architecture review for a new internal tool states: 'All traffic is encrypted with TLS. Only staff on the VPN can reach it.'\nThe diagram shows: browser -> load balancer (TLS terminates here) -> app servers over HTTP -> database over plain TCP. A note says the load balancer also has a public IP 'for the vendor's support access'. The tool stores HR case notes.",
+    exhibit: "An architecture review for a new internal tool states: 'All traffic is encrypted with TLS.\nOnly staff on the VPN can reach it.'\nThe diagram shows: browser -> load balancer (TLS terminates here) -> app servers over HTTP -> database over plain TCP.\nA note says the load balancer also has a public IP 'for the vendor's support access'.\nThe tool stores HR case notes.",
     q: "Which issue undermines the review's claims most?",
     options: ["The database uses TCP, which is slower than the UDP protocol used by modern databases","HR case notes should never be stored in any internal tool, so the whole project should be stopped","Traffic is only encrypted to the load balancer, and its public IP contradicts 'VPN only'","Load balancers cannot terminate TLS, so the diagram must have been drawn incorrectly"],
     correct: 2, why: "TLS ends at the load balancer, so internal hops carry HR data unencrypted, and a public IP on the load balancer means it is not VPN-only. Both claims fail.",
@@ -34104,7 +34105,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4693, rank: 4, role: "security-engineering", topic: "Story: Security Engineering", difficulty: "EXPERT",
-    exhibit: "After a breach, the engineering director says: 'Our secrets manager wasn't involved. Rotation is automatic every 30 days.'\nThe post-incident timeline shows:\n- Day 0: attacker reads env vars from a CI runner, obtaining the secrets manager's access token.\n- Day 3: token used to list and read 48 secrets.\n- Day 12: secrets rotated on schedule.\n- Day 14: attacker reads the new values.\nThe CI token's lifetime is listed as 'non-expiring'.",
+    exhibit: "After a breach, the engineering director says: 'Our secrets manager wasn't involved.\nRotation is automatic every 30 days.'\nThe post-incident timeline shows:\n- Day 0: attacker reads env vars from a CI runner, obtaining the secrets manager's access token.\n- Day 3: token used to list and read 48 secrets.\n- Day 12: secrets rotated on schedule.\n- Day 14: attacker reads the new values.\nThe CI token's lifetime is listed as 'non-expiring'.",
     q: "What is the key lesson from these details?",
     options: ["The secrets manager itself was broken, so the company should move to a different vendor","Rotation every 30 days is too slow and should be every day, which would have stopped the breach","Rotating the secrets was useless while the attacker kept a valid, non-expiring access token","CI runners should not use environment variables, because they are always visible in logs"],
     correct: 2, why: "The attacker held a long-lived token to the secrets manager, so rotation just handed them fresh values. Revoke the token, use short-lived workload identity and rotate after revocation.",
@@ -34353,7 +34354,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4726, rank: 0, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "BEGINNER",
-    exhibit: "Dan sets up a cloud virtual machine for a quick demo. In the console he sees:\n- Public IP: 34.88.12.7\n- Firewall: allow TCP 3389 from 0.0.0.0/0\n- Admin user: Administrator, password: Demo1234\nHe plans to leave it running over the weekend and delete it on Monday.",
+    exhibit: "Dan sets up a cloud virtual machine for a quick demo.\nIn the console he sees:\n- Public IP: 34.88.12.7\n- Firewall: allow TCP 3389 from 0.0.0.0/0\n- Admin user: Administrator, password: Demo1234\nHe plans to leave it running over the weekend and delete it on Monday.",
     q: "What is the biggest risk?",
     options: ["The public IP may change over the weekend, so the demo will not work on Monday","Remote desktop is open to the internet with a weak password, so it is likely to be broken into","Leaving the machine on all weekend will add a large and unexpected cost to the bill","The admin user is called Administrator, which the cloud provider will not allow"],
     correct: 1, why: "RDP open to 0.0.0.0/0 is scanned within minutes, and a weak password on Administrator is easy to guess. Restrict the source IP or use a bastion, and use a strong password.",
@@ -34465,7 +34466,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4741, rank: 0, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "BEGINNER",
-    exhibit: "Lucy creates a storage bucket to share holiday photos with her team. In the console she sees a yellow banner: 'This bucket is public. Anyone on the internet can list and read objects.'\nShe uploads 'team_photos.zip' and, by mistake, 'staff_contacts.xlsx' with home phone numbers. Her manager says the photos must be shared by Friday.",
+    exhibit: "Lucy creates a storage bucket to share holiday photos with her team.\nIn the console she sees a yellow banner: 'This bucket is public.\nAnyone on the internet can list and read objects.'\nShe uploads 'team_photos.zip' and, by mistake, 'staff_contacts.xlsx' with home phone numbers.\nHer manager says the photos must be shared by Friday.",
     q: "What should Lucy do first?",
     options: ["Leave the bucket public until Friday, then make it private again afterwards","Rename the spreadsheet to something less obvious so that nobody looks at it","Delete only the photos, since the spreadsheet is unlikely to be found","Remove public access and the spreadsheet, then share the photos with a private method"],
     correct: 3, why: "The banner says anyone can list and read the bucket, so the contact list is exposed now. Remove public access, delete the file and share photos through an approved private link.",
@@ -34981,7 +34982,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4810, rank: 3, role: "cloud-security", topic: "Story: Cloud Security", difficulty: "EXPERT",
-    exhibit: "A cloud architect, Mei, compares two incident write-ups.\nTeam A: 'Key leaked on a public repo at 14:00. Rotated at 14:20. CloudTrail shows the key used from an unknown IP at 14:07 to create user \"support-temp\".'\nTeam B: 'Key leaked in a private ticket at 10:00. Rotated at 16:00. CloudTrail shows no use of the key.'\nBoth teams have closed their incidents after rotation.",
+    exhibit: "A cloud architect, Mei, compares two incident write-ups.\nTeam A: 'Key leaked on a public repo at 14:00.\nRotated at 14:20.\nCloudTrail shows the key used from an unknown IP at 14:07 to create user \"support-temp\".'\nTeam B: 'Key leaked in a private ticket at 10:00.\nRotated at 16:00.\nCloudTrail shows no use of the key.'\nBoth teams have closed their incidents after rotation.",
     q: "Which incident should be reopened?",
     options: ["Team B, because six hours between leak and rotation is far too slow","Neither, because both keys were rotated, which removes any further risk from the leaked credentials","Both, because any leaked key always means a full account rebuild","Team A, because a new user was created with the key and rotation does not remove it"],
     correct: 3, why: "The attacker used Team A's key to create a new user, which survives key rotation as persistence. Team B's key shows no use, so rotation is likely sufficient.",
@@ -35362,7 +35363,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4861, rank: 0, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "BEGINNER",
-    exhibit: "PC Shaw seizes a mobile phone at an arrest. The phone is unlocked and receiving messages. A colleague says:\n\"Turn it off so it doesn't drain the battery, then bag it.\"\nThe force's guide says: \"Isolate live phones from networks (e.g. Faraday bag or airplane mode) and keep them powered; note the time and state.\"",
+    exhibit: "PC Shaw seizes a mobile phone at an arrest.\nThe phone is unlocked and receiving messages.\nA colleague says:\n\"Turn it off so it doesn't drain the battery, then bag it.\"\nThe force's guide says: \"Isolate live phones from networks (e.g. Faraday bag or airplane mode) and keep them powered; note the time and state.\"",
     q: "What should PC Shaw do?",
     options: ["Turn the phone off to save battery, as the colleague suggested, then seal it in a bag","Read the new messages first to see if they are relevant, then turn the phone off","Isolate the phone from networks, keep it powered and record the time and its state","Remove the SIM card so it cannot receive messages, then turn off the phone"],
     correct: 2, why: "Switching it off may lock the phone and lose data in memory, and leaving it connected lets messages arrive or a remote wipe run. Follow the guide: isolate, keep powered, record.",
@@ -35436,7 +35437,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4871, rank: 0, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "BEGINNER",
-    exhibit: "Officer Ruth seizes a laptop that is switched on and unlocked at a suspect's desk. A file named 'Accounts_REAL.xlsx' is open on screen, and a progress bar shows 'Secure delete: 34%'.\nHer checklist says: 'Photograph the scene. Record the screen. Do not browse files.' The battery shows 12%.",
+    exhibit: "Officer Ruth seizes a laptop that is switched on and unlocked at a suspect's desk.\nA file named 'Accounts_REAL.xlsx' is open on screen, and a progress bar shows 'Secure delete: 34%'.\nHer checklist says: 'Photograph the scene.\nRecord the screen.\nDo not browse files.'\nThe battery shows 12%.",
     q: "What should Ruth prioritise?",
     options: ["Close the spreadsheet to save its contents before the battery runs out","Photograph the screen and stop the wiping process in the least invasive way possible","Browse the folders quickly to find any other relevant files before they are gone","Pull the battery immediately, since switching off always preserves the evidence"],
     correct: 1, why: "A secure delete in progress is actively destroying evidence. Document the screen first, then stop the deletion with minimal changes, noting every action and its time.",
@@ -35616,7 +35617,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4895, rank: 1, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "INTERMEDIATE",
-    exhibit: "Examiner Leila receives a hard drive with a note from the officer:\n\"Drive from suspect's PC. I plugged it into my office laptop to check it was the right one. Saw the folder 'Projects', so bagged it.\"\nThe chain of custody form shows: seized 09:00, office laptop check 10:15, bagged 10:25, received at lab 15:00.",
+    exhibit: "Examiner Leila receives a hard drive with a note from the officer:\n\"Drive from suspect's PC.\nI plugged it into my office laptop to check it was the right one.\nSaw the folder 'Projects', so bagged it.\"\nThe chain of custody form shows: seized 09:00, office laptop check 10:15, bagged 10:25, received at lab 15:00.",
     q: "What must Leila record and consider?",
     options: ["Nothing extra, because the officer only looked at a folder name and changed nothing","That the drive cannot be examined, because an officer handled it before it reached the lab","That the hash should be taken from the officer's laptop, where the drive was first seen","That the drive was connected without a write blocker, so some data may have changed"],
     correct: 3, why: "Attaching a drive to a normal computer can change timestamps and logs. The access must be documented, and changes around 10:15 identified, so it can be explained in court. The drive can still be examined.",
@@ -35866,7 +35867,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4928, rank: 2, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Analyst Hugo examines a Windows laptop in a data theft case. He finds:\n- Prefetch: 7z.exe last run 2026-04-14 22:31\n- LNK file: E:\\export\\clients.7z, accessed 2026-04-14 22:34\n- USB registry: SanDisk drive, letter E:, last connected 2026-04-14 22:29\n- The suspect says: \"I never used a USB stick at work.\"\nHugo's draft: \"Suspect compressed client files.\"",
+    exhibit: "Analyst Hugo examines a Windows laptop in a data theft case.\nHe finds:\n- Prefetch: 7z.exe last run 2026-04-14 22:31\n- LNK file: E:\\export\\clients.7z, accessed 2026-04-14 22:34\n- USB registry: SanDisk drive, letter E:, last connected 2026-04-14 22:29\n- The suspect says: \"I never used a USB stick at work.\"\nHugo's draft: \"Suspect compressed client files.\"",
     q: "What additional conclusion do the artefacts support?",
     options: ["The archive was opened from the USB drive (E:) minutes after it was connected","7-Zip was used to encrypt the archive, since prefetch shows the program was run","The suspect cannot be linked to the laptop, since the USB drive was not seized","The LNK file proves the archive was deleted from the laptop after it was copied"],
     correct: 0, why: "The USB drive mounted as E: at 22:29, 7-Zip ran at 22:31, and a file on E: was accessed at 22:34. Together they place the archive on the USB drive, which contradicts the suspect's statement.",
@@ -35902,7 +35903,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4933, rank: 2, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "ADVANCED",
-    exhibit: "Analyst Yara reviews a colleague's draft report on a data theft case. It says:\n'The suspect copied the files to a USB drive at 18:42 on 5 May, as shown by the drive's first-connected time in the registry.'\nThe artefact table shows:\n- USB serial 7H3K first connected: 2026-05-05 18:42\n- USB serial 7H3K last connected: 2026-05-12 09:15\n- Files' access times: 2026-05-12 09:16 to 09:21",
+    exhibit: "Analyst Yara reviews a colleague's draft report on a data theft case.\nIt says:\n'The suspect copied the files to a USB drive at 18:42 on 5 May, as shown by the drive's first-connected time in the registry.'\nThe artefact table shows:\n- USB serial 7H3K first connected: 2026-05-05 18:42\n- USB serial 7H3K last connected: 2026-05-12 09:15\n- Files' access times: 2026-05-12 09:16 to 09:21",
     q: "What is wrong with the draft conclusion?",
     options: ["Registry times are always in local time, so 18:42 should be converted to UTC first","USB drives cannot be connected for a week, so the last-connected time must be wrong","The serial number should be redacted in the report to protect the suspect's privacy","The file activity matches the 12 May connection, not the first connection on 5 May"],
     correct: 3, why: "First-connected only shows when the drive was first seen. The file access times sit right after the 12 May connection, so the copying most likely happened then.",
@@ -35999,7 +36000,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4946, rank: 3, role: "digital-forensics", topic: "Story: Digital Forensics", difficulty: "EXPERT",
-    exhibit: "In a harassment case, the examiner finds a message on the suspect's phone:\n'You'll regret this' sent at 23:14 to the victim's number.\nThe report states this proves the suspect sent the message. Other findings:\n- The phone had no passcode.\n- The suspect's flatmate's fingerprints were also on the device.\n- Location data puts the suspect's work badge in the office, 40 km away, at 23:10.",
+    exhibit: "In a harassment case, the examiner finds a message on the suspect's phone:\n'You'll regret this' sent at 23:14 to the victim's number.\nThe report states this proves the suspect sent the message.\nOther findings:\n- The phone had no passcode.\n- The suspect's flatmate's fingerprints were also on the device.\n- Location data puts the suspect's work badge in the office, 40 km away, at 23:10.",
     q: "What should the examiner change in the report?",
     options: ["Show that the phone sent it, but not who used it, given the open phone and the badge data","Remove the location data, because badge records are not digital forensic evidence and may confuse a jury","State that the flatmate sent the message, since their fingerprints were on the phone","Leave it as written, because the message was found on the suspect's own phone"],
     correct: 0, why: "Device artefacts show what the phone did, not who held it. With no passcode, another person's prints and the badge record, the report should not attribute authorship to the suspect.",
