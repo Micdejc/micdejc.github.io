@@ -54,18 +54,32 @@
         }
     }
 
-    /* Run a callback once an element exists (components load async). */
-    function whenReady(id, callback) {
-        const found = document.getElementById(id);
-        if (found) { callback(found); return; }
-        const observer = new MutationObserver(() => {
+    /* Run callbacks once elements exist (components load async).
+       One shared observer, disconnected as soon as everything is found. */
+    const waiting = new Map();
+    let waitObserver = null;
+
+    function checkWaiting() {
+        waiting.forEach((callback, id) => {
             const node = document.getElementById(id);
             if (node) {
-                observer.disconnect();
+                waiting.delete(id);
                 callback(node);
             }
         });
-        observer.observe(document.body, { childList: true, subtree: true });
+        if (!waiting.size && waitObserver) {
+            waitObserver.disconnect();
+            waitObserver = null;
+        }
+    }
+
+    function whenReady(id, callback) {
+        waiting.set(id, callback);
+        checkWaiting();
+        if (waiting.size && !waitObserver) {
+            waitObserver = new MutationObserver(checkWaiting);
+            waitObserver.observe(document.body, { childList: true, subtree: true });
+        }
     }
 
 
@@ -321,7 +335,7 @@
 
         function resize() {
             if (!canvas) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = 1; // the rain is a faint background; full resolution is not needed
             canvas.width = innerWidth * dpr;
             canvas.height = innerHeight * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -332,7 +346,7 @@
         function frame(now) {
             if (!running) return;
             raf = requestAnimationFrame(frame);
-            if (now - last < 55) return; // ~18 fps is plenty and light on battery
+            if (now - last < 80) return; // ~12 fps is plenty for a faint background
             last = now;
 
             ctx.fillStyle = "rgba(5, 7, 11, 0.12)";

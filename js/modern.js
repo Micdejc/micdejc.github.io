@@ -168,19 +168,28 @@
 
     if (finePointer && !reduceMotion) {
 
+        // Update at most once per frame to keep pointer movement cheap.
+        let pending = null;
+        let frame = 0;
+
         document.addEventListener("pointermove", (event) => {
+            pending = event;
+            if (frame) return;
 
-            const card = event.target.closest
-                ? event.target.closest(SPOTLIGHT_SELECTOR)
-                : null;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const e = pending;
+                const card = e.target.closest
+                    ? e.target.closest(SPOTLIGHT_SELECTOR)
+                    : null;
 
-            if (!card) return;
+                if (!card) return;
 
-            const rect = card.getBoundingClientRect();
+                const rect = card.getBoundingClientRect();
 
-            card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-            card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-
+                card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+            });
         }, { passive: true });
     }
 
