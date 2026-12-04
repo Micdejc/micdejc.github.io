@@ -1129,14 +1129,9 @@ If it represents a genuinely new type of information, consider creating a new se
 
 The goal is to keep the website easy to maintain as the number of publications, achievements, professional contributions, research activities, and other content grows.
 
-
-# Copyright and Intellectual Property
-
-© Michael Tchuindjang. All rights reserved.
-
-All original content, website design, visual elements, branding, graphics, and source code contained in this repository are the intellectual property of Michael Tchuindjang.
-
 ---
+
+# NEW LOOK & FEEL
 
 ## Design Layer
 
@@ -1172,3 +1167,9 @@ To return to the previous CyberQuizzy look, remove the `css/cyberquiz-arena.css`
 - `css/search-modern.css`: the site search as an animated, theme-aware command palette (Ctrl/⌘ K). `js/overlays-fx.js` adds arrow-key navigation, Enter to open the highlighted result and the keyboard-hints footer.
 
 Game rules, scores, search results and saved data are unchanged. To return to the previous look, remove these stylesheet links and the `js/overlays-fx.js` script from `index.html`.
+
+# Copyright and Intellectual Property
+
+© Michael Tchuindjang. All rights reserved.
+
+All original content, website design, visual elements, branding, graphics, and source code contained in this repository are the intellectual property of Michael Tchuindjang.
