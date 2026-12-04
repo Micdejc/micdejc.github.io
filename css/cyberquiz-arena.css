@@ -1541,11 +1541,18 @@ body.terminal-mode .cyberquiz-modal {
     padding: 14px 16px 16px;
     background: transparent;
     border: 0;
+    /* The exhibit box clips its rounded corners, so scroll inside it */
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--cq-ink) 35%, transparent) transparent;
 }
 
 .cyberquiz-modal .cyberquiz-root .cq-code-content {
     color: var(--cq-code);
     font-family: var(--cq-mono);
+    /* Keep long lines on one line so they scroll instead of being cut off */
+    flex: 1 0 auto;
+    min-width: max-content;
 }
 
 .cyberquiz-modal .cyberquiz-root .cq-line-numbers {
