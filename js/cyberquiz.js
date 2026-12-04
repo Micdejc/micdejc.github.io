@@ -724,7 +724,7 @@ export function initCyberQuiz() {
             );
 
             careerDescription.textContent = career
-                ? `Start your journey as ${career.title}: ${career.description}`
+                ? `Start your journey as <strong>${career.title}</strong>: ${career.description}`
                 : 'Career information unavailable.';
 
             careerStart.disabled = !ROLE;
