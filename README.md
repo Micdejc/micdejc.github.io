@@ -1168,6 +1168,8 @@ To return to the previous CyberQuizzy look, remove the `css/cyberquiz-arena.css`
 
 Game rules, scores, search results and saved data are unchanged. To return to the previous look, remove these stylesheet links and the `js/overlays-fx.js` script from `index.html`.
 
+---
+
 # Copyright and Intellectual Property
 
 © Michael Tchuindjang. All rights reserved.
