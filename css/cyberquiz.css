@@ -1203,7 +1203,7 @@ body.cyberquiz-modal-open {
     gap: 12px;
     margin-top: 18px;
     padding: 15px;
-    background: var(--surface-alt);
+    /*background: var(--surface-alt);*/
     border: 1px solid var(--border);
     border-radius: 10px;
 
