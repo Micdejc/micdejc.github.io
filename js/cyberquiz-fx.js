@@ -318,7 +318,7 @@
                 card.querySelector(".cq-role-name").textContent = name;
 
                 card.addEventListener("click", () => {
-                    preloadAgent(option.value);
+                    preloadAgent(option.value, true);   // new journey: fresh random pick
                     select.value = option.value;
                     select.dispatchEvent(new Event("change", { bubbles: true }));
                     sync();
@@ -454,20 +454,50 @@
     }
 
     // Portraits are fetched and decoded ahead of time, so no decode pause lands mid-animation.
-    // The random pick is made when the portrait is preloaded and kept until it is shown,
-    // so the character on screen is always the one that is already decoded.
-    const agentCache = {};   // src -> decode promise
-    const agentPick = {};    // role -> src chosen for the next appearance
+    // Each journey keeps one character. A random pick is made when the player starts a
+    // journey (Start Journey) and is saved, so every rank-up shows the same agent, even
+    // after a refresh. Starting a new journey (after a reset or a new pathway) picks again.
+    const AGENT_KEY = "cqAgent";   // localStorage: { role, file }
+    const agentCache = {};         // src -> decode promise
+    const agentPick = {};          // role -> src chosen for the next appearance
 
-    function pickAgent(role) {
+    function agentSrc(role, file) {
+        const list = AGENT_IMAGES[role] || [];
+        const entry = list.find(f => f.split("?")[0] === file);   // keeps the current ?v= number
+        return entry ? CHAR_DIR + entry : "";
+    }
+
+    function savedAgent(role) {
+        try {
+            const saved = JSON.parse(localStorage.getItem(AGENT_KEY) || "null");
+            return saved && saved.role === role ? agentSrc(role, saved.file) : "";
+        } catch (e) { return ""; }
+    }
+
+    function saveAgent(role, src) {
+        if (!src) return;
+        const file = src.slice(CHAR_DIR.length).split("?")[0];
+        try { localStorage.setItem(AGENT_KEY, JSON.stringify({ role, file })); } catch (e) {}
+    }
+
+    // fresh = true for a new journey; otherwise the journey's saved agent is used.
+    function pickAgent(role, fresh) {
         const list = AGENT_IMAGES[role];
         if (!list || !list.length) return "";
-        if (!agentPick[role]) agentPick[role] = CHAR_DIR + list[Math.floor(Math.random() * list.length)];
+        if (!fresh) {
+            const saved = savedAgent(role);
+            if (saved) return (agentPick[role] = saved);
+        }
+        if (!agentPick[role]) {
+            agentPick[role] = (!fresh && savedAgent(role)) ||
+                CHAR_DIR + list[Math.floor(Math.random() * list.length)];
+        }
         return agentPick[role];
     }
 
-    function preloadAgent(role) {
-        const src = pickAgent(role);
+    // Download and decode ahead of time, so no decode pause lands mid-animation.
+    function preloadAgent(role, fresh) {
+        const src = pickAgent(role, fresh);
         if (!src || agentCache[src]) return;
         const img = new Image();
         img.decoding = "async";
@@ -475,10 +505,11 @@
         agentCache[src] = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
     }
 
-    // Take the chosen portrait for display; the next appearance gets a fresh random pick.
-    function takeAgent(role) {
-        const src = pickAgent(role);
+    // Take the portrait for display and remember it as this journey's agent.
+    function takeAgent(role, fresh) {
+        const src = pickAgent(role, fresh);
         delete agentPick[role];
+        saveAgent(role, src);
         return src;
     }
 
@@ -530,7 +561,7 @@
             `Welcome to CyberQuizzy, ${careerTitle || "agent"}! Answer questions, earn XP and climb from Associate to Expert. Best of luck on your journey! 🍀`;
 
         const img = overlay.querySelector(".cq-agent-portrait");
-        const src = takeAgent(role);
+        const src = takeAgent(role, true);
         if (src) img.src = src;
         else overlay.querySelector(".cq-agent-stage").remove();
 
