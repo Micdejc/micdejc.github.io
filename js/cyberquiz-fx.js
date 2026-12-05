@@ -430,13 +430,13 @@
     // Each pathway has one or more characters; when there are several, one is picked at random.
     const CHAR_DIR = "assets/cyberquiz/characters/";
     const AGENT_IMAGES = {
-        "generalist":           ["generalist.webp?v=3", "generalist-2.webp?v=2"],   // Security Consultant, Infosec Consultant
-        "soc":                  ["soc.webp?v=3"],                                    // SOC Analyst
-        "pentest":              ["pentest.webp?v=3"],                                // Penetration Tester
-        "grc":                  ["grc.webp?v=3"],                                    // GRC Professional
-        "security-engineering": ["security-engineering.webp?v=3", "security-engineering-2.webp?v=2"], // DevSecOps, Security Engineer
-        "cloud-security":       ["cloud-security.webp?v=3", "cloud-security-2.webp?v=2"],             // Cloud Security Expert, Cloud Security Consultant
-        "digital-forensics":    ["digital-forensics.webp?v=3"]                       // Forensic Analyst
+        "generalist":           ["generalist.webp?v=5", "generalist-2.webp?v=5"],   // Security Consultant, Infosec Consultant
+        "soc":                  ["soc.webp?v=5"],                                    // SOC Analyst
+        "pentest":              ["pentest.webp?v=5"],                                // Penetration Tester
+        "grc":                  ["grc.webp?v=5"],                                    // GRC Professional
+        "security-engineering": ["security-engineering.webp?v=5", "security-engineering-2.webp?v=5"], // DevSecOps, Security Engineer
+        "cloud-security":       ["cloud-security.webp?v=5", "cloud-security-2.webp?v=5"],             // Cloud Security Expert, Cloud Security Consultant
+        "digital-forensics":    ["digital-forensics.webp?v=5"]                       // Forensic Analyst
     };
 
     const AGENT_TIME = 9000; // ms before the welcome closes by itself
