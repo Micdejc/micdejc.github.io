@@ -95,7 +95,8 @@ micdejc.github.io/
 │   ├── testimonials/
 │   ├── features/
 │   └── cyberquiz/
-│       └── characters/         (NEW) agent portraits (welcome and rank-up; *-2.webp = alternate characters, picked at random)
+│       ├── characters/         (NEW) agent portraits (welcome and rank-up; *-2.webp = alternate characters, picked at random)
+│       └── flags/              (NEW) country flags for the character name badges (flag-icons, MIT)
 │
 ├── CV.pdf
 └── README.md
@@ -1156,6 +1157,7 @@ CyberQuizzy has its own "cyber range" look and game effects, layered on top of t
 - `js/cyberquiz-fx.js`: mission briefing with a 3-2-1 countdown, focus mode during missions, answer timer, segmented progress bar, XP pop-ups, particle bursts, streak combos, synthesised sound effects (with a mute button), keyboard shortcuts (A–E or 1–5, H for hint, Enter for next), graded result ring with stars, and the rank-up overlay.
 - `js/cyberquiz.js` emits events (`cq:start`, `cq:question`, `cq:pick`, `cq:answer`, `cq:hint`, `cq:finish`, `cq:exit`) that the FX layer listens to. Scoring, XP, streaks, credits and saved progress are unchanged.
 - Portraits are in `assets/cyberquiz/characters/` (one `.webp` per pathway: generalist, soc, pentest, grc, security-engineering, cloud-security, digital-forensics) and load only when needed. To use different art, replace those files with the same names (and bump the `?v=` number in `AGENT_IMAGES` in `js/cyberquiz-fx.js` so browsers fetch the new images). Current characters: SOC Analyst → `soc`, Penetration Tester → `pentest`, Cloud Security Expert → `cloud-security`, GRC Professional → `grc`, Security Engineer → `security-engineering`, DevSecOps → `generalist`, Cyber Threat Analyst → `digital-forensics`. When a pathway has several, one is picked at random when the player starts a journey (*Start Journey*). That character is saved in the browser (`localStorage` key `cqAgent`) and appears at every rank-up of that journey, even after a refresh. The next *Start Journey* makes a new random pick. To add a character, put a new `.webp` in the folder and add its file name to that pathway's list.
+- Each character's name and country flag appear in a badge on the welcome screen only (bottom-left), when the player starts a journey. The country name shows on hover and is read by screen readers. Names, countries and flag codes are set in `AGENT_PROFILES` in `js/cyberquiz-fx.js`. To switch back to the original random agent ID badge (`AGENT ID · 4821`), set `const SHOW_AGENT_NAMES = false;` near the top of the agent section of that file; set it to `true` for names and flags.
 
 
 To return to the previous CyberQuizzy look, remove `css/cyberquiz-arena.css` and `js/cyberquiz-fx.js` from the loader script at the end of `index.html`.
