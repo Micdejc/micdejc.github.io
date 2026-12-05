@@ -15,6 +15,9 @@
 
     "use strict";
 
+    // The classic design (Theme menu → Classic design) uses only the original files.
+    if (document.documentElement.classList.contains("design-classic")) return;
+
     const reduceMotion =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
