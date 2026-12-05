@@ -1981,7 +1981,7 @@ body.terminal-mode .cyberquiz-modal {
     height: 7px;
     border-radius: 2px;
     background: var(--c, var(--cq-green));
-    box-shadow: 0 0 10px var(--c, var(--cq-green));
+    will-change: transform, opacity;
     animation: cqaSpark 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
 }
 
@@ -2041,9 +2041,7 @@ body.terminal-mode .cyberquiz-modal {
     padding: 20px;
     background:
         radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
-        color-mix(in srgb, var(--cq-scrim-c) 88%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+        color-mix(in srgb, var(--cq-scrim-c) 92%, transparent);   /* solid scrim: no live blur */
     cursor: pointer;
     animation: cqaFade 0.25s ease both;
 }
@@ -2180,6 +2178,7 @@ body.terminal-mode .cyberquiz-modal {
     background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc, var(--primary)) 22%, transparent) 0 8deg, transparent 8deg 22deg);
     -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
     mask: radial-gradient(circle, #000 20%, transparent 70%);
+    will-change: transform;
     animation: cqaSpin 14s linear infinite;
     pointer-events: none;
 }
@@ -2635,6 +2634,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 
 /* Portrait stage: always a dark holographic pad, in every theme */
 .cyberquiz-modal .cq-agent-stage {
+    contain: layout paint;
     position: relative;
     display: grid;
     place-items: end center;
@@ -2661,7 +2661,8 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     z-index: -1;
     border-radius: 50%;
     border: 2px dashed rgba(46, 230, 214, 0.45);
-    box-shadow: 0 0 60px rgba(46, 230, 214, 0.25), inset 0 0 40px rgba(46, 230, 214, 0.18);
+    background: radial-gradient(circle, rgba(46, 230, 214, 0.14), transparent 70%);
+    will-change: transform;
     animation: cqaSpin 16s linear infinite;
 }
 
@@ -2675,15 +2676,14 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     height: 85%;
     translate: -50% 0;
     z-index: -1;
-    background: linear-gradient(0deg, rgba(46, 230, 214, 0.28), transparent 80%);
+    background: linear-gradient(0deg, rgba(46, 230, 214, 0.22), transparent 80%);
     clip-path: polygon(30% 100%, 70% 100%, 100% 0, 0 0);
-    filter: blur(6px);
     animation: cqaBeam 0.9s ease-out both;
 }
 
 @keyframes cqaBeam {
-    from { opacity: 0; transform: scaleY(0.2); transform-origin: bottom; }
-    to   { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 .cyberquiz-modal .cq-agent-portrait {
@@ -2694,16 +2694,16 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     max-width: 100%;
     object-fit: contain;
     object-position: bottom;
-    filter: drop-shadow(0 0 18px rgba(46, 230, 214, 0.45));
+    filter: drop-shadow(0 0 14px rgba(46, 230, 214, 0.4));   /* static: painted once, then moved on the GPU */
+    will-change: transform, opacity;
     animation:
-        cqaMaterialize 1.1s var(--cq-ease) 0.25s both,
-        cqaAgentFloat 4s ease-in-out 1.4s infinite;
+        cqaMaterialize 0.8s var(--cq-ease) 0.2s both,
+        cqaAgentFloat 4s ease-in-out 1.1s infinite;
 }
 
 @keyframes cqaMaterialize {
-    0%   { opacity: 0; transform: translateY(40px) scale(0.9); clip-path: inset(100% 0 0 0); filter: drop-shadow(0 0 0 transparent) brightness(2.2) saturate(0); }
-    60%  { opacity: 1; clip-path: inset(0 0 0 0); filter: drop-shadow(0 0 24px rgba(46, 230, 214, 0.8)) brightness(1.4) saturate(0.6); }
-    100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); filter: drop-shadow(0 0 18px rgba(46, 230, 214, 0.45)); }
+    from { opacity: 0; transform: translateY(40px) scale(0.92); }
+    to   { opacity: 1; transform: none; }
 }
 
 @keyframes cqaAgentFloat {
@@ -2719,9 +2719,9 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     height: 3px;
     bottom: 0;
     background: linear-gradient(90deg, transparent, #7af5ea, transparent);
-    box-shadow: 0 0 16px #2ee6d6;
     opacity: 0;
-    animation: cqaScanUp 1.1s var(--cq-ease) 0.25s both;
+    will-change: transform, opacity;
+    animation: cqaScanUp 0.9s var(--cq-ease) 0.2s both;
     pointer-events: none;
 }
 
@@ -2934,6 +2934,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 
 /* Dark holographic stage tinted with the new rank's colour */
 .cyberquiz-modal .cq-rankup-stage {
+    contain: layout paint;
     position: relative;
     display: grid;
     place-items: end center;
@@ -2950,8 +2951,8 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 
 .cyberquiz-modal .cq-rankup--hero .cq-rankup-rays {
     top: 55%;
-    width: 520px;
-    height: 520px;
+    width: 440px;
+    height: 440px;
     z-index: -1;
 }
 
@@ -2965,7 +2966,8 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     object-fit: contain;
     object-position: bottom;
     transform-origin: 50% 100%;
-    filter: drop-shadow(0 0 20px color-mix(in srgb, var(--rc) 70%, transparent));
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 60%, transparent));   /* static */
+    will-change: transform, opacity;
     animation:
         cqaHeroIn 0.6s var(--cq-ease) 0.1s both,
         cqaHeroJump 1.1s ease-in-out 0.65s 2,
@@ -2973,7 +2975,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 }
 
 @keyframes cqaHeroIn {
-    from { opacity: 0; transform: translateY(60px) scale(0.85); filter: brightness(2.5) saturate(0); }
+    from { opacity: 0; transform: translateY(60px) scale(0.85); }
     to   { opacity: 1; transform: none; }
 }
 
@@ -2994,18 +2996,15 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     width: 92px;
     height: 92px;
     margin: 0;
-    animation: cqaEmblemLand 0.9s var(--cq-spring) 0.35s both, cqaEmblemGlow 2.4s ease-in-out 1.4s infinite;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--rc) 80%, transparent));   /* static glow */
+    will-change: transform, opacity;
+    animation: cqaEmblemLand 0.9s var(--cq-spring) 0.35s both;
 }
 
 @keyframes cqaEmblemLand {
     0%   { opacity: 0; transform: translate(-120px, -160px) scale(0.3) rotate(-260deg); }
     70%  { opacity: 1; transform: translate(0, 0) scale(1.15) rotate(10deg); }
     100% { opacity: 1; transform: none; }
-}
-
-@keyframes cqaEmblemGlow {
-    0%, 100% { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--rc) 70%, transparent)); }
-    50%      { filter: drop-shadow(0 0 30px color-mix(in srgb, var(--rc) 95%, transparent)); }
 }
 
 .cyberquiz-modal .cq-rankup-level {
@@ -3113,4 +3112,38 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 .cyberquiz-modal .cq-rankup--hero .cq-rankup-kicker,
 .cyberquiz-modal .cq-rankup-promo .arrow {
     color: color-mix(in srgb, var(--rc) 65%, var(--text));
+}
+
+/* =========================================================
+   19. CHARACTER ANIMATIONS — LIGHTWEIGHT MODE
+   Loops stop after a few cycles, and reduced-motion users get
+   still portraits.
+   ========================================================= */
+.cyberquiz-modal .cq-agent-stage::before { animation-iteration-count: 2; }
+.cyberquiz-modal .cq-rankup--hero .cq-rankup-rays { animation-iteration-count: 2; }
+
+/* While a character overlay is up, everything behind it holds still,
+   so the browser only animates what the player can actually see. */
+.cyberquiz-modal.cq-overlay-up > :not(.cq-overlay, .cq-fx-layer) *,
+.cyberquiz-modal.cq-overlay-up > :not(.cq-overlay, .cq-fx-layer) *::before,
+.cyberquiz-modal.cq-overlay-up > :not(.cq-overlay, .cq-fx-layer) *::after,
+body.cq-overlay-up .hero::before,
+body.cq-overlay-up .eyebrow::after,
+body.cq-overlay-up .holiday-notification {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyberquiz-modal .cq-agent-stage::before,
+    .cyberquiz-modal .cq-agent-stage::after,
+    .cyberquiz-modal .cq-agent-portrait,
+    .cyberquiz-modal .cq-agent-scan,
+    .cyberquiz-modal .cq-rankup-rays,
+    .cyberquiz-modal .cq-rankup-hero,
+    .cyberquiz-modal .cq-rankup--hero .cq-rankup-emblem {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+    .cyberquiz-modal .cq-agent-scan { display: none; }
 }
