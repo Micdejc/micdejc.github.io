@@ -753,7 +753,7 @@ body.dark .game-modal .dln-stage-badge.advanced     { color: #ffd76a; background
 .calendar-modal .calendar-panel {
     width: min(94vw, 760px);
     max-height: 88vh;
-    padding: clamp(20px, 4vw, 34px);
+    /*padding: clamp(20px, 4vw, 34px);*/
 }
 
 .calendar-modal .calendar-header {
