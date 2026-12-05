@@ -147,8 +147,8 @@ body.dark .calendar-modal .calendar-panel {
    ===================================================================== */
 
 .game-modal .game-modal-content {
-    /*width: min(600px, 100%);*/
-    /*padding: clamp(20px, 4vw, 32px);*/
+    width: min(600px, 100%);
+    padding: clamp(20px, 4vw, 32px);
 }
 
 .game-modal .game-modal-header {
@@ -751,14 +751,14 @@ body.dark .game-modal .dln-stage-badge.advanced     { color: #ffd76a; background
    ===================================================================== */
 
 .calendar-modal .calendar-panel {
-    width: min(115vw, 760px);
+    width: min(94vw, 760px);
     max-height: 88vh;
     padding: clamp(20px, 4vw, 34px);
 }
 
 .calendar-modal .calendar-header {
     margin-bottom: 20px;
-    padding-right: 5px;
+    padding-right: 52px;
 }
 
 .calendar-modal .calendar-eyebrow {
@@ -1188,4 +1188,255 @@ body.dark .calendar-modal [data-cat="cyber"]         { --cat: #22d3ee; }
 .calendar-modal:not(.open) *::before,
 .calendar-modal:not(.open) *::after {
     animation-play-state: paused !important;
+}
+
+
+/* =====================================================================
+   CONFIRM DIALOG (window.siteConfirm, js/overlays-fx.js)
+   Used for resetting CyberQuizzy and the DLN game. Follows the site
+   theme through the site tokens; sits above every other window.
+   ===================================================================== */
+
+.sc-overlay {
+    --sc-tone: var(--primary);
+    --sc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    position: fixed;
+    inset: 0;
+    z-index: 20050;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(50% 45% at 50% 45%, color-mix(in srgb, var(--sc-tone) 14%, transparent), transparent 70%),
+        color-mix(in srgb, var(--bg) 60%, rgba(2, 4, 10, 0.55));
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    animation: scFade 0.2s ease both;
+}
+
+.sc-overlay.sc-danger {
+    --sc-tone: #f43f5e;
+}
+
+body.dark .sc-overlay.sc-danger {
+    --sc-tone: #fb7185;
+}
+
+body.terminal-mode .sc-overlay.sc-danger {
+    --sc-tone: #ff5f87;
+}
+
+.sc-overlay.is-leaving {
+    animation: scFade 0.2s ease reverse both;
+}
+
+.sc-overlay.is-leaving .sc-dialog {
+    animation: scOut 0.2s ease both;
+}
+
+@keyframes scFade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes scIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes scOut {
+    to { opacity: 0; transform: translateY(8px) scale(0.96); }
+}
+
+.sc-dialog {
+    position: relative;
+    width: min(440px, 100%);
+    padding: 30px 26px 24px;
+    border: 1px solid color-mix(in srgb, var(--sc-tone) 30%, var(--border));
+    border-radius: 24px;
+    background:
+        radial-gradient(320px 160px at 50% 0%, color-mix(in srgb, var(--sc-tone) 12%, transparent), transparent 70%),
+        var(--surface);
+    color: var(--text);
+    text-align: center;
+    box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 30%, transparent) inset,
+        0 40px 90px -30px color-mix(in srgb, var(--sc-tone) 45%, rgba(15, 23, 42, 0.6));
+    overflow: hidden;
+    animation: scIn 0.45s var(--sc-spring) both;
+}
+
+/* Thin tone-coloured line along the top */
+.sc-dialog::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--sc-tone), transparent);
+}
+
+.sc-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--sc-tone) 12%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--sc-tone) 35%, transparent);
+    color: var(--sc-tone);
+    animation: scIcon 0.7s var(--sc-spring) 0.1s both;
+}
+
+/* Expanding ring, twice */
+.sc-icon::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid var(--sc-tone);
+    opacity: 0;
+    animation: scRing 1.4s ease-out 0.35s 2;
+}
+
+.sc-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.sc-overlay:not(.sc-danger) .sc-icon svg,
+.sc-icon svg {
+    animation: scSpin 0.9s var(--sc-ease) 0.2s both;
+}
+
+@keyframes scIcon {
+    0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+    100% { opacity: 1; transform: none; }
+}
+
+@keyframes scRing {
+    0%   { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes scSpin {
+    from { transform: rotate(-200deg); }
+    to   { transform: none; }
+}
+
+/* (.sc-dialog prefix so the site-wide h2 style doesn't override it) */
+.sc-dialog .sc-title {
+    max-width: none;
+    margin: 0 0 8px;
+    line-height: 1.2;
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+body.terminal-mode .sc-dialog .sc-title {
+    font-family: var(--t-mono, monospace);
+}
+
+.sc-message {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.sc-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    padding: 7px 12px;
+    border: 1px solid color-mix(in srgb, #10b981 35%, var(--border));
+    border-radius: 999px;
+    background: color-mix(in srgb, #10b981 9%, transparent);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.sc-note::before {
+    content: "✓";
+    color: #10b981;
+    font-weight: 800;
+}
+
+.sc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sc-actions button {
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s var(--sc-ease), box-shadow 0.25s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sc-cancel {
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface-alt) 60%, var(--surface));
+    color: var(--text);
+}
+
+.sc-cancel:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.sc-confirm {
+    border: 0;
+    background: linear-gradient(120deg, var(--sc-tone), color-mix(in srgb, var(--sc-tone) 70%, #7c3aed));
+    color: #fff;
+    box-shadow: 0 12px 26px -12px var(--sc-tone);
+}
+
+.sc-overlay:not(.sc-danger) .sc-confirm {
+    background: var(--brand-gradient, var(--primary));
+}
+
+.sc-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -14px var(--sc-tone);
+}
+
+.sc-actions button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--sc-tone) 55%, transparent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+    .sc-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-confirm {
+        order: -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-overlay,
+    .sc-overlay *,
+    .sc-overlay *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
