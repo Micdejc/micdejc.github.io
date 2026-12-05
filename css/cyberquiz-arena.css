@@ -2736,16 +2736,55 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     left: 14px;
     bottom: 12px;
     z-index: 2;
-    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 28px);
+    padding: 6px 11px 6px 9px;
     border: 1px solid rgba(46, 230, 214, 0.4);
+    border-left: 3px solid #2ee6d6;
+    border-radius: 8px;
+    background: rgba(4, 8, 14, 0.78);
+    text-align: left;
+    animation: cqaRise 0.5s var(--cq-ease) 0.9s both;
+}
+
+/* Original agent ID look (SHOW_AGENT_NAMES = false in js/cyberquiz-fx.js) */
+.cyberquiz-modal .cq-agent-id.cq-agent-id--code {
+    display: block;
+    padding: 4px 8px;
+    border-left-width: 1px;
     border-radius: 6px;
     background: rgba(4, 8, 14, 0.7);
     color: #7af5ea;
     font-family: var(--cq-mono);
     font-size: 0.62rem;
     letter-spacing: 0.14em;
-    animation: cqaRise 0.5s var(--cq-ease) 0.9s both;
 }
+
+/* Country flag */
+.cyberquiz-modal .cq-agent-id .cq-agent-flag {
+    flex: none;
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Name */
+.cyberquiz-modal .cq-agent-id strong {
+    min-width: 0;
+    color: #eafffd;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 
 /* Text side */
 .cyberquiz-modal .cq-agent-copy > * {
