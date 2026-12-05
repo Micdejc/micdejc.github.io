@@ -454,6 +454,49 @@
     }
 
     // Portraits are fetched and decoded ahead of time, so no decode pause lands mid-animation.
+    // ===== SETTING: what the badge on the welcome screen shows =====
+    //   true  -> the character's name and country flag (e.g. [flag] Felix Mbakira)
+    //   false -> a random agent ID, as originally (e.g. AGENT ID · 4821)
+    const SHOW_AGENT_NAMES = true;
+
+    // Name and country flag of each character, shown on the welcome screen (Start Journey).
+    // Flags: assets/cyberquiz/flags/<code>.svg (from flag-icons, MIT licence).
+    const FLAG_DIR = "assets/cyberquiz/flags/";
+    const AGENT_PROFILES = {
+        "soc.webp":                    { name: "Felix Mbakira",  country: "Cameroon",     flag: "cm" },
+        "pentest.webp":                { name: "Yoann Soxxx",    country: "France",       flag: "fr" },
+        "cloud-security.webp":         { name: "Helen Pringle",  country: "Switzerland",  flag: "ch" },
+        "grc.webp":                    { name: "Eva Dorrata",    country: "Bulgaria",     flag: "bg" },
+        "generalist.webp":             { name: "Zaron Strauss",  country: "Germany",      flag: "de" },
+        "security-engineering.webp":   { name: "Kumar Sundai",   country: "India",        flag: "in" },
+        "digital-forensics.webp":      { name: "Amaka Stavey",   country: "Nigeria",      flag: "ng" },
+        "cloud-security-2.webp":       { name: "Zenet Hijabi",   country: "Saudi Arabia", flag: "sa" },
+        "security-engineering-2.webp": { name: "Yin Lik Yo",     country: "Hong Kong",    flag: "hk" },
+        "generalist-2.webp":           { name: "Thomas Chin",    country: "China",        flag: "cn" }
+    };
+
+    function agentProfile(src) {
+        return AGENT_PROFILES[String(src).slice(CHAR_DIR.length).split("?")[0]] || null;
+    }
+
+    // Fills a name badge (<span class="cq-agent-id">) or removes it if the character has no profile.
+    function fillNameBadge(badge, src) {
+        if (!badge) return;
+        if (!SHOW_AGENT_NAMES) {
+            badge.classList.add("cq-agent-id--code");
+            badge.textContent = `AGENT ID · ${Math.floor(1000 + Math.random() * 9000)}`;
+            return;
+        }
+        const p = agentProfile(src);
+        if (!p) { badge.remove(); return; }
+        badge.innerHTML = '<img class="cq-agent-flag" width="20" height="15" decoding="async"><strong></strong>';
+        const flag = badge.firstChild;
+        flag.src = FLAG_DIR + p.flag + ".svg";
+        flag.alt = flag.title = p.country;          // country name stays available to screen readers and on hover
+        flag.addEventListener("error", () => flag.remove(), { once: true });
+        badge.lastChild.textContent = p.name;
+    }
+
     // Each journey keeps one character. A random pick is made when the player starts a
     // journey (Start Journey) and is saved, so every rank-up shows the same agent, even
     // after a refresh. Starting a new journey (after a reset or a new pathway) picks again.
@@ -526,7 +569,7 @@
         const overlay = el("div", "cq-overlay", `
             <div class="cq-agent" role="dialog" aria-modal="true" aria-labelledby="cqAgentName">
                 <div class="cq-agent-stage" aria-hidden="true">
-                    <span class="cq-agent-id">AGENT ID · ${String(Math.floor(1000 + Math.random() * 9000))}</span>
+                    <span class="cq-agent-id"></span>
                     <img class="cq-agent-portrait" alt="" decoding="async">
                     <span class="cq-agent-scan"></span>
                 </div>
@@ -562,8 +605,10 @@
 
         const img = overlay.querySelector(".cq-agent-portrait");
         const src = takeAgent(role, true);
-        if (src) img.src = src;
-        else overlay.querySelector(".cq-agent-stage").remove();
+        if (src) {
+            img.src = src;
+            fillNameBadge(overlay.querySelector(".cq-agent-id"), src);
+        } else overlay.querySelector(".cq-agent-stage").remove();
 
         let closed = false;
         let timer = 0;
