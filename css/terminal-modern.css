@@ -282,6 +282,29 @@ body.terminal-mode .utility-menu > button span {
     color: var(--t-text);
 }
 
+/* Keep the terminal menu bar within its width on smaller desktops */
+@media (max-width: 1399px) {
+    body.terminal-mode .nav-links > li > a::before,
+    body.terminal-mode .nav-dropdown details > summary::before {
+        content: none;
+    }
+
+    body.terminal-mode .nav-links a,
+    body.terminal-mode .nav-dropdown details > summary {
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 1199px) {
+    body.terminal-mode .logo::before {
+        display: none;
+    }
+
+    body.terminal-mode .nav-links {
+        gap: 0;
+    }
+}
+
 @media (max-width: 900px) {
     body.terminal-mode .nav-links.mobile-open {
         background: var(--t-panel);
@@ -294,6 +317,28 @@ body.terminal-mode .utility-menu > button span {
 
     body.terminal-mode .mobile-menu-toggle {
         flex: 0 0 40px;
+    }
+}
+
+/* Phones: compact terminal menu bar */
+@media (max-width: 600px) {
+    body.terminal-mode .logo {
+        font-size: 0.9rem;
+    }
+
+    body.terminal-mode .nav-controls {
+        gap: 4px;
+    }
+
+    body.terminal-mode .utility-menu-toggle {
+        padding: 6px 6px;
+        font-size: 0.72rem;
+        letter-spacing: -0.02em;
+    }
+
+    body.terminal-mode .search-toggle {
+        width: 34px;
+        padding: 0;
     }
 }
 
@@ -876,6 +921,22 @@ body.terminal-mode .scroll-progress {
     }
 
     .t-rain {
+        display: none;
+    }
+}
+
+
+/* Very small phones: keep the terminal menu bar within the screen */
+@media (max-width: 360px) {
+    body.terminal-mode .utility-menu-toggle > span[aria-hidden="true"] {
+        display: none;
+    }
+
+    body.terminal-mode .logo {
+        font-size: 0.82rem;
+    }
+
+    body.terminal-mode .logo::after {
         display: none;
     }
 }

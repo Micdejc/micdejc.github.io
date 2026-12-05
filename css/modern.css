@@ -639,7 +639,7 @@ body:not(.terminal-mode) .load-more-btn:hover {
    ============================ */
 
 body:not(.terminal-mode) section {
-    /*padding: clamp(44px, 5vw, 76px) 0;*/
+    padding: clamp(44px, 5vw, 76px) 0;
     scroll-margin-top: 90px;
 }
 
@@ -1413,6 +1413,10 @@ body:not(.terminal-mode) .back-to-top:hover {
         padding: 8px 6px;
     }
 
+    body:not(.terminal-mode) .utility-menu-toggle {
+        font-size: 0.82rem;
+    }
+
     body:not(.terminal-mode) .eyebrow {
         font-size: 0.62rem;
         letter-spacing: 0.03em;
@@ -1456,5 +1460,22 @@ body:not(.terminal-mode) .back-to-top:hover {
     body:not(.terminal-mode) :is(.stat, .research-card, .project, .profile-link,
         .award, .service, .feature-card, .blog-card, .publication):hover {
         transform: none;
+    }
+}
+
+
+/* Very small phones: keep the menu bar within the screen */
+@media (max-width: 360px) {
+    body:not(.terminal-mode) .utility-menu-toggle > span[aria-hidden="true"] {
+        display: none;
+    }
+
+    body:not(.terminal-mode) .utility-menu-toggle {
+        padding: 8px 5px;
+        font-size: 0.78rem;
+    }
+
+    body:not(.terminal-mode) .logo {
+        font-size: 1.1rem;
     }
 }
