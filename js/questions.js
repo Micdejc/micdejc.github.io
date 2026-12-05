@@ -28921,7 +28921,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nOld staff accounts still active | 5 | 2\nVisitors left unescorted | 5 | 5\nMissing weekly backups | 5 | 2\nUnlocked server cabinet | 5 | 1",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Missing weekly backups\" should be addressed before \"Visitors left unescorted\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact, highest first: Visitors left unescorted 25; Old staff accounts still active 10; Missing weekly backups 10; Unlocked server cabinet 5. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Visitors left unescorted 25; Old staff accounts still active 10; Missing weekly backups 10; Unlocked server cabinet 5. So Missing weekly backups does not come before Visitors left unescorted.",
     hint: "Compare the two scores."
   },
   {
@@ -28951,7 +28951,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nOutdated antivirus agents | 4 | 2\nVisitors left unescorted | 1 | 3\nPersonal cloud file sharing | 1 | 1\nMissing weekly backups | 1 | 1\nUnlocked server cabinet | 2 | 3",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["Visitors left unescorted","Personal cloud file sharing","Missing weekly backups","Unlocked server cabinet","Outdated antivirus agents"],
-    correct: [3,4], why: "Scores by likelihood × impact, highest first: Outdated antivirus agents 8; Unlocked server cabinet 6; Visitors left unescorted 3; Personal cloud file sharing 1. The top scores are addressed first.",
+    correct: [3,4], why: "Scores by likelihood × impact, highest first: Outdated antivirus agents 8; Unlocked server cabinet 6; Visitors left unescorted 3; Personal cloud file sharing 1; Missing weekly backups 1. The top two are Outdated antivirus agents and Unlocked server cabinet.",
     hint: "Rank all five."
   },
   {
@@ -28966,7 +28966,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4007, rank: 0, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "BEGINNER",
     q: "Which TWO of these calculations are correct?",
     options: ["500 servers, 20 excepted, 200 patched: compliance = 38.5%","400 servers, 25 excepted, 320 patched: compliance = 85.3%","250 servers, 20 excepted, 200 patched: compliance = 92.0%","200 servers, 25 excepted, 155 patched: compliance = 88.6%","200 servers, 40 excepted, 150 patched: compliance = 80.0%"],
-    correct: [1,3], why: "In scope = 200−25 = 175; 155/175 = 88.6%. Remember: recompute each one.",
+    correct: [1,3], why: "The two correct statements check out: 320/(400−25) = 85.3%; 155/(200−25) = 88.6%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -28981,7 +28981,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nMissing weekly backups | 3 | 3\nUnpatched office software | 5 | 5\nVisitors left unescorted | 3 | 5\nWeak guest Wi-Fi password | 2 | 2\nPersonal cloud file sharing | 3 | 1",
     q: "Pre-launch assessment for the research team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["Personal cloud file sharing","Missing weekly backups","Visitors left unescorted","Weak guest Wi-Fi password","Unpatched office software"],
-    correct: [2,4], why: "Scores by likelihood × impact, highest first: Unpatched office software 25; Visitors left unescorted 15; Missing weekly backups 9; Weak guest Wi-Fi password 4. The top scores are addressed first.",
+    correct: [2,4], why: "Scores by likelihood × impact, highest first: Unpatched office software 25; Visitors left unescorted 15; Missing weekly backups 9; Weak guest Wi-Fi password 4; Personal cloud file sharing 3. The top two are Unpatched office software and Visitors left unescorted.",
     hint: "Rank all five."
   },
   {
@@ -29072,7 +29072,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnpatched office software | 1 | 1\nShared admin password | 5 | 5\nOutdated antivirus agents | 5 | 4\nNo phishing reporting button | 4 | 4",
     q: "Pre-launch assessment for the support team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["No phishing reporting button","Unpatched office software","Shared admin password","Outdated antivirus agents"],
-    correct: 2, why: "Shared admin password ranks first with 25 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact, highest first: Shared admin password 25; Outdated antivirus agents 20; No phishing reporting button 16; Unpatched office software 1. Shared admin password comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29087,7 +29087,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnencrypted laptops | 1 | 3\nMissing weekly backups | 1 | 1\nNo phishing reporting button | 2 | 4\nWeak guest Wi-Fi password | 2 | 1\nOld staff accounts still active | 2 | 5",
     q: "Post-incident review for the claims team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["Missing weekly backups","Weak guest Wi-Fi password","No phishing reporting button","Old staff accounts still active","Unencrypted laptops"],
-    correct: [2,3], why: "Scores by likelihood × impact, highest first: Old staff accounts still active 10; No phishing reporting button 8; Unencrypted laptops 3; Weak guest Wi-Fi password 2. The top scores are addressed first.",
+    correct: [2,3], why: "Scores by likelihood × impact, highest first: Old staff accounts still active 10; No phishing reporting button 8; Unencrypted laptops 3; Weak guest Wi-Fi password 2; Missing weekly backups 1. The top two are Old staff accounts still active and No phishing reporting button.",
     hint: "Rank all five."
   },
   {
@@ -29192,7 +29192,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4037, rank: 1, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "INTERMEDIATE",
     q: "Quarterly review for the training team. Which TWO of these calculations are correct?",
     options: ["10 random characters from 36 symbols: entropy = 360.0 bits","8 random characters from 94 symbols: entropy = 52.4 bits","10 random characters from 94 symbols: entropy = 65.5 bits","12 random characters from 26 symbols: entropy = 312.0 bits","16 random characters from 62 symbols: entropy = 22.0 bits"],
-    correct: [1,2], why: "Entropy = 8 × log2(94) = 52.4 bits. Remember: recompute each one.",
+    correct: [1,2], why: "The two correct statements check out: 8 × log2(94) = 52.4 bits; 10 × log2(94) = 65.5 bits. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -29260,7 +29260,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo phishing reporting button | 3 | 4 | No\nWeak guest Wi-Fi password | 3 | 1 | No\nOld staff accounts still active | 3 | 5 | No\nOutdated antivirus agents | 1 | 4 | No",
     q: "Post-incident review for the training team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Old staff accounts still active","Outdated antivirus agents","No phishing reporting button","Weak guest Wi-Fi password"],
-    correct: 0, why: "Old staff accounts still active ranks first with 15 under the rule.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Old staff accounts still active 15; No phishing reporting button 12; Outdated antivirus agents 4; Weak guest Wi-Fi password 3. Old staff accounts still active comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29276,7 +29276,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo phishing reporting button | 2 | 5 | No\nPrinter left on default login | 5 | 1 | Yes\nUnlocked server cabinet | 1 | 1 | Yes\nMissing weekly backups | 5 | 2 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unlocked server cabinet\" should be addressed before \"No phishing reporting button\".",
     options: ["False","True"],
-    correct: 1, why: "1 (exploited) versus 10: the higher goes first.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Printer left on default login 5 (exploited); Unlocked server cabinet 1 (exploited); No phishing reporting button 10; Missing weekly backups 10. Unlocked server cabinet is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -29305,7 +29305,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nVisitors left unescorted | 4 | 3 | Yes\nUnpatched office software | 4 | 2 | Yes\nOutdated antivirus agents | 2 | 2 | Yes\nWeak guest Wi-Fi password | 1 | 1 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unpatched office software\" should be addressed before \"Visitors left unescorted\".",
     options: ["False","True"],
-    correct: 0, why: "12 (exploited) versus 8 (exploited): the higher goes first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Visitors left unescorted 12 (exploited); Unpatched office software 8 (exploited); Outdated antivirus agents 4 (exploited); Weak guest Wi-Fi password 1. So Unpatched office software does not come before Visitors left unescorted.",
     hint: "Compare the two scores."
   },
   {
@@ -29313,7 +29313,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted laptops | 2 | 1 | Yes\nOld staff accounts still active | 5 | 3 | Yes\nWeak guest Wi-Fi password | 4 | 5 | Yes\nNo phishing reporting button | 5 | 5 | No",
     q: "Tabletop exercise for the legal team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Weak guest Wi-Fi password","No phishing reporting button","Old staff accounts still active","Unencrypted laptops"],
-    correct: 0, why: "Weak guest Wi-Fi password ranks first with 20 (exploited) under the rule.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Weak guest Wi-Fi password 20 (exploited); Old staff accounts still active 15 (exploited); Unencrypted laptops 2 (exploited); No phishing reporting button 25. Weak guest Wi-Fi password comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29344,7 +29344,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnpatched office software | 2 | 4 | Yes\nPersonal cloud file sharing | 3 | 5 | No\nWeak guest Wi-Fi password | 1 | 3 | No\nNo phishing reporting button | 1 | 3 | Yes",
     q: "Pre-launch assessment for the sales team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Personal cloud file sharing","No phishing reporting button","Weak guest Wi-Fi password","Unpatched office software"],
-    correct: 3, why: "Unpatched office software ranks first with 8 (exploited) under the rule.",
+    correct: 3, why: "Exploited risks come first, then likelihood × impact: Unpatched office software 8 (exploited); No phishing reporting button 3 (exploited); Personal cloud file sharing 15; Weak guest Wi-Fi password 3. Unpatched office software comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29449,7 +29449,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nOld staff accounts still active | 1 | 1 | 1\nVisitors left unescorted | 5 | 3 | 3\nNo phishing reporting button | 4 | 2 | 1\nPrinter left on default login | 2 | 1 | 2",
     q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Old staff accounts still active","Visitors left unescorted","Printer left on default login","No phishing reporting button"],
-    correct: 1, why: "Visitors left unescorted ranks first with 45 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Visitors left unescorted 45; No phishing reporting button 8; Printer left on default login 4; Old staff accounts still active 1. Visitors left unescorted comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29471,7 +29471,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nVisitors left unescorted | 2 | 5 | 3\nShared admin password | 4 | 5 | 2\nOutdated antivirus agents | 2 | 2 | 2\nUnencrypted laptops | 1 | 4 | 3",
     q: "Maintenance window for the marketing team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Shared admin password","Outdated antivirus agents","Unencrypted laptops","Visitors left unescorted"],
-    correct: 0, why: "Shared admin password ranks first with 40 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Shared admin password 40; Visitors left unescorted 30; Unencrypted laptops 12; Outdated antivirus agents 8. Shared admin password comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29500,8 +29500,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4078, rank: 2, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "ADVANCED",
     q: "Tabletop exercise for the data team. Which TWO of these calculations are correct?",
-    options: ["5 TB restored at 200 MB/s: time = 6.9 hours","5 TB restored at 150 MB/s: time = 9.3 hours","20 TB restored at 400 MB/s: time = 1.7 hours","8 TB restored at 250 MB/s: time = 71.1 hours","8 TB restored at 150 MB/s: time = 53333.3 hours"],
-    correct: [0,1], why: "5×1,000,000/150 = 33,333 s = 9.3 h. Remember: recompute each one.",
+    options: ["5 TB restored at 200 MB/s: time = 6.9 hours","5 TB restored at 150 MB/s: time = 9.3 hours","20 TB restored at 400 MB/s: time = 1.7 hours","8 TB restored at 250 MB/s: time = 71.1 hours","8 TB restored at 150 MB/s: time = 148.1 hours"],
+    correct: [0,1], why: "The two correct statements check out: 5×1,000,000/200 = 25,000 s = 6.9 h; 5×1,000,000/150 = 33,333 s = 9.3 h. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -29525,7 +29525,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnencrypted laptops | 2 | 3 | 2\nMissing weekly backups | 1 | 4 | 2\nPersonal cloud file sharing | 4 | 3 | 1\nWeak guest Wi-Fi password | 5 | 5 | 2\nNo phishing reporting button | 2 | 4 | 2",
     q: "Handover meeting for the sales team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Personal cloud file sharing","Weak guest Wi-Fi password","Missing weekly backups","No phishing reporting button","Unencrypted laptops"],
-    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: Weak guest Wi-Fi password 50; No phishing reporting button 16; Unencrypted laptops 12; Personal cloud file sharing 12. The top scores are addressed first.",
+    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: Weak guest Wi-Fi password 50; No phishing reporting button 16; Unencrypted laptops 12; Personal cloud file sharing 12; Missing weekly backups 8. The top two are Weak guest Wi-Fi password and No phishing reporting button.",
     hint: "Rank all five."
   },
   {
@@ -29544,10 +29544,10 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4084, rank: 2, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "ADVANCED",
-    q: "Planning workshop for the finance team. Which TWO of these calculations are correct?",
-    options: ["Loss $300,000, cut 30%, cost $25,000: net benefit = $275,000","Loss $60,000, cut 70%, cost $15,000: net benefit = $27,000","Loss $200,000, cut 70%, cost $25,000: net benefit = $115,000","Loss $90,000, cut 30%, cost $20,000: net benefit = -$7,000","Loss $200,000, cut 60%, cost $55,000: net benefit = $25,000"],
-    correct: [1,2], why: "Saving $42,000 minus cost $15,000 = $27,000. Remember: recompute each one.",
-    hint: "Recompute each one."
+    q: "Planning workshop for the finance team. Each line gives a risk's expected annual loss, the percentage by which a control reduces that loss, and the control's annual cost. Net benefit = annual loss avoided − annual control cost. Which TWO of these calculations are correct?",
+    options: ["Annual loss $300,000, cut by 30%, control $25,000/year: net benefit = $275,000","Annual loss $60,000, cut by 70%, control $15,000/year: net benefit = $27,000","Annual loss $200,000, cut by 70%, control $25,000/year: net benefit = $115,000","Annual loss $90,000, cut by 30%, control $20,000/year: net benefit = −$7,000","Annual loss $200,000, cut by 60%, control $55,000/year: net benefit = $120,000"],
+    correct: [1,2], why: "Net benefit is the loss avoided (annual loss × reduction) minus the control's annual cost. The correct statements: $60,000 × 70% = $42,000 avoided − $15,000 = $27,000; $200,000 × 70% = $140,000 avoided − $25,000 = $115,000. The others drop a step, ignore the cost or get the sign wrong. Remember: recompute each one.",
+    hint: "Loss avoided first, then subtract the cost."
   },
   {
     id: 4085, rank: 2, role: "generalist", topic: "Remediation: Security Fundamentals", difficulty: "ADVANCED",
@@ -29562,7 +29562,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnpatched office software | 4 | 5 | 2\nWeak guest Wi-Fi password | 5 | 5 | 2\nPrinter left on default login | 3 | 4 | 1\nMissing weekly backups | 5 | 2 | 2",
     q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Weak guest Wi-Fi password\" should be addressed before \"Unpatched office software\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Weak guest Wi-Fi password 50; Unpatched office software 40; Missing weekly backups 20; Printer left on default login 12. The top scores are addressed first.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Weak guest Wi-Fi password 50; Unpatched office software 40; Missing weekly backups 20; Printer left on default login 12. So Weak guest Wi-Fi password comes before Unpatched office software.",
     hint: "Compare the two scores."
   },
   {
@@ -29570,7 +29570,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnencrypted laptops | 2 | 5 | 3\nOutdated antivirus agents | 2 | 3 | 3\nPrinter left on default login | 1 | 2 | 1\nMissing weekly backups | 4 | 1 | 3",
     q: "Board briefing for the facilities team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Unencrypted laptops","Missing weekly backups","Printer left on default login","Outdated antivirus agents"],
-    correct: 0, why: "Unencrypted laptops ranks first with 30 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Unencrypted laptops 30; Outdated antivirus agents 18; Missing weekly backups 12; Printer left on default login 2. Unencrypted laptops comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29586,7 +29586,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nPrinter left on default login | 3 | 2 | 0%\nUnencrypted laptops | 4 | 4 | 50%\nMissing weekly backups | 2 | 4 | 75%\nOutdated antivirus agents | 2 | 2 | 75%\nPersonal cloud file sharing | 5 | 4 | 25%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Printer left on default login","Missing weekly backups","Personal cloud file sharing","Unencrypted laptops","Outdated antivirus agents"],
-    correct: [2,3], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Personal cloud file sharing 15; Unencrypted laptops 8; Printer left on default login 6; Missing weekly backups 2. The top scores are addressed first.",
+    correct: [2,3], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Personal cloud file sharing 15; Unencrypted laptops 8; Printer left on default login 6; Missing weekly backups 2; Outdated antivirus agents 1. The top two are Personal cloud file sharing and Unencrypted laptops.",
     hint: "Rank all five."
   },
   {
@@ -29602,7 +29602,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nMissing weekly backups | 5 | 2 | 0%\nPersonal cloud file sharing | 3 | 2 | 50%\nOutdated antivirus agents | 4 | 4 | 75%\nNo phishing reporting button | 3 | 4 | 25%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Personal cloud file sharing","Outdated antivirus agents","No phishing reporting button","Missing weekly backups"],
-    correct: 3, why: "Missing weekly backups ranks first with 10 under the rule.",
+    correct: 3, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Missing weekly backups 10; No phishing reporting button 9; Outdated antivirus agents 4; Personal cloud file sharing 3. Missing weekly backups comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29624,7 +29624,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo phishing reporting button | 2 | 3 | 90%\nUnlocked server cabinet | 2 | 2 | 25%\nMissing weekly backups | 4 | 5 | 50%\nWeak guest Wi-Fi password | 4 | 3 | 90%\nPrinter left on default login | 3 | 2 | 90%",
     q: "Handover meeting for the marketing team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["No phishing reporting button","Unlocked server cabinet","Missing weekly backups","Weak guest Wi-Fi password","Printer left on default login"],
-    correct: [1,2], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Missing weekly backups 10; Unlocked server cabinet 3; Weak guest Wi-Fi password 1.2; No phishing reporting button 0.6. The top scores are addressed first.",
+    correct: [1,2], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Missing weekly backups 10; Unlocked server cabinet 3; Weak guest Wi-Fi password 1.2; No phishing reporting button 0.6; Printer left on default login 0.6. The top two are Missing weekly backups and Unlocked server cabinet.",
     hint: "Rank all five."
   },
   {
@@ -29663,7 +29663,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnencrypted laptops | 3 | 3 | 25%\nMissing weekly backups | 4 | 2 | 0%\nShared admin password | 2 | 5 | 75%\nUnlocked server cabinet | 2 | 2 | 50%",
     q: "Onboarding check for the product team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Unlocked server cabinet","Shared admin password","Missing weekly backups","Unencrypted laptops"],
-    correct: 2, why: "Missing weekly backups ranks first with 8 under the rule.",
+    correct: 2, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Missing weekly backups 8; Unencrypted laptops 6.75; Shared admin password 2.5; Unlocked server cabinet 2. Missing weekly backups comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29686,7 +29686,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nWeak guest Wi-Fi password | 5 | 4 | 25%\nUnencrypted laptops | 2 | 5 | 0%\nVisitors left unescorted | 4 | 4 | 75%\nOutdated antivirus agents | 4 | 2 | 25%",
     q: "Handover meeting for the finance team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Visitors left unescorted","Weak guest Wi-Fi password","Outdated antivirus agents","Unencrypted laptops"],
-    correct: 1, why: "Weak guest Wi-Fi password ranks first with 15 under the rule.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Weak guest Wi-Fi password 15; Unencrypted laptops 10; Outdated antivirus agents 6; Visitors left unescorted 4. Weak guest Wi-Fi password comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29719,10 +29719,10 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4107, rank: 3, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
-    q: "Tabletop exercise for the research team. Which TWO of these calculations are correct?",
-    options: ["Loss $90,000, cut 50%, cost $55,000: net benefit = -$10,000","Loss $300,000, cut 50%, cost $20,000: net benefit = $150,000","Loss $90,000, cut 70%, cost $40,000: net benefit = $23,000","Loss $200,000, cut 70%, cost $55,000: net benefit = -$85,000","Loss $200,000, cut 30%, cost $20,000: net benefit = $60,000"],
-    correct: [0,2], why: "Saving $45,000 minus cost $55,000 = -$10,000. Remember: recompute each one.",
-    hint: "Recompute each one."
+    q: "Tabletop exercise for the research team. Each line gives a risk's expected annual loss, the percentage by which a control reduces that loss, and the control's annual cost. Net benefit = annual loss avoided − annual control cost. Which TWO of these calculations are correct?",
+    options: ["Annual loss $90,000, cut by 50%, control $55,000/year: net benefit = −$10,000","Annual loss $300,000, cut by 50%, control $20,000/year: net benefit = $150,000","Annual loss $90,000, cut by 70%, control $40,000/year: net benefit = $23,000","Annual loss $200,000, cut by 70%, control $55,000/year: net benefit = −$85,000","Annual loss $200,000, cut by 30%, control $20,000/year: net benefit = $60,000"],
+    correct: [0,2], why: "Net benefit is the loss avoided (annual loss × reduction) minus the control's annual cost. The correct statements: $90,000 × 50% = $45,000 avoided − $55,000 = −$10,000 (negative: the control costs more than the loss it avoids); $90,000 × 70% = $63,000 avoided − $40,000 = $23,000. The others drop a step, ignore the cost or get the sign wrong. Remember: recompute each one.",
+    hint: "Loss avoided first, then subtract the cost."
   },
   {
     id: 4108, rank: 3, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "EXPERT",
@@ -29741,10 +29741,10 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4110, rank: 3, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
-    q: "Post-incident review for the logistics team. Which TWO of these calculations are correct?",
-    options: ["Loss $300,000, cut 50%, cost $15,000: net benefit = $285,000","Loss $90,000, cut 70%, cost $55,000: net benefit = -$8,000","Loss $200,000, cut 40%, cost $15,000: net benefit = $65,000","Loss $90,000, cut 30%, cost $40,000: net benefit = $50,000","Loss $300,000, cut 50%, cost $40,000: net benefit = $110,000"],
-    correct: [2,4], why: "Saving $80,000 minus cost $15,000 = $65,000. Remember: recompute each one.",
-    hint: "Recompute each one."
+    q: "Post-incident review for the logistics team. Each line gives a risk's expected annual loss, the percentage by which a control reduces that loss, and the control's annual cost. Net benefit = annual loss avoided − annual control cost. Which TWO of these calculations are correct?",
+    options: ["Annual loss $300,000, cut by 50%, control $15,000/year: net benefit = $285,000","Annual loss $90,000, cut by 70%, control $55,000/year: net benefit = −$8,000","Annual loss $200,000, cut by 40%, control $15,000/year: net benefit = $65,000","Annual loss $90,000, cut by 30%, control $40,000/year: net benefit = $50,000","Annual loss $300,000, cut by 50%, control $40,000/year: net benefit = $110,000"],
+    correct: [2,4], why: "Net benefit is the loss avoided (annual loss × reduction) minus the control's annual cost. The correct statements: $200,000 × 40% = $80,000 avoided − $15,000 = $65,000; $300,000 × 50% = $150,000 avoided − $40,000 = $110,000. The others drop a step, ignore the cost or get the sign wrong. Remember: recompute each one.",
+    hint: "Loss avoided first, then subtract the cost."
   },
   {
     id: 4111, rank: 3, role: "generalist", topic: "Red Flag: Security Fundamentals", difficulty: "EXPERT",
@@ -29864,7 +29864,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo phishing reporting button | 20% | $800,000 | $80,000\nMissing weekly backups | 10% | $800,000 | $20,000\nOld staff accounts still active | 30% | $400,000 | $20,000\nOutdated antivirus agents | 2% | $1,500,000 | $150,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"No phishing reporting button\" should be addressed before \"Missing weekly backups\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Old staff accounts still active 6; Missing weekly backups 4; No phishing reporting button 2; Outdated antivirus agents 0.2. The top scores are addressed first.",
+    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Old staff accounts still active 6; Missing weekly backups 4; No phishing reporting button 2; Outdated antivirus agents 0.2. So No phishing reporting button does not come before Missing weekly backups.",
     hint: "Compare the two scores."
   },
   {
@@ -29878,7 +29878,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4128, rank: 4, role: "generalist", type: "multiple-select", topic: "Fact Check: Security Fundamentals", difficulty: "EXPERT",
     q: "Onboarding check for the product team. Which TWO of these calculations are correct?",
     options: ["10 random characters from 94 symbols: entropy = 65.5 bits","12 random characters from 26 symbols: entropy = 93.2 bits","14 random characters from 94 symbols: entropy = 20.6 bits","16 random characters from 62 symbols: entropy = 22.0 bits","16 random characters from 94 symbols: entropy = 104.9 bits"],
-    correct: [0,4], why: "Entropy = 10 × log2(94) = 65.5 bits. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: 10 × log2(94) = 65.5 bits; 16 × log2(94) = 104.9 bits. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -29893,7 +29893,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOld staff accounts still active | 5% | $1,500,000 | $40,000\nShared admin password | 20% | $1,500,000 | $300,000\nWeak guest Wi-Fi password | 10% | $100,000 | $20,000\nUnpatched office software | 30% | $800,000 | $300,000\nNo phishing reporting button | 2% | $400,000 | $300,000",
     q: "Compliance sweep for the claims team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Weak guest Wi-Fi password","Unpatched office software","No phishing reporting button","Shared admin password","Old staff accounts still active"],
-    correct: [3,4], why: "Scores by probability × loss ÷ fix cost, highest first: Old staff accounts still active 1.88; Shared admin password 1; Unpatched office software 0.8; Weak guest Wi-Fi password 0.5. The top scores are addressed first.",
+    correct: [3,4], why: "Scores by probability × loss ÷ fix cost, highest first: Old staff accounts still active 1.88; Shared admin password 1; Unpatched office software 0.8; Weak guest Wi-Fi password 0.5; No phishing reporting button 0.03. The top two are Old staff accounts still active and Shared admin password.",
     hint: "Rank all five."
   },
   {
@@ -29951,7 +29951,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nMissing weekly backups | 10% | $100,000 | $150,000\nUnencrypted laptops | 10% | $1,500,000 | $40,000\nPersonal cloud file sharing | 10% | $100,000 | $20,000\nUnpatched office software | 2% | $200,000 | $80,000",
     q: "Compliance sweep for the treasury team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Unpatched office software","Personal cloud file sharing","Unencrypted laptops","Missing weekly backups"],
-    correct: 2, why: "Unencrypted laptops ranks first with 3.75 under the rule.",
+    correct: 2, why: "Scores by probability × loss ÷ fix cost, highest first: Unencrypted laptops 3.75; Personal cloud file sharing 0.5; Missing weekly backups 0.07; Unpatched office software 0.05. Unencrypted laptops comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -29959,7 +29959,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnlocked server cabinet | 2% | $400,000 | $300,000\nUnpatched office software | 2% | $400,000 | $150,000\nUnencrypted laptops | 10% | $100,000 | $40,000\nVisitors left unescorted | 20% | $100,000 | $40,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unencrypted laptops\" should be addressed before \"Unpatched office software\".",
     options: ["False","True"],
-    correct: 1, why: "0.053 versus 0.25: the higher goes first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Visitors left unescorted 0.5; Unencrypted laptops 0.25; Unpatched office software 0.05; Unlocked server cabinet 0.03. So Unencrypted laptops comes before Unpatched office software.",
     hint: "Compare the two scores."
   },
   {
@@ -29997,12 +29997,12 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nMissing endpoint telemetry on servers | 3 | 5\nNo DNS logging | 4 | 2\nUntuned noisy alert rule | 1 | 1\nEmail gateway logs not collected | 4 | 1",
     q: "Planning workshop for the legal team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["No DNS logging","Missing endpoint telemetry on servers","Untuned noisy alert rule","Email gateway logs not collected"],
-    correct: 1, why: "Missing endpoint telemetry on servers ranks first with 15 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Missing endpoint telemetry on servers 15; No DNS logging 8; Email gateway logs not collected 4; Untuned noisy alert rule 1. Missing endpoint telemetry on servers comes first.",
     hint: "Apply the stated rule."
   },
   {
     id: 4145, rank: 0, role: "soc", topic: "Root Cause: Security Operations", difficulty: "BEGINNER",
-    q: "An account signed in from London at 09:00 and from Singapore at 09:20 the same day. What is the most likely root cause?",
+    q: "An account signed in from London at 09:00 UTC and from Singapore at 09:20 UTC the same day. What is the most likely root cause?",
     options: ["Time zones changed the recorded timestamps","The user travels faster than commercial flights can","The credentials are probably in use by two parties, or the session was hijacked","The identity provider has deleted the user's location history"],
     correct: 2, why: "Distance and time cannot both be genuine.",
     hint: "Find the underlying cause, not the symptom."
@@ -30065,7 +30065,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4153, rank: 0, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "BEGINNER",
     q: "Planning workshop for the marketing team. Which TWO of these calculations are correct?",
     options: ["Beacon every 300 s: connections per day = 288","Beacon every 120 s: connections per day = 43,200","Beacon every 30 s: connections per day = 120","Beacon every 45 s: connections per day = 3,888,000","Beacon every 60 s: connections per day = 1,440"],
-    correct: [0,4], why: "86,400/60 = 1,440. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: 86,400/300 = 288; 86,400/60 = 1,440. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30073,7 +30073,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nStale threat intelligence feed | 5 | 3\nAnalyst runbooks out of date | 5 | 2\nShort log retention on proxies | 1 | 4\nNo alert on admin group changes | 4 | 1",
     q: "Tabletop exercise for the product team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Stale threat intelligence feed","Short log retention on proxies","Analyst runbooks out of date","No alert on admin group changes"],
-    correct: 0, why: "Stale threat intelligence feed ranks first with 15 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Stale threat intelligence feed 15; Analyst runbooks out of date 10; Short log retention on proxies 4; No alert on admin group changes 4. Stale threat intelligence feed comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30122,7 +30122,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4161, rank: 0, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "BEGINNER",
     q: "Quarterly review for the marketing team. Which TWO of these calculations are correct?",
     options: ["500 alerts, 50 true positives: precision = 11.1%","250 alerts, 90 true positives: precision = 64.0%","200 alerts, 60 true positives: precision = 30.0%","200 alerts, 40 true positives: precision = 20.0%","400 alerts, 50 true positives: precision = 14.3%"],
-    correct: [2,3], why: "Precision = 40/200 = 20.0%. Remember: recompute each one.",
+    correct: [2,3], why: "The two correct statements check out: 60/200 = 30.0%; 40/200 = 20.0%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30130,7 +30130,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nMissing endpoint telemetry on servers | 3 | 4\nUnmonitored VPN logins | 4 | 4\nNo DNS logging | 4 | 5\nStale threat intelligence feed | 3 | 4",
     q: "Handover meeting for the finance team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Missing endpoint telemetry on servers","Stale threat intelligence feed","No DNS logging","Unmonitored VPN logins"],
-    correct: 2, why: "No DNS logging ranks first with 20 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact, highest first: No DNS logging 20; Unmonitored VPN logins 16; Missing endpoint telemetry on servers 12; Stale threat intelligence feed 12. No DNS logging comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30146,7 +30146,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnmonitored VPN logins | 4 | 3\nAnalyst runbooks out of date | 3 | 1\nEmail gateway logs not collected | 4 | 4\nMissing endpoint telemetry on servers | 4 | 2",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Analyst runbooks out of date\" should be addressed before \"Missing endpoint telemetry on servers\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact, highest first: Email gateway logs not collected 16; Unmonitored VPN logins 12; Missing endpoint telemetry on servers 8; Analyst runbooks out of date 3. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Email gateway logs not collected 16; Unmonitored VPN logins 12; Missing endpoint telemetry on servers 8; Analyst runbooks out of date 3. So Analyst runbooks out of date does not come before Missing endpoint telemetry on servers.",
     hint: "Compare the two scores."
   },
   {
@@ -30169,7 +30169,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nCloud audit logs in one region only | 4 | 1\nShort log retention on proxies | 2 | 1\nSensor blind spot in the data centre | 4 | 2\nDetection rules with no owner | 3 | 2",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Short log retention on proxies\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact, highest first: Sensor blind spot in the data centre 8; Detection rules with no owner 6; Cloud audit logs in one region only 4; Short log retention on proxies 2. The top scores are addressed first.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Sensor blind spot in the data centre 8; Detection rules with no owner 6; Cloud audit logs in one region only 4; Short log retention on proxies 2. So Detection rules with no owner comes before Short log retention on proxies.",
     hint: "Compare the two scores."
   },
   {
@@ -30230,7 +30230,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nDetection rules with no owner | 4 | 1 | No\nMissing endpoint telemetry on servers | 1 | 4 | Yes\nNo DNS logging | 2 | 5 | No\nStale threat intelligence feed | 2 | 4 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Missing endpoint telemetry on servers\".",
     options: ["False","True"],
-    correct: 0, why: "4 (exploited) versus 4: the higher goes first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Missing endpoint telemetry on servers 4 (exploited); No DNS logging 10; Stale threat intelligence feed 8; Detection rules with no owner 4. Missing endpoint telemetry on servers is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -30251,7 +30251,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4178, rank: 1, role: "soc", topic: "Fact Check: Security Operations", difficulty: "INTERMEDIATE",
     q: "2,400 failed logins hit 500 different accounts over 15 minutes from one source. How many attempts per account, on average?",
-    options: ["0.32","160","1.2×10^6","4.8"],
+    options: ["0.32","160","48","4.8"],
     correct: 3, why: "2400/500 = 4.8; low per-account counts suggest spraying.",
     hint: "Divide by accounts."
   },
@@ -30282,7 +30282,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nShort log retention on proxies | 3 | 1 | No\nUnmonitored VPN logins | 5 | 4 | No\nStale threat intelligence feed | 3 | 2 | No\nNo DNS logging | 1 | 3 | No\nUntuned noisy alert rule | 4 | 1 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["No DNS logging","Unmonitored VPN logins","Short log retention on proxies","Untuned noisy alert rule","Stale threat intelligence feed"],
-    correct: [1,4], why: "Scores by exploited-now first, then likelihood × impact, highest first: Unmonitored VPN logins 20; Stale threat intelligence feed 6; Untuned noisy alert rule 4; Short log retention on proxies 3. The top scores are addressed first.",
+    correct: [1,4], why: "Exploited risks come first, then likelihood × impact: Unmonitored VPN logins 20; Stale threat intelligence feed 6; Untuned noisy alert rule 4; Short log retention on proxies 3; No DNS logging 3. The top two are Unmonitored VPN logins and Stale threat intelligence feed.",
     hint: "Rank all five."
   },
   {
@@ -30351,7 +30351,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nCloud audit logs in one region only | 3 | 4 | No\nNo alert on admin group changes | 1 | 5 | Yes\nDetection rules with no owner | 4 | 2 | No\nEmail gateway logs not collected | 3 | 5 | No\nMissing endpoint telemetry on servers | 1 | 4 | No",
     q: "Supplier review for the treasury team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["No alert on admin group changes","Detection rules with no owner","Missing endpoint telemetry on servers","Cloud audit logs in one region only","Email gateway logs not collected"],
-    correct: [0,4], why: "Scores by exploited-now first, then likelihood × impact, highest first: No alert on admin group changes (exploited now) 5; Email gateway logs not collected 15; Cloud audit logs in one region only 12; Detection rules with no owner 8. The top scores are addressed first.",
+    correct: [0,4], why: "Exploited risks come first, then likelihood × impact: No alert on admin group changes 5 (exploited); Email gateway logs not collected 15; Cloud audit logs in one region only 12; Detection rules with no owner 8; Missing endpoint telemetry on servers 4. The top two are No alert on admin group changes and Email gateway logs not collected.",
     hint: "Rank all five."
   },
   {
@@ -30373,8 +30373,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4194, rank: 1, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "INTERMEDIATE",
     q: "Quarterly review for the sales team. Which TWO of these calculations are correct?",
-    options: ["1,500 events/s at 800 bytes: daily volume = 103.7 GB/day","1,500 events/s at 300 bytes: daily volume = 1.6 GB/day","2,500 events/s at 800 bytes: daily volume = 172.8 GB/day","8,000 events/s at 300 bytes: daily volume = 0.0 GB/day","4,000 events/s at 800 bytes: daily volume = 276,480.0 GB/day"],
-    correct: [0,2], why: "2500×800×86,400 = 172.8 GB. Remember: recompute each one.",
+    options: ["1,500 events/s at 800 bytes: daily volume = 103.7 GB/day","1,500 events/s at 300 bytes: daily volume = 1.6 GB/day","2,500 events/s at 800 bytes: daily volume = 172.8 GB/day","8,000 events/s at 300 bytes: daily volume = 2,073.6 GB/day","4,000 events/s at 800 bytes: daily volume = 276,480.0 GB/day"],
+    correct: [0,2], why: "The two correct statements check out: 1,500 × 800 × 86,400 = 103.7 GB/day; 2,500 × 800 × 86,400 = 172.8 GB/day. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30389,7 +30389,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4196, rank: 1, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "INTERMEDIATE",
     q: "Handover meeting for the audit team. Which TWO of these calculations are correct?",
     options: ["400 alerts, 50 true positives: precision = 11.1%","250 alerts, 30 true positives: precision = 12.0%","250 alerts, 90 true positives: precision = 64.0%","200 alerts, 90 true positives: precision = 81.8%","400 alerts, 60 true positives: precision = 15.0%"],
-    correct: [1,4], why: "Precision = 60/400 = 15.0%. Remember: recompute each one.",
+    correct: [1,4], why: "The two correct statements check out: 30/250 = 12.0%; 60/400 = 15.0%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30419,7 +30419,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nDetection rules with no owner | 3 | 3 | No\nUnmonitored VPN logins | 3 | 4 | Yes\nNo DNS logging | 2 | 3 | Yes\nSensor blind spot in the data centre | 5 | 4 | No",
     q: "Handover meeting for the operations team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["No DNS logging","Sensor blind spot in the data centre","Detection rules with no owner","Unmonitored VPN logins"],
-    correct: 3, why: "Unmonitored VPN logins ranks first with 12 (exploited) under the rule.",
+    correct: 3, why: "Exploited risks come first, then likelihood × impact: Unmonitored VPN logins 12 (exploited); No DNS logging 6 (exploited); Sensor blind spot in the data centre 20; Detection rules with no owner 9. Unmonitored VPN logins comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30435,7 +30435,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nSensor blind spot in the data centre | 3 | 5 | 3\nNo alert on admin group changes | 2 | 1 | 2\nDetection rules with no owner | 1 | 3 | 1\nUnmonitored VPN logins | 4 | 2 | 3\nCloud audit logs in one region only | 3 | 1 | 1",
     q: "Onboarding check for the sales team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["No alert on admin group changes","Unmonitored VPN logins","Sensor blind spot in the data centre","Detection rules with no owner","Cloud audit logs in one region only"],
-    correct: [1,2], why: "Scores by likelihood × impact × asset weight, highest first: Sensor blind spot in the data centre 45; Unmonitored VPN logins 24; No alert on admin group changes 4; Detection rules with no owner 3. The top scores are addressed first.",
+    correct: [1,2], why: "Scores by likelihood × impact × asset weight, highest first: Sensor blind spot in the data centre 45; Unmonitored VPN logins 24; No alert on admin group changes 4; Detection rules with no owner 3; Cloud audit logs in one region only 3. The top two are Sensor blind spot in the data centre and Unmonitored VPN logins.",
     hint: "Rank all five."
   },
   {
@@ -30487,8 +30487,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4209, rank: 2, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "ADVANCED",
     q: "Planning workshop for the claims team. Which TWO of these calculations are correct?",
-    options: ["Backlog 600, 200 in/day, 260 closed/day: days to clear = 36000.0 days","Backlog 600, 200 in/day, 400 closed/day: days to clear = 1.5 days","Backlog 1200, 200 in/day, 300 closed/day: days to clear = 12.0 days","Backlog 600, 200 in/day, 300 closed/day: days to clear = 6.0 days","Backlog 1200, 250 in/day, 400 closed/day: days to clear = 180000.0 days"],
-    correct: [2,3], why: "Net burn 100/day; 1200/100 = 12.0 days. Remember: recompute each one.",
+    options: ["Backlog 600, 200 in/day, 260 closed/day: days to clear = 3.0 days","Backlog 600, 200 in/day, 400 closed/day: days to clear = 1.5 days","Backlog 1,200, 200 in/day, 300 closed/day: days to clear = 12.0 days","Backlog 600, 200 in/day, 300 closed/day: days to clear = 6.0 days","Backlog 1,200, 250 in/day, 400 closed/day: days to clear = 4.8 days"],
+    correct: [2,3], why: "The two correct statements check out: 1,200 ÷ (300 − 200) = 12.0 days; 600 ÷ (300 − 200) = 6.0 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30524,7 +30524,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnmonitored VPN logins | 4 | 3 | 2\nMissing endpoint telemetry on servers | 1 | 4 | 1\nDetection rules with no owner | 2 | 2 | 3\nAnalyst runbooks out of date | 5 | 3 | 2",
     q: "Supplier review for the product team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Analyst runbooks out of date","Unmonitored VPN logins","Detection rules with no owner","Missing endpoint telemetry on servers"],
-    correct: 0, why: "Analyst runbooks out of date ranks first with 30 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Analyst runbooks out of date 30; Unmonitored VPN logins 24; Detection rules with no owner 12; Missing endpoint telemetry on servers 4. Analyst runbooks out of date comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30570,7 +30570,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nAnalyst runbooks out of date | 2 | 1 | 2\nEmail gateway logs not collected | 5 | 2 | 1\nUntuned noisy alert rule | 2 | 2 | 3\nNo DNS logging | 2 | 3 | 1",
     q: "Planning workshop for the data team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["No DNS logging","Analyst runbooks out of date","Untuned noisy alert rule","Email gateway logs not collected"],
-    correct: 2, why: "Untuned noisy alert rule ranks first with 12 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact × asset weight, highest first: Untuned noisy alert rule 12; Email gateway logs not collected 10; No DNS logging 6; Analyst runbooks out of date 4. Untuned noisy alert rule comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30623,7 +30623,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nAnalyst runbooks out of date | 2 | 4 | 2\nUnmonitored VPN logins | 1 | 2 | 1\nNo DNS logging | 5 | 3 | 1\nMissing endpoint telemetry on servers | 3 | 3 | 3\nShort log retention on proxies | 1 | 5 | 1",
     q: "Handover meeting for the HR team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Unmonitored VPN logins","Missing endpoint telemetry on servers","Analyst runbooks out of date","Short log retention on proxies","No DNS logging"],
-    correct: [1,2], why: "Scores by likelihood × impact × asset weight, highest first: Missing endpoint telemetry on servers 27; Analyst runbooks out of date 16; No DNS logging 15; Short log retention on proxies 5. The top scores are addressed first.",
+    correct: [1,2], why: "Scores by likelihood × impact × asset weight, highest first: Missing endpoint telemetry on servers 27; Analyst runbooks out of date 16; No DNS logging 15; Short log retention on proxies 5; Unmonitored VPN logins 2. The top two are Missing endpoint telemetry on servers and Analyst runbooks out of date.",
     hint: "Rank all five."
   },
   {
@@ -30631,7 +30631,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nShort log retention on proxies | 5 | 1 | 1\nDetection rules with no owner | 3 | 4 | 1\nUntuned noisy alert rule | 5 | 5 | 1\nMissing endpoint telemetry on servers | 3 | 2 | 3",
     q: "Handover meeting for the legal team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Missing endpoint telemetry on servers","Untuned noisy alert rule","Detection rules with no owner","Short log retention on proxies"],
-    correct: 1, why: "Untuned noisy alert rule ranks first with 25 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Untuned noisy alert rule 25; Missing endpoint telemetry on servers 18; Detection rules with no owner 12; Short log retention on proxies 5. Untuned noisy alert rule comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30683,7 +30683,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo DNS logging | 3 | 3 | 90%\nUntuned noisy alert rule | 2 | 4 | 0%\nDetection rules with no owner | 5 | 3 | 75%\nSensor blind spot in the data centre | 2 | 3 | 90%\nStale threat intelligence feed | 2 | 5 | 25%",
     q: "Pre-launch assessment for the finance team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["No DNS logging","Stale threat intelligence feed","Detection rules with no owner","Untuned noisy alert rule","Sensor blind spot in the data centre"],
-    correct: [1,3], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Untuned noisy alert rule 8; Stale threat intelligence feed 7.5; Detection rules with no owner 3.75; No DNS logging 0.9. The top scores are addressed first.",
+    correct: [1,3], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Untuned noisy alert rule 8; Stale threat intelligence feed 7.5; Detection rules with no owner 3.75; No DNS logging 0.9; Sensor blind spot in the data centre 0.6. The top two are Untuned noisy alert rule and Stale threat intelligence feed.",
     hint: "Rank all five."
   },
   {
@@ -30741,7 +30741,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4243, rank: 3, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
     q: "Pre-launch assessment for the HR team. Which TWO of these calculations are correct?",
     options: ["100/150 mapped, 30 firing in tests: tested coverage = 20.0%","80/120 mapped, 30 firing in tests: tested coverage = 25.0%","80/150 mapped, 30 firing in tests: tested coverage = 33.3%","100/100 mapped, 40 firing in tests: tested coverage = 100.0%","80/120 mapped, 55 firing in tests: tested coverage = 20.8%"],
-    correct: [0,1], why: "Tested coverage = 30/150 = 20.0%. Remember: recompute each one.",
+    correct: [0,1], why: "The two correct statements check out: 30/150 = 20.0%; 30/120 = 25.0%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30773,7 +30773,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnmonitored VPN logins | 2 | 4 | 90%\nAnalyst runbooks out of date | 4 | 5 | 75%\nUntuned noisy alert rule | 5 | 5 | 25%\nCloud audit logs in one region only | 5 | 2 | 25%",
     q: "Maintenance window for the facilities team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Untuned noisy alert rule","Cloud audit logs in one region only","Analyst runbooks out of date","Unmonitored VPN logins"],
-    correct: 0, why: "Untuned noisy alert rule ranks first with 18.75 under the rule.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Untuned noisy alert rule 18.75; Cloud audit logs in one region only 7.5; Analyst runbooks out of date 5; Unmonitored VPN logins 0.8. Untuned noisy alert rule comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30824,7 +30824,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud audit logs in one region only | 3 | 5 | 75%\nUnmonitored VPN logins | 3 | 4 | 0%\nMissing endpoint telemetry on servers | 5 | 2 | 0%\nNo alert on admin group changes | 4 | 2 | 50%",
     q: "Quarterly review for the engineering team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["No alert on admin group changes","Unmonitored VPN logins","Missing endpoint telemetry on servers","Cloud audit logs in one region only"],
-    correct: 1, why: "Unmonitored VPN logins ranks first with 12 under the rule.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Unmonitored VPN logins 12; Missing endpoint telemetry on servers 10; No alert on admin group changes 4; Cloud audit logs in one region only 3.75. Unmonitored VPN logins comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30832,7 +30832,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo alert on admin group changes | 3 | 5 | 0%\nDetection rules with no owner | 4 | 5 | 75%\nEmail gateway logs not collected | 5 | 4 | 0%\nUnmonitored VPN logins | 4 | 4 | 90%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Unmonitored VPN logins\" should be addressed before \"Detection rules with no owner\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Email gateway logs not collected 20; No alert on admin group changes 15; Detection rules with no owner 5; Unmonitored VPN logins 1.6. The top scores are addressed first.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Email gateway logs not collected 20; No alert on admin group changes 15; Detection rules with no owner 5; Unmonitored VPN logins 1.6. So Unmonitored VPN logins does not come before Detection rules with no owner.",
     hint: "Compare the two scores."
   },
   {
@@ -30846,8 +30846,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4257, rank: 3, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
     q: "Onboarding check for the engineering team. Which TWO of these calculations are correct?",
-    options: ["100/150 mapped, 30 firing in tests: tested coverage = 86.7%","80/100 mapped, 30 firing in tests: tested coverage = 50.0%","95/150 mapped, 60 firing in tests: tested coverage = 103.3%","100/150 mapped, 55 firing in tests: tested coverage = 36.7%","95/120 mapped, 40 firing in tests: tested coverage = 33.3%"],
-    correct: [3,4], why: "Tested coverage = 55/150 = 36.7%. Remember: recompute each one.",
+    options: ["100/150 mapped, 30 firing in tests: tested coverage = 86.7%","80/100 mapped, 30 firing in tests: tested coverage = 50.0%","95/150 mapped, 60 firing in tests: tested coverage = 63.2%","100/150 mapped, 55 firing in tests: tested coverage = 36.7%","95/120 mapped, 40 firing in tests: tested coverage = 33.3%"],
+    correct: [3,4], why: "The two correct statements check out: 55/150 = 36.7%; 40/120 = 33.3%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30855,7 +30855,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud audit logs in one region only | 5 | 3 | 0%\nMissing endpoint telemetry on servers | 2 | 3 | 75%\nStale threat intelligence feed | 4 | 3 | 50%\nAnalyst runbooks out of date | 3 | 2 | 75%",
     q: "Annual audit for the audit team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Stale threat intelligence feed","Missing endpoint telemetry on servers","Analyst runbooks out of date","Cloud audit logs in one region only"],
-    correct: 3, why: "Cloud audit logs in one region only ranks first with 15 under the rule.",
+    correct: 3, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Cloud audit logs in one region only 15; Stale threat intelligence feed 6; Missing endpoint telemetry on servers 1.5; Analyst runbooks out of date 1.5. Cloud audit logs in one region only comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30885,7 +30885,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo DNS logging | 10% | $100,000 | $40,000\nStale threat intelligence feed | 20% | $1,500,000 | $40,000\nDetection rules with no owner | 30% | $1,500,000 | $150,000\nCloud audit logs in one region only | 20% | $800,000 | $20,000\nNo alert on admin group changes | 10% | $200,000 | $300,000",
     q: "Onboarding check for the sales team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Stale threat intelligence feed","No alert on admin group changes","No DNS logging","Cloud audit logs in one region only","Detection rules with no owner"],
-    correct: [0,3], why: "Scores by probability × loss ÷ fix cost, highest first: Cloud audit logs in one region only 8; Stale threat intelligence feed 7.5; Detection rules with no owner 3; No DNS logging 0.25. The top scores are addressed first.",
+    correct: [0,3], why: "Scores by probability × loss ÷ fix cost, highest first: Cloud audit logs in one region only 8; Stale threat intelligence feed 7.5; Detection rules with no owner 3; No DNS logging 0.25; No alert on admin group changes 0.07. The top two are Cloud audit logs in one region only and Stale threat intelligence feed.",
     hint: "Rank all five."
   },
   {
@@ -30931,7 +30931,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nDetection rules with no owner | 10% | $100,000 | $20,000\nMissing endpoint telemetry on servers | 5% | $800,000 | $150,000\nNo DNS logging | 2% | $200,000 | $150,000\nSensor blind spot in the data centre | 5% | $100,000 | $150,000",
     q: "Onboarding check for the operations team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Missing endpoint telemetry on servers","Sensor blind spot in the data centre","No DNS logging","Detection rules with no owner"],
-    correct: 3, why: "Detection rules with no owner ranks first with 0.5 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: Detection rules with no owner 0.5; Missing endpoint telemetry on servers 0.27; Sensor blind spot in the data centre 0.03; No DNS logging 0.03. Detection rules with no owner comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30939,7 +30939,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUntuned noisy alert rule | 2% | $1,500,000 | $300,000\nSensor blind spot in the data centre | 5% | $800,000 | $40,000\nEmail gateway logs not collected | 2% | $200,000 | $20,000\nStale threat intelligence feed | 30% | $200,000 | $40,000",
     q: "Compliance sweep for the training team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Email gateway logs not collected","Sensor blind spot in the data centre","Stale threat intelligence feed","Untuned noisy alert rule"],
-    correct: 2, why: "Stale threat intelligence feed ranks first with 1.5 under the rule.",
+    correct: 2, why: "Scores by probability × loss ÷ fix cost, highest first: Stale threat intelligence feed 1.5; Sensor blind spot in the data centre 1; Email gateway logs not collected 0.2; Untuned noisy alert rule 0.1. Stale threat intelligence feed comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -30962,14 +30962,14 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo DNS logging | 2% | $400,000 | $300,000\nStale threat intelligence feed | 30% | $400,000 | $80,000\nUnmonitored VPN logins | 30% | $400,000 | $300,000\nUntuned noisy alert rule | 5% | $800,000 | $20,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unmonitored VPN logins\" should be addressed before \"Stale threat intelligence feed\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Untuned noisy alert rule 2; Stale threat intelligence feed 1.5; Unmonitored VPN logins 0.4; No DNS logging 0.03. The top scores are addressed first.",
+    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Untuned noisy alert rule 2; Stale threat intelligence feed 1.5; Unmonitored VPN logins 0.4; No DNS logging 0.03. So Unmonitored VPN logins does not come before Stale threat intelligence feed.",
     hint: "Compare the two scores."
   },
   {
     id: 4273, rank: 4, role: "soc", type: "multiple-select", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
     q: "Handover meeting for the legal team. Which TWO of these calculations are correct?",
-    options: ["80/120 mapped, 60 firing in tests: tested coverage = 50.0%","90/120 mapped, 55 firing in tests: tested coverage = 29.2%","100/100 mapped, 48 firing in tests: tested coverage = 48.0%","80/100 mapped, 30 firing in tests: tested coverage = 110.0%","80/100 mapped, 55 firing in tests: tested coverage = 135.0%"],
-    correct: [0,2], why: "Tested coverage = 60/120 = 50.0%. Remember: recompute each one.",
+    options: ["80/120 mapped, 60 firing in tests: tested coverage = 50.0%","90/120 mapped, 55 firing in tests: tested coverage = 29.2%","100/100 mapped, 48 firing in tests: tested coverage = 48.0%","80/100 mapped, 30 firing in tests: tested coverage = 37.5%","80/100 mapped, 55 firing in tests: tested coverage = 68.8%"],
+    correct: [0,2], why: "The two correct statements check out: 60/120 = 50.0%; 48/100 = 48.0%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -30988,7 +30988,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4276, rank: 4, role: "soc", type: "true-false", topic: "Fact Check: Security Operations", difficulty: "EXPERT",
-    q: "True or false: 80/120 mapped, 55 firing in tests: tested coverage = 112.5%.",
+    q: "True or false: 80/120 mapped, 55 firing in tests: tested coverage = 68.8%.",
     options: ["False","True"],
     correct: 0, why: "Tested coverage = 55/120 = 45.8%. Remember: use tested, not mapped.",
     hint: "Use tested, not mapped."
@@ -31006,7 +31006,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nStale threat intelligence feed | 30% | $100,000 | $40,000\nSensor blind spot in the data centre | 2% | $800,000 | $80,000\nAnalyst runbooks out of date | 30% | $800,000 | $150,000\nDetection rules with no owner | 30% | $400,000 | $40,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Detection rules with no owner\" should be addressed before \"Analyst runbooks out of date\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Detection rules with no owner 3; Analyst runbooks out of date 1.6; Stale threat intelligence feed 0.75; Sensor blind spot in the data centre 0.2. The top scores are addressed first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Detection rules with no owner 3; Analyst runbooks out of date 1.6; Stale threat intelligence feed 0.75; Sensor blind spot in the data centre 0.2. So Detection rules with no owner comes before Analyst runbooks out of date.",
     hint: "Compare the two scores."
   },
   {
@@ -31095,7 +31095,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nExercise rules allow customer data access | 1 | 5\nRetest of critical fixes overdue | 4 | 1\nScope document missing third parties | 5 | 3\nEvidence retained past the agreed period | 5 | 5",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Evidence retained past the agreed period\" should be addressed before \"Scope document missing third parties\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact, highest first: Evidence retained past the agreed period 25; Scope document missing third parties 15; Exercise rules allow customer data access 5; Retest of critical fixes overdue 4. The top scores are addressed first.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Evidence retained past the agreed period 25; Scope document missing third parties 15; Exercise rules allow customer data access 5; Retest of critical fixes overdue 4. So Evidence retained past the agreed period comes before Scope document missing third parties.",
     hint: "Compare the two scores."
   },
   {
@@ -31117,7 +31117,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nSeverity method inconsistent between testers | 3 | 5\nUnreviewed report before delivery | 2 | 4\nReused tester credentials on engagements | 4 | 3\nEvidence retained past the agreed period | 2 | 4\nShared test accounts across clients | 3 | 1",
     q: "Tabletop exercise for the training team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["Evidence retained past the agreed period","Reused tester credentials on engagements","Severity method inconsistent between testers","Unreviewed report before delivery","Shared test accounts across clients"],
-    correct: [1,2], why: "Scores by likelihood × impact, highest first: Severity method inconsistent between testers 15; Reused tester credentials on engagements 12; Unreviewed report before delivery 8; Evidence retained past the agreed period 8. The top scores are addressed first.",
+    correct: [1,2], why: "Scores by likelihood × impact, highest first: Severity method inconsistent between testers 15; Reused tester credentials on engagements 12; Unreviewed report before delivery 8; Evidence retained past the agreed period 8; Shared test accounts across clients 3. The top two are Severity method inconsistent between testers and Reused tester credentials on engagements.",
     hint: "Rank all five."
   },
   {
@@ -31133,7 +31133,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnreviewed report before delivery | 3 | 2\nShared test accounts across clients | 1 | 5\nEvidence retained past the agreed period | 2 | 1\nFindings stored unencrypted on laptops | 4 | 3",
     q: "Compliance sweep for the support team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unreviewed report before delivery","Evidence retained past the agreed period","Findings stored unencrypted on laptops","Shared test accounts across clients"],
-    correct: 2, why: "Findings stored unencrypted on laptops ranks first with 12 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact, highest first: Findings stored unencrypted on laptops 12; Unreviewed report before delivery 6; Shared test accounts across clients 5; Evidence retained past the agreed period 2. Findings stored unencrypted on laptops comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31148,7 +31148,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo deconfliction with the SOC | 5 | 3\nScope document missing third parties | 2 | 3\nExercise rules allow customer data access | 3 | 4\nRetest of critical fixes overdue | 5 | 5",
     q: "Pre-launch assessment for the procurement team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Scope document missing third parties","Retest of critical fixes overdue","No deconfliction with the SOC","Exercise rules allow customer data access"],
-    correct: 1, why: "Retest of critical fixes overdue ranks first with 25 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Retest of critical fixes overdue 25; No deconfliction with the SOC 15; Exercise rules allow customer data access 12; Scope document missing third parties 6. Retest of critical fixes overdue comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31222,7 +31222,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4307, rank: 0, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "BEGINNER",
     q: "Post-incident review for the treasury team. Which TWO of these calculations are correct?",
     options: ["2 critical, 10 high, 20 medium, 10 low: share critical/high = 23.8%","2 critical, 6 high, 15 medium, 20 low: share critical/high = 81.4%","2 critical, 12 high, 20 medium, 20 low: share critical/high = 25.9%","4 critical, 6 high, 20 medium, 20 low: share critical/high = 80.0%","3 critical, 6 high, 20 medium, 15 low: share critical/high = 20.5%"],
-    correct: [2,4], why: "(3+6)/44 = 20.5%. Remember: recompute each one.",
+    correct: [2,4], why: "The two correct statements check out: (2+12)/54 = 25.9%; (3+6)/44 = 20.5%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31230,7 +31230,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nFindings stored unencrypted on laptops | 3 | 1\nNo emergency contact verified | 1 | 5\nSeverity method inconsistent between testers | 1 | 1\nProduction testing without a backup plan | 5 | 2",
     q: "Maintenance window for the support team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["No emergency contact verified","Production testing without a backup plan","Severity method inconsistent between testers","Findings stored unencrypted on laptops"],
-    correct: 1, why: "Production testing without a backup plan ranks first with 10 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Production testing without a backup plan 10; No emergency contact verified 5; Findings stored unencrypted on laptops 3; Severity method inconsistent between testers 1. Production testing without a backup plan comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31297,7 +31297,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nEvidence retained past the agreed period | 3 | 3 | Yes\nNo deconfliction with the SOC | 5 | 2 | No\nProduction testing without a backup plan | 1 | 2 | Yes\nShared test accounts across clients | 4 | 3 | No",
     q: "Maintenance window for the audit team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["No deconfliction with the SOC","Production testing without a backup plan","Evidence retained past the agreed period","Shared test accounts across clients"],
-    correct: 2, why: "Evidence retained past the agreed period ranks first with 9 (exploited) under the rule.",
+    correct: 2, why: "Exploited risks come first, then likelihood × impact: Evidence retained past the agreed period 9 (exploited); Production testing without a backup plan 2 (exploited); Shared test accounts across clients 12; No deconfliction with the SOC 10. Evidence retained past the agreed period comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31320,7 +31320,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4320, rank: 1, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
     q: "Board briefing for the training team. Which TWO of these calculations are correct?",
     options: ["3 critical, 6 high, 20 medium, 12 low: share critical/high = 28.1%","3 critical, 10 high, 25 medium, 10 low: share critical/high = 20.8%","2 critical, 10 high, 20 medium, 12 low: share critical/high = 27.3%","3 critical, 10 high, 20 medium, 10 low: share critical/high = 30.2%","4 critical, 6 high, 15 medium, 20 low: share critical/high = 28.6%"],
-    correct: [2,3], why: "(3+10)/43 = 30.2%. Remember: recompute each one.",
+    correct: [2,3], why: "The two correct statements check out: (2+10)/44 = 27.3%; (3+10)/43 = 30.2%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31335,7 +31335,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4322, rank: 1, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "INTERMEDIATE",
     q: "Annual audit for the legal team. Which TWO of these calculations are correct?",
     options: ["150 hosts × 5 h, team of 2: working days = 92 days","120 hosts × 5 h, team of 4: working days = 19 days","120 hosts × 3 h, team of 2: working days = 46 days","120 hosts × 4 h, team of 3: working days = 57 days","60 hosts × 3 h, team of 4: working days = 6 days"],
-    correct: [1,4], why: "180 h ÷ (4×8) = 5.6, rounded up. Remember: recompute each one.",
+    correct: [1,4], why: "The two correct statements check out: 600 h ÷ (4×8) = 18.75, rounded up to 19 days; 180 h ÷ (4×8) = 5.625, rounded up to 6 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31395,7 +31395,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo deconfliction with the SOC | 2 | 2 | No\nExercise rules allow customer data access | 2 | 4 | No\nFindings stored unencrypted on laptops | 3 | 4 | No\nRetest of critical fixes overdue | 3 | 5 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"No deconfliction with the SOC\" should be addressed before \"Retest of critical fixes overdue\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by exploited-now first, then likelihood × impact, highest first: Retest of critical fixes overdue 15; Findings stored unencrypted on laptops 12; Exercise rules allow customer data access 8; No deconfliction with the SOC 4. The top scores are addressed first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Retest of critical fixes overdue 15; Findings stored unencrypted on laptops 12; Exercise rules allow customer data access 8; No deconfliction with the SOC 4. So No deconfliction with the SOC does not come before Retest of critical fixes overdue.",
     hint: "Compare the two scores."
   },
   {
@@ -31403,7 +31403,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nRetest of critical fixes overdue | 2 | 3 | No\nExercise rules allow customer data access | 5 | 2 | No\nScope document missing third parties | 4 | 5 | No\nProduction testing without a backup plan | 4 | 3 | No",
     q: "Board briefing for the research team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Retest of critical fixes overdue","Scope document missing third parties","Exercise rules allow customer data access","Production testing without a backup plan"],
-    correct: 1, why: "Scope document missing third parties ranks first with 20 under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Scope document missing third parties 20; Production testing without a backup plan 12; Exercise rules allow customer data access 10; Retest of critical fixes overdue 6. Scope document missing third parties comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31411,7 +31411,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnreviewed report before delivery | 3 | 1 | No\nEvidence retained past the agreed period | 5 | 5 | No\nProduction testing without a backup plan | 4 | 5 | Yes\nNo deconfliction with the SOC | 2 | 1 | No",
     q: "Compliance sweep for the claims team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Evidence retained past the agreed period","No deconfliction with the SOC","Unreviewed report before delivery","Production testing without a backup plan"],
-    correct: 3, why: "Production testing without a backup plan ranks first with 20 (exploited) under the rule.",
+    correct: 3, why: "Exploited risks come first, then likelihood × impact: Production testing without a backup plan 20 (exploited); Evidence retained past the agreed period 25; Unreviewed report before delivery 3; No deconfliction with the SOC 2. Production testing without a backup plan comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31463,7 +31463,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nReused tester credentials on engagements | 4 | 5 | Yes\nRetest of critical fixes overdue | 2 | 4 | No\nSeverity method inconsistent between testers | 2 | 3 | Yes\nShared test accounts across clients | 3 | 5 | Yes",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Retest of critical fixes overdue\" should be addressed before \"Reused tester credentials on engagements\".",
     options: ["False","True"],
-    correct: 0, why: "20 (exploited) versus 8: the higher goes first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Reused tester credentials on engagements 20 (exploited); Shared test accounts across clients 15 (exploited); Severity method inconsistent between testers 6 (exploited); Retest of critical fixes overdue 8. Reused tester credentials on engagements is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -31553,7 +31553,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nNo emergency contact verified | 1 | 3 | 1\nSeverity method inconsistent between testers | 5 | 1 | 3\nShared test accounts across clients | 3 | 4 | 2\nUnreviewed report before delivery | 2 | 2 | 3",
     q: "Compliance sweep for the operations team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Shared test accounts across clients","Unreviewed report before delivery","Severity method inconsistent between testers","No emergency contact verified"],
-    correct: 0, why: "Shared test accounts across clients ranks first with 24 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Shared test accounts across clients 24; Severity method inconsistent between testers 15; Unreviewed report before delivery 12; No emergency contact verified 3. Shared test accounts across clients comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31568,7 +31568,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4353, rank: 2, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "ADVANCED",
     q: "Onboarding check for the legal team. Which TWO of these calculations are correct?",
     options: ["20 findings, 10 fixed, 3 partly: closure rate = 50.0%","25 findings, 15 fixed, 5 partly: closure rate = 75.0%","30 findings, 24 fixed, 5 partly: closure rate = 96.0%","40 findings, 10 fixed, 5 partly: closure rate = 75.0%","40 findings, 15 fixed, 5 partly: closure rate = 37.5%"],
-    correct: [0,4], why: "10/20 = 50.0%; partial fixes are not counted. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: 10/20 = 50.0% (partial fixes do not count); 15/40 = 37.5% (partial fixes do not count). The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31582,7 +31582,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4355, rank: 2, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "ADVANCED",
     q: "Annual audit for the support team. Which TWO of these calculations are correct?",
     options: ["40 findings, 24 fixed, 4 partly: closure rate = 60.0%","25 findings, 18 fixed, 4 partly: closure rate = 72.0%","40 findings, 10 fixed, 3 partly: closure rate = 75.0%","25 findings, 10 fixed, 2 partly: closure rate = 43.5%","20 findings, 14 fixed, 4 partly: closure rate = 87.5%"],
-    correct: [0,1], why: "24/40 = 60.0%; partial fixes are not counted. Remember: recompute each one.",
+    correct: [0,1], why: "The two correct statements check out: 24/40 = 60.0% (partial fixes do not count); 18/25 = 72.0% (partial fixes do not count). The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31590,7 +31590,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nRetest of critical fixes overdue | 4 | 5 | 2\nSeverity method inconsistent between testers | 4 | 2 | 3\nReused tester credentials on engagements | 5 | 5 | 3\nNo emergency contact verified | 5 | 1 | 2",
     q: "Post-incident review for the procurement team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Reused tester credentials on engagements","No emergency contact verified","Severity method inconsistent between testers","Retest of critical fixes overdue"],
-    correct: 0, why: "Reused tester credentials on engagements ranks first with 75 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Reused tester credentials on engagements 75; Retest of critical fixes overdue 40; Severity method inconsistent between testers 24; No emergency contact verified 10. Reused tester credentials on engagements comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31669,7 +31669,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nNo deconfliction with the SOC | 1 | 2 | 3\nRetest of critical fixes overdue | 4 | 5 | 2\nUnreviewed report before delivery | 4 | 1 | 2\nProduction testing without a backup plan | 5 | 5 | 1\nShared test accounts across clients | 4 | 3 | 2",
     q: "Post-incident review for the HR team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Shared test accounts across clients","Unreviewed report before delivery","Production testing without a backup plan","No deconfliction with the SOC","Retest of critical fixes overdue"],
-    correct: [2,4], why: "Scores by likelihood × impact × asset weight, highest first: Retest of critical fixes overdue 40; Production testing without a backup plan 25; Shared test accounts across clients 24; Unreviewed report before delivery 8. The top scores are addressed first.",
+    correct: [2,4], why: "Scores by likelihood × impact × asset weight, highest first: Retest of critical fixes overdue 40; Production testing without a backup plan 25; Shared test accounts across clients 24; Unreviewed report before delivery 8; No deconfliction with the SOC 6. The top two are Retest of critical fixes overdue and Production testing without a backup plan.",
     hint: "Rank all five."
   },
   {
@@ -31684,7 +31684,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nShared test accounts across clients | 2 | 5 | 2\nSeverity method inconsistent between testers | 3 | 2 | 1\nNo deconfliction with the SOC | 2 | 2 | 3\nExercise rules allow customer data access | 4 | 3 | 3",
     q: "Maintenance window for the data team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["No deconfliction with the SOC","Exercise rules allow customer data access","Shared test accounts across clients","Severity method inconsistent between testers"],
-    correct: 1, why: "Exercise rules allow customer data access ranks first with 36 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Exercise rules allow customer data access 36; Shared test accounts across clients 20; No deconfliction with the SOC 12; Severity method inconsistent between testers 6. Exercise rules allow customer data access comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -31700,7 +31700,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nProduction testing without a backup plan | 5 | 1 | 3\nNo emergency contact verified | 3 | 5 | 3\nScope document missing third parties | 3 | 4 | 1\nNo deconfliction with the SOC | 4 | 3 | 3\nExercise rules allow customer data access | 4 | 1 | 1",
     q: "Compliance sweep for the training team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Exercise rules allow customer data access","Production testing without a backup plan","Scope document missing third parties","No emergency contact verified","No deconfliction with the SOC"],
-    correct: [3,4], why: "Scores by likelihood × impact × asset weight, highest first: No emergency contact verified 45; No deconfliction with the SOC 36; Production testing without a backup plan 15; Scope document missing third parties 12. The top scores are addressed first.",
+    correct: [3,4], why: "Scores by likelihood × impact × asset weight, highest first: No emergency contact verified 45; No deconfliction with the SOC 36; Production testing without a backup plan 15; Scope document missing third parties 12; Exercise rules allow customer data access 4. The top two are No emergency contact verified and No deconfliction with the SOC.",
     hint: "Rank all five."
   },
   {
@@ -31744,7 +31744,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4377, rank: 3, role: "pentest", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
     q: "A random sample of 40 of 2,000 hosts found 4 with a given weakness. Assuming the sample is representative, about how many hosts overall are affected?",
-    options: ["0 hosts","8,000 hosts","200 hosts","1,800 hosts"],
+    options: ["100 hosts","8,000 hosts","200 hosts","1,800 hosts"],
     correct: 2, why: "4/40 = 10%; × 2,000 = 200. Remember: scale the sample rate up.",
     hint: "Scale the sample rate up."
   },
@@ -31761,7 +31761,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExercise rules allow customer data access | 3 | 2 | 50%\nRetest of critical fixes overdue | 4 | 4 | 75%\nFindings stored unencrypted on laptops | 3 | 4 | 25%\nSeverity method inconsistent between testers | 3 | 4 | 50%\nProduction testing without a backup plan | 2 | 3 | 90%",
     q: "Supplier review for the treasury team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Exercise rules allow customer data access","Retest of critical fixes overdue","Severity method inconsistent between testers","Findings stored unencrypted on laptops","Production testing without a backup plan"],
-    correct: [2,3], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Findings stored unencrypted on laptops 9; Severity method inconsistent between testers 6; Retest of critical fixes overdue 4; Exercise rules allow customer data access 3. The top scores are addressed first.",
+    correct: [2,3], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Findings stored unencrypted on laptops 9; Severity method inconsistent between testers 6; Retest of critical fixes overdue 4; Exercise rules allow customer data access 3; Production testing without a backup plan 0.6. The top two are Findings stored unencrypted on laptops and Severity method inconsistent between testers.",
     hint: "Rank all five."
   },
   {
@@ -31769,7 +31769,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nShared test accounts across clients | 3 | 4 | 0%\nNo emergency contact verified | 2 | 2 | 90%\nNo deconfliction with the SOC | 4 | 3 | 50%\nUnreviewed report before delivery | 3 | 2 | 90%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Shared test accounts across clients\" should be addressed before \"No deconfliction with the SOC\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Shared test accounts across clients 12; No deconfliction with the SOC 6; Unreviewed report before delivery 0.6; No emergency contact verified 0.4. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Shared test accounts across clients 12; No deconfliction with the SOC 6; Unreviewed report before delivery 0.6; No emergency contact verified 0.4. So Shared test accounts across clients comes before No deconfliction with the SOC.",
     hint: "Compare the two scores."
   },
   {
@@ -31806,7 +31806,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExercise rules allow customer data access | 4 | 5 | 90%\nShared test accounts across clients | 5 | 3 | 75%\nNo deconfliction with the SOC | 3 | 2 | 75%\nEvidence retained past the agreed period | 3 | 4 | 75%\nNo emergency contact verified | 4 | 5 | 25%",
     q: "Maintenance window for the data team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["No deconfliction with the SOC","No emergency contact verified","Exercise rules allow customer data access","Evidence retained past the agreed period","Shared test accounts across clients"],
-    correct: [1,4], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: No emergency contact verified 15; Shared test accounts across clients 3.75; Evidence retained past the agreed period 3; Exercise rules allow customer data access 2. The top scores are addressed first.",
+    correct: [1,4], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: No emergency contact verified 15; Shared test accounts across clients 3.75; Evidence retained past the agreed period 3; Exercise rules allow customer data access 2; No deconfliction with the SOC 1.5. The top two are No emergency contact verified and Shared test accounts across clients.",
     hint: "Rank all five."
   },
   {
@@ -31896,7 +31896,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nSeverity method inconsistent between testers | 5 | 4 | 75%\nReused tester credentials on engagements | 3 | 5 | 0%\nNo deconfliction with the SOC | 3 | 3 | 90%\nShared test accounts across clients | 4 | 5 | 0%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Reused tester credentials on engagements\" should be addressed before \"No deconfliction with the SOC\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Shared test accounts across clients 20; Reused tester credentials on engagements 15; Severity method inconsistent between testers 5; No deconfliction with the SOC 0.9. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Shared test accounts across clients 20; Reused tester credentials on engagements 15; Severity method inconsistent between testers 5; No deconfliction with the SOC 0.9. So Reused tester credentials on engagements comes before No deconfliction with the SOC.",
     hint: "Compare the two scores."
   },
   {
@@ -31938,7 +31938,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4403, rank: 4, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
     q: "Supplier review for the engineering team. Which TWO of these calculations are correct?",
     options: ["Path steps 70%, 80%, 60%: overall success = 33.6%","Path steps 70%, 50%, 60%: overall success = 50.0%","Path steps 70%, 90%, 70%: overall success = 44.1%","Path steps 50%, 90%, 50%: overall success = 63.3%","Path steps 60%, 50%, 60%: overall success = 50.0%"],
-    correct: [0,2], why: "0.7×0.8×0.6 = 0.336 = 33.6%. Remember: recompute each one.",
+    correct: [0,2], why: "The two correct statements check out: 0.7×0.8×0.6 = 33.6%; 0.7×0.9×0.7 = 44.1%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -31968,7 +31968,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nFindings stored unencrypted on laptops | 30% | $100,000 | $80,000\nNo deconfliction with the SOC | 30% | $100,000 | $150,000\nNo emergency contact verified | 10% | $100,000 | $20,000\nRetest of critical fixes overdue | 20% | $100,000 | $20,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Findings stored unencrypted on laptops\" should be addressed before \"No deconfliction with the SOC\".",
     options: ["False","True"],
-    correct: 1, why: "0.2 versus 0.375: the higher goes first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Retest of critical fixes overdue 1; No emergency contact verified 0.5; Findings stored unencrypted on laptops 0.38; No deconfliction with the SOC 0.2. So Findings stored unencrypted on laptops comes before No deconfliction with the SOC.",
     hint: "Compare the two scores."
   },
   {
@@ -31991,7 +31991,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnreviewed report before delivery | 5% | $800,000 | $20,000\nEvidence retained past the agreed period | 5% | $100,000 | $300,000\nExercise rules allow customer data access | 30% | $1,500,000 | $150,000\nScope document missing third parties | 2% | $1,500,000 | $40,000\nRetest of critical fixes overdue | 30% | $800,000 | $20,000",
     q: "Board briefing for the procurement team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Unreviewed report before delivery","Exercise rules allow customer data access","Evidence retained past the agreed period","Retest of critical fixes overdue","Scope document missing third parties"],
-    correct: [1,3], why: "Scores by probability × loss ÷ fix cost, highest first: Retest of critical fixes overdue 12; Exercise rules allow customer data access 3; Unreviewed report before delivery 2; Scope document missing third parties 0.75. The top scores are addressed first.",
+    correct: [1,3], why: "Scores by probability × loss ÷ fix cost, highest first: Retest of critical fixes overdue 12; Exercise rules allow customer data access 3; Unreviewed report before delivery 2; Scope document missing third parties 0.75; Evidence retained past the agreed period 0.02. The top two are Retest of critical fixes overdue and Exercise rules allow customer data access.",
     hint: "Rank all five."
   },
   {
@@ -32013,7 +32013,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nShared test accounts across clients | 2% | $1,500,000 | $300,000\nNo emergency contact verified | 10% | $200,000 | $40,000\nReused tester credentials on engagements | 10% | $1,500,000 | $150,000\nScope document missing third parties | 30% | $1,500,000 | $80,000\nUnreviewed report before delivery | 20% | $1,500,000 | $20,000",
     q: "Planning workshop for the training team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Shared test accounts across clients","No emergency contact verified","Unreviewed report before delivery","Scope document missing third parties","Reused tester credentials on engagements"],
-    correct: [2,3], why: "Scores by probability × loss ÷ fix cost, highest first: Unreviewed report before delivery 15; Scope document missing third parties 5.63; Reused tester credentials on engagements 1; No emergency contact verified 0.5. The top scores are addressed first.",
+    correct: [2,3], why: "Scores by probability × loss ÷ fix cost, highest first: Unreviewed report before delivery 15; Scope document missing third parties 5.62; Reused tester credentials on engagements 1; No emergency contact verified 0.5; Shared test accounts across clients 0.1. The top two are Unreviewed report before delivery and Scope document missing third parties.",
     hint: "Rank all five."
   },
   {
@@ -32044,7 +32044,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nSeverity method inconsistent between testers | 10% | $200,000 | $20,000\nNo deconfliction with the SOC | 10% | $400,000 | $80,000\nReused tester credentials on engagements | 30% | $1,500,000 | $20,000\nScope document missing third parties | 5% | $100,000 | $40,000",
     q: "Planning workshop for the product team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Reused tester credentials on engagements","Severity method inconsistent between testers","Scope document missing third parties","No deconfliction with the SOC"],
-    correct: 0, why: "Reused tester credentials on engagements ranks first with 22.5 under the rule.",
+    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Reused tester credentials on engagements 22.5; Severity method inconsistent between testers 1; No deconfliction with the SOC 0.5; Scope document missing third parties 0.12. Reused tester credentials on engagements comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32088,7 +32088,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnreviewed report before delivery | 20% | $800,000 | $300,000\nNo emergency contact verified | 20% | $100,000 | $20,000\nProduction testing without a backup plan | 2% | $1,500,000 | $300,000\nSeverity method inconsistent between testers | 20% | $100,000 | $40,000",
     q: "Post-incident review for the legal team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Unreviewed report before delivery","Severity method inconsistent between testers","Production testing without a backup plan","No emergency contact verified"],
-    correct: 3, why: "No emergency contact verified ranks first with 1 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: No emergency contact verified 1; Unreviewed report before delivery 0.53; Severity method inconsistent between testers 0.5; Production testing without a backup plan 0.1. No emergency contact verified comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32125,7 +32125,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4428, rank: 4, role: "pentest", type: "multiple-select", topic: "Fact Check: Security Testing", difficulty: "EXPERT",
     q: "Compliance sweep for the procurement team. Which TWO of these calculations are correct?",
     options: ["Path steps 80%, 50%, 60%: overall success = 40.0%","Path steps 70%, 80%, 80%: overall success = 44.8%","Path steps 80%, 60%, 90%: overall success = 48.0%","Path steps 90%, 50%, 70%: overall success = 50.0%","Path steps 80%, 70%, 80%: overall success = 44.8%"],
-    correct: [1,4], why: "0.8×0.7×0.8 = 0.448 = 44.8%. Remember: recompute each one.",
+    correct: [1,4], why: "The two correct statements check out: 0.7×0.8×0.8 = 44.8%; 0.8×0.7×0.8 = 44.8%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32156,7 +32156,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nBoard reporting missing key risks | 4 | 2\nOverdue access recertification | 3 | 4\nNo evidence for backup control | 1 | 2\nExpired critical vendor assurance report | 2 | 2",
     q: "Supplier review for the finance team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Expired critical vendor assurance report","Overdue access recertification","Board reporting missing key risks","No evidence for backup control"],
-    correct: 1, why: "Overdue access recertification ranks first with 12 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Overdue access recertification 12; Board reporting missing key risks 8; Expired critical vendor assurance report 4; No evidence for backup control 2. Overdue access recertification comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32170,7 +32170,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4434, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
     q: "Post-incident review for the product team. Which TWO of these calculations are correct?",
     options: ["Discovered 04 Dec 15:00 with a 72-hour limit: deadline = 07 Dec 15:00","Discovered 20 Jun 15:00 with a 72-hour limit: deadline = 24 Jun 15:00","Discovered 28 Apr 11:00 with a 72-hour limit: deadline = 29 Apr 11:00","Discovered 29 Apr 14:00 with a 72-hour limit: deadline = 01 May 14:00","Discovered 05 Dec 13:00 with a 72-hour limit: deadline = 08 Dec 13:00"],
-    correct: [0,4], why: "05 Dec 13:00 plus 72 hours = 08 Dec 13:00. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: 04 Dec 15:00 + 72 h = 07 Dec 15:00; 05 Dec 13:00 + 72 h = 08 Dec 13:00. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32200,7 +32200,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnapproved cross-border data transfer | 5 | 3\nUnassigned control owners | 3 | 2\nUnclear data processing agreements | 2 | 2\nPolicy exceptions without expiry | 5 | 1",
     q: "Handover meeting for the procurement team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unassigned control owners","Unclear data processing agreements","Policy exceptions without expiry","Unapproved cross-border data transfer"],
-    correct: 3, why: "Unapproved cross-border data transfer ranks first with 15 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact, highest first: Unapproved cross-border data transfer 15; Unassigned control owners 6; Policy exceptions without expiry 5; Unclear data processing agreements 4. Unapproved cross-border data transfer comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32227,7 +32227,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4442, rank: 0, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
     q: "An audit covers 60 controls; 5 are not applicable. 40 applicable controls are operating effectively. What percentage of applicable controls are effective?",
-    options: ["800.0%","66.7%","75.0%","72.7%"],
+    options: ["63.6%","66.7%","75.0%","72.7%"],
     correct: 3, why: "40/(60−5) = 72.7%. Remember: remove the N/A controls.",
     hint: "Remove the N/A controls."
   },
@@ -32236,7 +32236,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo tested exit plan for key supplier | 5 | 5\nExpired critical vendor assurance report | 1 | 3\nBoard reporting missing key risks | 1 | 2\nAwareness training below target | 5 | 2",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Expired critical vendor assurance report\" should be addressed before \"No tested exit plan for key supplier\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact, highest first: No tested exit plan for key supplier 25; Awareness training below target 10; Expired critical vendor assurance report 3; Board reporting missing key risks 2. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: No tested exit plan for key supplier 25; Awareness training below target 10; Expired critical vendor assurance report 3; Board reporting missing key risks 2. So Expired critical vendor assurance report does not come before No tested exit plan for key supplier.",
     hint: "Compare the two scores."
   },
   {
@@ -32252,7 +32252,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo tested exit plan for key supplier | 4 | 5\nUnclear data processing agreements | 4 | 1\nPolicy exceptions without expiry | 1 | 2\nUnapproved cross-border data transfer | 5 | 1",
     q: "Supplier review for the data team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Policy exceptions without expiry","No tested exit plan for key supplier","Unclear data processing agreements","Unapproved cross-border data transfer"],
-    correct: 1, why: "No tested exit plan for key supplier ranks first with 20 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: No tested exit plan for key supplier 20; Unapproved cross-border data transfer 5; Unclear data processing agreements 4; Policy exceptions without expiry 2. No tested exit plan for key supplier comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32266,8 +32266,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4447, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
     q: "Onboarding check for the support team. Which TWO of these calculations are correct?",
-    options: ["80 controls, 10 N/A, 60 effective: effectiveness = 85.7%","100 controls, 12 N/A, 60 effective: effectiveness = 68.2%","100 controls, 10 N/A, 70 effective: effectiveness = 700.0%","100 controls, 12 N/A, 70 effective: effectiveness = 30.0%","80 controls, 5 N/A, 70 effective: effectiveness = 12.5%"],
-    correct: [0,1], why: "60/(80−10) = 85.7%. Remember: recompute each one.",
+    options: ["80 controls, 10 N/A, 60 effective: effectiveness = 85.7%","100 controls, 12 N/A, 60 effective: effectiveness = 68.2%","100 controls, 10 N/A, 70 effective: effectiveness = 70.0%","100 controls, 12 N/A, 70 effective: effectiveness = 30.0%","80 controls, 5 N/A, 70 effective: effectiveness = 12.5%"],
+    correct: [0,1], why: "The two correct statements check out: 60/(80−10) = 85.7%; 60/(100−12) = 68.2%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32289,7 +32289,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4450, rank: 0, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
     q: "Handover meeting for the facilities team. Which TWO of these calculations are correct?",
     options: ["Discovered 11 Dec 12:00 with a 72-hour limit: deadline = 14 Dec 12:00","Discovered 24 Aug 09:00 with a 72-hour limit: deadline = 26 Aug 09:00","Discovered 22 May 10:00 with a 72-hour limit: deadline = 23 May 10:00","Discovered 07 Oct 12:00 with a 72-hour limit: deadline = 10 Oct 12:00","Discovered 10 Sep 09:00 with a 72-hour limit: deadline = 12 Sep 09:00"],
-    correct: [0,3], why: "11 Dec 12:00 plus 72 hours = 14 Dec 12:00. Remember: recompute each one.",
+    correct: [0,3], why: "The two correct statements check out: 11 Dec 12:00 + 72 h = 14 Dec 12:00; 07 Oct 12:00 + 72 h = 10 Oct 12:00. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32297,7 +32297,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nPolicy exceptions without expiry | 2 | 3\nLate regulatory notification process | 3 | 5\nOverdue access recertification | 4 | 3\nNo evidence for backup control | 1 | 5",
     q: "Supplier review for the procurement team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Policy exceptions without expiry","No evidence for backup control","Overdue access recertification","Late regulatory notification process"],
-    correct: 3, why: "Late regulatory notification process ranks first with 15 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact, highest first: Late regulatory notification process 15; Overdue access recertification 12; Policy exceptions without expiry 6; No evidence for backup control 5. Late regulatory notification process comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32334,7 +32334,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4456, rank: 0, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "BEGINNER",
     q: "An audit covers 100 controls; 20 are not applicable. 70 applicable controls are operating effectively. What percentage of applicable controls are effective?",
-    options: ["90.0%","70.0%","350.0%","87.5%"],
+    options: ["90.0%","70.0%","62.5%","87.5%"],
     correct: 3, why: "70/(100−20) = 87.5%. Remember: remove the N/A controls.",
     hint: "Remove the N/A controls."
   },
@@ -32358,7 +32358,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nLate regulatory notification process | 1 | 3 | No\nRisk register not reviewed this year | 5 | 5 | Yes\nBoard reporting missing key risks | 5 | 4 | Yes\nNo evidence for backup control | 1 | 5 | No\nOverdue access recertification | 2 | 2 | No",
     q: "Compliance sweep for the procurement team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["No evidence for backup control","Risk register not reviewed this year","Overdue access recertification","Board reporting missing key risks","Late regulatory notification process"],
-    correct: [1,3], why: "Top two are 25 (exploited) and 20 (exploited).",
+    correct: [1,3], why: "Exploited risks come first, then likelihood × impact: Risk register not reviewed this year 25 (exploited); Board reporting missing key risks 20 (exploited); No evidence for backup control 5; Overdue access recertification 4; Late regulatory notification process 3. The top two are Risk register not reviewed this year and Board reporting missing key risks.",
     hint: "Rank all five."
   },
   {
@@ -32412,7 +32412,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nAwareness training below target | 5 | 2 | No\nNo evidence for backup control | 4 | 2 | No\nLate regulatory notification process | 4 | 4 | No\nUnapproved cross-border data transfer | 3 | 4 | Yes",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"Awareness training below target\".",
     options: ["False","True"],
-    correct: 1, why: "12 (exploited) versus 10: the higher goes first.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Unapproved cross-border data transfer 12 (exploited); Late regulatory notification process 16; Awareness training below target 10; No evidence for backup control 8. Unapproved cross-border data transfer is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -32472,7 +32472,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnapproved cross-border data transfer | 2 | 1 | No\nPolicy exceptions without expiry | 2 | 3 | No\nBoard reporting missing key risks | 3 | 1 | No\nAwareness training below target | 2 | 4 | Yes",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"Board reporting missing key risks\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by exploited-now first, then likelihood × impact, highest first: Awareness training below target (exploited now) 8; Policy exceptions without expiry 6; Board reporting missing key risks 3; Unapproved cross-border data transfer 2. The top scores are addressed first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Awareness training below target 8 (exploited); Policy exceptions without expiry 6; Board reporting missing key risks 3; Unapproved cross-border data transfer 2. So Unapproved cross-border data transfer does not come before Board reporting missing key risks.",
     hint: "Compare the two scores."
   },
   {
@@ -32495,7 +32495,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nPolicy exceptions without expiry | 2 | 5 | Yes\nOverdue access recertification | 1 | 2 | No\nLate regulatory notification process | 2 | 2 | No\nUnassigned control owners | 1 | 4 | No",
     q: "Onboarding check for the sales team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Overdue access recertification","Policy exceptions without expiry","Late regulatory notification process","Unassigned control owners"],
-    correct: 1, why: "Policy exceptions without expiry ranks first with 10 (exploited) under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Policy exceptions without expiry 10 (exploited); Late regulatory notification process 4; Unassigned control owners 4; Overdue access recertification 2. Policy exceptions without expiry comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32515,7 +32515,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4480, rank: 1, role: "grc", topic: "Fact Check: Governance and Risk", difficulty: "INTERMEDIATE",
     q: "A risk has an inherent score of 20. The controls are judged 70% effective. What is the residual score?",
-    options: ["-50","66.7","14","6"],
+    options: ["26","66.7","14","6"],
     correct: 3, why: "20×(1−70%) = 6. Remember: apply the remaining share.",
     hint: "Apply the remaining share."
   },
@@ -32524,7 +32524,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo tested exit plan for key supplier | 4 | 2 | No\nUnapproved cross-border data transfer | 1 | 3 | No\nUnclear data processing agreements | 3 | 2 | No\nUnassigned control owners | 5 | 1 | No",
     q: "Supplier review for the training team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["No tested exit plan for key supplier","Unassigned control owners","Unapproved cross-border data transfer","Unclear data processing agreements"],
-    correct: 0, why: "No tested exit plan for key supplier ranks first with 8 under the rule.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: No tested exit plan for key supplier 8; Unclear data processing agreements 6; Unassigned control owners 5; Unapproved cross-border data transfer 3. No tested exit plan for key supplier comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32644,7 +32644,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnapproved cross-border data transfer | 3 | 3 | 2\nNo evidence for backup control | 5 | 5 | 3\nOverdue access recertification | 2 | 4 | 2\nLate regulatory notification process | 1 | 5 | 2\nNo tested exit plan for key supplier | 4 | 5 | 3",
     q: "Maintenance window for the training team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Unapproved cross-border data transfer","No tested exit plan for key supplier","Overdue access recertification","No evidence for backup control","Late regulatory notification process"],
-    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: No evidence for backup control 75; No tested exit plan for key supplier 60; Unapproved cross-border data transfer 18; Overdue access recertification 16. The top scores are addressed first.",
+    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: No evidence for backup control 75; No tested exit plan for key supplier 60; Unapproved cross-border data transfer 18; Overdue access recertification 16; Late regulatory notification process 10. The top two are No evidence for backup control and No tested exit plan for key supplier.",
     hint: "Rank all five."
   },
   {
@@ -32680,7 +32680,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nAwareness training below target | 5 | 5 | 2\nBoard reporting missing key risks | 3 | 1 | 2\nPolicy exceptions without expiry | 5 | 1 | 3\nNo tested exit plan for key supplier | 2 | 1 | 2",
     q: "Post-incident review for the audit team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Awareness training below target","Policy exceptions without expiry","No tested exit plan for key supplier","Board reporting missing key risks"],
-    correct: 0, why: "Awareness training below target ranks first with 50 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Awareness training below target 50; Policy exceptions without expiry 15; Board reporting missing key risks 6; No tested exit plan for key supplier 4. Awareness training below target comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32695,7 +32695,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nOverdue access recertification | 3 | 5 | 3\nLate regulatory notification process | 2 | 3 | 3\nNo tested exit plan for key supplier | 2 | 1 | 1\nExpired critical vendor assurance report | 3 | 2 | 3",
     q: "Board briefing for the finance team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Late regulatory notification process","No tested exit plan for key supplier","Expired critical vendor assurance report","Overdue access recertification"],
-    correct: 3, why: "Overdue access recertification ranks first with 45 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact × asset weight, highest first: Overdue access recertification 45; Late regulatory notification process 18; Expired critical vendor assurance report 18; No tested exit plan for key supplier 2. Overdue access recertification comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32710,7 +32710,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nOverdue access recertification | 4 | 5 | 2\nLate regulatory notification process | 4 | 3 | 3\nBoard reporting missing key risks | 3 | 1 | 3\nAwareness training below target | 3 | 3 | 1",
     q: "Onboarding check for the facilities team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Awareness training below target","Overdue access recertification","Board reporting missing key risks","Late regulatory notification process"],
-    correct: 1, why: "Overdue access recertification ranks first with 40 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Overdue access recertification 40; Late regulatory notification process 36; Board reporting missing key risks 9; Awareness training below target 9. Overdue access recertification comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32753,7 +32753,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4512, rank: 2, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "ADVANCED",
     q: "Maintenance window for the data team. Which TWO of these calculations are correct?",
     options: ["Inherent 12, controls 80% effective: residual = 9.6","Inherent 10, controls 60% effective: residual = 4","Inherent 10, controls 50% effective: residual = 15","Inherent 20, controls 80% effective: residual = 100","Inherent 25, controls 80% effective: residual = 5"],
-    correct: [1,4], why: "25×(1−80%) = 5. Remember: recompute each one.",
+    correct: [1,4], why: "The two correct statements check out: 10 × (1 − 60%) = 4; 25 × (1 − 80%) = 5. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32775,7 +32775,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nBoard reporting missing key risks | 4 | 2 | 3\nPolicy exceptions without expiry | 1 | 4 | 3\nNo evidence for backup control | 2 | 3 | 1\nUnclear data processing agreements | 5 | 2 | 1",
     q: "Supplier review for the HR team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Policy exceptions without expiry","No evidence for backup control","Board reporting missing key risks","Unclear data processing agreements"],
-    correct: 2, why: "Board reporting missing key risks ranks first with 24 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact × asset weight, highest first: Board reporting missing key risks 24; Policy exceptions without expiry 12; Unclear data processing agreements 10; No evidence for backup control 6. Board reporting missing key risks comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -32788,7 +32788,7 @@ window.CYBERQUIZ_QUESTIONS = [
   },
   {
     id: 4517, rank: 3, role: "grc", type: "true-false", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
-    q: "True or false: Probabilities [0.02, 0.1, 0.05], losses [250000, 400000, 100000]: expected loss = $75,000.",
+    q: "True or false: Probabilities [0.02, 0.1, 0.05], losses [$250,000, $400,000, $100,000]: expected loss = $75,000.",
     options: ["False","True"],
     correct: 0, why: "Σ p×loss = $50,000. Remember: weigh each loss by its probability.",
     hint: "Weigh each loss by its probability."
@@ -32838,7 +32838,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nExpired critical vendor assurance report | 2 | 3 | 90%\nOverdue access recertification | 5 | 2 | 25%\nUnapproved cross-border data transfer | 5 | 5 | 90%\nPolicy exceptions without expiry | 4 | 4 | 90%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Overdue access recertification\" should be addressed before \"Expired critical vendor assurance report\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Overdue access recertification 7.5; Unapproved cross-border data transfer 2.5; Policy exceptions without expiry 1.6; Expired critical vendor assurance report 0.6. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Overdue access recertification 7.5; Unapproved cross-border data transfer 2.5; Policy exceptions without expiry 1.6; Expired critical vendor assurance report 0.6. So Overdue access recertification comes before Expired critical vendor assurance report.",
     hint: "Compare the two scores."
   },
   {
@@ -32861,7 +32861,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnassigned control owners | 5 | 4 | 25%\nOverdue access recertification | 4 | 4 | 75%\nNo evidence for backup control | 4 | 2 | 90%\nPolicy exceptions without expiry | 2 | 5 | 25%\nRisk register not reviewed this year | 3 | 5 | 75%",
     q: "Annual audit for the product team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Policy exceptions without expiry","Unassigned control owners","Overdue access recertification","Risk register not reviewed this year","No evidence for backup control"],
-    correct: [0,1], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Unassigned control owners 15; Policy exceptions without expiry 7.5; Overdue access recertification 4; Risk register not reviewed this year 3.75. The top scores are addressed first.",
+    correct: [0,1], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Unassigned control owners 15; Policy exceptions without expiry 7.5; Overdue access recertification 4; Risk register not reviewed this year 3.75; No evidence for backup control 0.8. The top two are Unassigned control owners and Policy exceptions without expiry.",
     hint: "Rank all five."
   },
   {
@@ -32877,7 +32877,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nRisk register not reviewed this year | 4 | 2 | 0%\nOverdue access recertification | 4 | 4 | 0%\nUnassigned control owners | 3 | 2 | 50%\nNo evidence for backup control | 4 | 5 | 75%\nExpired critical vendor assurance report | 4 | 2 | 50%",
     q: "Handover meeting for the treasury team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Expired critical vendor assurance report","No evidence for backup control","Overdue access recertification","Unassigned control owners","Risk register not reviewed this year"],
-    correct: [2,4], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Overdue access recertification 16; Risk register not reviewed this year 8; No evidence for backup control 5; Expired critical vendor assurance report 4. The top scores are addressed first.",
+    correct: [2,4], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Overdue access recertification 16; Risk register not reviewed this year 8; No evidence for backup control 5; Expired critical vendor assurance report 4; Unassigned control owners 3. The top two are Overdue access recertification and Risk register not reviewed this year.",
     hint: "Rank all five."
   },
   {
@@ -32920,7 +32920,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4534, rank: 3, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
     q: "Tabletop exercise for the audit team. Which TWO of these calculations are correct?",
     options: ["Loss $2,000,000, deductible $500,000, limit $2,000,000: payout = $2,000,000","Loss $3,000,000, deductible $100,000, limit $2,000,000: payout = $2,000,000","Loss $5,000,000, deductible $100,000, limit $1,000,000: payout = $1,000,000","Loss $3,000,000, deductible $500,000, limit $2,000,000: payout = $2,500,000","Loss $2,000,000, deductible $100,000, limit $2,000,000: payout = $2,000,000"],
-    correct: [1,2], why: "min($5,000,000−$100,000, $1,000,000) = $1,000,000. Remember: recompute each one.",
+    correct: [1,2], why: "The two correct statements check out: min($3,000,000 − $100,000, $2,000,000) = $2,000,000; min($5,000,000 − $100,000, $1,000,000) = $1,000,000. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32942,7 +32942,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnapproved cross-border data transfer | 5 | 5 | 50%\nBoard reporting missing key risks | 2 | 2 | 25%\nNo tested exit plan for key supplier | 5 | 2 | 25%\nRisk register not reviewed this year | 2 | 4 | 50%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Unapproved cross-border data transfer\" should be addressed before \"No tested exit plan for key supplier\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Unapproved cross-border data transfer 12.5; No tested exit plan for key supplier 7.5; Risk register not reviewed this year 4; Board reporting missing key risks 3. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Unapproved cross-border data transfer 12.5; No tested exit plan for key supplier 7.5; Risk register not reviewed this year 4; Board reporting missing key risks 3. So Unapproved cross-border data transfer comes before No tested exit plan for key supplier.",
     hint: "Compare the two scores."
   },
   {
@@ -32969,8 +32969,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4541, rank: 3, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
     q: "Board briefing for the product team. Which TWO of these calculations are correct?",
-    options: ["Probabilities [0.02, 0.02, 0.02], losses [100000, 100000, 100000]: expected loss = $6,000","Probabilities [0.02, 0.05, 0.1], losses [100000, 250000, 250000]: expected loss = $42,500","Probabilities [0.1, 0.1, 0.1], losses [400000, 800000, 800000]: expected loss = $200,000","Probabilities [0.1, 0.02, 0.05], losses [250000, 800000, 800000]: expected loss = $616,667","Probabilities [0.05, 0.02, 0.05], losses [250000, 400000, 400000]: expected loss = $48,000"],
-    correct: [0,2], why: "Σ p×loss = $6,000. Remember: recompute each one.",
+    options: ["Probabilities [0.02, 0.02, 0.02], losses [$100,000, $100,000, $100,000]: expected loss = $6,000","Probabilities [0.02, 0.05, 0.1], losses [$100,000, $250,000, $250,000]: expected loss = $42,500","Probabilities [0.1, 0.1, 0.1], losses [$400,000, $800,000, $800,000]: expected loss = $200,000","Probabilities [0.1, 0.02, 0.05], losses [$250,000, $800,000, $800,000]: expected loss = $616,667","Probabilities [0.05, 0.02, 0.05], losses [$250,000, $400,000, $400,000]: expected loss = $48,000"],
+    correct: [0,2], why: "The two correct statements check out: Σ p × loss = $6,000; Σ p × loss = $200,000. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -32986,7 +32986,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo tested exit plan for key supplier | 2 | 5 | 90%\nOverdue access recertification | 3 | 2 | 90%\nNo evidence for backup control | 4 | 2 | 25%\nUnclear data processing agreements | 4 | 4 | 50%",
     q: "Handover meeting for the engineering team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["No evidence for backup control","No tested exit plan for key supplier","Unclear data processing agreements","Overdue access recertification"],
-    correct: 2, why: "Unclear data processing agreements ranks first with 8 under the rule.",
+    correct: 2, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Unclear data processing agreements 8; No evidence for backup control 6; No tested exit plan for key supplier 1; Overdue access recertification 0.6. Unclear data processing agreements comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33001,7 +33001,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nPolicy exceptions without expiry | 5% | $1,500,000 | $300,000\nUnapproved cross-border data transfer | 5% | $100,000 | $150,000\nAwareness training below target | 30% | $100,000 | $300,000\nExpired critical vendor assurance report | 5% | $400,000 | $20,000\nRisk register not reviewed this year | 30% | $200,000 | $20,000",
     q: "Pre-launch assessment for the claims team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Policy exceptions without expiry","Unapproved cross-border data transfer","Expired critical vendor assurance report","Risk register not reviewed this year","Awareness training below target"],
-    correct: [2,3], why: "Scores by probability × loss ÷ fix cost, highest first: Risk register not reviewed this year 3; Expired critical vendor assurance report 1; Policy exceptions without expiry 0.25; Awareness training below target 0.1. The top scores are addressed first.",
+    correct: [2,3], why: "Scores by probability × loss ÷ fix cost, highest first: Risk register not reviewed this year 3; Expired critical vendor assurance report 1; Policy exceptions without expiry 0.25; Awareness training below target 0.1; Unapproved cross-border data transfer 0.03. The top two are Risk register not reviewed this year and Expired critical vendor assurance report.",
     hint: "Rank all five."
   },
   {
@@ -33033,7 +33033,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBoard reporting missing key risks | 20% | $400,000 | $150,000\nNo tested exit plan for key supplier | 10% | $200,000 | $20,000\nPolicy exceptions without expiry | 20% | $400,000 | $300,000\nUnassigned control owners | 10% | $1,500,000 | $20,000",
     q: "Onboarding check for the engineering team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Policy exceptions without expiry","No tested exit plan for key supplier","Board reporting missing key risks","Unassigned control owners"],
-    correct: 3, why: "Unassigned control owners ranks first with 7.5 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: Unassigned control owners 7.5; No tested exit plan for key supplier 1; Board reporting missing key risks 0.53; Policy exceptions without expiry 0.27. Unassigned control owners comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33069,7 +33069,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOverdue access recertification | 30% | $200,000 | $300,000\nNo evidence for backup control | 5% | $800,000 | $150,000\nUnclear data processing agreements | 20% | $200,000 | $80,000\nLate regulatory notification process | 10% | $400,000 | $150,000\nNo tested exit plan for key supplier | 10% | $1,500,000 | $80,000",
     q: "Planning workshop for the support team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["No evidence for backup control","Overdue access recertification","No tested exit plan for key supplier","Late regulatory notification process","Unclear data processing agreements"],
-    correct: [2,4], why: "Scores by probability × loss ÷ fix cost, highest first: No tested exit plan for key supplier 1.88; Unclear data processing agreements 0.5; No evidence for backup control 0.27; Late regulatory notification process 0.27. The top scores are addressed first.",
+    correct: [2,4], why: "Scores by probability × loss ÷ fix cost, highest first: No tested exit plan for key supplier 1.88; Unclear data processing agreements 0.5; No evidence for backup control 0.27; Late regulatory notification process 0.27; Overdue access recertification 0.2. The top two are No tested exit plan for key supplier and Unclear data processing agreements.",
     hint: "Rank all five."
   },
   {
@@ -33090,14 +33090,14 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4557, rank: 4, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
     q: "Supplier review for the legal team. Each option gives each control's annual cost and the annual loss it reduces (cost for reduction); the better ratio is more loss reduced per dollar. Which TWO of these calculations are correct?",
     options: ["A: $100,000 for $500,000; B: $500,000 for $900,000: better ratio = Option B","A: $150,000 for $400,000; B: $300,000 for $900,000: better ratio = Option B","A: $150,000 for $300,000; B: $500,000 for $1,100,000: better ratio = Both are equal","A: $200,000 for $500,000; B: $300,000 for $900,000: better ratio = Option B","A: $200,000 for $300,000; B: $400,000 for $1,100,000: better ratio = Neither reduces loss"],
-    correct: [1,3], why: "A gives 2.50, B gives 3.00 per dollar. Remember: recompute each one.",
+    correct: [1,3], why: "The two correct statements check out: A gives 2.67 and B gives 3.00 of loss reduced per dollar; A gives 2.50 and B gives 3.00 of loss reduced per dollar. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
     id: 4558, rank: 4, role: "grc", type: "multiple-select", topic: "Fact Check: Governance and Risk", difficulty: "EXPERT",
     q: "Quarterly review for the legal team. Which TWO of these calculations are correct?",
-    options: ["Probabilities [0.05, 0.1, 0.1], losses [800000, 400000, 400000]: expected loss = $120,000","Probabilities [0.02, 0.1, 0.1], losses [800000, 100000, 250000]: expected loss = $176,000","Probabilities [0.02, 0.02, 0.02], losses [400000, 250000, 100000]: expected loss = $250,000","Probabilities [0.02, 0.02, 0.02], losses [400000, 800000, 400000]: expected loss = $533,333","Probabilities [0.02, 0.1, 0.02], losses [800000, 800000, 100000]: expected loss = $98,000"],
-    correct: [0,4], why: "Σ p×loss = $120,000. Remember: recompute each one.",
+    options: ["Probabilities [0.05, 0.1, 0.1], losses [$800,000, $400,000, $400,000]: expected loss = $120,000","Probabilities [0.02, 0.1, 0.1], losses [$800,000, $100,000, $250,000]: expected loss = $176,000","Probabilities [0.02, 0.02, 0.02], losses [$400,000, $250,000, $100,000]: expected loss = $250,000","Probabilities [0.02, 0.02, 0.02], losses [$400,000, $800,000, $400,000]: expected loss = $533,333","Probabilities [0.02, 0.1, 0.02], losses [$800,000, $800,000, $100,000]: expected loss = $98,000"],
+    correct: [0,4], why: "The two correct statements check out: Σ p × loss = $120,000; Σ p × loss = $98,000. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33135,7 +33135,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo evidence for backup control | 5% | $1,500,000 | $150,000\nExpired critical vendor assurance report | 30% | $1,500,000 | $40,000\nLate regulatory notification process | 2% | $1,500,000 | $80,000\nRisk register not reviewed this year | 2% | $200,000 | $150,000",
     q: "Handover meeting for the support team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["No evidence for backup control","Expired critical vendor assurance report","Late regulatory notification process","Risk register not reviewed this year"],
-    correct: 1, why: "Expired critical vendor assurance report ranks first with 11.25 under the rule.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Expired critical vendor assurance report 11.25; No evidence for backup control 0.5; Late regulatory notification process 0.38; Risk register not reviewed this year 0.03. Expired critical vendor assurance report comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33143,7 +33143,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nExpired critical vendor assurance report | 5% | $800,000 | $40,000\nPolicy exceptions without expiry | 2% | $1,500,000 | $300,000\nUnassigned control owners | 5% | $100,000 | $40,000\nUnclear data processing agreements | 2% | $1,500,000 | $80,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Unclear data processing agreements\" should be addressed before \"Expired critical vendor assurance report\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Expired critical vendor assurance report 1; Unclear data processing agreements 0.38; Unassigned control owners 0.13; Policy exceptions without expiry 0.1. The top scores are addressed first.",
+    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Expired critical vendor assurance report 1; Unclear data processing agreements 0.38; Unassigned control owners 0.12; Policy exceptions without expiry 0.1. So Unclear data processing agreements does not come before Expired critical vendor assurance report.",
     hint: "Compare the two scores."
   },
   {
@@ -33225,7 +33225,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4575, rank: 0, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "BEGINNER",
     q: "Pre-launch assessment for the audit team. Which TWO of these calculations are correct?",
     options: ["Base64 of 45 bytes: output characters = 60","Base64 of 100 bytes: output characters = 100","Base64 of 90 bytes: output characters = 90","Base64 of 30 bytes: output characters = 40","Base64 of 300 bytes: output characters = 225"],
-    correct: [0,3], why: "ceil(30/3)×4 = 40. Remember: recompute each one.",
+    correct: [0,3], why: "The two correct statements check out: ceil(45/3) × 4 = 60; ceil(30/3) × 4 = 40. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33241,7 +33241,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo dependency vulnerability scanning | 4 | 1\nDebug endpoint enabled in production | 4 | 2\nFlat network between environments | 1 | 2\nUnpinned dependencies | 5 | 2",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"Unpinned dependencies\" should be addressed before \"Flat network between environments\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact, highest first: Unpinned dependencies 10; Debug endpoint enabled in production 8; No dependency vulnerability scanning 4; Flat network between environments 2. The top scores are addressed first.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Unpinned dependencies 10; Debug endpoint enabled in production 8; No dependency vulnerability scanning 4; Flat network between environments 2. So Unpinned dependencies comes before Flat network between environments.",
     hint: "Compare the two scores."
   },
   {
@@ -33265,7 +33265,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo rate limiting on login | 1 | 4\nSecrets in source repositories | 2 | 2\nDebug endpoint enabled in production | 2 | 1\nOutdated TLS configuration | 3 | 4\nFlat network between environments | 5 | 2",
     q: "Quarterly review for the legal team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["No rate limiting on login","Outdated TLS configuration","Secrets in source repositories","Debug endpoint enabled in production","Flat network between environments"],
-    correct: [1,4], why: "Scores by likelihood × impact, highest first: Outdated TLS configuration 12; Flat network between environments 10; No rate limiting on login 4; Secrets in source repositories 4. The top scores are addressed first.",
+    correct: [1,4], why: "Scores by likelihood × impact, highest first: Outdated TLS configuration 12; Flat network between environments 10; No rate limiting on login 4; Secrets in source repositories 4; Debug endpoint enabled in production 2. The top two are Outdated TLS configuration and Flat network between environments.",
     hint: "Rank all five."
   },
   {
@@ -33332,7 +33332,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nOutdated TLS configuration | 3 | 1\nUnsigned build artifacts | 1 | 4\nDebug endpoint enabled in production | 4 | 1\nUnpinned dependencies | 5 | 3",
     q: "Handover meeting for the treasury team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unpinned dependencies","Outdated TLS configuration","Debug endpoint enabled in production","Unsigned build artifacts"],
-    correct: 0, why: "Unpinned dependencies ranks first with 15 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Unpinned dependencies 15; Unsigned build artifacts 4; Debug endpoint enabled in production 4; Outdated TLS configuration 3. Unpinned dependencies comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33347,7 +33347,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo dependency vulnerability scanning | 1 | 5\nUnsigned build artifacts | 3 | 2\nNo rate limiting on login | 5 | 3\nFlat network between environments | 4 | 5",
     q: "Onboarding check for the facilities team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unsigned build artifacts","Flat network between environments","No dependency vulnerability scanning","No rate limiting on login"],
-    correct: 1, why: "Flat network between environments ranks first with 20 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Flat network between environments 20; No rate limiting on login 15; Unsigned build artifacts 6; No dependency vulnerability scanning 5. Flat network between environments comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33393,7 +33393,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nUnpinned dependencies | 2 | 1\nFlat network between environments | 3 | 1\nExcessive service permissions | 3 | 5\nNo input validation on a public API | 1 | 3",
     q: "Post-incident review for the operations team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unpinned dependencies","Excessive service permissions","No input validation on a public API","Flat network between environments"],
-    correct: 1, why: "Excessive service permissions ranks first with 15 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Excessive service permissions 15; Flat network between environments 3; No input validation on a public API 3; Unpinned dependencies 2. Excessive service permissions comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33444,7 +33444,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4604, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
     q: "Post-incident review for the operations team. Which TWO of these calculations are correct?",
     options: ["60 req/min × 200 clients: requests per second = 0","300 req/min × 50 clients: requests per second = 15,000","600 req/min × 100 clients: requests per second = 1,000","120 req/min × 500 clients: requests per second = 1,000","600 req/min × 500 clients: requests per second = 0"],
-    correct: [2,3], why: "600×100/60 = 1,000. Remember: recompute each one.",
+    correct: [2,3], why: "The two correct statements check out: 600 × 100 / 60 = 1,000; 120 × 500 / 60 = 1,000. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33467,7 +33467,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nContainer images run as root | 5 | 1 | Yes\nNo rate limiting on login | 4 | 1 | No\nUnpinned dependencies | 5 | 4 | No\nNo input validation on a public API | 1 | 2 | Yes",
     q: "Maintenance window for the support team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Unpinned dependencies","Container images run as root","No rate limiting on login","No input validation on a public API"],
-    correct: 1, why: "Container images run as root ranks first with 5 (exploited) under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Container images run as root 5 (exploited); No input validation on a public API 2 (exploited); Unpinned dependencies 20; No rate limiting on login 4. Container images run as root comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33481,7 +33481,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4609, rank: 1, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "INTERMEDIATE",
     q: "Handover meeting for the research team. Which TWO of these calculations are correct?",
     options: ["Base64 of 45 bytes: output characters = 60","Base64 of 30 bytes: output characters = 24","Base64 of 100 bytes: output characters = 75","Base64 of 300 bytes: output characters = 225","Base64 of 90 bytes: output characters = 120"],
-    correct: [0,4], why: "ceil(90/3)×4 = 120. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: ceil(45/3) × 4 = 60; ceil(90/3) × 4 = 120. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33489,7 +33489,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo dependency vulnerability scanning | 1 | 1 | No\nDebug endpoint enabled in production | 5 | 2 | No\nNo rate limiting on login | 5 | 5 | No\nUnpinned dependencies | 4 | 4 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"No rate limiting on login\" should be addressed before \"Unpinned dependencies\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by exploited-now first, then likelihood × impact, highest first: No rate limiting on login 25; Unpinned dependencies 16; Debug endpoint enabled in production 10; No dependency vulnerability scanning 1. The top scores are addressed first.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: No rate limiting on login 25; Unpinned dependencies 16; Debug endpoint enabled in production 10; No dependency vulnerability scanning 1. So No rate limiting on login comes before Unpinned dependencies.",
     hint: "Compare the two scores."
   },
   {
@@ -33505,7 +33505,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nOutdated TLS configuration | 4 | 2 | Yes\nNo input validation on a public API | 4 | 2 | No\nUnsigned build artifacts | 1 | 5 | No\nUnpinned dependencies | 5 | 5 | No",
     q: "Board briefing for the support team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["No input validation on a public API","Unpinned dependencies","Outdated TLS configuration","Unsigned build artifacts"],
-    correct: 2, why: "Outdated TLS configuration ranks first with 8 (exploited) under the rule.",
+    correct: 2, why: "Exploited risks come first, then likelihood × impact: Outdated TLS configuration 8 (exploited); Unpinned dependencies 25; No input validation on a public API 8; Unsigned build artifacts 5. Outdated TLS configuration comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33528,7 +33528,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nFlat network between environments | 1 | 3 | Yes\nUnsigned build artifacts | 3 | 3 | No\nNo input validation on a public API | 4 | 1 | Yes\nUnpinned dependencies | 1 | 2 | No\nExcessive service permissions | 5 | 2 | No",
     q: "Annual audit for the procurement team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["Flat network between environments","Unpinned dependencies","No input validation on a public API","Unsigned build artifacts","Excessive service permissions"],
-    correct: [0,2], why: "Top two are 4 (exploited) and 3 (exploited).",
+    correct: [0,2], why: "Exploited risks come first, then likelihood × impact: No input validation on a public API 4 (exploited); Flat network between environments 3 (exploited); Excessive service permissions 10; Unsigned build artifacts 9; Unpinned dependencies 2. The top two are No input validation on a public API and Flat network between environments.",
     hint: "Rank all five."
   },
   {
@@ -33596,7 +33596,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nSecrets in source repositories | 4 | 4 | No\nLong-lived access tokens | 5 | 2 | Yes\nNo input validation on a public API | 3 | 3 | No\nUnpinned dependencies | 2 | 2 | No\nOutdated TLS configuration | 3 | 3 | No",
     q: "Board briefing for the product team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["Unpinned dependencies","Secrets in source repositories","Outdated TLS configuration","No input validation on a public API","Long-lived access tokens"],
-    correct: [1,4], why: "Scores by exploited-now first, then likelihood × impact, highest first: Long-lived access tokens (exploited now) 10; Secrets in source repositories 16; No input validation on a public API 9; Outdated TLS configuration 9. The top scores are addressed first.",
+    correct: [1,4], why: "Exploited risks come first, then likelihood × impact: Long-lived access tokens 10 (exploited); Secrets in source repositories 16; No input validation on a public API 9; Outdated TLS configuration 9; Unpinned dependencies 4. The top two are Long-lived access tokens and Secrets in source repositories.",
     hint: "Rank all five."
   },
   {
@@ -33648,13 +33648,13 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4631, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
     q: "Maintenance window for the engineering team. Which TWO of these calculations are correct?",
     options: ["8 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 0.25 days","10 chars from 62 symbols at 10^11 guesses/s: days to exhaust = 97.14 days","8 chars from 36 symbols at 10^9 guesses/s: days to exhaust = 11.92 days","9 chars from 26 symbols at 10^9 guesses/s: days to exhaust = 22.94 days","9 chars from 36 symbols at 10^9 guesses/s: days to exhaust = 0.05 days"],
-    correct: [0,1], why: "62^8 = 2.18×10^14 ÷ 10^10 ÷ 86,400 = 0.25 days; 62^10 = 8.39×10^17 ÷ 10^11 ÷ 86,400 = 97.14 days. Remember: recompute each one.",
+    correct: [0,1], why: "The two correct statements check out: 62^8 ÷ 10^10 ÷ 86,400 = 0.25 days; 62^10 ÷ 10^11 ÷ 86,400 = 97.14 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
     id: 4632, rank: 2, role: "security-engineering", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
     q: "An offline attacker could test 10^9 guesses per second against a random 10-character password from 62 symbols. Roughly how many days to try the whole space?",
-    options: ["9,714.11 days","0.00 days","233,138.71 days","404.75 days"],
+    options: ["9,714.11 days","156.68 days","233,138.71 days","404.75 days"],
     correct: 0, why: "62^10 = 8.39×10^17; ÷ rate ÷ 86,400 = 9,714.11 days. Remember: space divided by rate, converted to days.",
     hint: "Space divided by rate, converted to days."
   },
@@ -33683,8 +33683,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4636, rank: 2, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "ADVANCED",
     q: "Handover meeting for the training team. Which TWO of these calculations are correct?",
-    options: ["10 chars from 36 symbols at 10^10 guesses/s: days to exhaust = 0.00 days","8 chars from 36 symbols at 10^9 guesses/s: days to exhaust = 11.92 days","8 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 0.25 days","9 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 376.03 days","10 chars from 26 symbols at 10^10 guesses/s: days to exhaust = 0.16 days"],
-    correct: [2,4], why: "26^10 = 1.41×10^14; ÷ rate ÷ 86,400 = 0.16 days. Remember: recompute each one.",
+    options: ["10 chars from 36 symbols at 10^10 guesses/s: days to exhaust = 42.32 days","8 chars from 36 symbols at 10^9 guesses/s: days to exhaust = 11.92 days","8 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 0.25 days","9 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 376.03 days","10 chars from 26 symbols at 10^10 guesses/s: days to exhaust = 0.16 days"],
+    correct: [2,4], why: "The two correct statements check out: 62^8 ÷ 10^10 ÷ 86,400 = 0.25 days; 26^10 ÷ 10^10 ÷ 86,400 = 0.16 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33699,7 +33699,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nUnsigned build artifacts | 2 | 4 | 1\nUnpinned dependencies | 2 | 2 | 3\nOutdated TLS configuration | 5 | 2 | 2\nLong-lived access tokens | 4 | 2 | 3\nNo rate limiting on login | 5 | 1 | 3",
     q: "Compliance sweep for the legal team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Unpinned dependencies","Outdated TLS configuration","Unsigned build artifacts","Long-lived access tokens","No rate limiting on login"],
-    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: Long-lived access tokens 24; Outdated TLS configuration 20; No rate limiting on login 15; Unpinned dependencies 12. The top scores are addressed first.",
+    correct: [1,3], why: "Scores by likelihood × impact × asset weight, highest first: Long-lived access tokens 24; Outdated TLS configuration 20; No rate limiting on login 15; Unpinned dependencies 12; Unsigned build artifacts 8. The top two are Long-lived access tokens and Outdated TLS configuration.",
     hint: "Rank all five."
   },
   {
@@ -33769,7 +33769,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nDebug endpoint enabled in production | 5 | 1 | 1\nExcessive service permissions | 3 | 5 | 2\nOutdated TLS configuration | 3 | 5 | 3\nUnpinned dependencies | 1 | 2 | 1\nNo rate limiting on login | 1 | 5 | 1",
     q: "Board briefing for the support team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Debug endpoint enabled in production","Unpinned dependencies","No rate limiting on login","Outdated TLS configuration","Excessive service permissions"],
-    correct: [3,4], why: "Scores by likelihood × impact × asset weight, highest first: Outdated TLS configuration 45; Excessive service permissions 30; Debug endpoint enabled in production 5; No rate limiting on login 5. The top scores are addressed first.",
+    correct: [3,4], why: "Scores by likelihood × impact × asset weight, highest first: Outdated TLS configuration 45; Excessive service permissions 30; Debug endpoint enabled in production 5; No rate limiting on login 5; Unpinned dependencies 2. The top two are Outdated TLS configuration and Excessive service permissions.",
     hint: "Rank all five."
   },
   {
@@ -33816,7 +33816,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nNo input validation on a public API | 1 | 4 | 1\nLong-lived access tokens | 5 | 1 | 3\nDebug endpoint enabled in production | 1 | 5 | 1\nNo dependency vulnerability scanning | 1 | 5 | 2",
     q: "Supplier review for the data team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Long-lived access tokens","Debug endpoint enabled in production","No dependency vulnerability scanning","No input validation on a public API"],
-    correct: 0, why: "Long-lived access tokens ranks first with 15 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Long-lived access tokens 15; No dependency vulnerability scanning 10; Debug endpoint enabled in production 5; No input validation on a public API 4. Long-lived access tokens comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -33880,7 +33880,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4662, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
     q: "Compliance sweep for the treasury team. Which TWO of these calculations are correct?",
     options: ["8 chars from 62 symbols at 10^10 guesses/s: days to exhaust = 0.25 days","9 chars from 26 symbols at 10^9 guesses/s: days to exhaust = 1.51 days","10 chars from 62 symbols at 10^9 guesses/s: days to exhaust = 3,545,651.26 days","8 chars from 36 symbols at 10^10 guesses/s: days to exhaust = 0.33 days","9 chars from 62 symbols at 10^9 guesses/s: days to exhaust = 156.68 days"],
-    correct: [0,4], why: "62^9 = 1.35×10^16; ÷ rate ÷ 86,400 = 156.68 days. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: 62^8 ÷ 10^10 ÷ 86,400 = 0.25 days; 62^9 ÷ 10^9 ÷ 86,400 = 156.68 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33940,7 +33940,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nNo dependency vulnerability scanning | 5 | 3 | 90%\nUnsigned build artifacts | 5 | 4 | 90%\nExcessive service permissions | 3 | 3 | 0%\nLong-lived access tokens | 4 | 4 | 75%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Long-lived access tokens\" should be addressed before \"No dependency vulnerability scanning\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Excessive service permissions 9; Long-lived access tokens 4; Unsigned build artifacts 2; No dependency vulnerability scanning 1.5. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Excessive service permissions 9; Long-lived access tokens 4; Unsigned build artifacts 2; No dependency vulnerability scanning 1.5. So Long-lived access tokens comes before No dependency vulnerability scanning.",
     hint: "Compare the two scores."
   },
   {
@@ -33955,7 +33955,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4672, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
     q: "Post-incident review for the data team. Which TWO of these calculations are correct?",
     options: ["99.5% over 30 days, 15 min used: remaining budget = 216.0 minutes","99.95% over 30 days, 25 min used: remaining budget = 21.6 minutes","99.9% over 30 days, 10 min used: remaining budget = 10.0 minutes","99.5% over 30 days, 10 min used: remaining budget = 206.0 minutes","99.95% over 30 days, 15 min used: remaining budget = 6.6 minutes"],
-    correct: [3,4], why: "Budget 21.6 − 15 = 6.6 min. Remember: recompute each one.",
+    correct: [3,4], why: "The two correct statements check out: budget 216.0 − 10 = 206.0 minutes; budget 21.6 − 15 = 6.6 minutes. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33984,7 +33984,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4676, rank: 3, role: "security-engineering", type: "multiple-select", topic: "Fact Check: Security Engineering", difficulty: "EXPERT",
     q: "Maintenance window for the product team. Which TWO of these calculations are correct?",
     options: ["A 99.9% and B 99.0% in series with two 98.0% replicas: availability = 98.00%","A 99.5% and B 99.9% in series with two 90.0% replicas: availability = 89.46%","A 99.9% and B 99.5% in series with two 95.0% replicas: availability = 99.15%","A 99.9% and B 99.9% in series with two 95.0% replicas: availability = 99.55%","A 99.5% and B 99.5% in series with two 90.0% replicas: availability = 99.00%"],
-    correct: [2,3], why: "0.999×0.995×(1−0.05²) = 99.15%. Remember: recompute each one.",
+    correct: [2,3], why: "The two correct statements check out: 0.999×0.995×(1−0.05²) = 99.15%; 0.999×0.999×(1−0.05²) = 99.55%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -33999,7 +33999,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nContainer images run as root | 4 | 2 | 25%\nUnsigned build artifacts | 4 | 3 | 50%\nDebug endpoint enabled in production | 2 | 3 | 25%\nFlat network between environments | 5 | 5 | 50%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Debug endpoint enabled in production\" should be addressed before \"Flat network between environments\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Flat network between environments 12.5; Container images run as root 6; Unsigned build artifacts 6; Debug endpoint enabled in production 4.5. The top scores are addressed first.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Flat network between environments 12.5; Container images run as root 6; Unsigned build artifacts 6; Debug endpoint enabled in production 4.5. So Debug endpoint enabled in production does not come before Flat network between environments.",
     hint: "Compare the two scores."
   },
   {
@@ -34015,7 +34015,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsigned build artifacts | 5 | 2 | 90%\nExcessive service permissions | 4 | 5 | 0%\nNo rate limiting on login | 5 | 2 | 50%\nSecrets in source repositories | 5 | 2 | 0%",
     q: "Handover meeting for the procurement team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Excessive service permissions","Secrets in source repositories","No rate limiting on login","Unsigned build artifacts"],
-    correct: 0, why: "Excessive service permissions ranks first with 20 under the rule.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Excessive service permissions 20; Secrets in source repositories 10; No rate limiting on login 5; Unsigned build artifacts 1. Excessive service permissions comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34054,7 +34054,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnsigned build artifacts | 2 | 5 | 90%\nExcessive service permissions | 5 | 4 | 75%\nNo input validation on a public API | 5 | 4 | 90%\nSecrets in source repositories | 4 | 2 | 25%\nUnpinned dependencies | 5 | 4 | 0%",
     q: "Compliance sweep for the HR team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Unpinned dependencies","Excessive service permissions","Secrets in source repositories","No input validation on a public API","Unsigned build artifacts"],
-    correct: [0,2], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Unpinned dependencies 20; Secrets in source repositories 6; Excessive service permissions 5; No input validation on a public API 2. The top scores are addressed first.",
+    correct: [0,2], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Unpinned dependencies 20; Secrets in source repositories 6; Excessive service permissions 5; No input validation on a public API 2; Unsigned build artifacts 1. The top two are Unpinned dependencies and Secrets in source repositories.",
     hint: "Rank all five."
   },
   {
@@ -34069,7 +34069,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nSecrets in source repositories | 3 | 3 | 90%\nUnpinned dependencies | 4 | 3 | 75%\nNo dependency vulnerability scanning | 5 | 5 | 75%\nDebug endpoint enabled in production | 3 | 3 | 50%",
     q: "Handover meeting for the support team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Unpinned dependencies","Debug endpoint enabled in production","No dependency vulnerability scanning","Secrets in source repositories"],
-    correct: 2, why: "No dependency vulnerability scanning ranks first with 6.25 under the rule.",
+    correct: 2, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: No dependency vulnerability scanning 6.25; Debug endpoint enabled in production 4.5; Unpinned dependencies 3; Secrets in source repositories 0.9. No dependency vulnerability scanning comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34123,7 +34123,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo input validation on a public API | 5% | $200,000 | $80,000\nUnsigned build artifacts | 2% | $1,500,000 | $20,000\nOutdated TLS configuration | 2% | $200,000 | $80,000\nFlat network between environments | 30% | $100,000 | $300,000",
     q: "Maintenance window for the HR team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Flat network between environments","Unsigned build artifacts","Outdated TLS configuration","No input validation on a public API"],
-    correct: 1, why: "Unsigned build artifacts ranks first with 1.5 under the rule.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Unsigned build artifacts 1.5; No input validation on a public API 0.12; Flat network between environments 0.1; Outdated TLS configuration 0.05. Unsigned build artifacts comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34153,7 +34153,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nSecrets in source repositories | 20% | $400,000 | $20,000\nNo input validation on a public API | 30% | $800,000 | $80,000\nNo dependency vulnerability scanning | 20% | $200,000 | $20,000\nUnpinned dependencies | 30% | $1,500,000 | $80,000",
     q: "Planning workshop for the training team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Unpinned dependencies","Secrets in source repositories","No input validation on a public API","No dependency vulnerability scanning"],
-    correct: 0, why: "Unpinned dependencies ranks first with 5.625 under the rule.",
+    correct: 0, why: "Scores by probability × loss ÷ fix cost, highest first: Unpinned dependencies 5.62; Secrets in source repositories 4; No input validation on a public API 3; No dependency vulnerability scanning 2. Unpinned dependencies comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34214,7 +34214,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnsigned build artifacts | 10% | $400,000 | $40,000\nOutdated TLS configuration | 10% | $100,000 | $40,000\nUnpinned dependencies | 10% | $800,000 | $20,000\nNo rate limiting on login | 10% | $100,000 | $20,000\nSecrets in source repositories | 5% | $400,000 | $300,000",
     q: "Board briefing for the legal team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Unsigned build artifacts","No rate limiting on login","Secrets in source repositories","Unpinned dependencies","Outdated TLS configuration"],
-    correct: [0,3], why: "Scores by probability × loss ÷ fix cost, highest first: Unpinned dependencies 4; Unsigned build artifacts 1; No rate limiting on login 0.5; Outdated TLS configuration 0.25. The top scores are addressed first.",
+    correct: [0,3], why: "Scores by probability × loss ÷ fix cost, highest first: Unpinned dependencies 4; Unsigned build artifacts 1; No rate limiting on login 0.5; Outdated TLS configuration 0.25; Secrets in source repositories 0.07. The top two are Unpinned dependencies and Unsigned build artifacts.",
     hint: "Rank all five."
   },
   {
@@ -34243,7 +34243,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo input validation on a public API | 5% | $100,000 | $80,000\nNo rate limiting on login | 20% | $800,000 | $300,000\nFlat network between environments | 5% | $100,000 | $150,000\nExcessive service permissions | 5% | $100,000 | $150,000\nNo dependency vulnerability scanning | 20% | $1,500,000 | $20,000",
     q: "Annual audit for the operations team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Excessive service permissions","No rate limiting on login","No dependency vulnerability scanning","Flat network between environments","No input validation on a public API"],
-    correct: [1,2], why: "Scores by probability × loss ÷ fix cost, highest first: No dependency vulnerability scanning 15; No rate limiting on login 0.53; No input validation on a public API 0.06; Flat network between environments 0.03. The top scores are addressed first.",
+    correct: [1,2], why: "Scores by probability × loss ÷ fix cost, highest first: No dependency vulnerability scanning 15; No rate limiting on login 0.53; No input validation on a public API 0.06; Flat network between environments 0.03; Excessive service permissions 0.03. The top two are No dependency vulnerability scanning and No rate limiting on login.",
     hint: "Rank all five."
   },
   {
@@ -34279,7 +34279,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nContainer images run as root | 5% | $400,000 | $150,000\nExcessive service permissions | 20% | $200,000 | $300,000\nUnsigned build artifacts | 10% | $1,500,000 | $80,000\nLong-lived access tokens | 20% | $200,000 | $80,000\nFlat network between environments | 30% | $100,000 | $300,000",
     q: "Tabletop exercise for the logistics team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Unsigned build artifacts","Excessive service permissions","Long-lived access tokens","Container images run as root","Flat network between environments"],
-    correct: [0,2], why: "Scores by probability × loss ÷ fix cost, highest first: Unsigned build artifacts 1.88; Long-lived access tokens 0.5; Container images run as root 0.13; Excessive service permissions 0.13. The top scores are addressed first.",
+    correct: [0,2], why: "Scores by probability × loss ÷ fix cost, highest first: Unsigned build artifacts 1.88; Long-lived access tokens 0.5; Container images run as root 0.13; Excessive service permissions 0.13; Flat network between environments 0.1. The top two are Unsigned build artifacts and Long-lived access tokens.",
     hint: "Rank all five."
   },
   {
@@ -34318,7 +34318,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo guardrail on public IP assignment | 1 | 1\nCross-account trust too broad | 2 | 1\nOrphaned snapshots shared publicly | 1 | 4\nUnencrypted database snapshots | 1 | 2",
     q: "Maintenance window for the engineering team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Cross-account trust too broad","Unencrypted database snapshots","No guardrail on public IP assignment","Orphaned snapshots shared publicly"],
-    correct: 3, why: "Orphaned snapshots shared publicly ranks first with 4 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact, highest first: Orphaned snapshots shared publicly 4; Cross-account trust too broad 2; Unencrypted database snapshots 2; No guardrail on public IP assignment 1. Orphaned snapshots shared publicly comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34340,7 +34340,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo guardrail on public IP assignment | 5 | 1\nUnencrypted database snapshots | 1 | 3\nOrphaned snapshots shared publicly | 3 | 1\nDangling DNS record | 4 | 5",
     q: "Annual audit for the engineering team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Unencrypted database snapshots","Dangling DNS record","No guardrail on public IP assignment","Orphaned snapshots shared publicly"],
-    correct: 1, why: "Dangling DNS record ranks first with 20 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact, highest first: Dangling DNS record 20; No guardrail on public IP assignment 5; Unencrypted database snapshots 3; Orphaned snapshots shared publicly 3. Dangling DNS record comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34348,7 +34348,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nAccess keys older than a year | 1 | 2\nOver-privileged function role | 2 | 1\nRoot account without MFA | 1 | 1\nCross-account trust too broad | 4 | 5",
     q: "Board briefing for the training team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Over-privileged function role","Root account without MFA","Cross-account trust too broad","Access keys older than a year"],
-    correct: 2, why: "Cross-account trust too broad ranks first with 20 under the rule.",
+    correct: 2, why: "Scores by likelihood × impact, highest first: Cross-account trust too broad 20; Access keys older than a year 2; Over-privileged function role 2; Root account without MFA 1. Cross-account trust too broad comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34372,7 +34372,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nAccess keys older than a year | 2 | 4\nUnencrypted database snapshots | 5 | 4\nCross-account trust too broad | 4 | 2\nNo guardrail on public IP assignment | 5 | 1",
     q: "Pre-launch assessment for the research team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["No guardrail on public IP assignment","Access keys older than a year","Cross-account trust too broad","Unencrypted database snapshots"],
-    correct: 3, why: "Unencrypted database snapshots ranks first with 20 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact, highest first: Unencrypted database snapshots 20; Access keys older than a year 8; Cross-account trust too broad 8; No guardrail on public IP assignment 5. Unencrypted database snapshots comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34409,7 +34409,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nOrphaned snapshots shared publicly | 5 | 3\nDangling DNS record | 1 | 4\nManagement port open to the internet | 5 | 2\nOver-privileged function role | 5 | 4\nNo guardrail on public IP assignment | 5 | 2",
     q: "Annual audit for the claims team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["No guardrail on public IP assignment","Orphaned snapshots shared publicly","Management port open to the internet","Dangling DNS record","Over-privileged function role"],
-    correct: [1,4], why: "Scores by likelihood × impact, highest first: Over-privileged function role 20; Orphaned snapshots shared publicly 15; Management port open to the internet 10; No guardrail on public IP assignment 10. The top scores are addressed first.",
+    correct: [1,4], why: "Scores by likelihood × impact, highest first: Over-privileged function role 20; Orphaned snapshots shared publicly 15; Management port open to the internet 10; No guardrail on public IP assignment 10; Dangling DNS record 4. The top two are Over-privileged function role and Orphaned snapshots shared publicly.",
     hint: "Rank all five."
   },
   {
@@ -34482,8 +34482,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4742, rank: 0, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "BEGINNER",
     q: "Quarterly review for the product team. Which TWO of these calculations are correct?",
-    options: ["7,200 seconds: hours = 432000 hours","3,600 seconds: hours = 0.0416667 hours","900 seconds: hours = 0.25 hours","43,200 seconds: hours = 720 hours","86,400 seconds: hours = 24 hours"],
-    correct: [2,4], why: "900/3,600 = 0.25 h. Remember: recompute each one.",
+    options: ["7,200 seconds: hours = 120 hours","3,600 seconds: hours = 60 hours","900 seconds: hours = 0.25 hours","43,200 seconds: hours = 720 hours","86,400 seconds: hours = 24 hours"],
+    correct: [2,4], why: "The two correct statements check out: 900/3,600 = 0.25 h; 86,400/3,600 = 24 h. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -34514,7 +34514,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 3 | 2 | No\nManagement port open to the internet | 1 | 4 | No\nAudit logging disabled in a region | 5 | 1 | No\nCross-account trust too broad | 3 | 3 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Access keys older than a year\" should be addressed before \"Cross-account trust too broad\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by exploited-now first, then likelihood × impact, highest first: Cross-account trust too broad 9; Access keys older than a year 6; Audit logging disabled in a region 5; Management port open to the internet 4. The top scores are addressed first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Cross-account trust too broad 9; Access keys older than a year 6; Audit logging disabled in a region 5; Management port open to the internet 4. So Access keys older than a year does not come before Cross-account trust too broad.",
     hint: "Compare the two scores."
   },
   {
@@ -34559,7 +34559,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnencrypted database snapshots | 2 | 4 | No\nNo guardrail on public IP assignment | 5 | 3 | No\nDangling DNS record | 1 | 5 | No\nAccess keys older than a year | 5 | 2 | Yes\nCross-account trust too broad | 2 | 2 | No",
     q: "Maintenance window for the training team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["Dangling DNS record","Access keys older than a year","Unencrypted database snapshots","No guardrail on public IP assignment","Cross-account trust too broad"],
-    correct: [1,3], why: "Scores by exploited-now first, then likelihood × impact, highest first: Access keys older than a year (exploited now) 10; No guardrail on public IP assignment 15; Unencrypted database snapshots 8; Dangling DNS record 5. The top scores are addressed first.",
+    correct: [1,3], why: "Exploited risks come first, then likelihood × impact: Access keys older than a year 10 (exploited); No guardrail on public IP assignment 15; Unencrypted database snapshots 8; Dangling DNS record 5; Cross-account trust too broad 4. The top two are Access keys older than a year and No guardrail on public IP assignment.",
     hint: "Rank all five."
   },
   {
@@ -34573,7 +34573,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4754, rank: 1, role: "cloud-security", topic: "Fact Check: Cloud Security", difficulty: "INTERMEDIATE",
     q: "Temporary credentials are valid for 86,400 seconds. How many hours is that?",
-    options: ["24 hours","5.184×10^6 hours","1 hour","1440 hours"],
+    options: ["24 hours","86.4 hours","1 hour","1,440 hours"],
     correct: 0, why: "86400/3,600 = 24 h. Remember: divide by 3,600.",
     hint: "Divide by 3,600."
   },
@@ -34589,14 +34589,14 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 2 | 3 | Yes\nNo guardrail on public IP assignment | 5 | 4 | No\nOver-privileged function role | 1 | 5 | No\nAudit logging disabled in a region | 3 | 2 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Audit logging disabled in a region\" should be addressed before \"Over-privileged function role\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by exploited-now first, then likelihood × impact, highest first: Access keys older than a year (exploited now) 6; No guardrail on public IP assignment 20; Audit logging disabled in a region 6; Over-privileged function role 5. The top scores are addressed first.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Access keys older than a year 6 (exploited); No guardrail on public IP assignment 20; Audit logging disabled in a region 6; Over-privileged function role 5. So Audit logging disabled in a region comes before Over-privileged function role.",
     hint: "Compare the two scores."
   },
   {
     id: 4757, rank: 1, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "INTERMEDIATE",
     q: "Board briefing for the audit team. Which TWO of these calculations are correct?",
     options: ["/26 subnet with 5 reserved: usable = 61","/24 subnet with 5 reserved: usable = 251","/22 subnet with 5 reserved: usable = 1,019","/28 subnet with 5 reserved: usable = 6","/20 subnet with 5 reserved: usable = 4,094"],
-    correct: [1,2], why: "2^(32−22) − 5 = 1,019. Remember: recompute each one.",
+    correct: [1,2], why: "The two correct statements check out: 2^(32−24) − 5 = 251; 2^(32−22) − 5 = 1,019. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -34604,7 +34604,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo guardrail on public IP assignment | 4 | 3 | No\nOver-privileged function role | 3 | 1 | Yes\nAudit logging disabled in a region | 1 | 5 | No\nPublic storage bucket with customer data | 2 | 5 | No",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Public storage bucket with customer data\" should be addressed before \"Over-privileged function role\".",
     options: ["False","True"],
-    correct: 0, why: "3 (exploited) versus 10: the higher goes first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Over-privileged function role 3 (exploited); No guardrail on public IP assignment 12; Public storage bucket with customer data 10; Audit logging disabled in a region 5. Over-privileged function role is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -34612,7 +34612,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nAccess keys older than a year | 5 | 1 | Yes\nAudit logging disabled in a region | 3 | 2 | No\nRoot account without MFA | 4 | 3 | No\nOver-privileged function role | 5 | 3 | No",
     q: "Pre-launch assessment for the data team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Audit logging disabled in a region","Access keys older than a year","Root account without MFA","Over-privileged function role"],
-    correct: 1, why: "Access keys older than a year ranks first with 5 (exploited) under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Access keys older than a year 5 (exploited); Over-privileged function role 15; Root account without MFA 12; Audit logging disabled in a region 6. Access keys older than a year comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34723,7 +34723,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nNo guardrail on public IP assignment | 1 | 5 | 1\nRoot account without MFA | 1 | 4 | 2\nManagement port open to the internet | 3 | 4 | 2\nBackups in the production account | 4 | 2 | 2",
     q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Backups in the production account\" should be addressed before \"Root account without MFA\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Management port open to the internet 24; Backups in the production account 16; Root account without MFA 8; No guardrail on public IP assignment 5. The top scores are addressed first.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Management port open to the internet 24; Backups in the production account 16; Root account without MFA 8; No guardrail on public IP assignment 5. So Backups in the production account comes before Root account without MFA.",
     hint: "Compare the two scores."
   },
   {
@@ -34826,7 +34826,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nDangling DNS record | 2 | 2 | 2\nOrphaned snapshots shared publicly | 1 | 3 | 2\nCross-account trust too broad | 3 | 2 | 3\nUnencrypted database snapshots | 5 | 2 | 2\nRoot account without MFA | 1 | 1 | 2",
     q: "Onboarding check for the engineering team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Unencrypted database snapshots","Orphaned snapshots shared publicly","Dangling DNS record","Cross-account trust too broad","Root account without MFA"],
-    correct: [0,3], why: "Scores by likelihood × impact × asset weight, highest first: Unencrypted database snapshots 20; Cross-account trust too broad 18; Dangling DNS record 8; Orphaned snapshots shared publicly 6. The top scores are addressed first.",
+    correct: [0,3], why: "Scores by likelihood × impact × asset weight, highest first: Unencrypted database snapshots 20; Cross-account trust too broad 18; Dangling DNS record 8; Orphaned snapshots shared publicly 6; Root account without MFA 2. The top two are Unencrypted database snapshots and Cross-account trust too broad.",
     hint: "Rank all five."
   },
   {
@@ -34886,7 +34886,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nAccess keys older than a year | 3 | 2 | 1\nAudit logging disabled in a region | 1 | 2 | 1\nOver-privileged function role | 1 | 5 | 1\nOrphaned snapshots shared publicly | 4 | 3 | 1\nCross-account trust too broad | 4 | 4 | 1",
     q: "Supplier review for the research team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Cross-account trust too broad","Access keys older than a year","Orphaned snapshots shared publicly","Over-privileged function role","Audit logging disabled in a region"],
-    correct: [0,2], why: "Scores by likelihood × impact × asset weight, highest first: Cross-account trust too broad 16; Orphaned snapshots shared publicly 12; Access keys older than a year 6; Over-privileged function role 5. The top scores are addressed first.",
+    correct: [0,2], why: "Scores by likelihood × impact × asset weight, highest first: Cross-account trust too broad 16; Orphaned snapshots shared publicly 12; Access keys older than a year 6; Over-privileged function role 5; Audit logging disabled in a region 2. The top two are Cross-account trust too broad and Orphaned snapshots shared publicly.",
     hint: "Rank all five."
   },
   {
@@ -34916,7 +34916,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nCross-account trust too broad | 1 | 2 | 3\nOver-privileged function role | 2 | 1 | 2\nDangling DNS record | 4 | 2 | 1\nAudit logging disabled in a region | 2 | 3 | 3",
     q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Over-privileged function role\" should be addressed before \"Cross-account trust too broad\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Audit logging disabled in a region 18; Dangling DNS record 8; Cross-account trust too broad 6; Over-privileged function role 4. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Audit logging disabled in a region 18; Dangling DNS record 8; Cross-account trust too broad 6; Over-privileged function role 4. So Over-privileged function role does not come before Cross-account trust too broad.",
     hint: "Compare the two scores."
   },
   {
@@ -34932,7 +34932,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nManagement port open to the internet | 2 | 2 | 3\nAudit logging disabled in a region | 4 | 5 | 3\nCross-account trust too broad | 1 | 3 | 3\nOver-privileged function role | 1 | 3 | 2",
     q: "Board briefing for the marketing team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Cross-account trust too broad","Management port open to the internet","Over-privileged function role","Audit logging disabled in a region"],
-    correct: 3, why: "Audit logging disabled in a region ranks first with 60 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact × asset weight, highest first: Audit logging disabled in a region 60; Management port open to the internet 12; Cross-account trust too broad 9; Over-privileged function role 6. Audit logging disabled in a region comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -34968,7 +34968,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4807, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Tabletop exercise for the engineering team. Which TWO of these calculations are correct?",
     options: ["Backup every 6 h plus 5 min replication lag: worst-case loss = 5 minutes","Backup every 24 h plus 15 min replication lag: worst-case loss = 1,425 minutes","Backup every 12 h plus 5 min replication lag: worst-case loss = 5 minutes","Backup every 6 h plus 15 min replication lag: worst-case loss = 375 minutes","Backup every 24 h plus 30 min replication lag: worst-case loss = 1,470 minutes"],
-    correct: [3,4], why: "6×60 + 15 = 375 minutes. Remember: recompute each one.",
+    correct: [3,4], why: "The two correct statements check out: 6×60 + 15 = 375 minutes; 24×60 + 30 = 1,470 minutes. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -34984,7 +34984,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nAudit logging disabled in a region | 4 | 3 | 25%\nBackups in the production account | 2 | 5 | 90%\nUnencrypted database snapshots | 4 | 4 | 90%\nAccess keys older than a year | 5 | 5 | 75%\nCross-account trust too broad | 4 | 3 | 50%",
     q: "Onboarding check for the product team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Cross-account trust too broad","Audit logging disabled in a region","Unencrypted database snapshots","Access keys older than a year","Backups in the production account"],
-    correct: [1,3], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Audit logging disabled in a region 9; Access keys older than a year 6.25; Cross-account trust too broad 6; Unencrypted database snapshots 1.6. The top scores are addressed first.",
+    correct: [1,3], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Audit logging disabled in a region 9; Access keys older than a year 6.25; Cross-account trust too broad 6; Unencrypted database snapshots 1.6; Backups in the production account 1. The top two are Audit logging disabled in a region and Access keys older than a year.",
     hint: "Rank all five."
   },
   {
@@ -34999,7 +34999,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4811, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Compliance sweep for the product team. Which TWO of these calculations are correct?",
     options: ["2 zones at 99.9% each: combined = 99.9999%","2 zones at 99.5% each: combined = 99.9975%","3 zones at 99.0% each: combined = 97.0000%","3 zones at 99.5% each: combined = 99.5000%","2 zones at 99.0% each: combined = 100.0000%"],
-    correct: [0,1], why: "1−(1−0.999)^2 = 99.9999% and 1−(1−0.995)^2 = 99.9975%. Remember: recompute each one.",
+    correct: [0,1], why: "The two correct statements check out: 1 − (1 − 0.999)^2 = 99.9999%; 1 − (1 − 0.995)^2 = 99.9975%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35080,7 +35080,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nUnencrypted database snapshots | 4 | 2 | 90%\nCross-account trust too broad | 5 | 2 | 25%\nNo guardrail on public IP assignment | 4 | 3 | 0%\nAudit logging disabled in a region | 2 | 4 | 90%\nPublic storage bucket with customer data | 3 | 3 | 25%",
     q: "Maintenance window for the sales team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["Audit logging disabled in a region","Cross-account trust too broad","Public storage bucket with customer data","Unencrypted database snapshots","No guardrail on public IP assignment"],
-    correct: [1,4], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: No guardrail on public IP assignment 12; Cross-account trust too broad 7.5; Public storage bucket with customer data 6.75; Unencrypted database snapshots 0.8. The top scores are addressed first.",
+    correct: [1,4], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: No guardrail on public IP assignment 12; Cross-account trust too broad 7.5; Public storage bucket with customer data 6.75; Unencrypted database snapshots 0.8; Audit logging disabled in a region 0.8. The top two are No guardrail on public IP assignment and Cross-account trust too broad.",
     hint: "Rank all five."
   },
   {
@@ -35102,7 +35102,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4825, rank: 3, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Maintenance window for the support team. Which TWO of these calculations are correct?",
     options: ["2 zones at 98.0% each: combined = 99.9600%","2 zones at 99.9% each: combined = 100.0000%","2 zones at 99.0% each: combined = 99.9900%","2 zones at 99.5% each: combined = 100.0000%","3 zones at 99.0% each: combined = 97.0000%"],
-    correct: [0,2], why: "1−(1−0.98)^2 = 99.9600% and 1−(1−0.99)^2 = 99.9900%. Remember: recompute each one.",
+    correct: [0,2], why: "The two correct statements check out: 1 − (1 − 0.98)^2 = 99.9600%; 1 − (1 − 0.99)^2 = 99.9900%. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35110,7 +35110,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nBackups in the production account | 3 | 2 | 90%\nOrphaned snapshots shared publicly | 2 | 3 | 90%\nNo guardrail on public IP assignment | 3 | 3 | 25%\nOver-privileged function role | 2 | 5 | 50%",
     q: "Maintenance window for the training team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["No guardrail on public IP assignment","Over-privileged function role","Backups in the production account","Orphaned snapshots shared publicly"],
-    correct: 0, why: "No guardrail on public IP assignment ranks first with 6.75 under the rule.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: No guardrail on public IP assignment 6.75; Over-privileged function role 5; Backups in the production account 0.6; Orphaned snapshots shared publicly 0.6. No guardrail on public IP assignment comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35126,7 +35126,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nDangling DNS record | 5 | 3 | 0%\nUnencrypted database snapshots | 5 | 4 | 75%\nManagement port open to the internet | 2 | 2 | 50%\nOver-privileged function role | 4 | 4 | 75%",
     q: "Quarterly review for the claims team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Unencrypted database snapshots","Dangling DNS record","Over-privileged function role","Management port open to the internet"],
-    correct: 1, why: "Dangling DNS record ranks first with 15 under the rule.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Dangling DNS record 15; Unencrypted database snapshots 5; Over-privileged function role 4; Management port open to the internet 2. Dangling DNS record comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35171,7 +35171,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nBackups in the production account | 10% | $400,000 | $40,000\nManagement port open to the internet | 5% | $800,000 | $150,000\nPublic storage bucket with customer data | 2% | $400,000 | $20,000\nCross-account trust too broad | 5% | $400,000 | $80,000\nOrphaned snapshots shared publicly | 10% | $100,000 | $20,000",
     q: "Compliance sweep for the training team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Backups in the production account","Management port open to the internet","Public storage bucket with customer data","Cross-account trust too broad","Orphaned snapshots shared publicly"],
-    correct: [0,4], why: "Scores by probability × loss ÷ fix cost, highest first: Backups in the production account 1; Orphaned snapshots shared publicly 0.5; Public storage bucket with customer data 0.4; Management port open to the internet 0.27. The top scores are addressed first.",
+    correct: [0,4], why: "Scores by probability × loss ÷ fix cost, highest first: Backups in the production account 1; Orphaned snapshots shared publicly 0.5; Public storage bucket with customer data 0.4; Management port open to the internet 0.27; Cross-account trust too broad 0.25. The top two are Backups in the production account and Orphaned snapshots shared publicly.",
     hint: "Rank all five."
   },
   {
@@ -35207,7 +35207,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4839, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Annual audit for the treasury team. Which TWO of these calculations are correct?",
     options: ["$9,000 upfront + $700/mo vs $900/mo: break-even = 12.9 months","$12,000 upfront + $600/mo vs $1,200/mo: break-even = 6.7 months","$9,000 upfront + $500/mo vs $900/mo: break-even = 22.5 months","$12,000 upfront + $500/mo vs $1,000/mo: break-even = 12.0 months","$12,000 upfront + $700/mo vs $1,000/mo: break-even = 40.0 months"],
-    correct: [2,4], why: "$9,000 ÷ ($900−$500) = 22.5. Remember: recompute each one.",
+    correct: [2,4], why: "The two correct statements check out: $9,000 ÷ ($900 − $500) = 22.5 months; $12,000 ÷ ($1,000 − $700) = 40.0 months. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35243,7 +35243,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4844, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Onboarding check for the logistics team. Which TWO of these calculations are correct?",
     options: ["$9,000 upfront + $600/mo vs $1,000/mo: break-even = 22.5 months","$12,000 upfront + $700/mo vs $1,200/mo: break-even = 10.6 months","$12,000 upfront + $600/mo vs $1,200/mo: break-even = 10.5 months","$6,000 upfront + $600/mo vs $900/mo: break-even = 10.0 months","$12,000 upfront + $500/mo vs $1,000/mo: break-even = 24.0 months"],
-    correct: [0,4], why: "$12,000 ÷ ($1,000−$500) = 24.0. Remember: recompute each one.",
+    correct: [0,4], why: "The two correct statements check out: $9,000 ÷ ($1,000 − $600) = 22.5 months; $12,000 ÷ ($1,000 − $500) = 24.0 months. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35282,7 +35282,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nManagement port open to the internet | 2% | $800,000 | $80,000\nCross-account trust too broad | 20% | $100,000 | $150,000\nPublic storage bucket with customer data | 10% | $400,000 | $20,000\nUnencrypted database snapshots | 10% | $1,500,000 | $40,000",
     q: "Supplier review for the legal team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Management port open to the internet","Cross-account trust too broad","Public storage bucket with customer data","Unencrypted database snapshots"],
-    correct: 3, why: "Unencrypted database snapshots ranks first with 3.75 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: Unencrypted database snapshots 3.75; Public storage bucket with customer data 2; Management port open to the internet 0.2; Cross-account trust too broad 0.13. Unencrypted database snapshots comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35297,7 +35297,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nOrphaned snapshots shared publicly | 2% | $200,000 | $150,000\nDangling DNS record | 10% | $200,000 | $20,000\nNo guardrail on public IP assignment | 5% | $400,000 | $40,000\nManagement port open to the internet | 20% | $200,000 | $150,000\nUnencrypted database snapshots | 30% | $200,000 | $20,000",
     q: "Supplier review for the logistics team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Management port open to the internet","Unencrypted database snapshots","Dangling DNS record","Orphaned snapshots shared publicly","No guardrail on public IP assignment"],
-    correct: [1,2], why: "Scores by probability × loss ÷ fix cost, highest first: Unencrypted database snapshots 3; Dangling DNS record 1; No guardrail on public IP assignment 0.5; Management port open to the internet 0.27. The top scores are addressed first.",
+    correct: [1,2], why: "Scores by probability × loss ÷ fix cost, highest first: Unencrypted database snapshots 3; Dangling DNS record 1; No guardrail on public IP assignment 0.5; Management port open to the internet 0.27; Orphaned snapshots shared publicly 0.03. The top two are Unencrypted database snapshots and Dangling DNS record.",
     hint: "Rank all five."
   },
   {
@@ -35305,7 +35305,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nNo guardrail on public IP assignment | 10% | $200,000 | $20,000\nUnencrypted database snapshots | 20% | $400,000 | $40,000\nCross-account trust too broad | 5% | $200,000 | $40,000\nRoot account without MFA | 20% | $400,000 | $80,000",
     q: "Tabletop exercise for the product team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Root account without MFA","Cross-account trust too broad","Unencrypted database snapshots","No guardrail on public IP assignment"],
-    correct: 2, why: "Unencrypted database snapshots ranks first with 2 under the rule.",
+    correct: 2, why: "Scores by probability × loss ÷ fix cost, highest first: Unencrypted database snapshots 2; No guardrail on public IP assignment 1; Root account without MFA 1; Cross-account trust too broad 0.25. Unencrypted database snapshots comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35313,7 +35313,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCross-account trust too broad | 20% | $200,000 | $40,000\nOrphaned snapshots shared publicly | 20% | $400,000 | $300,000\nBackups in the production account | 2% | $1,500,000 | $40,000\nPublic storage bucket with customer data | 10% | $400,000 | $150,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Cross-account trust too broad\" should be addressed before \"Public storage bucket with customer data\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Cross-account trust too broad 1; Backups in the production account 0.75; Orphaned snapshots shared publicly 0.27; Public storage bucket with customer data 0.27. The top scores are addressed first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Cross-account trust too broad 1; Backups in the production account 0.75; Orphaned snapshots shared publicly 0.27; Public storage bucket with customer data 0.27. So Cross-account trust too broad comes before Public storage bucket with customer data.",
     hint: "Compare the two scores."
   },
   {
@@ -35327,7 +35327,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4855, rank: 4, role: "cloud-security", type: "multiple-select", topic: "Fact Check: Cloud Security", difficulty: "EXPERT",
     q: "Onboarding check for the audit team. Which TWO of these calculations are correct?",
     options: ["$6,000 upfront + $500/mo vs $900/mo: break-even = 7.2 months","$12,000 upfront + $700/mo vs $1,200/mo: break-even = 10.0 months","$9,000 upfront + $500/mo vs $900/mo: break-even = 10.6 months","$6,000 upfront + $700/mo vs $900/mo: break-even = 30.0 months","$6,000 upfront + $600/mo vs $900/mo: break-even = 20.0 months"],
-    correct: [3,4], why: "$6,000 ÷ ($900−$600) = 20.0. Remember: recompute each one.",
+    correct: [3,4], why: "The two correct statements check out: $6,000 ÷ ($900 − $700) = 30.0 months; $6,000 ÷ ($900 − $600) = 20.0 months. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35365,7 +35365,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nHash values not recorded at acquisition | 2 | 1\nNo write blockers in the field kit | 1 | 3\nEvidence room access log incomplete | 5 | 5\nUnsynchronised clocks on collection laptops | 3 | 3",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"No write blockers in the field kit\" should be addressed before \"Evidence room access log incomplete\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact, highest first: Evidence room access log incomplete 25; Unsynchronised clocks on collection laptops 9; No write blockers in the field kit 3; Hash values not recorded at acquisition 2. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Evidence room access log incomplete 25; Unsynchronised clocks on collection laptops 9; No write blockers in the field kit 3; Hash values not recorded at acquisition 2. So No write blockers in the field kit does not come before Evidence room access log incomplete.",
     hint: "Compare the two scores."
   },
   {
@@ -35381,7 +35381,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo write blockers in the field kit | 2 | 2\nImage storage unencrypted | 4 | 5\nCloud log retention too short | 3 | 2\nHash values not recorded at acquisition | 4 | 3",
     q: "Annual audit for the research team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Hash values not recorded at acquisition","No write blockers in the field kit","Cloud log retention too short","Image storage unencrypted"],
-    correct: 3, why: "Image storage unencrypted ranks first with 20 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact, highest first: Image storage unencrypted 20; Hash values not recorded at acquisition 12; Cloud log retention too short 6; No write blockers in the field kit 4. Image storage unencrypted comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35409,7 +35409,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 4866, rank: 0, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Digital Forensics", difficulty: "BEGINNER",
     q: "Quarterly review for the logistics team. Which TWO of these calculations are correct?",
     options: ["22:30 at UTC+2: UTC time = 21:30","22:30 at UTC+5: UTC time = 17:30","09:30 at UTC+9: UTC time = 23:30","14:30 at UTC-3: UTC time = 17:30","11:30 at UTC+5: UTC time = 07:30"],
-    correct: [1,3], why: "UTC = local − offset = 14−(-3) → 17:30. Remember: recompute each one.",
+    correct: [1,3], why: "The two correct statements check out: 22:30 − (+5 h) = 17:30 UTC; 14:30 − (-3 h) = 17:30 UTC. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35417,7 +35417,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo chain of custody for transfers | 2 | 4\nHash values not recorded at acquisition | 4 | 3\nCloud log retention too short | 2 | 2\nUnsynchronised clocks on collection laptops | 3 | 3\nPeer review skipped on reports | 3 | 2",
     q: "Pre-launch assessment for the support team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Which TWO risks should be addressed first?",
     options: ["No chain of custody for transfers","Unsynchronised clocks on collection laptops","Cloud log retention too short","Peer review skipped on reports","Hash values not recorded at acquisition"],
-    correct: [1,4], why: "Scores by likelihood × impact, highest first: Hash values not recorded at acquisition 12; Unsynchronised clocks on collection laptops 9; No chain of custody for transfers 8; Peer review skipped on reports 6. The top scores are addressed first.",
+    correct: [1,4], why: "Scores by likelihood × impact, highest first: Hash values not recorded at acquisition 12; Unsynchronised clocks on collection laptops 9; No chain of custody for transfers 8; Peer review skipped on reports 6; Cloud log retention too short 4. The top two are Hash values not recorded at acquisition and Unsynchronised clocks on collection laptops.",
     hint: "Rank all five."
   },
   {
@@ -35471,7 +35471,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nNo write blockers in the field kit | 3 | 4\nHash values not recorded at acquisition | 2 | 3\nNo legal hold procedure | 2 | 2\nEvidence room access log incomplete | 4 | 1",
     q: "Priority score = likelihood × impact (both 1–5). The highest score is addressed first. True or false: using the table, \"No legal hold procedure\" should be addressed before \"Hash values not recorded at acquisition\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact, highest first: No write blockers in the field kit 12; Hash values not recorded at acquisition 6; No legal hold procedure 4; Evidence room access log incomplete 4. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: No write blockers in the field kit 12; Hash values not recorded at acquisition 6; No legal hold procedure 4; Evidence room access log incomplete 4. So No legal hold procedure does not come before Hash values not recorded at acquisition.",
     hint: "Compare the two scores."
   },
   {
@@ -35530,7 +35530,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact\nEvidence room access log incomplete | 5 | 4\nHash values not recorded at acquisition | 2 | 1\nPeer review skipped on reports | 5 | 5\nUnsynchronised clocks on collection laptops | 3 | 3",
     q: "Maintenance window for the HR team. Priority score = likelihood × impact (both 1–5). The highest score is addressed first. Using the table, which risk should be addressed first?",
     options: ["Peer review skipped on reports","Unsynchronised clocks on collection laptops","Hash values not recorded at acquisition","Evidence room access log incomplete"],
-    correct: 0, why: "Peer review skipped on reports ranks first with 25 under the rule.",
+    correct: 0, why: "Scores by likelihood × impact, highest first: Peer review skipped on reports 25; Evidence room access log incomplete 20; Unsynchronised clocks on collection laptops 9; Hash values not recorded at acquisition 2. Peer review skipped on reports comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35581,8 +35581,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4889, rank: 1, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Digital Forensics", difficulty: "INTERMEDIATE",
     q: "Board briefing for the data team. Which TWO of these calculations are correct?",
-    options: ["1,000 GB at 120 MB/s: hours = 8.3 hours","1,000 GB at 200 MB/s: hours = 1.4 hours","500 GB at 80 MB/s: hours = 6250.0 hours","500 GB at 200 MB/s: hours = 0.7 hours","500 GB at 120 MB/s: hours = 0.1 hours"],
-    correct: [1,3], why: "500,000/200 = 2,500 s = 0.7 h. Remember: recompute each one.",
+    options: ["1,000 GB at 120 MB/s: hours = 8.3 hours","1,000 GB at 200 MB/s: hours = 1.4 hours","500 GB at 80 MB/s: hours = 6.3 hours","500 GB at 200 MB/s: hours = 0.7 hours","500 GB at 120 MB/s: hours = 0.1 hours"],
+    correct: [1,3], why: "The two correct statements check out: 1,000,000/200 = 5,000 s = 1.4 h; 500,000/200 = 2,500 s = 0.7 h. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35650,7 +35650,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nUnsynchronised clocks on collection laptops | 5 | 1 | No\nTool versions not validated | 4 | 5 | Yes\nImage storage unencrypted | 1 | 2 | Yes\nNo legal hold procedure | 4 | 4 | No\nNo write blockers in the field kit | 4 | 2 | Yes",
     q: "Post-incident review for the facilities team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Which TWO risks should be addressed first?",
     options: ["Tool versions not validated","No write blockers in the field kit","Image storage unencrypted","No legal hold procedure","Unsynchronised clocks on collection laptops"],
-    correct: [0,1], why: "Top two are 20 (exploited) and 8 (exploited).",
+    correct: [0,1], why: "Exploited risks come first, then likelihood × impact: Tool versions not validated 20 (exploited); No write blockers in the field kit 8 (exploited); Image storage unencrypted 2 (exploited); No legal hold procedure 16; Unsynchronised clocks on collection laptops 5. The top two are Tool versions not validated and No write blockers in the field kit.",
     hint: "Rank all five."
   },
   {
@@ -35673,7 +35673,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo write blockers in the field kit | 5 | 4 | No\nCloud log retention too short | 3 | 5 | Yes\nRetention schedule for cases missing | 1 | 1 | No\nMobile devices not isolated on seizure | 3 | 3 | No",
     q: "Post-incident review for the HR team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Cloud log retention too short","No write blockers in the field kit","Retention schedule for cases missing","Mobile devices not isolated on seizure"],
-    correct: 0, why: "Cloud log retention too short ranks first with 15 (exploited) under the rule.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Cloud log retention too short 15 (exploited); No write blockers in the field kit 20; Mobile devices not isolated on seizure 9; Retention schedule for cases missing 1. Cloud log retention too short comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35704,7 +35704,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nNo legal hold procedure | 4 | 5 | Yes\nUnsynchronised clocks on collection laptops | 5 | 3 | No\nImage storage unencrypted | 3 | 4 | No\nTool versions not validated | 2 | 1 | No",
     q: "Onboarding check for the treasury team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Image storage unencrypted","No legal hold procedure","Unsynchronised clocks on collection laptops","Tool versions not validated"],
-    correct: 1, why: "No legal hold procedure ranks first with 20 (exploited) under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: No legal hold procedure 20 (exploited); Unsynchronised clocks on collection laptops 15; Image storage unencrypted 12; Tool versions not validated 2. No legal hold procedure comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35734,7 +35734,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nTool versions not validated | 1 | 5 | No\nEvidence room access log incomplete | 3 | 4 | Yes\nMobile devices not isolated on seizure | 4 | 3 | No\nPeer review skipped on reports | 1 | 4 | Yes",
     q: "Onboarding check for the support team. Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. Using the table, which risk should be addressed first?",
     options: ["Peer review skipped on reports","Evidence room access log incomplete","Tool versions not validated","Mobile devices not isolated on seizure"],
-    correct: 1, why: "Evidence room access log incomplete ranks first with 12 (exploited) under the rule.",
+    correct: 1, why: "Exploited risks come first, then likelihood × impact: Evidence room access log incomplete 12 (exploited); Peer review skipped on reports 4 (exploited); Mobile devices not isolated on seizure 12; Tool versions not validated 5. Evidence room access log incomplete comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35757,7 +35757,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Exploited now\nCloud log retention too short | 4 | 1 | No\nRetention schedule for cases missing | 4 | 2 | Yes\nMobile devices not isolated on seizure | 1 | 3 | No\nHash values not recorded at acquisition | 3 | 4 | Yes",
     q: "Risks already being exploited in the wild come first. Within each group, a higher likelihood × impact (1–5 each) comes first. True or false: using the table, \"Cloud log retention too short\" should be addressed before \"Retention schedule for cases missing\".",
     options: ["False","True"],
-    correct: 0, why: "8 (exploited) versus 4: the higher goes first.",
+    correct: 0, why: "Exploited risks come first, then likelihood × impact: Hash values not recorded at acquisition 12 (exploited); Retention schedule for cases missing 8 (exploited); Cloud log retention too short 4; Mobile devices not isolated on seizure 3. Retention schedule for cases missing is exploited now, so it comes first whatever the scores.",
     hint: "Compare the two scores."
   },
   {
@@ -35832,7 +35832,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nRetention schedule for cases missing | 2 | 5 | 3\nImage storage unencrypted | 1 | 2 | 3\nNo legal hold procedure | 4 | 3 | 1\nPeer review skipped on reports | 3 | 1 | 1\nEvidence room access log incomplete | 3 | 2 | 3",
     q: "Supplier review for the procurement team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Which TWO risks should be addressed first?",
     options: ["Retention schedule for cases missing","No legal hold procedure","Image storage unencrypted","Peer review skipped on reports","Evidence room access log incomplete"],
-    correct: [0,4], why: "Scores by likelihood × impact × asset weight, highest first: Retention schedule for cases missing 30; Evidence room access log incomplete 18; No legal hold procedure 12; Image storage unencrypted 6. The top scores are addressed first.",
+    correct: [0,4], why: "Scores by likelihood × impact × asset weight, highest first: Retention schedule for cases missing 30; Evidence room access log incomplete 18; No legal hold procedure 12; Image storage unencrypted 6; Peer review skipped on reports 3. The top two are Retention schedule for cases missing and Evidence room access log incomplete.",
     hint: "Rank all five."
   },
   {
@@ -35855,7 +35855,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nNo chain of custody for transfers | 2 | 1 | 1\nTool versions not validated | 3 | 2 | 3\nUnsynchronised clocks on collection laptops | 2 | 5 | 3\nEvidence room access log incomplete | 4 | 3 | 2",
     q: "Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). True or false: using the table, \"Tool versions not validated\" should be addressed before \"Evidence room access log incomplete\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Unsynchronised clocks on collection laptops 30; Evidence room access log incomplete 24; Tool versions not validated 18; No chain of custody for transfers 2. The top scores are addressed first.",
+    correct: 0, why: "Scores by likelihood × impact × asset weight, highest first: Unsynchronised clocks on collection laptops 30; Evidence room access log incomplete 24; Tool versions not validated 18; No chain of custody for transfers 2. So Tool versions not validated does not come before Evidence room access log incomplete.",
     hint: "Compare the two scores."
   },
   {
@@ -35868,7 +35868,7 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4927, rank: 2, role: "digital-forensics", topic: "Fact Check: Digital Forensics", difficulty: "ADVANCED",
     q: "A drive of 1,000 GB is imaged at a steady 80 MB/s (1 GB = 1,000 MB). About how many hours will acquisition take?",
-    options: ["12500.0 hours","12.5 hours","3.5 hours","208.3 hours"],
+    options: ["34.7 hours","12.5 hours","3.5 hours","208.3 hours"],
     correct: 2, why: "1,000,000/80 = 12,500 s = 3.5 h. Remember: convert seconds to hours.",
     hint: "Convert seconds to hours."
   },
@@ -35904,8 +35904,8 @@ window.CYBERQUIZ_QUESTIONS = [
   {
     id: 4932, rank: 2, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Digital Forensics", difficulty: "ADVANCED",
     q: "Quarterly review for the engineering team. Which TWO of these calculations are correct?",
-    options: ["500 GB at 200 MB/s: hours = 2500.0 hours","2,000 GB at 160 MB/s: hours = 3.5 hours","1,000 GB at 120 MB/s: hours = 2.3 hours","4,000 GB at 80 MB/s: hours = 833.3 hours","4,000 GB at 160 MB/s: hours = 25000.0 hours"],
-    correct: [1,2], why: "2,000,000/160 = 12,500 s = 3.5 h. Remember: recompute each one.",
+    options: ["500 GB at 200 MB/s: hours = 2.5 hours","2,000 GB at 160 MB/s: hours = 3.5 hours","1,000 GB at 120 MB/s: hours = 2.3 hours","4,000 GB at 80 MB/s: hours = 833.3 hours","4,000 GB at 160 MB/s: hours = 25.0 hours"],
+    correct: [1,2], why: "The two correct statements check out: 2,000,000/160 = 12,500 s = 3.5 h; 1,000,000/120 = 8,333 s = 2.3 h. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   },
   {
@@ -35921,7 +35921,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nTool versions not validated | 2 | 1 | 1\nPeer review skipped on reports | 1 | 1 | 3\nRetention schedule for cases missing | 3 | 1 | 3\nMobile devices not isolated on seizure | 5 | 4 | 2",
     q: "Onboarding check for the marketing team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Retention schedule for cases missing","Peer review skipped on reports","Tool versions not validated","Mobile devices not isolated on seizure"],
-    correct: 3, why: "Mobile devices not isolated on seizure ranks first with 40 under the rule.",
+    correct: 3, why: "Scores by likelihood × impact × asset weight, highest first: Mobile devices not isolated on seizure 40; Retention schedule for cases missing 9; Peer review skipped on reports 3; Tool versions not validated 2. Mobile devices not isolated on seizure comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -35973,7 +35973,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Asset weight\nRetention schedule for cases missing | 5 | 2 | 2\nNo chain of custody for transfers | 1 | 4 | 1\nCloud log retention too short | 1 | 2 | 1\nMobile devices not isolated on seizure | 4 | 2 | 1",
     q: "Post-incident review for the claims team. Priority = likelihood × impact × asset weight. Likelihood and impact run 1–5; asset weight is 1 (low) to 3 (critical). Using the table, which risk should be addressed first?",
     options: ["Mobile devices not isolated on seizure","Retention schedule for cases missing","Cloud log retention too short","No chain of custody for transfers"],
-    correct: 1, why: "Retention schedule for cases missing ranks first with 20 under the rule.",
+    correct: 1, why: "Scores by likelihood × impact × asset weight, highest first: Retention schedule for cases missing 20; Mobile devices not isolated on seizure 8; No chain of custody for transfers 4; Cloud log retention too short 2. Retention schedule for cases missing comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -36041,7 +36041,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nImage storage unencrypted | 5 | 3 | 90%\nPeer review skipped on reports | 2 | 5 | 75%\nTool versions not validated | 5 | 4 | 25%\nNo write blockers in the field kit | 2 | 5 | 25%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"Peer review skipped on reports\" should be addressed before \"Tool versions not validated\".",
     options: ["False","True"],
-    correct: 0, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Tool versions not validated 15; No write blockers in the field kit 7.5; Peer review skipped on reports 2.5; Image storage unencrypted 1.5. The top scores are addressed first.",
+    correct: 0, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Tool versions not validated 15; No write blockers in the field kit 7.5; Peer review skipped on reports 2.5; Image storage unencrypted 1.5. So Peer review skipped on reports does not come before Tool versions not validated.",
     hint: "Compare the two scores."
   },
   {
@@ -36078,7 +36078,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nCloud log retention too short | 3 | 4 | 50%\nMobile devices not isolated on seizure | 2 | 2 | 75%\nNo legal hold procedure | 3 | 2 | 75%\nHash values not recorded at acquisition | 2 | 3 | 90%",
     q: "Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. True or false: using the table, \"No legal hold procedure\" should be addressed before \"Hash values not recorded at acquisition\".",
     options: ["False","True"],
-    correct: 1, why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Cloud log retention too short 6; No legal hold procedure 1.5; Mobile devices not isolated on seizure 1; Hash values not recorded at acquisition 0.6. The top scores are addressed first.",
+    correct: 1, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Cloud log retention too short 6; No legal hold procedure 1.5; Mobile devices not isolated on seizure 1; Hash values not recorded at acquisition 0.6. So No legal hold procedure comes before Hash values not recorded at acquisition.",
     hint: "Compare the two scores."
   },
   {
@@ -36136,12 +36136,12 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nTool versions not validated | 4 | 3 | 90%\nRetention schedule for cases missing | 2 | 4 | 0%\nNo legal hold procedure | 2 | 5 | 50%\nEvidence room access log incomplete | 3 | 3 | 50%\nNo chain of custody for transfers | 4 | 3 | 75%",
     q: "Board briefing for the legal team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Which TWO risks should be addressed first?",
     options: ["No legal hold procedure","No chain of custody for transfers","Retention schedule for cases missing","Evidence room access log incomplete","Tool versions not validated"],
-    correct: [0,2], why: "Scores by likelihood × impact × (1 − control effectiveness), highest first: Retention schedule for cases missing 8; No legal hold procedure 5; Evidence room access log incomplete 4.5; No chain of custody for transfers 3. The top scores are addressed first.",
+    correct: [0,2], why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Retention schedule for cases missing 8; No legal hold procedure 5; Evidence room access log incomplete 4.5; No chain of custody for transfers 3; Tool versions not validated 1.2. The top two are Retention schedule for cases missing and No legal hold procedure.",
     hint: "Rank all five."
   },
   {
     id: 4964, rank: 3, role: "digital-forensics", type: "true-false", topic: "Fact Check: Digital Forensics", difficulty: "EXPERT",
-    q: "True or false: 10×1000 GB at 1.5:1 plus 20%: TB = 8.00 TB.",
+    q: "True or false: 10×1,000 GB at 1.5:1 plus 20%: TB = 8.00 TB.",
     options: ["False","True"],
     correct: 1, why: "10,000/1.5×1.2 = 8,000 GB. Remember: compress, then add overhead.",
     hint: "Compress, then add overhead."
@@ -36167,7 +36167,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nMobile devices not isolated on seizure | 2 | 4 | 0%\nNo write blockers in the field kit | 3 | 4 | 0%\nCloud log retention too short | 5 | 3 | 0%\nUnsynchronised clocks on collection laptops | 5 | 2 | 75%",
     q: "Tabletop exercise for the operations team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Mobile devices not isolated on seizure","No write blockers in the field kit","Unsynchronised clocks on collection laptops","Cloud log retention too short"],
-    correct: 3, why: "Cloud log retention too short ranks first with 15 under the rule.",
+    correct: 3, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Cloud log retention too short 15; No write blockers in the field kit 12; Mobile devices not isolated on seizure 8; Unsynchronised clocks on collection laptops 2.5. Cloud log retention too short comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -36204,7 +36204,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Likelihood | Impact | Control effectiveness\nImage storage unencrypted | 4 | 4 | 50%\nNo write blockers in the field kit | 2 | 3 | 0%\nTool versions not validated | 3 | 4 | 50%\nEvidence room access log incomplete | 3 | 4 | 50%",
     q: "Maintenance window for the logistics team. Residual score = likelihood × impact × (1 − control effectiveness). Likelihood and impact run 1–5. The highest residual score comes first. Using the table, which risk should be addressed first?",
     options: ["Evidence room access log incomplete","Tool versions not validated","Image storage unencrypted","No write blockers in the field kit"],
-    correct: 2, why: "Image storage unencrypted ranks first with 8 under the rule.",
+    correct: 2, why: "Residual scores by likelihood × impact × (1 − control effectiveness), highest first: Image storage unencrypted 8; No write blockers in the field kit 6; Tool versions not validated 6; Evidence room access log incomplete 6. Image storage unencrypted comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -36212,7 +36212,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nCloud log retention too short | 5% | $200,000 | $150,000\nRetention schedule for cases missing | 30% | $100,000 | $150,000\nEvidence room access log incomplete | 2% | $400,000 | $300,000\nTool versions not validated | 5% | $800,000 | $300,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Cloud log retention too short\" should be addressed before \"Evidence room access log incomplete\".",
     options: ["False","True"],
-    correct: 1, why: "0.027 versus 0.067: the higher goes first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: Retention schedule for cases missing 0.2; Tool versions not validated 0.13; Cloud log retention too short 0.07; Evidence room access log incomplete 0.03. So Cloud log retention too short comes before Evidence room access log incomplete.",
     hint: "Compare the two scores."
   },
   {
@@ -36293,7 +36293,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nRetention schedule for cases missing | 2% | $200,000 | $20,000\nUnsynchronised clocks on collection laptops | 10% | $100,000 | $150,000\nEvidence room access log incomplete | 2% | $100,000 | $80,000\nNo legal hold procedure | 5% | $100,000 | $40,000\nCloud log retention too short | 5% | $1,500,000 | $40,000",
     q: "Quarterly review for the data team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Which TWO risks should be addressed first?",
     options: ["Retention schedule for cases missing","Cloud log retention too short","No legal hold procedure","Unsynchronised clocks on collection laptops","Evidence room access log incomplete"],
-    correct: [0,1], why: "Scores by probability × loss ÷ fix cost, highest first: Cloud log retention too short 1.88; Retention schedule for cases missing 0.2; No legal hold procedure 0.13; Unsynchronised clocks on collection laptops 0.07. The top scores are addressed first.",
+    correct: [0,1], why: "Scores by probability × loss ÷ fix cost, highest first: Cloud log retention too short 1.88; Retention schedule for cases missing 0.2; No legal hold procedure 0.12; Unsynchronised clocks on collection laptops 0.07; Evidence room access log incomplete 0.03. The top two are Cloud log retention too short and Retention schedule for cases missing.",
     hint: "Rank all five."
   },
   {
@@ -36339,7 +36339,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nEvidence room access log incomplete | 5% | $200,000 | $80,000\nHash values not recorded at acquisition | 30% | $800,000 | $40,000\nPeer review skipped on reports | 5% | $400,000 | $150,000\nNo write blockers in the field kit | 5% | $400,000 | $80,000",
     q: "Annual audit for the training team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Evidence room access log incomplete","No write blockers in the field kit","Peer review skipped on reports","Hash values not recorded at acquisition"],
-    correct: 3, why: "Hash values not recorded at acquisition ranks first with 6 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: Hash values not recorded at acquisition 6; No write blockers in the field kit 0.25; Peer review skipped on reports 0.13; Evidence room access log incomplete 0.12. Hash values not recorded at acquisition comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -36347,7 +36347,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nUnsynchronised clocks on collection laptops | 2% | $200,000 | $20,000\nNo chain of custody for transfers | 5% | $100,000 | $300,000\nNo write blockers in the field kit | 5% | $400,000 | $20,000\nRetention schedule for cases missing | 2% | $100,000 | $20,000",
     q: "To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. True or false: using the table, \"Retention schedule for cases missing\" should be addressed before \"No chain of custody for transfers\".",
     options: ["False","True"],
-    correct: 1, why: "0.1 versus 0.017: the higher goes first.",
+    correct: 1, why: "Scores by probability × loss ÷ fix cost, highest first: No write blockers in the field kit 1; Unsynchronised clocks on collection laptops 0.2; Retention schedule for cases missing 0.1; No chain of custody for transfers 0.02. So Retention schedule for cases missing comes before No chain of custody for transfers.",
     hint: "Compare the two scores."
   },
   {
@@ -36399,7 +36399,7 @@ window.CYBERQUIZ_QUESTIONS = [
     exhibit: "Risk | Annual probability | Loss if it occurs | Fix cost\nRetention schedule for cases missing | 2% | $100,000 | $150,000\nMobile devices not isolated on seizure | 20% | $400,000 | $20,000\nNo write blockers in the field kit | 30% | $400,000 | $80,000\nEvidence room access log incomplete | 5% | $800,000 | $80,000",
     q: "Planning workshop for the engineering team. To get the most loss reduction for the effort, address first the risk with the highest expected annual loss (probability × loss) per dollar of fix cost. Using the table, which risk should be addressed first?",
     options: ["Retention schedule for cases missing","No write blockers in the field kit","Evidence room access log incomplete","Mobile devices not isolated on seizure"],
-    correct: 3, why: "Mobile devices not isolated on seizure ranks first with 4 under the rule.",
+    correct: 3, why: "Scores by probability × loss ÷ fix cost, highest first: Mobile devices not isolated on seizure 4; No write blockers in the field kit 1.5; Evidence room access log incomplete 0.5; Retention schedule for cases missing 0.01. Mobile devices not isolated on seizure comes first.",
     hint: "Apply the stated rule."
   },
   {
@@ -36413,7 +36413,7 @@ window.CYBERQUIZ_QUESTIONS = [
     id: 5000, rank: 4, role: "digital-forensics", type: "multiple-select", topic: "Fact Check: Digital Forensics", difficulty: "EXPERT",
     q: "Tabletop exercise for the HR team. Which TWO of these calculations are correct?",
     options: ["2M docs, 35% duplicates, 40,000/day: review days = 32,500.0 days","2M docs, 35% duplicates, 60,000/day: review days = 21.7 days","2M docs, 30% duplicates, 50,000/day: review days = 12.0 days","2M docs, 35% duplicates, 50,000/day: review days = 260.0 days","5M docs, 35% duplicates, 50,000/day: review days = 65.0 days"],
-    correct: [1,4], why: "2,000,000×0.65 = 1,300,000; ÷60,000 = 21.7. Remember: recompute each one.",
+    correct: [1,4], why: "The two correct statements check out: 1,300,000 ÷ 60,000 = 21.7 days; 3,250,000 ÷ 50,000 = 65.0 days. The other three do not match their inputs. Remember: recompute each one.",
     hint: "Recompute each one."
   }
 ];
