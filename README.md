@@ -1172,7 +1172,7 @@ Game rules, scores, search results and saved data are unchanged. To return to th
 
 ## Design Switch (Modern / Classic)
 
-Visitors can switch between the modern design and the original (classic) design with the **New design** toggle switch (on = new design, off = original design). The switch is always in the **Theme** menu; on wide screens (1280 px and up, outside Terminal Mode) it is also shown directly in the navigation bar. The choice is remembered in the browser (`localStorage` key `siteDesign`) and the page reloads in the chosen design.
+Visitors can switch between the modern design and the original (classic) design with the **New design** toggle switch (on = new design, off = original design). The switch is always in the **Theme** menu; the choice is remembered in the browser (`localStorage` key `siteDesign`) and the page reloads in the chosen design.
 
 - The switches live in `components/nav.html` (buttons with `role="switch"` and the class `js-design-toggle`). Its styles are in a small `<style>` block in the `<head>` of `index.html`, so it looks right in both designs.
 - A small script in the `<head>` of `index.html` switches off `css/modern.css` and `css/terminal-modern.css` before the first paint when the classic design is chosen.
