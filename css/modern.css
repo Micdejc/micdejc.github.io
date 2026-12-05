@@ -639,7 +639,7 @@ body:not(.terminal-mode) .load-more-btn:hover {
    ============================ */
 
 body:not(.terminal-mode) section {
-    padding: clamp(44px, 5vw, 76px) 0;
+    /*padding: clamp(44px, 5vw, 76px) 0;*/
     scroll-margin-top: 90px;
 }
 
