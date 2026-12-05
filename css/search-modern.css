@@ -113,7 +113,7 @@ body.dark .site-search-overlay .site-search-dialog {
     font-family: var(--sp-mono);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.10em;
     text-transform: uppercase;
     color: var(--primary);
 }
