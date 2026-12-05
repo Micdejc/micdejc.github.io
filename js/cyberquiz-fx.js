@@ -234,6 +234,7 @@
         if (!modal || !dialog) return;
 
         root.classList.add("cq-fx");
+        watchOverlays();
 
         fxLayer = el("div", "cq-fx-layer");
         fxLayer.setAttribute("aria-hidden", "true");
@@ -438,9 +439,28 @@
 
     const AGENT_TIME = 9000; // ms before the welcome closes by itself
 
+    // While an overlay is up, a class on the modal pauses the animations behind it
+    // (one class change instead of a live :has() check on every frame).
+    function watchOverlays() {
+        if (!modal || modal._cqOverlayWatch) return;
+        modal._cqOverlayWatch = new MutationObserver(() => {
+            const up = !!modal.querySelector(":scope > .cq-overlay");
+            modal.classList.toggle("cq-overlay-up", up);
+            document.body.classList.toggle("cq-overlay-up", up);
+        });
+        modal._cqOverlayWatch.observe(modal, { childList: true });
+    }
+
+    // Portraits are fetched and decoded ahead of time, so no decode pause lands mid-animation.
+    const agentCache = {};
+
     function preloadAgent(role) {
         const src = AGENT_IMAGES[role];
-        if (src) new Image().src = src;
+        if (!src || agentCache[role]) return;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+        agentCache[role] = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
     }
 
     function agentWelcome(role, optionText, descriptionNode) {
@@ -538,7 +558,7 @@
             Sound.levelUp();
             const stage = overlay.querySelector(".cq-agent-stage") || card;
             const c = centerOf(stage);
-            burst(c.x, c.y, { count: 26, colors: [tok("--primary"), tok("--accent"), tok("--cq-gold")], spread: 180 });
+            burst(c.x, c.y, { count: 14, colors: [tok("--primary"), tok("--accent"), tok("--cq-gold")], spread: 170 });
         }, 450);
     }
 
@@ -778,6 +798,9 @@
                 bestStreakThisRun: 0
             };
             lastStreak = 0;
+
+            // Ready the player's portrait in case this mission ends in a rank-up.
+            preloadAgent(d.role || currentRole());
 
             buildHud();
             buildSegments(d.total, d.startIndex || 0);
@@ -1108,7 +1131,7 @@
             const emblem = overlay.querySelector(".cq-rankup-emblem");
             if (emblem) {
                 const c = centerOf(emblem);
-                burst(c.x, c.y, { count: 40, colors: colours, spread: 240 });
+                burst(c.x, c.y, { count: 20, colors: colours, spread: 220 });
             }
         }, heroSrc ? 1150 : 500);
 
@@ -1117,8 +1140,8 @@
                 const stage = overlay.querySelector(".cq-rankup-stage");
                 if (!stage) return;
                 const r = stage.getBoundingClientRect();
-                burst(r.left + r.width * 0.3, r.top + r.height * 0.35, { count: 18, colors: colours, spread: 160 });
-                burst(r.left + r.width * 0.7, r.top + r.height * 0.35, { count: 18, colors: colours, spread: 160 });
+                burst(r.left + r.width * 0.3, r.top + r.height * 0.35, { count: 10, colors: colours, spread: 150 });
+                burst(r.left + r.width * 0.7, r.top + r.height * 0.35, { count: 10, colors: colours, spread: 150 });
             }, 600);
         }
 
