@@ -2256,9 +2256,27 @@ export function initCyberQuiz() {
        16. RESET PLAYER PROGRESS
        ===================================================== */
 
-    function reset() {
-        const confirmed = confirm(
-            'Reset all CyberQuizzy progress, XP and hint credits?'
+    // Ask with the site's modern dialog when it is available (new design),
+    // otherwise with the browser's own confirm box (classic design).
+    function askConfirm(message, options = {}) {
+        if (typeof window.siteConfirm === 'function') {
+            return window.siteConfirm({ message, ...options });
+        }
+        return Promise.resolve(confirm(message));
+    }
+
+    async function reset() {
+        const confirmed = await askConfirm(
+            'Reset all CyberQuizzy progress, XP and hint credits?',
+            {
+                title: 'Restart your journey?',
+                message: 'This resets your CyberQuizzy progress, XP, rank and hint credits, and takes you back to choosing a career pathway.',
+                note: 'Your personal bests (best streak, best XP and best daily streak) are kept.',
+                confirmLabel: 'Yes, restart journey',
+                cancelLabel: 'Keep playing',
+                tone: 'danger',
+                icon: 'restart'
+            }
         );
 
         if (!confirmed) return;

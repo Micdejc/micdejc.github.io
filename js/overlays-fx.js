@@ -553,6 +553,110 @@
 
 
     /* =========================================================
+       CONFIRM DIALOG — window.siteConfirm(options) → Promise<boolean>
+       Used by CyberQuizzy and the DLN game for resets. Theme-aware,
+       keyboard friendly, and focus stays inside while it is open.
+       ========================================================= */
+
+    const CONFIRM_ICONS = {
+        restart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+        warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+    };
+
+    let confirmOpen = null;
+
+    function siteConfirm(options = {}) {
+        const opts = Object.assign({
+            title: "Are you sure?",
+            message: "",
+            note: "",
+            confirmLabel: "Confirm",
+            cancelLabel: "Cancel",
+            tone: "danger",        // "danger" | "primary"
+            icon: "warning"        // "restart" | "warning" | "info"
+        }, options);
+
+        // Only one dialog at a time: a new request cancels the old one.
+        if (confirmOpen) confirmOpen(false);
+
+        return new Promise((resolve) => {
+            const previousFocus = document.activeElement;
+            const id = `sc-${Date.now()}`;
+
+            const overlay = el("div", `sc-overlay sc-${opts.tone}`, `
+                <div class="sc-dialog" role="alertdialog" aria-modal="true"
+                     aria-labelledby="${id}-title" aria-describedby="${id}-message">
+                    <div class="sc-icon" aria-hidden="true">${CONFIRM_ICONS[opts.icon] || CONFIRM_ICONS.warning}</div>
+                    <h2 class="sc-title" id="${id}-title"></h2>
+                    <p class="sc-message" id="${id}-message"></p>
+                    <p class="sc-note"></p>
+                    <div class="sc-actions">
+                        <button type="button" class="sc-cancel"></button>
+                        <button type="button" class="sc-confirm"></button>
+                    </div>
+                </div>
+            `);
+
+            overlay.querySelector(".sc-title").textContent = opts.title;
+            overlay.querySelector(".sc-message").textContent = opts.message;
+            const note = overlay.querySelector(".sc-note");
+            if (opts.note) note.textContent = opts.note; else note.remove();
+
+            const cancelBtn = overlay.querySelector(".sc-cancel");
+            const confirmBtn = overlay.querySelector(".sc-confirm");
+            cancelBtn.textContent = opts.cancelLabel;
+            confirmBtn.textContent = opts.confirmLabel;
+
+            let done = false;
+            const finish = (result) => {
+                if (done) return;
+                done = true;
+                confirmOpen = null;
+                document.removeEventListener("keydown", onKey, true);
+                overlay.classList.add("is-leaving");
+                setTimeout(() => overlay.remove(), 220);
+                if (previousFocus && previousFocus.focus) {
+                    try { previousFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+                }
+                resolve(result);
+            };
+            confirmOpen = finish;
+
+            const onKey = (e) => {
+                if (e.key === "Escape") {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();   // don't also close the game window
+                    finish(false);
+                    return;
+                }
+                if (e.key === "Tab") {             // keep focus inside the dialog
+                    const items = [cancelBtn, confirmBtn];
+                    const i = items.indexOf(document.activeElement);
+                    e.preventDefault();
+                    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+                    return;
+                }
+                // Stop page shortcuts (e.g. CyberQuizzy keys) while the dialog is open.
+                if (!["Enter", " "].includes(e.key)) e.stopImmediatePropagation();
+            };
+
+            cancelBtn.addEventListener("click", () => finish(false));
+            confirmBtn.addEventListener("click", () => finish(true));
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) finish(false); });
+
+            document.addEventListener("keydown", onKey, true);
+            document.body.appendChild(overlay);
+
+            // Safe default for destructive actions: focus Cancel.
+            (opts.tone === "danger" ? cancelBtn : confirmBtn).focus({ preventScroll: true });
+        });
+    }
+
+    window.siteConfirm = siteConfirm;
+
+
+    /* =========================================================
        BOOT
        ========================================================= */
 

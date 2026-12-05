@@ -576,7 +576,21 @@ function updateDlnStartScreen() {
    START NEW GAME
    ========================================================= */
 
-function startDlnGame() {
+/*
+ * Ask with the site's modern dialog when it is available (new design),
+ * otherwise with the browser's own confirm box (classic design).
+ */
+function askDlnConfirm(message, options = {}) {
+
+    if (typeof window.siteConfirm === "function") {
+        return window.siteConfirm({ message, ...options });
+    }
+
+    return Promise.resolve(confirm(message));
+}
+
+
+async function startDlnGame() {
     /*
     const name =
         dlnElements.playerName.value.trim();
@@ -629,10 +643,19 @@ function startDlnGame() {
    
       // Ask for confirmation before starting a new game
       if (dlnGame.active) {
-          const confirmed = confirm(
+          const confirmed = await askDlnConfirm(
               'A game is currently in progress. ' +
               'Are you sure you want to start a new game? ' +
-              'Your current progress may be lost.'
+              'Your current progress may be lost.',
+              {
+                  title: "Start a new game?",
+                  message: "A game is currently in progress. Starting a new game erases your current level, score and attempts.",
+                  note: "Your record is kept.",
+                  confirmLabel: "Start new game",
+                  cancelLabel: "Keep current game",
+                  tone: "danger",
+                  icon: "restart"
+              }
           );
       
           if (!confirmed) return;
@@ -1545,7 +1568,28 @@ function completeEntireDlnGame() {
    RESTART
    ========================================================= */
 
-function restartDlnGame() {
+async function restartDlnGame() {
+
+    /*
+     * Restarting during a game asks first (nothing to lose after game over).
+     */
+    if (dlnGame.active) {
+
+        const confirmed = await askDlnConfirm(
+            "Restart the game? You will go back to level 1 and lose your current progress.",
+            {
+                title: "Restart the game?",
+                message: "You'll go back to level 1 and lose your current level, score and attempts.",
+                note: "Your record is kept.",
+                confirmLabel: "Restart",
+                cancelLabel: "Keep playing",
+                tone: "danger",
+                icon: "restart"
+            }
+        );
+
+        if (!confirmed) return;
+    }
 
     /*
      * Restart means a completely new run.
