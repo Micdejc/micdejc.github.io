@@ -93,7 +93,9 @@ micdejc.github.io/
 │   ├── profile.png
 │   ├── news/
 │   ├── testimonials/
-│   └── features/
+│   ├── features/
+│   └── cyberquiz/
+│       └── characters/         (NEW) agent portraits shown after "Start Journey"
 │
 ├── CV.pdf
 └── README.md
@@ -1153,6 +1155,8 @@ CyberQuizzy has its own "cyber range" look and game effects, layered on top of t
 - `css/cyberquiz-arena.css`: the arena theme, with one colour-token set per site theme at the top of the file, role cards, mission HUD, answer states, result screen and overlays.
 - `js/cyberquiz-fx.js`: mission briefing with a 3-2-1 countdown, focus mode during missions, answer timer, segmented progress bar, XP pop-ups, particle bursts, streak combos, synthesised sound effects (with a mute button), keyboard shortcuts (A–E or 1–5, H for hint, Enter for next), graded result ring with stars, and the rank-up overlay.
 - `js/cyberquiz.js` emits events (`cq:start`, `cq:question`, `cq:pick`, `cq:answer`, `cq:hint`, `cq:finish`, `cq:exit`) that the FX layer listens to. Scoring, XP, streaks, credits and saved progress are unchanged.
+- Portraits are in `assets/cyberquiz/characters/` (one `.webp` per pathway: generalist, soc, pentest, grc, security-engineering, cloud-security, digital-forensics) and load only when needed. To use different art, replace those files with the same names (and bump the `?v=` number in `AGENT_IMAGES` in `js/cyberquiz-fx.js` so browsers fetch the new images). Current characters: SOC Analyst → `soc`, Penetration Tester → `pentest`, Cloud Security Expert → `cloud-security`, GRC Professional → `grc`, Security Engineer → `security-engineering`, DevSecOps → `generalist`, Cyber Threat Analyst → `digital-forensics`.
+
 
 To return to the previous CyberQuizzy look, remove `css/cyberquiz-arena.css` and `js/cyberquiz-fx.js` from the loader script at the end of `index.html`.
 
