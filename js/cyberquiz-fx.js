@@ -427,14 +427,16 @@
        AGENT WELCOME — character for the chosen career pathway
        ========================================================= */
 
+    // Each pathway has one or more characters; when there are several, one is picked at random.
+    const CHAR_DIR = "assets/cyberquiz/characters/";
     const AGENT_IMAGES = {
-        "generalist": "assets/cyberquiz/characters/generalist.webp?v=2",
-        "soc": "assets/cyberquiz/characters/soc.webp?v=2",
-        "pentest": "assets/cyberquiz/characters/pentest.webp?v=2",
-        "grc": "assets/cyberquiz/characters/grc.webp?v=2",
-        "security-engineering": "assets/cyberquiz/characters/security-engineering.webp?v=2",
-        "cloud-security": "assets/cyberquiz/characters/cloud-security.webp?v=2",
-        "digital-forensics": "assets/cyberquiz/characters/digital-forensics.webp?v=2"
+        "generalist":           ["generalist.webp?v=3", "generalist-2.webp?v=2"],   // Security Consultant, Infosec Consultant
+        "soc":                  ["soc.webp?v=3"],                                    // SOC Analyst
+        "pentest":              ["pentest.webp?v=3"],                                // Penetration Tester
+        "grc":                  ["grc.webp?v=3"],                                    // GRC Professional
+        "security-engineering": ["security-engineering.webp?v=3", "security-engineering-2.webp?v=2"], // DevSecOps, Security Engineer
+        "cloud-security":       ["cloud-security.webp?v=3", "cloud-security-2.webp?v=2"],             // Cloud Security Expert, Cloud Security Consultant
+        "digital-forensics":    ["digital-forensics.webp?v=3"]                       // Forensic Analyst
     };
 
     const AGENT_TIME = 9000; // ms before the welcome closes by itself
@@ -452,15 +454,32 @@
     }
 
     // Portraits are fetched and decoded ahead of time, so no decode pause lands mid-animation.
-    const agentCache = {};
+    // The random pick is made when the portrait is preloaded and kept until it is shown,
+    // so the character on screen is always the one that is already decoded.
+    const agentCache = {};   // src -> decode promise
+    const agentPick = {};    // role -> src chosen for the next appearance
+
+    function pickAgent(role) {
+        const list = AGENT_IMAGES[role];
+        if (!list || !list.length) return "";
+        if (!agentPick[role]) agentPick[role] = CHAR_DIR + list[Math.floor(Math.random() * list.length)];
+        return agentPick[role];
+    }
 
     function preloadAgent(role) {
-        const src = AGENT_IMAGES[role];
-        if (!src || agentCache[role]) return;
+        const src = pickAgent(role);
+        if (!src || agentCache[src]) return;
         const img = new Image();
         img.decoding = "async";
         img.src = src;
-        agentCache[role] = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        agentCache[src] = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+
+    // Take the chosen portrait for display; the next appearance gets a fresh random pick.
+    function takeAgent(role) {
+        const src = pickAgent(role);
+        delete agentPick[role];
+        return src;
     }
 
     function agentWelcome(role, optionText, descriptionNode) {
@@ -511,7 +530,7 @@
             `Welcome to CyberQuizzy, ${careerTitle || "agent"}! Answer questions, earn XP and climb from Associate to Expert. Best of luck on your journey! 🍀`;
 
         const img = overlay.querySelector(".cq-agent-portrait");
-        const src = AGENT_IMAGES[role];
+        const src = takeAgent(role);
         if (src) img.src = src;
         else overlay.querySelector(".cq-agent-stage").remove();
 
@@ -1049,7 +1068,7 @@
         closeOverlays();
 
         const role = currentRole(d);
-        const heroSrc = AGENT_IMAGES[role];
+        const heroSrc = takeAgent(role);
 
         const overlay = el("div", "cq-overlay", heroSrc ? `
             <div class="cq-rankup cq-rankup--hero" role="dialog" aria-modal="true" aria-labelledby="cqRankName">
@@ -1088,7 +1107,7 @@
         const promo = overlay.querySelector(".cq-rankup-promo");
         if (promo) {
             if (d.prevRankTitle && d.newRankTitle) {
-                promo.innerHTML = '<span class="was"></span><svg class="arrow-icon"><use href="#icon-arrow-right"></use></svg><span class="now"></span>';
+                promo.innerHTML = '<span class="was"></span><span class="arrow" aria-hidden="true">→</span><span class="now"></span>';
                 promo.querySelector(".was").textContent = d.prevRankTitle;
                 promo.querySelector(".now").textContent = d.newRankTitle;
             } else if (d.newRankTitle) {
