@@ -148,7 +148,7 @@ body.dark .calendar-modal .calendar-panel {
 
 .game-modal .game-modal-content {
     width: min(600px, 100%);
-    padding: clamp(20px, 4vw, 32px);
+    /*padding: clamp(20px, 4vw, 32px);*/
 }
 
 .game-modal .game-modal-header {
