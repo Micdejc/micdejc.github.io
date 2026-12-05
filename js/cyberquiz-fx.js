@@ -538,7 +538,7 @@
             Sound.levelUp();
             const stage = overlay.querySelector(".cq-agent-stage") || card;
             const c = centerOf(stage);
-            burst(c.x, c.y, [tok("--primary"), tok("--accent"), tok("--cq-gold")], 26, 180);
+            burst(c.x, c.y, { count: 26, colors: [tok("--primary"), tok("--accent"), tok("--cq-gold")], spread: 180 });
         }, 450);
     }
 
@@ -1014,25 +1014,80 @@
        RANK-UP OVERLAY
        ========================================================= */
 
+    // The player's pathway, from the game event or the saved progress.
+    function currentRole(d) {
+        if (d && d.role) return d.role;
+        try { return JSON.parse(localStorage.getItem("cyberQuiz") || "{}").role || ""; }
+        catch (e) { return ""; }
+    }
+
     function rankUp(d) {
         if (!modal || !root.classList.contains("cq-in-mission")) return;
         closeOverlays();
 
-        const overlay = el("div", "cq-overlay", `
-            <div class="cq-rankup" role="dialog" aria-modal="true" aria-label="Rank unlocked">
+        const role = currentRole(d);
+        const heroSrc = AGENT_IMAGES[role];
+
+        const overlay = el("div", "cq-overlay", heroSrc ? `
+            <div class="cq-rankup cq-rankup--hero" role="dialog" aria-modal="true" aria-labelledby="cqRankName">
+                <div class="cq-rankup-stage" aria-hidden="true">
+                    <div class="cq-rankup-rays"></div>
+                    <img class="cq-rankup-hero" alt="" decoding="async">
+                    <div class="cq-rankup-emblem">${d.newRankSvg || ""}</div>
+                    <span class="cq-rankup-level">LEVEL ${d.newRankIndex + 1}</span>
+                </div>
+                <div class="cq-rankup-copy">
+                    <div class="cq-rankup-kicker"></div>
+                    <h3 id="cqRankName"></h3>
+                    <div class="cq-rankup-promo"></div>
+                    <p></p>
+                    <button type="button" class="cq-primary">Claim rank</button>
+                </div>
+            </div>
+        ` : `
+            <div class="cq-rankup" role="dialog" aria-modal="true" aria-labelledby="cqRankName">
                 <div class="cq-rankup-rays" aria-hidden="true"></div>
                 <div class="cq-rankup-emblem">${d.newRankSvg || ""}</div>
-                <div class="cq-rankup-kicker">RANK UNLOCKED · LEVEL ${d.newRankIndex + 1}</div>
-                <h3></h3>
+                <div class="cq-rankup-kicker"></div>
+                <h3 id="cqRankName"></h3>
                 <p></p>
                 <button type="button" class="cq-primary">Claim rank</button>
             </div>
         `);
         overlay.style.setProperty("--rc", d.newRankColor || "#2ee6d6");
+
+        overlay.querySelector(".cq-rankup-kicker").textContent = d.prevRankName
+            ? `${d.prevRankName.toUpperCase()} COMPLETE · LEVEL ${d.newRankIndex + 1} UNLOCKED`
+            : `RANK UNLOCKED · LEVEL ${d.newRankIndex + 1}`;
         overlay.querySelector("h3").textContent = d.newRankName;
-        overlay.querySelector("p").textContent = d.newRankTitle
-            ? `New career title: ${d.newRankTitle}. Tougher scenarios await.`
-            : "Tougher scenarios await. Keep building your expertise.";
+
+        // Promotion: previous career title -> new career title
+        const promo = overlay.querySelector(".cq-rankup-promo");
+        if (promo) {
+            if (d.prevRankTitle && d.newRankTitle) {
+                promo.innerHTML = '<span class="was"></span><span class="arrow" aria-hidden="true">→</span><span class="now"></span>';
+                promo.querySelector(".was").textContent = d.prevRankTitle;
+                promo.querySelector(".now").textContent = d.newRankTitle;
+            } else if (d.newRankTitle) {
+                promo.innerHTML = '<span class="now"></span>';
+                promo.querySelector(".now").textContent = d.newRankTitle;
+            } else {
+                promo.remove();
+            }
+        }
+
+        const who = d.newRankTitle || "agent";
+        overlay.querySelector("p").textContent = d.finalRank
+            ? `Outstanding, ${who}! You've reached the highest rank in CyberQuizzy. Keep sharpening your skills and defend your title. 🏆`
+            : d.prevRankName
+                ? `Congratulations, ${who}! You've completed the ${d.prevRankName} rank. Tougher scenarios await at ${d.newRankName} level. Keep going, and good luck! 🍀`
+                : `Congratulations, ${who}! Tougher scenarios await. Keep building your expertise. 🍀`;
+
+        if (heroSrc) {
+            const hero = overlay.querySelector(".cq-rankup-hero");
+            hero.src = heroSrc;
+            hero.addEventListener("error", () => hero.remove(), { once: true });
+        }
 
         const close = () => {
             overlay.classList.add("is-leaving");
@@ -1046,13 +1101,26 @@
         modal.appendChild(overlay);
         Sound.levelUp();
 
+        const colours = [d.newRankColor || tok("--primary"), tok("--accent"), tok("--cq-gold")];
+
+        // Burst when the emblem lands, and again as the character celebrates.
         setTimeout(() => {
             const emblem = overlay.querySelector(".cq-rankup-emblem");
             if (emblem) {
                 const c = centerOf(emblem);
-                burst(c.x, c.y, { count: 40, colors: [d.newRankColor || tok("--primary"), tok("--accent"), tok("--cq-gold")], spread: 240 });
+                burst(c.x, c.y, { count: 40, colors: colours, spread: 240 });
             }
-        }, 500);
+        }, heroSrc ? 1150 : 500);
+
+        if (heroSrc) {
+            setTimeout(() => {
+                const stage = overlay.querySelector(".cq-rankup-stage");
+                if (!stage) return;
+                const r = stage.getBoundingClientRect();
+                burst(r.left + r.width * 0.3, r.top + r.height * 0.35, { count: 18, colors: colours, spread: 160 });
+                burst(r.left + r.width * 0.7, r.top + r.height * 0.35, { count: 18, colors: colours, spread: 160 });
+            }, 600);
+        }
 
         overlay.querySelector("button")?.focus({ preventScroll: true });
     }

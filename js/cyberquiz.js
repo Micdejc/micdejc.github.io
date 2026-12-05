@@ -2001,7 +2001,11 @@ export function initCyberQuiz() {
             newRankName: RANKS[currentRankIndex].name,
             newRankColor: RANKS[currentRankIndex].color,
             newRankSvg: RANKS[currentRankIndex].svg,
-            newRankTitle: getCareerTitle(currentRankIndex, ROLE)
+            newRankTitle: getCareerTitle(currentRankIndex, ROLE),
+            prevRankName: RANKS[missionRank]?.name || '',
+            prevRankTitle: getCareerTitle(missionRank, ROLE),
+            finalRank: currentRankIndex === RANKS.length - 1,
+            role: ROLE
         });
 
         // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
