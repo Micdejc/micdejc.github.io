@@ -317,6 +317,7 @@
                 card.querySelector(".cq-role-name").textContent = name;
 
                 card.addEventListener("click", () => {
+                    preloadAgent(option.value);
                     select.value = option.value;
                     select.dispatchEvent(new Event("change", { bubbles: true }));
                     sync();
@@ -350,7 +351,13 @@
         }
 
         const start = $("#cq-career-start");
-        start?.addEventListener("click", () => Sound.go());
+        start?.addEventListener("click", () => {
+            Sound.go();
+            const role = select.value;
+            const option = select.selectedOptions[0];
+            const description = $("#cq-career-description-text");
+            if (role) agentWelcome(role, option ? option.textContent.trim() : "", description);
+        });
 
         sync();
     }
@@ -412,6 +419,127 @@
         `);
         legend.setAttribute("aria-hidden", "true");
         foot.insertAdjacentElement("afterend", legend);
+    }
+
+
+    /* =========================================================
+       AGENT WELCOME — character for the chosen career pathway
+       ========================================================= */
+
+    const AGENT_IMAGES = {
+        "generalist": "assets/cyberquiz/characters/generalist.webp?v=2",
+        "soc": "assets/cyberquiz/characters/soc.webp?v=2",
+        "pentest": "assets/cyberquiz/characters/pentest.webp?v=2",
+        "grc": "assets/cyberquiz/characters/grc.webp?v=2",
+        "security-engineering": "assets/cyberquiz/characters/security-engineering.webp?v=2",
+        "cloud-security": "assets/cyberquiz/characters/cloud-security.webp?v=2",
+        "digital-forensics": "assets/cyberquiz/characters/digital-forensics.webp?v=2"
+    };
+
+    const AGENT_TIME = 9000; // ms before the welcome closes by itself
+
+    function preloadAgent(role) {
+        const src = AGENT_IMAGES[role];
+        if (src) new Image().src = src;
+    }
+
+    function agentWelcome(role, optionText, descriptionNode) {
+        if (!modal) return;
+        closeOverlays();
+
+        // "🛡️ Security Operations (SOC)" -> emoji + pathway name
+        const firstSpace = optionText.indexOf(" ");
+        const emoji = firstSpace > 0 ? optionText.slice(0, firstSpace) : "🛡️";
+        const pathway = firstSpace > 0 ? optionText.slice(firstSpace + 1) : optionText;
+        const careerTitle = descriptionNode?.querySelector("strong")?.textContent.trim() || "";
+
+        const overlay = el("div", "cq-overlay", `
+            <div class="cq-agent" role="dialog" aria-modal="true" aria-labelledby="cqAgentName">
+                <div class="cq-agent-stage" aria-hidden="true">
+                    <span class="cq-agent-id">AGENT ID · ${String(Math.floor(1000 + Math.random() * 9000))}</span>
+                    <img class="cq-agent-portrait" alt="" decoding="async">
+                    <span class="cq-agent-scan"></span>
+                </div>
+                <div class="cq-agent-copy">
+                    <div class="cq-agent-kicker">CAREER PATHWAY UNLOCKED</div>
+                    <h3 id="cqAgentName"></h3>
+                    <div class="cq-agent-title"></div>
+                    <p class="cq-agent-desc"></p>
+                    <p class="cq-agent-luck"></p>
+                    <div class="cq-agent-actions">
+                        <button type="button">Let's go 🚀</button>
+                        <div class="cq-agent-timer" aria-hidden="true"><span></span></div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        overlay.style.setProperty("--cq-agent-time", `${AGENT_TIME}ms`);
+        overlay.querySelector("h3").textContent = `${emoji} ${pathway}`;
+
+        const titleChip = overlay.querySelector(".cq-agent-title");
+        if (careerTitle) titleChip.textContent = `Your role: ${careerTitle}`;
+        else titleChip.remove();
+
+        // The same description the career screen shows ("Start your journey as …").
+        const desc = overlay.querySelector(".cq-agent-desc");
+        if (descriptionNode) {
+            Array.from(descriptionNode.childNodes).forEach(n => desc.appendChild(n.cloneNode(true)));
+        }
+
+        overlay.querySelector(".cq-agent-luck").textContent =
+            `Welcome to CyberQuizzy, ${careerTitle || "agent"}! Answer questions, earn XP and climb from Associate to Expert. Best of luck on your journey! 🍀`;
+
+        const img = overlay.querySelector(".cq-agent-portrait");
+        const src = AGENT_IMAGES[role];
+        if (src) img.src = src;
+        else overlay.querySelector(".cq-agent-stage").remove();
+
+        let closed = false;
+        let timer = 0;
+
+        const close = () => {
+            if (closed) return;
+            closed = true;
+            clearTimeout(timer);
+            document.removeEventListener("keydown", onKey, true);
+            overlay.classList.add("is-leaving");
+            setTimeout(() => overlay.remove(), 280);
+        };
+
+        const onKey = (e) => {
+            if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+            }
+        };
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay || e.target.closest("button")) close();
+        });
+
+        // Pause the auto-close while the pointer is over the card.
+        const card = overlay.querySelector(".cq-agent");
+        let remaining = AGENT_TIME;
+        let startedAt = performance.now();
+        const arm = () => { startedAt = performance.now(); timer = setTimeout(close, remaining); };
+        card.addEventListener("pointerenter", () => { clearTimeout(timer); remaining -= performance.now() - startedAt; });
+        card.addEventListener("pointerleave", () => { if (!closed) arm(); });
+
+        document.addEventListener("keydown", onKey, true);
+        modal.appendChild(overlay);
+        arm();
+
+        overlay.querySelector("button")?.focus({ preventScroll: true });
+
+        setTimeout(() => {
+            if (closed) return;
+            Sound.levelUp();
+            const stage = overlay.querySelector(".cq-agent-stage") || card;
+            const c = centerOf(stage);
+            burst(c.x, c.y, [tok("--primary"), tok("--accent"), tok("--cq-gold")], 26, 180);
+        }, 450);
     }
 
 
