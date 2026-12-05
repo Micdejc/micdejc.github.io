@@ -123,10 +123,126 @@ Visit Google Search console to make your site visible: https://search.google.com
     <link rel="stylesheet" href="css/cookie.css">
 
     <!-- Modern design layer (load last) -->
-    <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/modern.css" id="modernCss">
 
     <!-- Modern Terminal Mode (needed at first paint when Terminal Mode is saved) -->
-    <link rel="stylesheet" href="css/terminal-modern.css">
+    <link rel="stylesheet" href="css/terminal-modern.css" id="terminalModernCss">
+
+    <!--
+        Design version switch (Theme menu → Classic / Modern design).
+        In classic mode the new design files are switched off before the
+        first paint, so the original design shows exactly as it was.
+    -->
+    <script>
+        (function () {
+            var classic = false;
+            try { classic = localStorage.getItem("siteDesign") === "classic"; } catch (e) {}
+            if (!classic) return;
+            document.documentElement.classList.add("design-classic");
+            ["modernCss", "terminalModernCss"].forEach(function (id) {
+                var link = document.getElementById(id);
+                if (link) link.disabled = true;
+            });
+        })();
+    </script>
+
+    <style>
+        /* Design switch (works in both designs, so it lives here) */
+        .design-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            margin: 0 4px 0 0;
+            padding: 6px 4px 6px 8px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .design-switch-label {
+            opacity: 0.8;
+        }
+
+        .design-switch-track {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            flex: 0 0 40px;
+            border-radius: 999px;
+            background: var(--primary, #2563eb);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+            transition: background 0.25s ease;
+        }
+
+        .design-switch-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            transform: translateX(18px);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html.design-classic .design-switch-track {
+            background: color-mix(in srgb, currentColor 28%, transparent);
+        }
+
+        html.design-classic .design-switch-thumb {
+            transform: translateX(0);
+        }
+
+        .design-switch:hover .design-switch-label {
+            opacity: 1;
+        }
+
+        .design-switch:focus-visible {
+            outline: 2px solid var(--primary, #2563eb);
+            outline-offset: 2px;
+        }
+
+        /* Inside the Theme menu: a full-width row, switch on the right */
+        .utility-menu > button.design-switch--menu {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0;
+        }
+
+        .design-switch--menu .design-switch-label {
+            opacity: 1;
+        }
+
+        /* The menu styles stretch every span in a menu button; keep the switch its own size */
+        .utility-menu > button.design-switch--menu > .design-switch-track {
+            flex: 0 0 40px;
+            width: 40px;
+            min-width: 40px;
+            max-width: 40px;
+            height: 22px;
+            padding: 0;
+        }
+
+        /* The bar switch only where there is room for it; the Theme menu
+           switch is always there */
+        @media (max-width: 1279px) {
+            .design-switch--bar { display: none; }
+        }
+
+        /* Terminal Mode's monospace menu bar is full; use the Theme menu switch there */
+        body.terminal-mode .design-switch--bar { display: none; }
+    </style>
 
     <!--
         Styles for windows that only open on demand (CyberQuizzy, DLN game,
@@ -273,6 +389,9 @@ Visit Google Search console to make your site visible: https://search.google.com
                 if (loaded) return;
                 loaded = true;
 
+                // The classic design uses only the original files.
+                if (document.documentElement.classList.contains("design-classic")) return;
+
                 ["css/cyberquiz-arena.css", "css/overlays-modern.css", "css/search-modern.css"]
                     .forEach(function (href) {
                         var link = document.createElement("link");
@@ -300,6 +419,42 @@ Visit Google Search console to make your site visible: https://search.google.com
 
             // Opening CyberQuizzy directly from a link (#cyberquizzy) needs its styles now.
             if (location.hash === "#cyberquizzy") loadExtras();
+
+            // Design switch in the navigation bar (loaded later, so listen on the document).
+            var isClassic = document.documentElement.classList.contains("design-classic");
+
+            function syncSwitch() {
+                var toggles = document.querySelectorAll(".js-design-toggle");
+                if (!toggles.length) return false;
+                toggles.forEach(function (toggle) {
+                    toggle.setAttribute("aria-checked", isClassic ? "false" : "true");
+                });
+                return true;
+            }
+
+            if (!syncSwitch()) {
+                var switchWatcher = new MutationObserver(function () {
+                    if (syncSwitch()) switchWatcher.disconnect();
+                });
+                switchWatcher.observe(document.documentElement, { childList: true, subtree: true });
+            }
+
+            document.addEventListener("click", function (event) {
+                var toggle = event.target.closest && event.target.closest(".js-design-toggle");
+                if (!toggle) return;
+                var goClassic = !isClassic;
+                document.querySelectorAll(".js-design-toggle").forEach(function (t) {
+                    t.setAttribute("aria-checked", goClassic ? "false" : "true");
+                });
+                document.documentElement.classList.toggle("design-classic", goClassic);
+                try { localStorage.setItem("siteDesign", goClassic ? "classic" : "modern"); } catch (e) {}
+                // Let the switch slide, then fade out and reload in the chosen design.
+                setTimeout(function () {
+                    document.documentElement.style.transition = "opacity 0.2s ease";
+                    document.documentElement.style.opacity = "0";
+                }, 220);
+                setTimeout(function () { location.reload(); }, 440);
+            });
         })();
     </script>
 
