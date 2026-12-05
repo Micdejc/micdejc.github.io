@@ -1142,8 +1142,7 @@ The visual design is applied by two files that load after everything else:
 
 Fonts: Space Grotesk (headings), Inter (body) and JetBrains Mono (labels), loaded from Google Fonts in `index.html`.
 
-**To return to the previous look, remove the `css/modern.css` link and the `js/modern.js` script from `index.html`. Alternatively, 
-use `old_index.html` together with `js/old_cyberquiz.js`.**
+To return to the previous look, remove the `css/modern.css` link and the `js/modern.js` script from `index.html`.
 
 ---
 
@@ -1155,7 +1154,7 @@ CyberQuizzy has its own "cyber range" look and game effects, layered on top of t
 - `js/cyberquiz-fx.js`: mission briefing with a 3-2-1 countdown, focus mode during missions, answer timer, segmented progress bar, XP pop-ups, particle bursts, streak combos, synthesised sound effects (with a mute button), keyboard shortcuts (A–E or 1–5, H for hint, Enter for next), graded result ring with stars, and the rank-up overlay.
 - `js/cyberquiz.js` emits events (`cq:start`, `cq:question`, `cq:pick`, `cq:answer`, `cq:hint`, `cq:finish`, `cq:exit`) that the FX layer listens to. Scoring, XP, streaks, credits and saved progress are unchanged.
 
-To return to the previous CyberQuizzy look, remove the `css/cyberquiz-arena.css` link and the `js/cyberquiz-fx.js` script from `index.html`.
+To return to the previous CyberQuizzy look, remove `css/cyberquiz-arena.css` and `js/cyberquiz-fx.js` from the loader script at the end of `index.html`.
 
 ---
 
@@ -1167,7 +1166,17 @@ To return to the previous CyberQuizzy look, remove the `css/cyberquiz-arena.css`
 
 - `css/search-modern.css`: the site search as an animated, theme-aware command palette (Ctrl/⌘ K). `js/overlays-fx.js` adds arrow-key navigation, Enter to open the highlighted result and the keyboard-hints footer.
 
-Game rules, scores, search results and saved data are unchanged. To return to the previous look, remove these stylesheet links and the `js/overlays-fx.js` script from `index.html`.
+Game rules, scores, search results and saved data are unchanged. To return to the previous look, remove the `css/terminal-modern.css` link and the other files from the loader script at the end of `index.html`.
+
+---
+
+## Design Switch (Modern / Classic)
+
+Visitors can switch between the modern design and the original (classic) design with the **New design** toggle switch (on = new design, off = original design). The switch is always in the **Theme** menu; on wide screens (1280 px and up, outside Terminal Mode) it is also shown directly in the navigation bar. The choice is remembered in the browser (`localStorage` key `siteDesign`) and the page reloads in the chosen design.
+
+- The switches live in `components/nav.html` (buttons with `role="switch"` and the class `js-design-toggle`). Its styles are in a small `<style>` block in the `<head>` of `index.html`, so it looks right in both designs.
+- A small script in the `<head>` of `index.html` switches off `css/modern.css` and `css/terminal-modern.css` before the first paint when the classic design is chosen.
+- In the classic design, `js/modern.js` does nothing and the loader at the end of `index.html` skips the CyberQuizzy, game, calendar and search styles and effects, so the original design runs exactly as before. **Alternatively, use `old_index.html` together with `js/old_cyberquiz.js`.**
 
 ---
 
