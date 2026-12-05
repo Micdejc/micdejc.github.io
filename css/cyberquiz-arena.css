@@ -2695,7 +2695,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     object-fit: contain;
     object-position: bottom;
     filter: drop-shadow(0 0 14px rgba(46, 230, 214, 0.4));   /* static: painted once, then moved on the GPU */
-    will-change: transform, opacity;
+    /* no will-change: Chrome then rasterises at the largest scale of the animation, so the art stays sharp */
     animation:
         cqaMaterialize 0.8s var(--cq-ease) 0.2s both,
         cqaAgentFloat 4s ease-in-out 1.1s infinite;
@@ -2967,7 +2967,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     object-position: bottom;
     transform-origin: 50% 100%;
     filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 60%, transparent));   /* static */
-    will-change: transform, opacity;
+    /* no will-change: Chrome then rasterises at the largest scale of the animation, so the art stays sharp */
     animation:
         cqaHeroIn 0.6s var(--cq-ease) 0.1s both,
         cqaHeroJump 1.1s ease-in-out 0.65s 2,
@@ -2997,7 +2997,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     height: 92px;
     margin: 0;
     filter: drop-shadow(0 0 18px color-mix(in srgb, var(--rc) 80%, transparent));   /* static glow */
-    will-change: transform, opacity;
+    /* no will-change: Chrome then rasterises at the largest scale of the animation, so the art stays sharp */
     animation: cqaEmblemLand 0.9s var(--cq-spring) 0.35s both;
 }
 
