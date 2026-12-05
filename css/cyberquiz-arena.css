@@ -1705,9 +1705,53 @@ body.terminal-mode .cyberquiz-modal {
     color: var(--cq-on-red);
 }
 
+/* Reserve room for the ✔ / ✖ mark so it never sits on the answer text */
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct,
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong {
+    padding-right: 58px;
+}
+
+/* The mark itself: a small round badge on the right edge */
 .cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct::after,
 .cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong::after {
-    color: inherit;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.correct::after {
+    background: var(--cq-green);
+    color: var(--cq-on-green);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--cq-green) 55%, transparent);
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers .answer.wrong::after {
+    background: var(--cq-red);
+    color: var(--cq-on-red);
+}
+
+/* True / False tiles are tall with short, vertically centred text, and
+   narrow on phones: put the mark in the top-right corner, above the text */
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer {
+    min-height: 120px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer.correct,
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer.wrong {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer.correct::after,
+.cyberquiz-modal .cyberquiz-root .cq-answers.true-false-mode .answer.wrong::after {
+    top: 10px;
+    right: 10px;
+    transform: none;
 }
 
 .cyberquiz-modal .cyberquiz-root .cq-answers .answer:disabled:not(.correct):not(.wrong) {
