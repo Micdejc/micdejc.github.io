@@ -233,7 +233,7 @@ body.terminal-mode .cyberquiz-modal {
 .cyberquiz-modal .cyberquiz-root {
     position: relative;
     isolation: isolate;
-    /*padding: clamp(18px, 3.4vw, 34px);*/
+    padding: clamp(18px, 3.4vw, 34px);
     border: 0;
     border-radius: 26px;
     background:
@@ -2597,4 +2597,319 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     background:
         radial-gradient(400px 200px at 100% 0%, color-mix(in srgb, var(--cq-gold) 12%, transparent), transparent 70%),
         linear-gradient(180deg, var(--cq-panel-top), var(--cq-panel-bot));
+}
+
+
+/* ============================
+   17. AGENT WELCOME (after "Start Journey")
+   Character portrait for the chosen career pathway, its description
+   and a good-luck message. Built by js/cyberquiz-fx.js.
+   ============================ */
+
+.cyberquiz-modal .cq-agent {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(200px, 0.9fr) 1.1fr;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    width: min(820px, 100%);
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
+    border-radius: 28px;
+    background:
+        radial-gradient(420px 240px at 0% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
+        radial-gradient(360px 220px at 100% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+        var(--surface);
+    color: var(--text);
+    box-shadow: 0 40px 100px -30px var(--cq-glow), 0 0 0 1px color-mix(in srgb, #fff 6%, transparent) inset;
+    cursor: default;
+    overflow: hidden;
+    isolation: isolate;
+    animation: cqaAgentIn 0.7s var(--cq-spring) both;
+}
+
+@keyframes cqaAgentIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Portrait stage: always a dark holographic pad, in every theme */
+.cyberquiz-modal .cq-agent-stage {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    min-height: 320px;
+    border-radius: 20px;
+    background:
+        radial-gradient(60% 45% at 50% 100%, rgba(46, 230, 214, 0.35), transparent 70%),
+        linear-gradient(rgba(46, 230, 214, 0.10) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(46, 230, 214, 0.10) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(180deg, #071019, #04080e);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Halo ring behind the character */
+.cyberquiz-modal .cq-agent-stage::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 230px;
+    height: 230px;
+    translate: -50% -50%;
+    z-index: -1;
+    border-radius: 50%;
+    border: 2px dashed rgba(46, 230, 214, 0.45);
+    box-shadow: 0 0 60px rgba(46, 230, 214, 0.25), inset 0 0 40px rgba(46, 230, 214, 0.18);
+    animation: cqaSpin 16s linear infinite;
+}
+
+/* Light beam from the floor */
+.cyberquiz-modal .cq-agent-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 70%;
+    height: 85%;
+    translate: -50% 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgba(46, 230, 214, 0.28), transparent 80%);
+    clip-path: polygon(30% 100%, 70% 100%, 100% 0, 0 0);
+    filter: blur(6px);
+    animation: cqaBeam 0.9s ease-out both;
+}
+
+@keyframes cqaBeam {
+    from { opacity: 0; transform: scaleY(0.2); transform-origin: bottom; }
+    to   { opacity: 1; transform: none; }
+}
+
+.cyberquiz-modal .cq-agent-portrait {
+    position: relative;
+    display: block;
+    width: auto;
+    height: 300px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 0 18px rgba(46, 230, 214, 0.45));
+    animation:
+        cqaMaterialize 1.1s var(--cq-ease) 0.25s both,
+        cqaAgentFloat 4s ease-in-out 1.4s infinite;
+}
+
+@keyframes cqaMaterialize {
+    0%   { opacity: 0; transform: translateY(40px) scale(0.9); clip-path: inset(100% 0 0 0); filter: drop-shadow(0 0 0 transparent) brightness(2.2) saturate(0); }
+    60%  { opacity: 1; clip-path: inset(0 0 0 0); filter: drop-shadow(0 0 24px rgba(46, 230, 214, 0.8)) brightness(1.4) saturate(0.6); }
+    100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); filter: drop-shadow(0 0 18px rgba(46, 230, 214, 0.45)); }
+}
+
+@keyframes cqaAgentFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* Scan line sweeping over the character as it appears */
+.cyberquiz-modal .cq-agent-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, #7af5ea, transparent);
+    box-shadow: 0 0 16px #2ee6d6;
+    opacity: 0;
+    animation: cqaScanUp 1.1s var(--cq-ease) 0.25s both;
+    pointer-events: none;
+}
+
+@keyframes cqaScanUp {
+    0%   { opacity: 1; transform: translateY(0); }
+    85%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-320px); }
+}
+
+.cyberquiz-modal .cq-agent-id {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 4px 8px;
+    border: 1px solid rgba(46, 230, 214, 0.4);
+    border-radius: 6px;
+    background: rgba(4, 8, 14, 0.7);
+    color: #7af5ea;
+    font-family: var(--cq-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    animation: cqaRise 0.5s var(--cq-ease) 0.9s both;
+}
+
+/* Text side */
+.cyberquiz-modal .cq-agent-copy > * {
+    animation: cqaRise 0.55s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cq-agent-kicker   { animation-delay: 0.35s; }
+.cyberquiz-modal .cq-agent-copy h3  { animation-delay: 0.45s; }
+.cyberquiz-modal .cq-agent-title    { animation-delay: 0.55s; }
+.cyberquiz-modal .cq-agent-desc     { animation-delay: 0.7s; }
+.cyberquiz-modal .cq-agent-luck     { animation-delay: 0.95s; }
+.cyberquiz-modal .cq-agent-actions  { animation-delay: 1.1s; }
+
+.cyberquiz-modal .cq-agent-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--primary);
+    font-family: var(--cq-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.cyberquiz-modal .cq-agent-kicker::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cq-green);
+    box-shadow: 0 0 10px var(--cq-green);
+}
+
+.cyberquiz-modal .cq-agent-copy h3 {
+    margin: 0 0 10px;
+    font-family: var(--cq-display);
+    font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.cyberquiz-modal .cq-agent-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    font-weight: 700;
+    font-size: 0.86rem;
+    box-shadow: 0 10px 24px -12px var(--cq-glow);
+}
+
+.cyberquiz-modal .cq-agent-desc {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.cyberquiz-modal .cq-agent-desc strong {
+    color: var(--text);
+}
+
+.cyberquiz-modal .cq-agent-luck {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px dashed color-mix(in srgb, var(--cq-gold) 50%, var(--border));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--cq-gold) 8%, transparent);
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.cyberquiz-modal .cq-agent-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cyberquiz-modal .cq-agent-actions button {
+    min-height: 50px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px -10px var(--cq-glow);
+    transition: transform 0.3s var(--cq-ease), box-shadow 0.3s;
+}
+
+.cyberquiz-modal .cq-agent-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px var(--cq-glow);
+}
+
+/* Auto-continue timer */
+.cyberquiz-modal .cq-agent-timer {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--cq-ink) 14%, transparent);
+    overflow: hidden;
+}
+
+.cyberquiz-modal .cq-agent-timer span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--cq-grad);
+    transform-origin: left;
+    animation: cqaAgentTimer var(--cq-agent-time, 8s) linear forwards;
+}
+
+@keyframes cqaAgentTimer {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+.cyberquiz-modal .cq-agent:hover .cq-agent-timer span {
+    animation-play-state: paused;
+}
+
+/* Phones: stack the portrait above the text */
+@media (max-width: 640px) {
+    .cyberquiz-modal .cq-agent {
+        grid-template-columns: 1fr;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        border-radius: 22px;
+    }
+
+    .cyberquiz-modal .cq-agent-stage {
+        min-height: 210px;
+    }
+
+    .cyberquiz-modal .cq-agent-portrait {
+        height: 200px;
+    }
+
+    .cyberquiz-modal .cq-agent-stage::before {
+        width: 170px;
+        height: 170px;
+    }
+
+    .cyberquiz-modal .cq-agent-copy h3 {
+        font-size: 1.45rem;
+    }
+
+    .cyberquiz-modal .cq-agent-desc {
+        font-size: 0.88rem;
+    }
+}
+
+/* While CyberQuizzy is open it sits above the site's holiday notification
+   (both used z-index 10000), so nothing covers the game or its overlays. */
+.cyberquiz-modal.is-open {
+    z-index: 10010;
 }
