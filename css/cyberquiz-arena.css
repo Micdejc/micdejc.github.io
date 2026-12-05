@@ -233,7 +233,7 @@ body.terminal-mode .cyberquiz-modal {
 .cyberquiz-modal .cyberquiz-root {
     position: relative;
     isolation: isolate;
-    padding: clamp(18px, 3.4vw, 34px);
+    /*padding: clamp(18px, 3.4vw, 34px);*/
     border: 0;
     border-radius: 26px;
     background:
