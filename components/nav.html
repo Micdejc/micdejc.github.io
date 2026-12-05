@@ -79,6 +79,22 @@
 
         <div class="nav-controls">
 
+            <!-- Design switch: on = new design, off = original (classic) design -->
+            <button
+                class="design-switch design-switch--bar js-design-toggle"
+                id="designToggle"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                aria-label="New design"
+                title="Switch between the new and the original design"
+            >
+                <span class="design-switch-label" aria-hidden="true">New design</span>
+                <span class="design-switch-track" aria-hidden="true">
+                    <span class="design-switch-thumb"></span>
+                </span>
+            </button>
+
             <!-- We place the button search outside the tool dropdown for accessibility 
             <button
                 class="search-toggle"
@@ -211,6 +227,24 @@
                     </svg>
                     <span>Terminal mode</span>
                 </button>
+
+                <!-- DESIGN SWITCH (same switch as in the bar; always available here) -->
+                <div class="utility-menu-divider" aria-hidden="true"></div>
+
+                <button
+                    class="design-switch design-switch--menu js-design-toggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="New design"
+                    title="Switch between the new and the original design"
+                >
+                    <span class="design-switch-label" aria-hidden="true">New design</span>
+                    <span class="design-switch-track" aria-hidden="true">
+                        <span class="design-switch-thumb"></span>
+                    </span>
+                </button>
+
 
                     
                 </div>
