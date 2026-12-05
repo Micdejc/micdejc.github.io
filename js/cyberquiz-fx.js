@@ -1088,7 +1088,7 @@
         const promo = overlay.querySelector(".cq-rankup-promo");
         if (promo) {
             if (d.prevRankTitle && d.newRankTitle) {
-                promo.innerHTML = '<span class="was"></span><span class="arrow" aria-hidden="true">→</span><span class="now"></span>';
+                promo.innerHTML = '<span class="was"></span><svg class="arrow-icon"><use href="#icon-arrow-right"></use></svg><span class="now"></span>';
                 promo.querySelector(".was").textContent = d.prevRankTitle;
                 promo.querySelector(".now").textContent = d.newRankTitle;
             } else if (d.newRankTitle) {
