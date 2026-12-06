@@ -1187,6 +1187,19 @@ Visitors can switch between the modern design and the original (classic) design 
 
 ---
 
+## Performance
+
+The design is tuned to stay as light as the original theme and load faster:
+
+- The styles and scripts for CyberQuizzy, the DLN game, the calendar and search (`css/cyberquiz-arena.css`, `css/overlays-modern.css`, `css/search-modern.css`, `js/cyberquiz-fx.js`, `js/overlays-fx.js`) load after the page has finished loading, or immediately on the first click or key press, so they never delay the first paint.
+- **Page load (PageSpeed fixes, code only, with no images or question data changed):**
+  - The 5000-question bank `js/questions.js` (about 840 KB compressed) is no longer loaded with the page. `js/cyberquiz.js` loads it (`loadQuestionBank()`) when CyberQuizzy opens, or at the latest when a mission starts. If it isn't ready yet, the player sees "Loading questions…" and the mission starts as soon as it arrives. Extra clicks while it loads don't start a second mission. The game logic (question picking, daily challenge, scoring, XP, ranks, history) is unchanged.
+  - `js/calendar.js` and `js/search.js` load with `defer`.
+  - Google Fonts load without blocking the first paint (`media="print"` plus `onload`, with a `<noscript>` fallback).
+  - The navigation and hero are fetched by a small inline script in `index.html` and shown as soon as they arrive, instead of waiting for `js/main.js` and all its modules. `main.js` reuses those requests (`window.__earlyComponents`).
+
+---
+
 # Copyright and Intellectual Property
 
 © Michael Tchuindjang. All rights reserved.
