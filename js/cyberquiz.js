@@ -1,30 +1,5 @@
 import { displayDailyTip } from './daily-tips.js';
 
-/* The 5000-question bank (js/questions.js, about 840 KB compressed) is loaded
-   only when it is needed: when CyberQuizzy opens, or at the latest when a
-   mission starts. This keeps it out of the main page load. */
-let questionBankPromise = null;
-
-function loadQuestionBank() {
-    if (window.CYBERQUIZ_QUESTIONS) return Promise.resolve();
-    if (questionBankPromise) return questionBankPromise;
-
-    questionBankPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'js/questions.js';
-        script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => {
-            questionBankPromise = null;   // allow a retry
-            script.remove();
-            reject(new Error('Question bank failed to load'));
-        };
-        document.head.appendChild(script);
-    });
-
-    return questionBankPromise;
-}
-
 export function initCyberQuiz() {
     'use strict';
 
@@ -1175,24 +1150,7 @@ export function initCyberQuiz() {
        9. START A MISSION
        ===================================================== */
 
-    // Waits for the question bank if it has not finished loading yet.
-    let missionWaiting = false;   // a start is already waiting for the question bank
-
-    function startMission(...args) {
-        if (window.CYBERQUIZ_QUESTIONS) return startMissionNow(...args);
-
-        // Extra clicks while the questions load must not start a second mission.
-        if (missionWaiting) return;
-        missionWaiting = true;
-
-        toast('Loading questions…');
-        loadQuestionBank()
-            .then(() => startMissionNow(...args))
-            .catch(() => toast('Could not load the questions. Check your connection and try again.'))
-            .finally(() => { missionWaiting = false; });
-    }
-
-    function startMissionNow(
+    function startMission(
         rankNumber = rankIndex(),
         daily = false
     ) {
@@ -2323,9 +2281,6 @@ export function initCyberQuiz() {
 
         if (!confirmed) return;
 
-        // Forget this journey's agent character (js/cyberquiz-fx.js); the next journey picks a new one
-        try { localStorage.removeItem('cqAgent'); } catch (e) {}
-
         // We reset everything for a new journey except the bestStreak, bestXP and bestDailyStreak for user challenge
         const bestStreak = state.bestStreak || 0;
         const bestXP = state.bestXP || 0;
@@ -2585,9 +2540,6 @@ export function initCyberQuizModal() {
     function openModal() {
         previousFocus = document.activeElement;
 
-        // Start downloading the question bank while the player looks around.
-        loadQuestionBank().catch(() => {});
-
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('cyberquiz-modal-open');
@@ -2641,9 +2593,6 @@ export function initCyberQuizModal() {
         if (modal.classList.contains('is-open')) return;
 
         previousFocus = document.activeElement;
-
-        // Start downloading the question bank while the player looks around.
-        loadQuestionBank().catch(() => {});
 
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
