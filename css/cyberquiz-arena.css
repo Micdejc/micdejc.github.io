@@ -2960,6 +2960,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 }
 
 .cyberquiz-modal .cq-agent-desc {
+    display: none;   /* hidden: the "Start your journey as …" description repeats the career screen. Delete this line to show it again. */
     margin: 0 0 14px;
     color: var(--muted);
     font-size: 0.95rem;
