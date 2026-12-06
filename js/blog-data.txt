@@ -55,6 +55,16 @@
       "tags": ["Cybersecurity", "Quiz", "Learning", "Game", "Challenge"]
     },
     {
+      "title": "Meet the CyberQuizzy Universe: Ten Characters. Ten Specialities. One Mission.",
+      "slug": "cyberquizzy-universe",
+      "date": "2026-12-06",
+      "category": "Series",
+      "type": "internal",
+      "url": "blog/posts/cyberquizzy-universe.html",
+      "description": "Meet the ten personalities of the CyberQuizzy Universe! Discover their stories, unique cybersecurity specialities and missions, from ethical hacking and digital forensics to cloud security and cybercrime investigation. Ten characters, ten perspectives, one mission: making the digital world safer.",
+      "tags": ["CyberQuizzy", "Cybersecurity", "Cybersecurity Careers", "Series", "Challenge"]
+    },
+    {
       "title": "Cyber Dama #1: When a Job Application Becomes a Cyber Attack",
       "slug": "cyberdrama1",
       "date": "2026-02-02",
