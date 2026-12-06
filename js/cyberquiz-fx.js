@@ -467,7 +467,7 @@
         "pentest.webp":                { name: "Yoann Soxxx",    country: "France",       flag: "fr" },
         "cloud-security.webp":         { name: "Helen Pringle",  country: "Switzerland",  flag: "ch" },
         "grc.webp":                    { name: "Eva Dorrata",    country: "Bulgaria",     flag: "bg" },
-        "generalist.webp":             { name: "Zaron Strauss",  country: "Germany",      flag: "de" },
+        "generalist.webp":             { name: "Corver Strauss",  country: "Germany",     flag: "de" },
         "security-engineering.webp":   { name: "Kumar Sundai",   country: "India",        flag: "in" },
         "digital-forensics.webp":      { name: "Amaka Stavey",   country: "Nigeria",      flag: "ng" },
         "cloud-security-2.webp":       { name: "Zenet Hijabi",   country: "Saudi Arabia", flag: "sa" },
