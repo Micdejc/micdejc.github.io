@@ -559,7 +559,7 @@
     function fillTalk(talk, src) {
         if (!talk) return false;
         const p = SHOW_AGENT_QUOTES && src ? agentProfile(src) : null;
-        const lines = p ? [...(p.quotes || []).slice(0, 2).map(q => ({ text: `“${q}”` })),
+        const lines = p ? [...(p.quotes || []).slice(0, 2).map(q => ({ text: q })),
                            ...(p.mission ? [{ text: p.mission, mission: true }] : [])] : [];
         if (!lines.length) { talk.remove(); return false; }
 
