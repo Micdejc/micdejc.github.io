@@ -91,7 +91,9 @@ micdejc.github.io/
 ├── assets/
 │   ├── favicon.png
 │   ├── profile.png
+│   ├── cyberquizzy-icon.png
 │   ├── news/
+│   ├── blogs/
 │   ├── testimonials/
 │   ├── features/
 │   └── cyberquiz/
