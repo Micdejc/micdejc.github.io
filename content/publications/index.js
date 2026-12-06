@@ -44,6 +44,66 @@ export async function loadPublications() {
 
     }
 
+    buildYearFilters(container);
+
+}
+
+ 
+/* ================= YEAR FILTER =================
+   One button per year found in the publications' <span class="publication-year">,
+   newest first, plus "All". It reuses the news filter button style. */
+ 
+function buildYearFilters(container) {
+ 
+    const filters = document.getElementById("publication-filters");
+ 
+    if (!filters) {
+        return;
+    }
+ 
+    const publications = Array.from(
+        container.querySelectorAll(".publication")
+    );
+ 
+    // Remember each publication's year.
+    publications.forEach(publication => {
+        publication.dataset.year =
+            publication.querySelector(".publication-year")?.textContent.trim() || "";
+    });
+ 
+    const years = [...new Set(
+        publications.map(p => p.dataset.year).filter(Boolean)
+    )].sort((a, b) => b.localeCompare(a));
+ 
+    filters.replaceChildren();
+ 
+    [["all", "All"], ...years.map(y => [y, y])].forEach(([value, label]) => {
+ 
+        const button = document.createElement("button");
+ 
+        button.type = "button";
+        button.className = "news-filter-btn";
+        button.textContent = label;
+        button.dataset.year = value;
+        button.setAttribute("aria-pressed", String(value === "all"));
+ 
+        button.addEventListener("click", () => {
+ 
+            filters.querySelectorAll("button").forEach(b =>
+                b.setAttribute("aria-pressed", String(b === button))
+            );
+ 
+            publications.forEach(publication => {
+                publication.hidden =
+                    value !== "all" && publication.dataset.year !== value;
+            });
+ 
+        });
+ 
+        filters.appendChild(button);
+ 
+    });
+ 
 }
 
 window.loadPublications = loadPublications;
