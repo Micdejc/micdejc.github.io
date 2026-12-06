@@ -2863,7 +2863,7 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     color: var(--text);
     font-size: 0.95rem;
     font-weight: 600;
-    /*font-style: italic;*/
+    font-style: normal;
     line-height: 1.5;
     opacity: 0;
     animation: cqaBubble var(--slot, 3.9s) var(--cq-ease) var(--d, 1s) both;
