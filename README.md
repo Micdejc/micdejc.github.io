@@ -1189,7 +1189,7 @@ Visitors can switch between the modern design and the original (classic) design 
 
 ## Performance
 
-The design is tuned to stay as light as the original theme and load faster:
+The design is optimised to remain as lightweight as the original theme while loading faster.
 
 - The styles and scripts for CyberQuizzy, the DLN game, the calendar and search (`css/cyberquiz-arena.css`, `css/overlays-modern.css`, `css/search-modern.css`, `js/cyberquiz-fx.js`, `js/overlays-fx.js`) load after the page has finished loading, or immediately on the first click or key press, so they never delay the first paint.
 - **Page load (PageSpeed fixes, code only, with no images or question data changed):**
