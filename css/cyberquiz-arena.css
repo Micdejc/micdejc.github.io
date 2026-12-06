@@ -898,6 +898,16 @@ body.terminal-mode .cyberquiz-modal {
     color: var(--text);
 }
 
+/* Tooltip arrow: same colours as the tooltip box */
+.cyberquiz-modal .cyberquiz-root .cq-stat-tooltip-message::before {
+    border-top-color: color-mix(in srgb, var(--primary) 35%, transparent);   /* outline = box border */
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-stat-tooltip-message::after {
+    top: calc(100% - 1px);              /* covers the box's bottom border, so the arrow joins the box */
+    border-top-color: var(--surface-alt);   /* fill = box background */
+}
+
 /* Rank panel */
 .cyberquiz-modal .cyberquiz-root .cq-welcome-grid {
     overflow: hidden;
