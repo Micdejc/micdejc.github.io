@@ -15,6 +15,7 @@ Visit Google Search console to make your site visible: https://search.google.com
         href="assets/favicon.png"
     >
 
+
     <title>
         Michael Tchuindjang | Cybersecurity Thought Leader & AI Security Researcher
     </title>
@@ -94,10 +95,16 @@ Visit Google Search console to make your site visible: https://search.google.com
         crossorigin
     >
 
+    <!-- Fonts load without blocking the first paint; the text shows in a system font until they arrive -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet"
+        media="print"
+        onload="this.media='all'"
     >
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    </noscript>
 
 
     <!-- Styles -->
@@ -331,6 +338,31 @@ Visit Google Search console to make your site visible: https://search.google.com
 
         <div id="hero"></div>
 
+        <!--
+            Show the navigation and hero as early as possible: fetch them now and
+            insert them as soon as they arrive, instead of waiting for js/main.js
+            and all its modules to download. main.js reuses these requests.
+        -->
+        <script>
+            (function () {
+                var early = window.__earlyComponents = {};
+                [["navigation", "components/nav.html"], ["hero", "components/hero.html"]].forEach(function (c) {
+                    early[c[1]] = fetch(c[1]).then(function (r) {
+                        if (!r.ok) throw new Error("Could not load " + c[1]);
+                        return r.text();
+                    }).then(function (html) {
+                        var target = document.getElementById(c[0]);
+                        if (target && !target.hasChildNodes()) {
+                            target.innerHTML = html;
+                            target.dataset.earlyLoaded = "true";
+                        }
+                        return html;
+                    });
+                    early[c[1]].catch(function () {});   // main.js retries if this fails
+                });
+            })();
+        </script>
+
         <div id="about"></div>
 
         <div id="research-statement"></div>
@@ -370,10 +402,10 @@ Visit Google Search console to make your site visible: https://search.google.com
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/calendar.js"></script>
-    <script src="js/questions.js"></script>
+    <script src="js/calendar.js" defer></script>
+    <!-- js/questions.js (the 5000-question bank) is loaded by js/cyberquiz.js when CyberQuizzy opens -->
     <script type="module" src="js/main.js"></script>
-    <script src="js/search.js"></script>
+    <script src="js/search.js" defer></script>
     <script type="module" src="js/features.js"></script>
     <script src="js/utility-dropdowns.js" defer></script>
     <script src="js/modern.js" defer></script>
