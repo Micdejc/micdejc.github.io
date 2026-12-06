@@ -24,6 +24,22 @@ async function loadComponent(elementId, file) {
 
     try {
 
+        // Navigation and hero may already be on the page: an inline script in
+        // index.html fetches and inserts them early (window.__earlyComponents).
+        const early = window.__earlyComponents?.[file];
+
+        if (early) {
+            try {
+                const html = await early;
+                if (element.dataset.earlyLoaded !== "true") {
+                    element.innerHTML = html;
+                }
+                return;
+            } catch (earlyError) {
+                // Fall back to a normal request below.
+            }
+        }
+
         const response =
             await fetch(file);
 
