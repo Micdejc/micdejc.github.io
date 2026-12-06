@@ -2842,6 +2842,123 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
     box-shadow: 0 10px 24px -12px var(--cq-glow);
 }
 
+/* ---- Speech bubbles: the character "speaks" two quotes, then your mission ----
+   All bubbles share one grid cell and take turns (timing from --d and --slot,
+   set in js/cyberquiz-fx.js). Only opacity and transform are animated. */
+.cyberquiz-modal .cq-agent-talk {
+    display: grid;
+    margin: 0 0 14px 8px;
+}
+
+.cyberquiz-modal .cq-bubble {
+    --bubble-bg: color-mix(in srgb, var(--primary) 10%, var(--surface, #0d1420));
+    --bubble-line: color-mix(in srgb, var(--primary) 45%, transparent);
+    grid-area: 1 / 1;
+    align-self: start;
+    position: relative;
+    padding: 12px 15px;
+    border: 1px solid var(--bubble-line);
+    border-radius: 16px 16px 16px 6px;
+    background: var(--bubble-bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.5;
+    opacity: 0;
+    animation: cqaBubble var(--slot, 3.9s) var(--cq-ease) var(--d, 1s) both;
+}
+
+/* Tail pointing at the character (left on desktop) */
+.cyberquiz-modal .cq-bubble::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    border-left: 1px solid var(--bubble-line);
+    border-bottom: 1px solid var(--bubble-line);
+    background: var(--bubble-bg);
+    transform: rotate(45deg);
+}
+
+/* The mission stays on screen */
+.cyberquiz-modal .cq-bubble.is-last {
+    animation: cqaBubbleIn 0.5s var(--cq-spring) var(--d, 1s) both;
+}
+
+.cyberquiz-modal .cq-bubble--mission {
+    --bubble-bg: color-mix(in srgb, var(--cq-gold) 12%, var(--surface, #0d1420));
+    --bubble-line: color-mix(in srgb, var(--cq-gold) 60%, transparent);
+    font-style: normal;
+}
+
+.cyberquiz-modal .cq-bubble-tag {
+    display: block;
+    margin-bottom: 3px;
+    color: color-mix(in srgb, var(--cq-gold) 80%, var(--text));
+    font-family: var(--cq-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.18em;
+}
+
+/* "Typing…" dots, then the words */
+.cyberquiz-modal .cq-bubble-dots {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    display: flex;
+    gap: 5px;
+    transform: translateY(-50%);
+    animation: cqaFadeOut 0.15s linear calc(var(--d, 1s) + 0.75s) both;
+}
+
+.cyberquiz-modal .cq-bubble-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.35;
+    animation: cqaDot 0.36s ease-in-out calc(var(--d, 1s) + var(--dd, 0s)) 2 alternate;
+}
+
+.cyberquiz-modal .cq-bubble-dots i:nth-child(2) { --dd: 0.12s; }
+.cyberquiz-modal .cq-bubble-dots i:nth-child(3) { --dd: 0.24s; }
+
+.cyberquiz-modal .cq-bubble-text {
+    display: block;
+    animation: cqaFadeIn 0.35s ease calc(var(--d, 1s) + 0.8s) both;
+}
+
+@keyframes cqaBubble {
+    0%   { opacity: 0; transform: translateY(10px) scale(0.94); }
+    8%   { opacity: 1; transform: none; }
+    90%  { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+@keyframes cqaBubbleIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.94); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes cqaDot {
+    from { opacity: 0.35; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes cqaFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cqaFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+/* Hovering the card pauses the conversation, like the auto-close timer */
+.cyberquiz-modal .cq-agent:hover .cq-bubble,
+.cyberquiz-modal .cq-agent:hover .cq-bubble * {
+    animation-play-state: paused;
+}
+
 .cyberquiz-modal .cq-agent-desc {
     margin: 0 0 14px;
     color: var(--muted);
@@ -2944,6 +3061,23 @@ body:not(.dark):not(.terminal-mode) .cyberquiz-modal .cq-daily-tip {
 
     .cyberquiz-modal .cq-agent-desc {
         font-size: 0.88rem;
+    }
+
+    /* The character is above the text: the bubble tail points up */
+    .cyberquiz-modal .cq-agent-talk {
+        margin: 4px 0 12px;
+    }
+
+    .cyberquiz-modal .cq-bubble {
+        border-radius: 6px 16px 16px 16px;
+        font-size: 0.88rem;
+    }
+
+    .cyberquiz-modal .cq-bubble::before {
+        left: 22px;
+        top: -7px;
+        border-bottom: 0;
+        border-top: 1px solid var(--bubble-line);
     }
 }
 
@@ -3185,4 +3319,14 @@ body.cq-overlay-up .holiday-notification {
         transform: none;
     }
     .cyberquiz-modal .cq-agent-scan { display: none; }
+
+    .cyberquiz-modal .cq-agent-talk { gap: 10px; }
+    .cyberquiz-modal .cq-bubble,
+    .cyberquiz-modal .cq-bubble-text {
+        grid-area: auto;
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+    .cyberquiz-modal .cq-bubble-dots { display: none; }
 }
