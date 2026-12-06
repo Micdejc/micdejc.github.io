@@ -55,7 +55,7 @@
       "tags": ["Cybersecurity", "Quiz", "Learning", "Game", "Challenge"]
     },
     {
-      "title": "Meet the CyberQuizzy Universe: Ten Characters. Ten Specialities. One Mission.",
+      "title": "Meet the CyberQuizzy Universe: Ten Characters. One Mission.",
       "slug": "cyberquizzy-universe",
       "date": "2026-12-06",
       "category": "Series",
