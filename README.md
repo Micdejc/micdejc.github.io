@@ -1199,6 +1199,7 @@ The design is optimised to remain as lightweight as the original theme while loa
   - `js/calendar.js` and `js/search.js` load with `defer`.
   - Google Fonts load without blocking the first paint (`media="print"` plus `onload`, with a `<noscript>` fallback).
   - The navigation and hero are fetched by a small inline script in `index.html` and shown as soon as they arrive, instead of waiting for `js/main.js` and all its modules. `main.js` reuses those requests (`window.__earlyComponents`).
+  - **Test your webpage speed:** [Google PageSpeed Insights](https://pagespeed.web.dev/)
 
 ---
 
