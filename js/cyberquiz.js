@@ -1176,13 +1176,20 @@ export function initCyberQuiz() {
        ===================================================== */
 
     // Waits for the question bank if it has not finished loading yet.
+    let missionWaiting = false;   // a start is already waiting for the question bank
+
     function startMission(...args) {
         if (window.CYBERQUIZ_QUESTIONS) return startMissionNow(...args);
+
+        // Extra clicks while the questions load must not start a second mission.
+        if (missionWaiting) return;
+        missionWaiting = true;
 
         toast('Loading questions…');
         loadQuestionBank()
             .then(() => startMissionNow(...args))
-            .catch(() => toast('Could not load the questions. Check your connection and try again.'));
+            .catch(() => toast('Could not load the questions. Check your connection and try again.'))
+            .finally(() => { missionWaiting = false; });
     }
 
     function startMissionNow(
