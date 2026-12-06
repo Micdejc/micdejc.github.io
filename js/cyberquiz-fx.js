@@ -439,7 +439,8 @@
         "digital-forensics":    ["digital-forensics.webp?v=5"]                       // Forensic Analyst
     };
 
-    const AGENT_TIME = 9000; // ms before the welcome closes by itself
+    const AGENT_TIME = 9000;         // ms before the welcome closes by itself
+    const AGENT_TIME_QUOTES = 14500; // longer, so the speech bubbles can be read
 
     // While an overlay is up, a class on the modal pauses the animations behind it
     // (one class change instead of a live :has() check on every frame).
@@ -459,20 +460,75 @@
     //   false -> a random agent ID, as originally (e.g. AGENT ID · 4821)
     const SHOW_AGENT_NAMES = true;
 
+    // ===== SETTING: speech bubbles on the welcome screen =====
+    //   true  -> the character "speaks": two of their quotes, then your mission
+    //   false -> no speech bubbles
+    const SHOW_AGENT_QUOTES = true;
+
     // Name and country flag of each character, shown on the welcome screen (Start Journey).
     // Flags: assets/cyberquiz/flags/<code>.svg (from flag-icons, MIT licence).
     const FLAG_DIR = "assets/cyberquiz/flags/";
     const AGENT_PROFILES = {
-        "soc.webp":                    { name: "Felix Mbakira",  country: "Cameroon",     flag: "cm" },
-        "pentest.webp":                { name: "Yoann Soxxx",    country: "France",       flag: "fr" },
-        "cloud-security.webp":         { name: "Helen Pringle",  country: "Switzerland",  flag: "ch" },
-        "grc.webp":                    { name: "Eva Dorrata",    country: "Bulgaria",     flag: "bg" },
-        "generalist.webp":             { name: "Corver Strauss",  country: "Germany",     flag: "de" },
-        "security-engineering.webp":   { name: "Kumar Sundai",   country: "India",        flag: "in" },
-        "digital-forensics.webp":      { name: "Amaka Stavey",   country: "Nigeria",      flag: "ng" },
-        "cloud-security-2.webp":       { name: "Zenet Hijabi",   country: "Saudi Arabia", flag: "sa" },
-        "security-engineering-2.webp": { name: "Yin Lik Yo",     country: "Hong Kong",    flag: "hk" },
-        "generalist-2.webp":           { name: "Thomas Chin",    country: "China",        flag: "cn" }
+        "soc.webp": {
+            name: "Felix Mbakira", country: "Cameroon", flag: "cm",
+            quotes: ["One alert ignored could be one organisation compromised.",
+                     "Every alert matters. Sometimes the difference is just someone paying attention."],
+            mission: "Train your eye to catch the one alert everyone else misses."
+        },
+        "pentest.webp": {
+            name: "Yoann Soxxx", country: "France", flag: "fr",
+            quotes: ["Think like an attacker. Protect like a defender.",
+                     "If you don't test your defences, someone else eventually will."],
+            mission: "Find the weaknesses before the real attackers do."
+        },
+        "cloud-security.webp": {
+            name: "Helen Pringle", country: "Switzerland", flag: "ch",
+            quotes: ["The cloud has no borders. Neither do cyber threats.",
+                     "Cloud security shouldn't be a mystery reserved for experts."],
+            mission: "Master the cloud and explain it so anyone can understand."
+        },
+        "grc.webp": {
+            name: "Eva Dorrata", country: "Bulgaria", flag: "bg",
+            quotes: ["Security without governance is just technology without direction.",
+                     "Even the best technology needs the right people and decisions behind it."],
+            mission: "Turn cyber risk into clear decisions the business can act on."
+        },
+        "generalist.webp": {
+            name: "Corver Strauss", country: "Germany", flag: "de",
+            quotes: ["The best cyberattack is the one that never succeeds.",
+                     "Sometimes the greatest victory is the disaster that never happens."],
+            mission: "Connect the dots and stop threats before they happen."
+        },
+        "security-engineering.webp": {
+            name: "Kumar Sundai", country: "India", flag: "in",
+            quotes: ["Build fast. Secure from the start. Lead with vision.",
+                     "Build fast, but never forget security."],
+            mission: "Build security into every stage, from the first line of code."
+        },
+        "digital-forensics.webp": {
+            name: "Amaka Stavey", country: "Nigeria", flag: "ng",
+            quotes: ["Every digital footprint tells a story.",
+                     "Talent is everywhere. Opportunity should be too."],
+            mission: "Follow the evidence and uncover what really happened."
+        },
+        "cloud-security-2.webp": {
+            name: "Zenet Hijabi", country: "Saudi Arabia", flag: "sa",
+            quotes: ["Protecting tomorrow starts with protecting our children today.",
+                     "Cybersecurity education should start long before the workplace."],
+            mission: "Keep the cloud, and the people who rely on it, safe."
+        },
+        "security-engineering-2.webp": {
+            name: "Yin Lik Yo", country: "Hong Kong", flag: "hk",
+            quotes: ["Don't just identify vulnerabilities. Engineer them out.",
+                     "Security should never be an afterthought."],
+            mission: "Design systems where security is built in, not bolted on."
+        },
+        "generalist-2.webp": {
+            name: "Thomas Chin", country: "China", flag: "cn",
+            quotes: ["Innovation needs protection. Startups need security.",
+                     "Innovate quickly, but never let security become an afterthought."],
+            mission: "Become the security advisor every team wants on their side."
+        }
     };
 
     function agentProfile(src) {
@@ -495,6 +551,33 @@
         flag.alt = flag.title = p.country;          // country name stays available to screen readers and on hover
         flag.addEventListener("error", () => flag.remove(), { once: true });
         badge.lastChild.textContent = p.name;
+    }
+
+    // Speech bubbles: quote, quote, then the mission. They take turns in one spot,
+    // timed by CSS (opacity/transform only), each starting with a short "typing" pause.
+    // Returns true when bubbles were added.
+    function fillTalk(talk, src) {
+        if (!talk) return false;
+        const p = SHOW_AGENT_QUOTES && src ? agentProfile(src) : null;
+        const lines = p ? [...(p.quotes || []).slice(0, 2).map(q => ({ text: `“${q}”` })),
+                           ...(p.mission ? [{ text: p.mission, mission: true }] : [])] : [];
+        if (!lines.length) { talk.remove(); return false; }
+
+        const START = 1.1, SLOT = 3.9;   // seconds: first bubble, time per bubble
+        lines.forEach((line, i) => {
+            const last = i === lines.length - 1;
+            const b = el("div", "cq-bubble" + (line.mission ? " cq-bubble--mission" : "") + (last ? " is-last" : ""),
+                '<span class="cq-bubble-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cq-bubble-text"></span>');
+            if (line.mission) {
+                const tag = el("b", "cq-bubble-tag", "YOUR MISSION");
+                b.querySelector(".cq-bubble-text").append(tag);
+            }
+            b.querySelector(".cq-bubble-text").append(document.createTextNode(line.text));
+            b.style.setProperty("--d", `${(START + i * SLOT).toFixed(2)}s`);
+            b.style.setProperty("--slot", `${SLOT}s`);
+            talk.appendChild(b);
+        });
+        return true;
     }
 
     // Each journey keeps one character. A random pick is made when the player starts a
@@ -577,6 +660,7 @@
                     <div class="cq-agent-kicker">CAREER PATHWAY UNLOCKED</div>
                     <h3 id="cqAgentName"></h3>
                     <div class="cq-agent-title"></div>
+                    <div class="cq-agent-talk" aria-live="polite"></div>
                     <p class="cq-agent-desc"></p>
                     <p class="cq-agent-luck"></p>
                     <div class="cq-agent-actions">
@@ -587,7 +671,6 @@
             </div>
         `);
 
-        overlay.style.setProperty("--cq-agent-time", `${AGENT_TIME}ms`);
         overlay.querySelector("h3").textContent = `${emoji} ${pathway}`;
 
         const titleChip = overlay.querySelector(".cq-agent-title");
@@ -609,6 +692,10 @@
             img.src = src;
             fillNameBadge(overlay.querySelector(".cq-agent-id"), src);
         } else overlay.querySelector(".cq-agent-stage").remove();
+
+        const talking = fillTalk(overlay.querySelector(".cq-agent-talk"), src);
+        const AGENT_WAIT = talking ? AGENT_TIME_QUOTES : AGENT_TIME;
+        overlay.style.setProperty("--cq-agent-time", `${AGENT_WAIT}ms`);
 
         let closed = false;
         let timer = 0;
@@ -636,7 +723,7 @@
 
         // Pause the auto-close while the pointer is over the card.
         const card = overlay.querySelector(".cq-agent");
-        let remaining = AGENT_TIME;
+        let remaining = AGENT_WAIT;
         let startedAt = performance.now();
         const arm = () => { startedAt = performance.now(); timer = setTimeout(close, remaining); };
         card.addEventListener("pointerenter", () => { clearTimeout(timer); remaining -= performance.now() - startedAt; });
