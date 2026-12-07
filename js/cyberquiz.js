@@ -1290,7 +1290,11 @@ export function initCyberQuiz() {
             rankColor: RANKS[rankNumber].color,
             role: ROLE,
             roleTitle: getCareerTitle(rankNumber, ROLE),
-            practice: !missionRewardEligible && !daily
+            practice: !missionRewardEligible && !daily,
+            // Daily Challenge streak, for the daily welcome screen (js/cyberquiz-fx.js)
+            dailyStreak: { ...state.dailyStreak },
+            dailyStreakLength: PROGRESSION.dailyStreakLength,
+            dailyStreakBonus: PROGRESSION.dailyStreakBonus
         });
 
         renderQuestion();
