@@ -1160,6 +1160,16 @@
             user-select: all;
         }
 
+        /* Quote icon before "Cite" */
+        .cite-icon {
+            width: 1.05em;
+            height: 1.05em;
+            margin-right: 3px;
+            vertical-align: -0.15em;
+            fill: currentColor;
+            flex: none;
+        }
+
         /* ================= NEWS ================= */
 
         #news .section-header {
