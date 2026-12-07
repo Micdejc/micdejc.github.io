@@ -76,7 +76,11 @@ function addCitationButtons(container) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "text-link publication-cite-btn";
-        button.textContent = "Cite";
+        //button.textContent = "Cite";
+        button.innerHTML =
+            '<svg class="cite-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M10 7H5v6h3l-2 4h3l2-4V7zm9 0h-5v6h3l-2 4h3l2-4V7z"/></svg>Cite';
+        button.setAttribute("aria-label", "Cite this publication (show BibTeX)");
         button.setAttribute("aria-expanded", "false");
 
         // Panel with the BibTeX and a Copy button
