@@ -561,6 +561,12 @@
         const p = SHOW_AGENT_QUOTES && src ? agentProfile(src) : null;
         const lines = p ? [...(p.quotes || []).slice(0, 2).map(q => ({ text: q })),
                            ...(p.mission ? [{ text: p.mission, mission: true }] : [])] : [];
+        return renderTalk(talk, lines);
+    }
+
+    // Draws speech bubbles from lines [{ text, mission?, tag? }]: they take turns, the last one stays.
+    function renderTalk(talk, lines) {
+        if (!talk) return false;
         if (!lines.length) { talk.remove(); return false; }
 
         const START = 1.1, SLOT = 3.9;   // seconds: first bubble, time per bubble
@@ -569,7 +575,7 @@
             const b = el("div", "cq-bubble" + (line.mission ? " cq-bubble--mission" : "") + (last ? " is-last" : ""),
                 '<span class="cq-bubble-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cq-bubble-text"></span>');
             if (line.mission) {
-                const tag = el("b", "cq-bubble-tag", "YOUR MISSION");
+                const tag = el("b", "cq-bubble-tag", line.tag || "YOUR MISSION");
                 b.querySelector(".cq-bubble-text").append(tag);
             }
             b.querySelector(".cq-bubble-text").append(document.createTextNode(line.text));
@@ -819,6 +825,154 @@
         timerId = null;
     }
 
+    /* ---------- Daily Challenge welcome ----------
+       Before a Daily Challenge (and before its countdown), the player's character
+       encourages them to keep their daily streak alive and wishes them luck.
+       The message is one of three templates; the streak status is live. */
+
+    const DAILY_MESSAGES = [
+        "Every day counts! Complete the Daily Challenge every day to keep your streak alive. {n} days in a row earns you +{xp} bonus XP.",
+        "Consistency is a cyber superpower. Show up daily, keep your streak burning, and every {n} consecutive days unlocks +{xp} bonus XP.",
+        "Attackers never take a day off, and neither do defenders! Finish today's challenge to keep your streak going: {n} days in a row = +{xp} XP."
+    ];
+
+    const DAILY_LUCK = "Best of luck with today's Daily Challenge! You've got this. 🍀";
+
+    function dailyStreakStatus(d) {
+        const L = Number(d.dailyStreakLength) || 3;
+        const xp = Number(d.dailyStreakBonus) || 0;
+        const count = Number(d.dailyStreak?.count) || 0;
+        const last = d.dailyStreak?.date || null;
+
+        const day = (offset) => new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
+        const doneToday = last === day(0);
+        const alive = doneToday || last === day(1);
+
+        const current = alive ? count : 0;              // streak before today's challenge
+        const afterToday = doneToday ? count : current + 1;
+        const inCycle = afterToday % L === 0 ? L : afterToday % L;   // pips lit after today
+        const daysLeft = L - (afterToday % L || L);     // 0 = today completes a cycle
+
+        // What the screen shows restarts after every completed cycle of L days
+        // (the game's own streak count keeps growing; only the display resets).
+        const shown = doneToday ? (count % L || L) : current % L;
+
+        return { L, xp, current, shown, afterToday, inCycle, daysLeft, doneToday, alive };
+    }
+
+    function dailyWelcome(d, onDone) {
+        if (!modal) { onDone(); return; }
+        closeOverlays();
+        briefingOpen = true;   // keeps the question timer stopped
+
+        const st = dailyStreakStatus(d);
+        const message = DAILY_MESSAGES[Math.floor(Math.random() * DAILY_MESSAGES.length)]
+            .replace("{n}", st.L).replace("{xp}", st.xp);
+
+        const chip = st.doneToday
+            ? `✅ Today's challenge completed · 🔥 ${st.shown}-day streak`
+            : st.shown > 0
+                ? `🔥 ${st.shown}-day streak · keep it alive today!`
+                : "🔥 Start a new streak today!";
+
+        const reward = st.doneToday
+            ? "Come back tomorrow to keep your streak going."
+            : st.daysLeft === 0
+                ? `Complete today's challenge to earn +${st.xp} bonus XP!`
+                : `${st.daysLeft} more day${st.daysLeft === 1 ? "" : "s"} after today to your +${st.xp} XP bonus`;
+
+        const overlay = el("div", "cq-overlay", `
+            <div class="cq-agent cq-agent--daily" role="dialog" aria-modal="true" aria-labelledby="cqDailyTitle">
+                <div class="cq-agent-stage" aria-hidden="true">
+                    <img class="cq-agent-portrait" alt="" decoding="async">
+                    <span class="cq-agent-scan"></span>
+                </div>
+                <div class="cq-agent-copy">
+                    <div class="cq-agent-kicker">DAILY CHALLENGE</div>
+                    <h3 id="cqDailyTitle">Ready for today's challenge?</h3>
+                    <div class="cq-agent-title"></div>
+                    <div class="cq-daily-streak">
+                        <div class="cq-daily-pips" role="img"></div>
+                        <span class="cq-daily-reward"></span>
+                    </div>
+                    <div class="cq-agent-talk" aria-live="polite"></div>
+                    <div class="cq-agent-actions">
+                        <button type="button">Start challenge ⚡</button>
+                        <div class="cq-agent-timer" aria-hidden="true"><span></span></div>
+                    </div>
+                </div>
+            </div>
+        `);
+
+        overlay.querySelector(".cq-agent-title").textContent = chip;
+        overlay.querySelector(".cq-daily-reward").textContent = reward;
+
+        // One pip per day of the streak cycle; today's pip pulses until it is earned.
+        const pips = overlay.querySelector(".cq-daily-pips");
+        pips.setAttribute("aria-label", `Daily streak: ${st.inCycle} of ${st.L} days in this cycle, including today`);
+        for (let i = 1; i <= st.L; i++) {
+            const pip = el("span", "cq-daily-pip");
+            if (i < st.inCycle || (st.doneToday && i === st.inCycle)) pip.classList.add("is-done");
+            else if (i === st.inCycle) pip.classList.add("is-today");
+            if (i === st.L) pip.classList.add("is-reward");
+            pips.appendChild(pip);
+        }
+
+        // The journey's own character (no name badge here)
+        const role = d.role || currentRole();
+        const img = overlay.querySelector(".cq-agent-portrait");
+        const src = takeAgent(role);
+        if (src) img.src = src;
+        else overlay.querySelector(".cq-agent-stage").remove();
+
+        renderTalk(overlay.querySelector(".cq-agent-talk"), [
+            { text: message },
+            { text: DAILY_LUCK, mission: true, tag: "GOOD LUCK" }
+        ]);
+
+        const WAIT = AGENT_TIME_QUOTES - 3000;   // two bubbles instead of three
+        overlay.style.setProperty("--cq-agent-time", `${WAIT}ms`);
+
+        let closed = false;
+        let timer = 0;
+
+        const close = () => {
+            if (closed) return;
+            closed = true;
+            clearTimeout(timer);
+            document.removeEventListener("keydown", onKey, true);
+            overlay.classList.add("is-leaving");
+            setTimeout(() => { overlay.remove(); onDone(); }, 280);
+        };
+
+        const onKey = (e) => {
+            if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+            }
+        };
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay || e.target.closest("button")) close();
+        });
+
+        // Pause the auto-continue while the pointer is over the card.
+        const card = overlay.querySelector(".cq-agent");
+        let remaining = WAIT;
+        let startedAt = performance.now();
+        const arm = () => { startedAt = performance.now(); timer = setTimeout(close, remaining); };
+        card.addEventListener("pointerenter", () => { clearTimeout(timer); remaining -= performance.now() - startedAt; });
+        card.addEventListener("pointerleave", () => { if (!closed) arm(); });
+
+        document.addEventListener("keydown", onKey, true);
+        modal.appendChild(overlay);
+        arm();
+
+        overlay.querySelector("button")?.focus({ preventScroll: true });
+        setTimeout(() => { if (!closed) Sound.levelUp(); }, 450);
+    }
+
     /* ---------- Mission briefing + countdown ---------- */
 
     function closeOverlays() {
@@ -987,7 +1141,21 @@
             buildHud();
             buildSegments(d.total, d.startIndex || 0);
             clearResultExtras();
-            briefing(d);
+
+            // Daily Challenge: the character's welcome first, then the usual countdown.
+            if (d.daily && !(d.startIndex > 0)) {
+                dailyWelcome(d, () => {
+                    briefingOpen = false;
+                    if (REDUCED) {
+                        startTimer();
+                        $("#answers .answer")?.focus({ preventScroll: true });
+                    } else {
+                        briefing(d);
+                    }
+                });
+            } else {
+                briefing(d);
+            }
         });
 
         root.addEventListener("cq:question", (e) => {
