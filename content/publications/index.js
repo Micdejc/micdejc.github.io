@@ -5,7 +5,6 @@ const publicationFiles = [
     "grammatical-mirage.html"
 ];
 
-
 export async function loadPublications() {
 
     const container = document.getElementById("publication-list");
@@ -45,11 +44,98 @@ export async function loadPublications() {
 
     }
 
+    addCitationButtons(container);
+
     buildYearFilters(container);
 
 }
 
- 
+
+/* ================= BIBTEX CITATION =================
+   A publication with a <pre class="publication-bibtex" hidden>…</pre> in its
+   HTML file gets a "Cite" button next to its links. Clicking it shows the
+   BibTeX with a "Copy" button. Publications without that tag are unchanged. */
+
+function addCitationButtons(container) {
+
+    container.querySelectorAll(".publication").forEach((publication, index) => {
+
+        const source = publication.querySelector(".publication-bibtex");
+        const links = publication.querySelector(".publication-links");
+
+        if (!source || !links || publication.querySelector(".publication-cite-btn")) {
+            return;
+        }
+
+        // Tidy the BibTeX: drop the indentation it has in the HTML file.
+        const lines = source.textContent.replace(/^\n+|\s+$/g, "").split("\n");
+        const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^\s*/)[0].length));
+        const bibtex = lines.map(l => l.slice(indent)).join("\n");
+
+        // "Cite" button, styled like the other links
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "text-link publication-cite-btn";
+        button.textContent = "Cite";
+        button.setAttribute("aria-expanded", "false");
+
+        // Panel with the BibTeX and a Copy button
+        const panel = document.createElement("div");
+        panel.className = "publication-bibtex-panel";
+        panel.id = `publication-bibtex-${index}`;
+        panel.hidden = true;
+        button.setAttribute("aria-controls", panel.id);
+
+        const pre = document.createElement("pre");
+        pre.textContent = bibtex;
+
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "text-link publication-copy-btn";
+        copy.textContent = "Copy BibTeX";
+
+        panel.append(pre, copy);
+        links.appendChild(button);
+        links.after(panel);
+
+        button.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            button.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+
+        copy.addEventListener("click", async () => {
+            let copied = false;
+
+            try {
+                await navigator.clipboard.writeText(bibtex);
+                copied = true;
+            } catch (error) {
+                // Older browsers: select the text and copy it
+                const range = document.createRange();
+                range.selectNodeContents(pre);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                try { copied = document.execCommand("copy"); } catch (e) {}
+            }
+
+            copy.textContent = copied ? "Copied ✓" : "Select and copy the text above";
+            setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 2000);
+        });
+
+    });
+
+}
+
+
+/* ================= YEAR FILTER, TITLE SEARCH AND PAGINATION =================
+   - One button per year found in the publications' <span class="publication-year">,
+     newest first, plus "All".
+   - A search box on the titles (<h3>).
+   - Pages of PUBLICATIONS_PER_PAGE results, like the news archive.
+   - Under "All", a divider line separates the years.
+   All of them work together and reuse the news styles. */
+
 const PUBLICATIONS_PER_PAGE = 5;
 
 function buildYearFilters(container) {
