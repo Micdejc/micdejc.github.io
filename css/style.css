@@ -1080,6 +1080,33 @@
             font-weight: 600;
         }
 
+        /* Year divider in the publications list (shown when "All" is selected) */
+        .publication-year-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 34px 0 14px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+        
+        .publication-year-divider:first-child {
+            margin-top: 6px;
+        }
+        
+        .publication-year-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .publication-year-divider[hidden] {
+            display: none;
+        }
+
         /* ================= NEWS ================= */
 
         #news .section-header {
