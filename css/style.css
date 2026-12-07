@@ -1107,6 +1107,21 @@
             display: none;
         }
 
+        /* Hide the browser's own clear (x) in search boxes: they already have one */
+        .news-search input::-webkit-search-cancel-button,
+        .news-search input::-webkit-search-decoration {
+            -webkit-appearance: none;
+            appearance: none;
+            display: none;
+        }
+        
+        /* No focus ring inside the box: the box border shows focus */
+        .publication-search input:focus,
+        .publication-search input:focus-visible {
+            outline: none;
+            box-shadow: none;
+        }
+
         /* ================= NEWS ================= */
 
         #news .section-header {
