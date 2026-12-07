@@ -173,7 +173,14 @@ function buildYearFilters(container) {
     }
 
     // Title search
-    if (search) {
+    //if (search) {
+    // Title search: only offered when the publications fill more than one page
+    const searchBox = search?.closest(".publication-search");
+    const manyPages = publications.length > PUBLICATIONS_PER_PAGE;
+
+    if (searchBox) searchBox.style.display = manyPages ? "" : "none";
+
+    if (search && manyPages) {
 
         const updateSearch = () => {
             query = search.value.replace(/\s+/g, " ").trim().toLowerCase();
