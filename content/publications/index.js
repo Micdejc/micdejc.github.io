@@ -50,7 +50,7 @@ export async function loadPublications() {
 }
 
  
-const PUBLICATIONS_PER_PAGE = 5;
+const PUBLICATIONS_PER_PAGE = 2;
 
 function buildYearFilters(container) {
 
