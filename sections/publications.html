@@ -19,6 +19,16 @@
 
         </div>
 
+        <label class="news-search publication-search" style="margin-bottom:14px;">
+            <span class="visually-hidden">Search publications</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+            <input type="search" id="publicationSearch" placeholder="Search publication titles..." autocomplete="off">
+            <button type="button" id="clearPublicationSearch" class="news-search-clear"
+                    aria-label="Clear search" title="Clear search" hidden>&times;</button>
+        </label>
 
         <!-- Year filter buttons, built from the publication years (content/publications/index.js) -->
         <div
@@ -26,10 +36,29 @@
             class="news-filters"
             aria-label="Filter publications by year"
         ></div>
+
+        <p id="publication-results-count" class="news-results-count" aria-live="polite"></p>
         
         <div id="publication-list"></div>
 
+        <p id="publication-empty" class="news-empty" hidden>
+            No publications match your search.
+            Try a different keyword or year.
+        </p>
 
+        <nav id="publication-pagination" class="news-pagination" aria-label="Publications pagination" hidden>
+            <button type="button" id="publicationPrevious" class="news-page-btn">
+                <span class="pagination-arrow pagination-arrow-left" aria-hidden="true"></span>
+                Previous
+            </button>
+            <span id="publicationPageStatus" class="news-page-status" aria-live="polite"></span>
+            <button type="button" id="publicationNext" class="news-page-btn">
+                Next
+                <span class="pagination-arrow pagination-arrow-right" aria-hidden="true"></span>
+            </button>
+        </nav>
+
+        
         <div style="margin-top:30px;">
 
             <a
