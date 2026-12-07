@@ -5,6 +5,7 @@ const publicationFiles = [
     "grammatical-mirage.html"
 ];
 
+
 export async function loadPublications() {
 
     const container = document.getElementById("publication-list");
