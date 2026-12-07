@@ -3341,3 +3341,82 @@ body.cq-overlay-up .holiday-notification {
     }
     .cyberquiz-modal .cq-bubble-dots { display: none; }
 }
+
+
+/* =========================================================
+   20. DAILY CHALLENGE WELCOME
+   ========================================================= */
+.cyberquiz-modal .cq-daily-streak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 0 0 14px;
+}
+
+.cyberquiz-modal .cq-daily-pips {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.cyberquiz-modal .cq-daily-pip {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-radius: 50%;
+    background: transparent;
+}
+
+/* Days already completed */
+.cyberquiz-modal .cq-daily-pip.is-done {
+    border-color: transparent;
+    background: var(--cq-grad);
+}
+
+.cyberquiz-modal .cq-daily-pip.is-done::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--cq-primary-contrast);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* Today: pulses until it is earned */
+.cyberquiz-modal .cq-daily-pip.is-today {
+    border-color: var(--primary);
+    animation: cqaPipPulse 1.2s ease-in-out 0.6s 4;
+}
+
+/* The bonus day */
+.cyberquiz-modal .cq-daily-pip.is-reward:not(.is-done) {
+    border-color: var(--cq-gold);
+}
+
+.cyberquiz-modal .cq-daily-pip.is-reward:not(.is-done)::after {
+    content: "★";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--cq-gold);
+    font-size: 0.72rem;
+}
+
+@keyframes cqaPipPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.18); opacity: 0.7; }
+}
+
+.cyberquiz-modal .cq-daily-reward {
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyberquiz-modal .cq-daily-pip.is-today { animation: none; }
+}
