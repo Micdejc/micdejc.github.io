@@ -2083,7 +2083,9 @@ export function initCyberQuiz() {
             totalXP: state.xp,  // for the share card (js/cyberquiz-fx.js)
             overallAccuracy: state.answered > 0
                 ? Math.round((state.correct / state.answered) * 100)
-                : 0
+                : 0,
+            overallCorrect: state.correct,
+            overallAnswered: state.answered
         });
 
         // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
