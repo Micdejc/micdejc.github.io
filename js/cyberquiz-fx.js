@@ -224,6 +224,65 @@
     }
 
 
+    /* ---------- Milestone banners ----------
+       Streak milestone, daily streak milestone and new XP record (sent by
+       js/cyberquiz.js as cq:milestone). Several in a row are shown one after
+       another, never on top of each other. */
+
+    const milestoneQueue = [];
+    let milestoneBusy = false;
+
+    function milestoneBanner(detail) {
+        milestoneQueue.push(detail);
+        if (!milestoneBusy) nextMilestone();
+    }
+
+    function nextMilestone() {
+        const d = milestoneQueue.shift();
+        if (!d || !fxLayer) { milestoneBusy = false; return; }
+        milestoneBusy = true;
+
+        const kinds = {
+            streak: {
+                icon: "🔥", cls: "is-streak",
+                title: "Streak milestone!",
+                text: `${d.streak} correct answers in a row`
+            },
+            daily: {
+                icon: "🎯", cls: "is-daily",
+                title: "Daily streak bonus!",
+                text: `${d.days} days of Daily Challenges in a row`
+            },
+            xpRecord: {
+                icon: "🏆", cls: "is-record",
+                title: "New XP record!",
+                text: `Your total XP has reached ${d.totalXP}`
+            }
+        };
+        const k = kinds[d.type];
+        if (!k) { nextMilestone(); return; }
+
+        const banner = el("div", `cq-milestone ${k.cls}`, `
+            <span class="cq-milestone-icon" aria-hidden="true">${k.icon}</span>
+            <span class="cq-milestone-copy"><b></b><small></small></span>
+            ${Number.isFinite(d.xp) && d.xp > 0 ? `<span class="cq-milestone-xp">+${d.xp} XP</span>` : ""}
+        `);
+        banner.setAttribute("role", "status");
+        banner.querySelector("b").textContent = k.title;
+        banner.querySelector("small").textContent = k.text;
+        fxLayer.appendChild(banner);
+
+        Sound.coin();
+        const c = centerOf(banner);
+        burst(c.x, c.y, { count: 12, colors: [tok("--cq-gold"), tok("--primary"), tok("--accent")], spread: 120 });
+
+        setTimeout(() => {
+            banner.remove();
+            setTimeout(nextMilestone, 200);
+        }, REDUCED ? 3000 : 2800);
+    }
+
+
     /* =========================================================
        SETUP
        ========================================================= */
@@ -1274,11 +1333,22 @@
             enhanceResult(d);
             addShareButton(d);
             Sound.finish(d.strong);
-
+           
+            /*
             if (d.rankUp) {
                 setTimeout(() => rankUp(d), 2500);
+            }*/
+
+            if (d.rankUp) {
+                // After any milestone banners (daily bonus, XP record) have been shown.
+                setTimeout(function waitForBanners() {
+                    if (milestoneBusy) setTimeout(waitForBanners, 250);
+                    else rankUp(d);
+                }, 2500);
             }
         });
+
+        root.addEventListener("cq:milestone", (e) => milestoneBanner(e.detail || {}));
 
         root.addEventListener("cq:exit", () => {
             stopTimer();
