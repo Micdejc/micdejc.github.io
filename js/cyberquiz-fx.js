@@ -1265,6 +1265,7 @@
             stopTimer();
             const d = e.detail;
             enhanceResult(d);
+            addShareButton(d);
             Sound.finish(d.strong);
 
             if (d.rankUp) {
@@ -1414,7 +1415,10 @@
                     <h3 id="cqRankName"></h3>
                     <div class="cq-rankup-promo"></div>
                     <p></p>
-                    <button type="button" class="cq-primary">Claim rank</button>
+                    <div class="cq-rankup-actions">
+                        <button type="button" class="cq-primary">Claim rank</button>
+                        <button type="button" class="cq-share-inline" data-share>📣 Share</button>
+                    </div>
                 </div>
             </div>
         ` : `
@@ -1468,6 +1472,11 @@
         };
 
         overlay.addEventListener("click", (e) => {
+            if (e.target.closest("[data-share]")) {
+                overlay.remove();
+                openShare(d);
+                return;
+            }
             if (e.target === overlay || e.target.closest("button")) close();
         });
 
@@ -1496,6 +1505,342 @@
         }
 
         overlay.querySelector("button")?.focus({ preventScroll: true });
+    }
+
+
+    /* =========================================================
+       SHARE YOUR ACHIEVEMENT
+       A 1200 × 630 image (the size social networks preview) with the
+       player's character, rank, XP and accuracy, and a congratulation
+       from the creator. Shared with the phone's share sheet when it
+       supports images, otherwise downloaded, with links to post on
+       LinkedIn, X, Facebook or WhatsApp and a ready-made message.
+       ========================================================= */
+
+    const SHARE_URL = "https://micdejc.github.io/#cyberquizzy";
+    const SHARE_CREATOR = "Michael Tchuindjang";
+    const SHARE_TAG = "#CyberQuizzyChallenge";
+
+    function shareFacts(d) {
+        const rankName = d.newRankName || "";
+        const title = d.newRankTitle || rankName;
+        const xp = Number.isFinite(d.totalXP) ? d.totalXP
+            : Number(($("#xp")?.textContent || "0").replace(/\D/g, "")) || 0;
+        // Overall accuracy across all questions answered (falls back to the dashboard figure)
+        const pct = Number.isFinite(d.overallAccuracy) ? d.overallAccuracy
+            : Number(($("#hero-accuracy")?.textContent || "0").replace(/\D/g, "")) || 0;
+        return { rankName, title, xp, pct, rankUp: !!d.rankUp, daily: !!d.daily,
+                 color: /^#[0-9a-f]{6}$/i.test(d.newRankColor || "") ? d.newRankColor : "#2ee6d6" };
+    }
+
+    function shareMessage(f) {
+        const head = f.rankUp
+            ? `🏆 I just reached ${f.rankName} level on CyberQuizzy as a ${f.title}, with ${f.xp} XP and ${f.pct}% overall accuracy!`
+            : `🛡️ I'm a ${f.title} on CyberQuizzy with ${f.xp} XP and ${f.pct}% overall accuracy!`;
+        return `${head}\n\nThink you can beat me? Join the ${SHARE_TAG} 👉 ${SHARE_URL}\n\n#Cybersecurity #CyberQuizzy`;
+    }
+
+    function addShareButton(d) {
+        const cont = $("#continue");
+        if (!cont) return;
+        const btn = el("button", "cq-share-btn cq-fx-added", "📣 Share my achievement");
+        btn.type = "button";
+        btn.addEventListener("click", () => openShare(d));
+        cont.insertAdjacentElement("beforebegin", btn);
+    }
+
+    function loadImage(src) {
+        return new Promise((resolve) => {
+            if (!src) return resolve(null);
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = src;
+        });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    // Wraps text into lines that fit maxWidth; returns the y after the last line.
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+        const words = text.split(" ");
+        let line = "";
+        let lines = 0;
+        for (let i = 0; i < words.length; i++) {
+            const test = line ? `${line} ${words[i]}` : words[i];
+            if (ctx.measureText(test).width > maxWidth && line) {
+                ctx.fillText(line, x, y);
+                y += lineHeight;
+                line = words[i];
+                if (++lines >= maxLines - 1) {
+                    const rest = words.slice(i).join(" ");
+                    let last = rest;
+                    while (ctx.measureText(last + "…").width > maxWidth && last.length) last = last.slice(0, -1);
+                    ctx.fillText(last === rest ? rest : last + "…", x, y);
+                    return y + lineHeight;
+                }
+            } else line = test;
+        }
+        if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+        return y;
+    }
+
+    async function drawShareCard(d) {
+        const f = shareFacts(d);
+        const W = 1200, H = 630;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        try { await document.fonts?.ready; } catch (e) { /* fonts optional */ }
+        const SANS = '"Space Grotesk", "Inter", "Segoe UI", Arial, sans-serif';
+        const BODY = '"Inter", "Segoe UI", Arial, sans-serif';
+        const MONO = '"JetBrains Mono", Consolas, monospace';
+
+        // Background: deep navy, grid, glow in the rank colour
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#060a14");
+        bg.addColorStop(1, "#0d1830");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "rgba(46, 230, 214, 0.06)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        const glow = ctx.createRadialGradient(250, 330, 20, 250, 330, 330);
+        glow.addColorStop(0, f.color + "66");
+        glow.addColorStop(1, "transparent");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 600, H);
+
+        // Character, standing on the left
+        const role = d.role || currentRole();
+        const portrait = await loadImage(savedAgent(role) || pickAgent(role));
+        ctx.strokeStyle = f.color;
+        ctx.globalAlpha = 0.5;
+        ctx.setLineDash([10, 10]);
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(250, 330, 215, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        if (portrait) {
+            // Fit within the left half: 560 px tall, or narrower for wide poses
+            let ph = 560;
+            let pw = portrait.width * (ph / portrait.height);
+            if (pw > 500) { ph *= 500 / pw; pw = 500; }
+            const px = 250 - pw / 2;
+            ctx.save();
+            ctx.shadowColor = f.color;
+            ctx.shadowBlur = 30;
+            ctx.drawImage(portrait, px, H - ph, pw, ph);
+            ctx.restore();
+        }
+
+        // Right column
+        const X = 530, RW = 620;
+        let y = 70;
+
+        ctx.fillStyle = "#2ee6d6";
+        ctx.font = `700 22px ${MONO}`;
+        ctx.fillText("CYBERQUIZZY", X, y);
+        ctx.fillStyle = "rgba(234, 255, 253, 0.55)";
+        ctx.font = `500 22px ${MONO}`;
+        ctx.fillText(f.rankUp ? " · RANK ACHIEVED" : f.daily ? " · DAILY CHALLENGE" : " · MISSION COMPLETE",
+            X + ctx.measureText("CYBERQUIZZY").width + 4, y);
+
+        y += 70;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 60px ${SANS}`;
+        ctx.fillText(f.rankName || "CyberQuizzy", X, y);
+
+        // Career title pill
+        y += 22;
+        ctx.font = `700 24px ${BODY}`;
+        const pillW = Math.min(RW, ctx.measureText(f.title).width + 40);
+        roundRect(ctx, X, y, pillW, 44, 22);
+        const pill = ctx.createLinearGradient(X, y, X + pillW, y);
+        pill.addColorStop(0, "#2ee6d6");
+        pill.addColorStop(1, "#7c5cff");
+        ctx.fillStyle = pill;
+        ctx.fill();
+        ctx.fillStyle = "#06121a";
+        ctx.fillText(f.title, X + 20, y + 30, RW - 40);
+
+        // Stats
+        y += 74;
+        const stats = [
+            [`${f.xp}`, "TOTAL XP"],
+            [`${f.pct}%`, "OVERALL ACCURACY"]
+        ];
+        const bw = (RW - 16) / 2;
+        stats.forEach(([value, label], i) => {
+            const bx = X + i * (bw + 16);
+            roundRect(ctx, bx, y, bw, 104, 16);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(46, 230, 214, 0.35)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `700 40px ${SANS}`;
+            ctx.fillText(value, bx + 20, y + 54, bw - 40);
+            ctx.fillStyle = "#7af5ea";
+            ctx.font = `600 16px ${MONO}`;
+            ctx.fillText(label, bx + 20, y + 84);
+        });
+
+        // Congratulation from the creator
+        y += 136;
+        const congrats = f.rankUp
+            ? `Congratulations on reaching ${f.rankName}! Your skills are making the digital world safer. Keep going!`
+            : `Congratulations, ${f.title}! Every mission makes you a stronger defender. Keep climbing!`;
+        roundRect(ctx, X, y, RW, 150, 18);
+        ctx.fillStyle = "rgba(255, 210, 92, 0.08)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 210, 92, 0.5)";
+        ctx.stroke();
+        ctx.fillStyle = "#fff6dc";
+        ctx.font = `600 23px ${BODY}`;
+        const after = wrapText(ctx, `“${congrats}”`, X + 22, y + 40, RW - 44, 31, 3);
+        ctx.fillStyle = "#ffd25c";
+        ctx.font = `700 19px ${BODY}`;
+        ctx.fillText(`— ${SHARE_CREATOR}, Creator of CyberQuizzy`, X + 22, Math.min(after + 6, y + 134));
+
+        // Footer
+        ctx.fillStyle = "rgba(234, 255, 253, 0.8)";
+        ctx.font = `700 22px ${BODY}`;
+        ctx.fillText(`Join the ${SHARE_TAG}`, X, H - 30);
+        ctx.fillStyle = "#2ee6d6";
+        ctx.font = `600 20px ${MONO}`;
+        const site = "micdejc.github.io";
+        ctx.fillText(site, X + RW - ctx.measureText(site).width, H - 30);
+
+        return canvas;
+    }
+
+    async function openShare(d) {
+        if (!modal) return;
+        closeOverlays();
+
+        const f = shareFacts(d);
+        const message = shareMessage(f);
+        const enc = encodeURIComponent;
+
+        const overlay = el("div", "cq-overlay", `
+            <div class="cq-share" role="dialog" aria-modal="true" aria-labelledby="cqShareTitle">
+                <button type="button" class="cq-share-close" aria-label="Close">&times;</button>
+                <div class="cq-agent-kicker">SHARE YOUR ACHIEVEMENT</div>
+                <h3 id="cqShareTitle">Challenge your network 🚀</h3>
+                <div class="cq-share-preview"><span>Creating your card…</span></div>
+                <label class="cq-share-label" for="cqShareText">Your post</label>
+                <textarea id="cqShareText" class="cq-share-text" rows="4" readonly></textarea>
+                <div class="cq-share-actions">
+                    <button type="button" class="cq-share-main" data-act="native" hidden>📤 Share…</button>
+                    <button type="button" data-act="download">⬇️ Download image</button>
+                    <button type="button" data-act="copy">📋 Copy post</button>
+                </div>
+                <div class="cq-share-networks">
+                    <a data-net="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+                    <a data-net="x" target="_blank" rel="noopener">X</a>
+                    <a data-net="facebook" target="_blank" rel="noopener">Facebook</a>
+                    <a data-net="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+                <p class="cq-share-tip">Tip: download the image, then add it to your post along with the message.</p>
+            </div>
+        `);
+
+        overlay.querySelector("textarea").value = message;
+
+        const links = {
+            linkedin: `https://www.linkedin.com/feed/?shareActive=true&text=${enc(message)}`,
+            x: `https://twitter.com/intent/tweet?text=${enc(message)}`,
+            facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(SHARE_URL)}`,
+            whatsapp: `https://wa.me/?text=${enc(message)}`
+        };
+        overlay.querySelectorAll("[data-net]").forEach(a => { a.href = links[a.dataset.net]; });
+
+        let file = null;
+        let objectUrl = "";
+
+        const close = () => {
+            document.removeEventListener("keydown", onKey, true);
+            overlay.classList.add("is-leaving");
+            setTimeout(() => { overlay.remove(); if (objectUrl) URL.revokeObjectURL(objectUrl); }, 280);
+        };
+        const onKey = (e) => {
+            if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+        };
+
+        const status = (button, text) => {
+            const original = button.dataset.label || button.textContent;
+            button.dataset.label = original;
+            button.textContent = text;
+            setTimeout(() => { button.textContent = original; }, 1800);
+        };
+
+        overlay.addEventListener("click", async (e) => {
+            if (e.target === overlay || e.target.closest(".cq-share-close")) { close(); return; }
+            const act = e.target.closest("[data-act]")?.dataset.act;
+            const button = e.target.closest("button");
+            if (!act) return;
+
+            if (act === "copy") {
+                try { await navigator.clipboard.writeText(message); status(button, "✅ Copied"); }
+                catch (err) { overlay.querySelector("textarea").select(); status(button, "Select and copy"); }
+            }
+            if (act === "download" && objectUrl) {
+                const a = document.createElement("a");
+                a.href = objectUrl;
+                a.download = "cyberquizzy-achievement.png";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                status(button, "✅ Downloaded");
+            }
+            if (act === "native" && file) {
+                try {
+                    await navigator.share({ files: [file], text: message, title: "CyberQuizzy" });
+                } catch (err) { /* cancelled */ }
+            }
+        });
+
+        document.addEventListener("keydown", onKey, true);
+        modal.appendChild(overlay);
+        overlay.querySelector(".cq-share-close").focus({ preventScroll: true });
+
+        // Draw the card, then show it and enable sharing
+        try {
+            const canvas = await drawShareCard(d);
+            const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+            if (!blob) throw new Error("no image");
+            objectUrl = URL.createObjectURL(blob);
+            file = new File([blob], "cyberquizzy-achievement.png", { type: "image/png" });
+
+            const preview = overlay.querySelector(".cq-share-preview");
+            preview.innerHTML = "";
+            const img = el("img");
+            img.src = objectUrl;
+            img.alt = `CyberQuizzy achievement card: ${f.rankName}, ${f.title}, ${f.xp} XP, ${f.pct}% overall accuracy`;
+            preview.appendChild(img);
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                overlay.querySelector('[data-act="native"]').hidden = false;
+            }
+        } catch (err) {
+            overlay.querySelector(".cq-share-preview").textContent = "The image could not be created, but you can still share the post.";
+            overlay.querySelector('[data-act="download"]').hidden = true;
+        }
     }
 
 
