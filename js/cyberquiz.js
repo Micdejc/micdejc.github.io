@@ -582,6 +582,10 @@ export function initCyberQuiz() {
             // Save unfinished Daily Challenge questions.
             dailyMission: null,
             dailyProgress: 0,
+            // Status of each answered Daily Challenge question ('correct' / 'incorrect')
+            dailyResults: [],
+           // and the XP earned so far, so a resumed challenge ends with the right stats.
+            dailyXP: 0,
             dailyStartedDate: '',
             dailyStreak: {
                 count: 0,
@@ -650,6 +654,14 @@ export function initCyberQuiz() {
                 : 0;
 
             loaded.dailyStartedDate = saved.dailyStartedDate || '';
+
+            loaded.dailyResults = Array.isArray(saved.dailyResults)
+                ? saved.dailyResults.map(r => (r === 'correct' ? 'correct' : 'incorrect'))
+                : [];
+
+            loaded.dailyXP = Number.isFinite(saved.dailyXP) && saved.dailyXP >= 0
+                ? saved.dailyXP
+                : 0;
 
             // Restore and validate Daily Challenge streak.
             const savedDailyStreak = saved.dailyStreak;
@@ -1228,6 +1240,8 @@ export function initCyberQuiz() {
 
         if (daily && !state.dailyMission?.length) {
             state.dailyMission = mission;
+            state.dailyResults = [];
+            state.dailyXP = 0;
             saveState();
         }
 
@@ -1260,8 +1274,18 @@ export function initCyberQuiz() {
         hintUsed = false;
         eliminated = false;
 
-        sessionCorrect = 0;
-        sessionXP = 0;
+        //sessionCorrect = 0;
+        //sessionXP = 0;
+        //answeredThis = 0;
+        
+        // A resumed Daily Challenge starts from what was already answered today.
+        const resumingDaily = daily && index > 0;
+        const earlierResults = resumingDaily
+            ? (state.dailyResults || []).slice(0, index)
+            : [];
+
+        sessionCorrect = earlierResults.filter(r => r === 'correct').length;
+        sessionXP = resumingDaily ? (state.dailyXP || 0) : 0;
         answeredThis = 0;
 
         $('quiz').classList.remove('hidden');
@@ -1293,8 +1317,10 @@ export function initCyberQuiz() {
             practice: !missionRewardEligible && !daily,
             // Daily Challenge streak, for the daily welcome screen (js/cyberquiz-fx.js)
             dailyStreak: { ...state.dailyStreak },
+            // Statuses of questions answered earlier today (resumed Daily Challenge)
+            previousResults: earlierResults.map(r => r === 'correct'),
             dailyStreakLength: PROGRESSION.dailyStreakLength,
-            dailyStreakBonus: PROGRESSION.dailyStreakBonus
+            dailyStreakBonus: PROGRESSION.dailyStreakBonus,
         });
 
         renderQuestion();
@@ -1771,6 +1797,9 @@ export function initCyberQuiz() {
         // Save Daily Challenge progress for resuming later.
         if (mode === 'daily') {
             state.dailyProgress = index + 1;
+            state.dailyResults = state.dailyResults || [];
+            state.dailyResults[index] = correct ? 'correct' : 'incorrect';
+            state.dailyXP = sessionXP;
             // Mark the Daily Challenge completed after all 10 questions answered
             if (state.dailyProgress >= mission.length) {
                 finishMission();
@@ -1929,6 +1958,12 @@ export function initCyberQuiz() {
 
             state.dailyProgress =
                 0;
+
+            state.dailyResults = 
+               [];
+
+            state.dailyXP = 
+               0;
 
             state.dailyStartedDate = 
                 '';
@@ -2382,6 +2417,8 @@ export function initCyberQuiz() {
             if (state.dailyStartedDate !== today) {
                 state.dailyMission = null;
                 state.dailyProgress = 0;
+                state.dailyResults = [];
+                state.dailyXP = 0;
                 state.dailyStartedDate = today;
                 saveState();
             }
