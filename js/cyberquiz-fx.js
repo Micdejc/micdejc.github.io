@@ -1538,7 +1538,13 @@
         // Overall accuracy across all questions answered (falls back to the dashboard figure)
         const pct = Number.isFinite(d.overallAccuracy) ? d.overallAccuracy
             : Number(($("#hero-accuracy")?.textContent || "0").replace(/\D/g, "")) || 0;
-        return { rankName, title, xp, pct, rankUp: !!d.rankUp, daily: !!d.daily,
+        
+        // Overall correct answers out of all questions answered
+        const correct = Number.isFinite(d.overallCorrect) ? d.overallCorrect
+            : Number(($("#hero-correct")?.textContent || "0").replace(/\D/g, "")) || 0;
+        const answered = Number.isFinite(d.overallAnswered) ? d.overallAnswered : null;
+        return { rankName, title, xp, pct, correct, answered, rankUp: !!d.rankUp, daily: !!d.daily,
+        //return { rankName, title, xp, pct, rankUp: !!d.rankUp, daily: !!d.daily,
                  color: /^#[0-9a-f]{6}$/i.test(d.newRankColor || "") ? d.newRankColor : "#2ee6d6" };
     }
 
@@ -1689,11 +1695,17 @@
 
         // Stats
         y += 74;
-        const stats = [
+        /* const stats = [
             [`${f.xp}`, "TOTAL XP"],
             [`${f.pct}%`, "OVERALL ACCURACY"]
         ];
-        const bw = (RW - 16) / 2;
+        const bw = (RW - 16) / 2; */
+        const stats = [
+            [`${f.xp}`, "TOTAL XP"],
+            [f.answered != null ? `${f.correct}/${f.answered}` : `${f.correct}`, "CORRECT"],
+            [`${f.pct}%`, "ACCURACY"]
+        ];
+        const bw = (RW - 2 * 16) / 3;
         stats.forEach(([value, label], i) => {
             const bx = X + i * (bw + 16);
             roundRect(ctx, bx, y, bw, 104, 16);
