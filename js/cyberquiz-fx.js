@@ -1665,7 +1665,8 @@
         ctx.fillText("CYBERQUIZZY", X, y);
         ctx.fillStyle = "rgba(234, 255, 253, 0.55)";
         ctx.font = `500 22px ${MONO}`;
-        ctx.fillText(f.rankUp ? " · RANK ACHIEVED" : f.daily ? " · DAILY CHALLENGE" : " · MISSION COMPLETE",
+        //ctx.fillText(f.rankUp ? " · RANK ACHIEVED" : f.daily ? " · DAILY CHALLENGE" : " · MISSION COMPLETE",
+        ctx.fillText(f.rankUp ? " · RANK ACHIEVED" : " · MY PROGRESS",
             X + ctx.measureText("CYBERQUIZZY").width + 4, y);
 
         y += 70;
