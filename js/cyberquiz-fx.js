@@ -1521,6 +1521,7 @@
     const SHARE_URL = "https://micdejc.github.io/cyberquizzy.html";
     const SHARE_CREATOR = "Michael Tchuindjang";
     const SHARE_TAG = "#CyberQuizzyChallenge";
+    const SHARE_DISCLAIMER = "Disclaimer: These levels are learning milestones, not professional certifications.";
 
     function shareFacts(d) {
         const rankName = d.newRankName || "";
@@ -1718,6 +1719,10 @@
         ctx.font = `700 19px ${BODY}`;
         ctx.fillText(`— ${SHARE_CREATOR}, Creator of CyberQuizzy`, X + 22, Math.min(after + 6, y + 134));
 
+        // Disclaimer
+        ctx.fillStyle = "rgba(234, 255, 253, 0.55)";
+        ctx.font = `italic 500 16px ${BODY}`;
+        ctx.fillText(SHARE_DISCLAIMER, X, y + 182, RW);
         // Footer
         ctx.fillStyle = "rgba(234, 255, 253, 0.8)";
         ctx.font = `700 22px ${BODY}`;
