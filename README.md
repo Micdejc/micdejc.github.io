@@ -1162,6 +1162,13 @@ CyberQuizzy has its own "cyber range" look and game effects, layered on top of t
 - Each character's name and country flag appear in a badge on the welcome screen only (bottom-left), when the player starts a journey. The country name shows on hover and is read by screen readers. Names, countries and flag codes are set in `AGENT_PROFILES` in `js/cyberquiz-fx.js`. To switch back to the original random agent ID badge (`AGENT ID · 4821`), set `const SHOW_AGENT_NAMES = false;` near the top of the agent section of that file; set it to `true` for names and flags.
 - The quotes and missions are in `AGENT_PROFILES` (`quotes` and `mission`). To turn the bubbles off, set `const SHOW_AGENT_QUOTES = false;` just as  `SHOW_AGENT_NAMES`.
 
+**Share your achievement:** the result screen has a **📣 Share my achievement** button, and the rank-up screen has **📣 Share** next to *Claim rank*. Both open a share window with a 1200 × 630 image made in the browser (the size social networks preview). The image shows the player's character, rank, career title, total XP and overall accuracy (across every question they have answered), plus a congratulation signed "Michael Tchuindjang, Creator of CyberQuizzy" and "Join the #CyberQuizzyChallenge". The window offers:
+  - *Share…* (the phone's share sheet with the image, where supported),
+  - *Download image* and *Copy post*,
+  - links to LinkedIn, X, Facebook and WhatsApp with a ready-made post that challenges others to play.
+
+  The post text, link and hashtag are `SHARE_URL`, `SHARE_TAG` and `shareMessage()` in `js/cyberquiz-fx.js`. Nothing is uploaded: the image is created on the player's device.
+
 
 To return to the previous CyberQuizzy look, remove `css/cyberquiz-arena.css` and `js/cyberquiz-fx.js` from the loader script at the end of `index.html`.
 
