@@ -1170,6 +1170,46 @@
             flex: none;
         }
 
+        /* PUBLICATION ABSTRACTS */
+        
+        .publication-abstract {
+            margin: 10px 0 6px;
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+        
+        .publication-abstract::before {
+            content: "Abstract: ";
+            color: var(--text);
+            font-weight: 700;
+        }
+        
+        /* Long abstracts: first three lines, then "Read more" */
+        .publication-abstract.is-clamped:not(.is-open) {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
+        }
+        
+        .publication-abstract-toggle {
+            margin: 0 0 10px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .publication-abstract-toggle:hover {
+            text-decoration: underline;
+        }
+
         /* ================= NEWS ================= */
 
         #news .section-header {
