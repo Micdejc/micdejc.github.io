@@ -797,7 +797,11 @@
 
         for (let i = 0; i < total; i++) {
             const seg = el("span", "cq-seg");
-            if (i < startIndex) seg.classList.add("is-done");
+            //if (i < startIndex) seg.classList.add("is-done");
+            if (i < startIndex) {
+                const earlier = mission?.results?.[i];
+                seg.classList.add(earlier === true ? "is-right" : earlier === false ? "is-wrong" : "is-done");
+            }
             bar.appendChild(seg);
         }
 
@@ -1134,6 +1138,9 @@
                 bestStreakThisRun: 0
             };
             lastStreak = 0;
+           
+            // Resumed Daily Challenge: show the questions answered earlier today as right/wrong.
+            (d.previousResults || []).forEach((ok, i) => { mission.results[i] = ok; });
 
             // Ready the player's portrait in case this mission ends in a rank-up.
             preloadAgent(d.role || currentRole());
