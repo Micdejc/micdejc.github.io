@@ -3605,3 +3605,84 @@ body.cq-overlay-up .holiday-notification {
     color: var(--muted);
     font-size: 0.82rem;
 }
+
+/* =========================================================
+   22. MILESTONE BANNERS
+   Streak milestone, daily streak bonus and new XP record
+   (shown instead of the classic toasts in the new design).
+   ========================================================= */
+.cyberquiz-modal .cq-milestone {
+    position: fixed;
+    left: 50%;
+    top: 14%;
+    z-index: 10070;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: min(520px, calc(100vw - 32px));
+    padding: 14px 20px 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--cq-gold) 55%, transparent);
+    border-radius: 18px;
+    background:
+        linear-gradient(120deg, color-mix(in srgb, var(--cq-gold) 16%, transparent), transparent 70%),
+        var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 60px -18px color-mix(in srgb, var(--cq-gold) 60%, transparent);
+    pointer-events: none;
+    translate: -50% 0;
+    animation: cqaMilestone 2.8s var(--cq-spring) forwards;
+}
+
+.cyberquiz-modal .cq-milestone.is-streak {
+    border-color: color-mix(in srgb, #ff6b4a 60%, transparent);
+    box-shadow: 0 24px 60px -18px color-mix(in srgb, #ff6b4a 60%, transparent);
+}
+
+.cyberquiz-modal .cq-milestone.is-daily {
+    border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+    box-shadow: 0 24px 60px -18px var(--cq-glow);
+}
+
+.cyberquiz-modal .cq-milestone-icon {
+    flex: none;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.cyberquiz-modal .cq-milestone-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cyberquiz-modal .cq-milestone-copy b {
+    font-family: var(--cq-display);
+    font-size: 1.15rem;
+}
+
+.cyberquiz-modal .cq-milestone-copy small {
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.cyberquiz-modal .cq-milestone-xp {
+    flex: none;
+    margin-left: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@keyframes cqaMilestone {
+    0%   { opacity: 0; transform: translateY(-14px) scale(0.92); }
+    10%  { opacity: 1; transform: none; }
+    85%  { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyberquiz-modal .cq-milestone { animation: none; }
+}
