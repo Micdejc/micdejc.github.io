@@ -44,9 +44,63 @@ export async function loadPublications() {
 
     }
 
+    addAbstractToggles(container);
+
     addCitationButtons(container);
 
     buildYearFilters(container);
+
+}
+
+
+/* ================= ABSTRACTS =================
+   A publication with a <p class="publication-abstract">…</p> in its HTML
+   file shows its abstract under the authors, cut to three lines, with a
+   "Read more" button to show it all. Publications without one are unchanged. */
+
+const ABSTRACT_PREVIEW_CHARS = 240;   // shorter abstracts are shown in full, without a button
+
+function addAbstractToggles(container) {
+
+    container.querySelectorAll(".publication-abstract").forEach((abstract, index) => {
+
+        if (abstract.dataset.ready === "true") {
+            return;
+        }
+
+        abstract.dataset.ready = "true";
+        abstract.id = abstract.id || `publication-abstract-${index}`;
+
+        if (abstract.textContent.trim().length <= ABSTRACT_PREVIEW_CHARS) {
+            return;
+        }
+
+        abstract.classList.add("is-clamped");
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "publication-abstract-toggle";
+        toggle.textContent = "Read more";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-controls", abstract.id);
+
+        toggle.addEventListener("click", () => {
+            const open = abstract.classList.toggle("is-open");
+            toggle.textContent = open ? "Show less" : "Read more";
+            toggle.setAttribute("aria-expanded", String(open));
+        });
+
+        abstract.after(toggle);
+
+        // If it already fits in three lines (wide screens), no button is needed.
+        requestAnimationFrame(() => {
+            if (abstract.offsetParent !== null && abstract.scrollHeight <= abstract.clientHeight + 1) {
+                abstract.classList.remove("is-clamped");
+                toggle.remove();
+            }
+        });
+
+    });
 
 }
 
@@ -160,9 +214,16 @@ function buildYearFilters(container) {
     publications.forEach(publication => {
         publication.dataset.year =
             publication.querySelector(".publication-year")?.textContent.trim() || "";
+        /*
         publication.dataset.title =
             (publication.querySelector("h3")?.textContent || "")
-                .replace(/\s+/g, " ").trim().toLowerCase();
+                .replace(/\s+/g, " ").trim().toLowerCase();*/
+        // Search text: the title and, when there is one, the abstract
+        publication.dataset.title =
+            [
+                publication.querySelector("h3")?.textContent || "",
+                publication.querySelector(".publication-abstract")?.textContent || ""
+            ].join(" ").replace(/\s+/g, " ").trim().toLowerCase();
     });
 
     publications.sort((a, b) => b.dataset.year.localeCompare(a.dataset.year));
