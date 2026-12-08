@@ -2044,7 +2044,11 @@ export function initCyberQuiz() {
             prevRankName: RANKS[missionRank]?.name || '',
             prevRankTitle: getCareerTitle(missionRank, ROLE),
             finalRank: currentRankIndex === RANKS.length - 1,
-            role: ROLE
+            role: ROLE,
+            totalXP: state.xp,  // for the share card (js/cyberquiz-fx.js)
+            overallAccuracy: state.answered > 0
+                ? Math.round((state.correct / state.answered) * 100)
+                : 0
         });
 
         // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
