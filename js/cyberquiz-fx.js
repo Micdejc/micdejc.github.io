@@ -1517,7 +1517,8 @@
        LinkedIn, X, Facebook or WhatsApp and a ready-made message.
        ========================================================= */
 
-    const SHARE_URL = "https://micdejc.github.io/#cyberquizzy";
+    //const SHARE_URL = "https://micdejc.github.io/#cyberquizzy";
+    const SHARE_URL = "https://micdejc.github.io/cyberquizzy.html";
     const SHARE_CREATOR = "Michael Tchuindjang";
     const SHARE_TAG = "#CyberQuizzyChallenge";
 
