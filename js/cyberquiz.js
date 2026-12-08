@@ -1522,6 +1522,7 @@ export function initCyberQuiz() {
                    </svg>`
                 : 'Next <span class="pagination-arrow pagination-arrow-right" aria-hidden="true"></span>';
 
+        /*
         $('hint-button').disabled = state.credits < 1;
 
         $('hint-button').textContent =
@@ -1529,6 +1530,22 @@ export function initCyberQuiz() {
 
         $('hint-message').textContent =
             state.credits > 0
+                ? 'Spend 1 credit to reveal a clue or remove two incorrect options.'
+                : 'No hint credits left. Earn more by completing missions.';
+        */
+       
+        // No hints for true or false questions: removing two options would leave only the answer.
+        const isTrueFalse = question.type === 'true-false';
+
+        $('hint-button').disabled = isTrueFalse || state.credits < 1;
+
+        $('hint-button').textContent = isTrueFalse
+            ? 'No hint'
+            : 'Use hint · 1 credit';
+
+        $('hint-message').textContent = isTrueFalse
+            ? 'Hints are not available for true or false questions.'
+            : state.credits > 0
                 ? 'Spend 1 credit to reveal a clue or remove two incorrect options.'
                 : 'No hint credits left. Earn more by completing missions.';
 
@@ -1842,25 +1859,51 @@ export function initCyberQuiz() {
         }
     
         const question = mission[index];
+       
+        // Hints are disabled for true or false questions.
+        if (question.type === 'true-false') return;
+       
         const answerButtons = [
             ...$('answers').querySelectorAll('button')
         ];
-    
+
+        /*
         const wrongAnswers = answerButtons
             .map((button, i) => ({ button, index: i }))
             .filter(item => item.index !== question.correct);
+        */
+       
+        // Correct options as a list: one number for single-answer questions,
+        // several for multiple-select questions.
+        const correctOptions = Array.isArray(question.correct)
+            ? question.correct
+            : [question.correct];
+
+        // Only wrong options can be eliminated, never a correct one.
+        const wrongAnswers = answerButtons
+            .map(button => ({ button, index: Number(button.dataset.option) }))
+            .filter(item => !correctOptions.includes(item.index));
     
         if (wrongAnswers.length === 0) {
             toast('No options available to eliminate.');
             return;
         }
-    
+       
+        /*
         shuffle(wrongAnswers)
             .slice(0, 2)
             .forEach(({ button }) => {
                 button.classList.add('eliminated');
                 button.disabled = true;
             });
+        */
+
+        const removed = shuffle(wrongAnswers).slice(0, 2);
+
+        removed.forEach(({ button }) => {
+            button.classList.add('eliminated');
+            button.disabled = true;
+        });
     
         state.credits--;
         hintUsed = true;
@@ -1868,9 +1911,15 @@ export function initCyberQuiz() {
     
         $('hint-button').disabled = true;
         $('hint-button').textContent = 'Hint used';
-    
+
+        /*
         $('hint-message').textContent =
             `${question.hint} Two options have been eliminated.`;
+        */
+
+        $('hint-message').textContent = removed.length === 1
+            ? `${question.hint} One incorrect option has been eliminated.`
+            : `${question.hint} Two incorrect options have been eliminated.`;
     
         saveState();
         updateUI();
