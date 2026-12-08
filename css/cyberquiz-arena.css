@@ -3420,3 +3420,188 @@ body.cq-overlay-up .holiday-notification {
 @media (prefers-reduced-motion: reduce) {
     .cyberquiz-modal .cq-daily-pip.is-today { animation: none; }
 }
+
+/* =========================================================
+   21. SHARE YOUR ACHIEVEMENT
+   ========================================================= */
+
+/* Result screen button (above "Continue journey") */
+.cyberquiz-modal .cyberquiz-root .cq-share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    margin: 0 0 10px;
+    border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s var(--cq-ease), background 0.25s;
+}
+
+.cyberquiz-modal .cyberquiz-root .cq-share-btn:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* Rank-up: Claim rank + Share side by side */
+.cyberquiz-modal .cq-rankup-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cyberquiz-modal .cq-rankup-actions .cq-primary {
+    flex: 1 1 auto;
+}
+
+.cyberquiz-modal .cq-rankup .cq-share-inline {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0 18px;
+    border: 1px solid color-mix(in srgb, var(--rc, var(--primary)) 60%, transparent);
+    background: color-mix(in srgb, var(--rc, var(--primary)) 14%, transparent);
+    color: var(--text);
+    box-shadow: none;
+}
+
+/* Share window */
+.cyberquiz-modal .cq-share {
+    position: relative;
+    width: min(660px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
+    border-radius: 24px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 40px 100px -30px var(--cq-glow);
+    cursor: default;
+    animation: cqaRise 0.4s var(--cq-ease) both;
+}
+
+.cyberquiz-modal .cq-share h3 {
+    margin: 6px 0 14px;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.cyberquiz-modal .cq-share-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cyberquiz-modal .cq-share-preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1200 / 630;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #060a14;
+    color: #9fb3c8;
+    font-size: 0.9rem;
+}
+
+.cyberquiz-modal .cq-share-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cyberquiz-modal .cq-share-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cyberquiz-modal .cq-share-text {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--primary) 4%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.cyberquiz-modal .cq-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cyberquiz-modal .cq-share-actions button {
+    flex: 1 1 150px;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cyberquiz-modal .cq-share-actions button[hidden] {
+    display: none;
+}
+
+.cyberquiz-modal .cq-share-actions .cq-share-main {
+    border: 0;
+    background: var(--cq-grad);
+    color: var(--cq-primary-contrast);
+}
+
+.cyberquiz-modal .cq-share-networks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cyberquiz-modal .cq-share-networks a {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cyberquiz-modal .cq-share-networks a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cyberquiz-modal .cq-share-tip {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
