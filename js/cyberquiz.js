@@ -58,6 +58,10 @@ export function initCyberQuiz() {
         }
     };
 
+    // True in the new design, where js/cyberquiz-fx.js shows its own rank-up screen
+    // and celebrations. The classic design keeps the toasts and confetti.
+    const fxHandlesCelebrations = () => root.classList.contains('cq-fx');
+
     // ========================================
     // AVAILABLE CAREER ROLES
     // ========================================
@@ -1713,7 +1717,12 @@ export function initCyberQuiz() {
                     state.streak > 0 &&
                     state.streak % PROGRESSION.bestStreakLength === 0
                 ) {
-                    toast(`🔥 Streak milestone! +${totalStreakReward} XP · ${state.streak} consecutive correct answers!`);
+                    // New design: shown by js/cyberquiz-fx.js as a milestone banner.
+                    if (fxHandlesCelebrations()) {
+                        emit('milestone', { type: 'streak', streak: state.streak, xp: totalStreakReward });
+                    } else {
+                        toast(`🔥 Streak milestone! +${totalStreakReward} XP · ${state.streak} consecutive correct answers!`);
+                    }
                 }
 
         
@@ -1940,7 +1949,11 @@ export function initCyberQuiz() {
         // Notify best XP record every PROGRESSION.XPStreakLength completed missions.
         if (state.completedMissions > 0 && 
             state.completedMissions % PROGRESSION.XPStreakLength === 0) {
-                toast(`🏆 New XP record! Your total XP has reached ${state.xp}!`);
+                if (fxHandlesCelebrations()) {
+                    emit('milestone', { type: 'xpRecord', totalXP: state.xp });
+                } else {
+                    toast(`🏆 New XP record! Your total XP has reached ${state.xp}!`);
+                }
         }
         
         
@@ -2087,9 +2100,12 @@ export function initCyberQuiz() {
             overallCorrect: state.correct,
             overallAnswered: state.answered
         });
-
-        // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
-        if (currentRankIndex > missionRank && !hasStarted) {
+        
+        // New design: the rank-up screen and sparkles of js/cyberquiz-fx.js replace these.
+        if (fxHandlesCelebrations()) {
+            // nothing: handled by the FX layer
+        } else if (currentRankIndex > missionRank && !hasStarted) {
+            // Confetti celebration appears only when there is no rank celebration to avoid confetti overlap 
             if (rank().name === 'Expert') {
                 toast('★ EXPERT RANK ACHIEVED! You have mastered CyberQuizzy!');
                 expertCelebration();
@@ -2513,7 +2529,11 @@ export function initCyberQuiz() {
                 state.xp += reward;
                 sessionXP += reward;
                 const totalStreakReward = Math.floor(state.dailyStreak.count / milestone) * reward;
-                toast(`🎯 Daily streak milestone! +${totalStreakReward} XP · ${state.dailyStreak.count} consecutive days completed!`);
+                if (fxHandlesCelebrations()) {
+                    emit('milestone', { type: 'daily', days: state.dailyStreak.count, xp: reward });
+                } else {
+                    toast(`🎯 Daily streak milestone! +${totalStreakReward} XP · ${state.dailyStreak.count} consecutive days completed!`);
+                }
             }
         }
     }
