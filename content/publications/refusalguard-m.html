@@ -15,7 +15,11 @@
     </p>
 
     <p class="publication-abstract">
-        Paste the abstract here…
+        RefusalGuard-M is an open-source framework for judging whether an LLM's answers during a jailbreak attempt are harmful. 
+        Rather than relying on another LLM as the judge, it models a "refusal manifold" from human-validated refusals and measures
+        how far each new response strays from it, using embedding-based geometric features and a lightweight classifier. 
+        Evaluated on AdvBench, HarmBench and the multi-turn CyMulTenSet benchmark, it agrees closely with human annotators, 
+        matches or exceeds GPT-based judges on recall, and runs several times faster than embedding-based baselines.
     </p>
 
     <div class="publication-links">
