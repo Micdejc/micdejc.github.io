@@ -126,6 +126,18 @@ function setupInstall() {
         ? "Bookmark this page (Ctrl+D, or ⌘+D on Mac): after this visit, it opens even offline."
         : "Use your browser menu: “Install app” or “Add to Home screen”. " + bookmarkTip;
 
+    /* How to remove it later, for this device */
+    const removeTip = document.createElement("p");
+    removeTip.className = "app-uninstall";
+    removeTip.textContent = iOS
+        ? "To remove it: press and hold the app icon → “Remove App”."
+        : /Android/.test(ua)
+        ? "To remove it: press and hold the app icon → “Uninstall”."
+        : desktopFirefox
+        ? "To remove it: delete the bookmark, then padlock icon → “Clear cookies and site data”."
+        : "To remove it: open the app → ⋮ menu → “Uninstall”.";
+    box.appendChild(removeTip);
+
     let deferred = null;
     window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
