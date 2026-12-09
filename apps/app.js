@@ -108,18 +108,31 @@ function setupInstall() {
 
     const ua = navigator.userAgent;
     const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    
+    const desktopFirefox = /Firefox/.test(ua) && !/Android|Mobile/.test(ua);
+    const bookmarkTip = "Or bookmark this page: after this visit, it opens even offline.";
 
+    /*
     box.hidden = false;
     text.textContent = iOS
         ? "In Safari, tap the Share button, then “Add to Home Screen”."
         : "Use your browser menu: “Install app” or “Add to Home screen”.";
+    */
+
+    box.hidden = false;
+    text.textContent = iOS
+        ? "In Safari, tap the Share button, then “Add to Home Screen”."
+        : desktopFirefox
+        ? "Bookmark this page (Ctrl+D, or ⌘+D on Mac): after this visit, it opens even offline."
+        : "Use your browser menu: “Install app” or “Add to Home screen”. " + bookmarkTip;
 
     let deferred = null;
     window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
         deferred = event;
         button.hidden = false;
-        text.textContent = "Add this app to your home screen. It works offline.";
+        //text.textContent = "Add this app to your home screen. It works offline.";
+        text.textContent = "Add this app to your home screen. It works offline. " + bookmarkTip;
     });
 
     button.addEventListener("click", async () => {
