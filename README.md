@@ -12,6 +12,17 @@ The website is hosted as a static GitHub Pages site and follows a modular struct
 micdejc.github.io/
 │
 ├── index.html
+├── cyberquizzy.html            CyberQuizzy landing page (link previews, opens the game)
+├── manifest.json               (NEW) app details for the "Entire website" offline option
+├── sw.js                       (NEW) saves the entire website offline, only if a visitor chooses it
+│
+├── apps/                       (NEW) offline apps: one module each, the website is not saved
+│   ├── app.js                  shared script: loads one module, opens it, install button, offline status
+│   ├── app.css                 the app's home screen (shown when the module is closed)
+│   ├── app-sw.js               offline worker per app: saves only that app's files
+│   ├── cyberquizzy/            CyberQuizzy app: index.html, manifest.json, icons/
+│   ├── dln/                    DLN app: index.html, manifest.json, icons/
+│   └── calendar/               Holidays & Events app: index.html, manifest.json, icons/
 │
 ├── components/
 │   ├── nav.html
@@ -69,7 +80,8 @@ micdejc.github.io/
 │   ├── cyberquiz-arena.css     (NEW) CyberQuizzy arena theme
 │   ├── overlays-modern.css     (NEW) DLN game & calendar windows
 │   ├── terminal-modern.css     (NEW) modern Terminal Mode
-│   └── search-modern.css       (NEW) search command palette
+│   ├── search-modern.css       (NEW) search command palette
+│   └── offline.css             (NEW) "Offline apps" window
 │
 ├── js/
 │   ├── main.js
@@ -86,16 +98,16 @@ micdejc.github.io/
 │   ├── search.js
 │   ├── modern.js               (NEW) scroll reveal, card spotlight, progress bar
 │   ├── cyberquiz-fx.js         (NEW) CyberQuizzy animations, sounds & shortcuts
-│   └── overlays-fx.js          (NEW) DLN radar, calendar colours, terminal boot & rain, search keys
+│   ├── overlays-fx.js          (NEW) DLN radar, calendar colours, terminal boot & rain, search keys
+│   └── offline.js              (NEW) "Offline apps" window: choose an app or the entire website
 │
 ├── assets/
 │   ├── favicon.png
 │   ├── profile.png
-│   ├── cyberquizzy-icon.png
 │   ├── news/
-│   ├── blogs/
 │   ├── testimonials/
 │   ├── features/
+│   ├── icons/                  (NEW) app icons for the saved entire website ("Michael T.")
 │   └── cyberquiz/
 │       ├── characters/         (NEW) agent portraits (welcome and rank-up; *-2.webp = alternate characters, picked at random)
 │       └── flags/              (NEW) country flags for the character name badges (flag-icons, MIT)
