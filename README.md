@@ -1196,19 +1196,34 @@ Visitors can switch between the modern design and the original (classic) design 
 
 ---
 
-## Offline app (installable)
+## Offline apps (CyberQuizzy, DLN, Holidays & Events)
 
-The website can be installed on a phone or computer and works offline, games included.
+Visitors can install **one module at a time** as an offline app, or choose to save the **entire website**. Nothing is saved unless they choose an option.
 
-- `manifest.json`: app name, icons (`assets/icons/`), colours, and a CyberQuizzy shortcut.
-- `sw.js`: the service worker. On the first visit it saves the site's pages, components, CSS, JS, CyberQuizzy question bank, characters and flags (`PRECACHE`). Pages load the latest version when online and the saved copy when offline. Other files show the saved copy at once and refresh in the background, so updates appear on the next visit. News and blog images are saved the first time they are viewed.
-- `index.html` and `cyberquizzy.html` link the manifest and register `sw.js`.
-
-**Installing:**
-- Android (Chrome): menu → *Install app* / *Add to Home screen*.
+**How visitors get an app:** Extras menu → **Offline apps** (`js/offline.js`, styles in `css/offline.css`). It lists the three apps; *Get the app* opens the app's page, where they install it:
+- Android / desktop Chrome: the **Install app** button on the app page, or the browser menu → *Install app*.
 - iPhone (Safari): Share → *Add to Home Screen*.
 
-**After adding new files,** add them to `PRECACHE` in `sw.js` if they must work offline before first use. **After a large update,** raise `CACHE_VERSION` (v1 → v2) so every device downloads a fresh copy.
+Each app page shows "✓ Ready to use offline" once its files are saved.
+
+**Files:**
+
+```
+apps/
+├── app.js            shared script: loads ONE module, opens it, install button, offline status
+├── app.css           the app's home screen (shown when the module is closed)
+├── app-sw.js         service worker, registered per app with ?app=… and that app's folder as scope;
+│                     saves only that app's files (FILES) and, for the calendar, the holiday libraries
+├── cyberquizzy/      index.html, manifest.json, icons/   (~4.5 MB on the device)
+├── dln/              index.html, manifest.json, icons/   (~0.3 MB)
+└── calendar/         index.html, manifest.json, icons/   (~1 MB with holiday libraries)
+```
+
+- Each app page sets `window.SITE_ROOT = "../../"` so shared scripts find the site's assets (used by `js/cyberquiz-fx.js` for characters and flags).
+- Online, every file comes from the live website, so apps always show your latest version. Offline, saved copies are used.
+- Progress (CyberQuizzy, DLN) and the theme are shared with the website on the same device.
+- **After changing a module's files,** raise `CACHE_VERSION` in `apps/app-sw.js`. **If you change the calendar library versions** in `CALENDAR_CONFIG` (`js/calendar.js`), update `LIBRARIES` in `apps/app-sw.js` too.
+**Entire website:** the last option in the window, *Save for offline*. It registers the root `sw.js`, which saves about 11 MB (pages, components, CSS, JS, CyberQuizzy, profile photo; news and blog photos once viewed) and shows "✓ saved". It also adds `manifest.json` (icons in `assets/icons/`) so the site can be installed as the "Michael T." app. *Remove* deletes it from the device. The choice is remembered in `localStorage` (`websiteOffline`); for visitors who never choose it, `js/offline.js` makes sure no website worker or saved copy is left. The single-module apps keep working on their own, because their workers have a more specific scope (`apps/<app>/`). After a large site update, raise `CACHE_VERSION` in `sw.js`.
 
 ---
 
