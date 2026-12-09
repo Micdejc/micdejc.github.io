@@ -1,16 +1,14 @@
 /* =====================================================================
    OFFLINE SUPPORT (service worker)
    ---------------------------------------------------------------------
-   Saves the website on the visitor's device so it, and its games, work
-   without a connection, and lets phones install it as an app.
+   Used only by the installed app (see the script at the end of
+   index.html): visitors using the website in a browser are not affected.
 
-   - On the first visit, the files listed in PRECACHE are saved.
-   - Pages: the latest version is fetched when online; the saved copy is
-     used offline.
-   - Other files (CSS, JS, images, components, fonts): the saved copy is
-     shown straight away and quietly refreshed in the background, so
-     updates appear on the next visit. Anything not listed below (news
-     and blog images, for example) is saved the first time it is viewed.
+   - When the app is first opened, the files listed in PRECACHE are saved.
+   - Online: every file comes from the live website, exactly as in a
+     browser, and the saved copy is refreshed at the same time.
+   - Offline: the saved copy is used. Anything not listed below (news and
+     blog images, for example) is saved the first time it is viewed.
 
    When you change many files at once, raise CACHE_VERSION (v1 -> v2) to
    make every device download a fresh copy.
@@ -170,8 +168,10 @@ const PRECACHE = [
     "assets/profile.png"
 ];
 
-// Google Fonts are saved too, so the site keeps its fonts offline.
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+// Outside files that are saved too: Google Fonts (the site's fonts) and
+// cdn.jsdelivr.net (the calendar's Islamic, Jewish and Indian holiday libraries).
+// They are saved the first time they are used while online.
+const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil((async () => {
@@ -214,40 +214,22 @@ self.addEventListener("fetch", (event) => {
 
     if (!sameOrigin && !isFont) return;   // analytics, social links etc.: normal network
 
-    // Pages: network first (latest version), saved copy when offline.
-    if (request.mode === "navigate") {
-        event.respondWith((async () => {
-            const cache = await caches.open(CACHE_NAME);
-            try {
-                const response = await fetch(request);
-                if (response.ok) cache.put(request, response.clone());
-                return response;
-            } catch (error) {
-                return (await fromCache(cache, request)) ||
-                       (await cache.match("index.html")) ||
-                       Response.error();
-            }
-        })());
-        return;
-    }
-
-    // Everything else: saved copy at once, refreshed in the background.
+    // Network first: the live file when online (saved copy refreshed),
+    // the saved copy when offline.
     event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
-        const cached = await fromCache(cache, request);
-
-        const refresh = fetch(request)
-            .then(response => {
-                if (response.ok || response.type === "opaque") cache.put(request, response.clone());
-                return response;
-            })
-            .catch(() => null);
-
-        if (cached) {
-            event.waitUntil(refresh);
-            return cached;
+        try {
+            const response = await fetch(request);
+            if (response.ok || response.type === "opaque") cache.put(request, response.clone());
+            return response;
+        } catch (error) {
+            const cached = await fromCache(cache, request);
+            if (cached) return cached;
+            if (request.mode === "navigate") {
+                const home = await cache.match("index.html");
+                if (home) return home;
+            }
+            return Response.error();
         }
-
-        return (await refresh) || Response.error();
     })());
 });
