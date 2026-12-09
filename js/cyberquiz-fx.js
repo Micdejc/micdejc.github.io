@@ -485,9 +485,11 @@
     /* =========================================================
        AGENT WELCOME — character for the chosen career pathway
        ========================================================= */
-
+    // SITE_ROOT is set by the offline apps (apps/…/index.html) so paths work from their folder.
+    const SITE_ROOT = window.SITE_ROOT || "";
     // Each pathway has one or more characters; when there are several, one is picked at random.
-    const CHAR_DIR = "assets/cyberquiz/characters/";
+    //const CHAR_DIR = "assets/cyberquiz/characters/";
+    const CHAR_DIR = SITE_ROOT + "assets/cyberquiz/characters/";
     const AGENT_IMAGES = {
         "generalist":           ["generalist.webp?v=5", "generalist-2.webp?v=5"],   // Security Consultant, Infosec Consultant
         "soc":                  ["soc.webp?v=5"],                                    // SOC Analyst
@@ -526,7 +528,8 @@
 
     // Name and country flag of each character, shown on the welcome screen (Start Journey).
     // Flags: assets/cyberquiz/flags/<code>.svg (from flag-icons, MIT licence).
-    const FLAG_DIR = "assets/cyberquiz/flags/";
+    //const FLAG_DIR = "assets/cyberquiz/flags/";
+    const FLAG_DIR = SITE_ROOT + "assets/cyberquiz/flags/";
     const AGENT_PROFILES = {
         "soc.webp": {
             name: "Felix Mbakira", country: "Cameroon", flag: "cm",
