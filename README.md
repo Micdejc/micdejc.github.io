@@ -1241,6 +1241,15 @@ apps/
 - **After changing a module's files,** raise `CACHE_VERSION` in `apps/app-sw.js`. **If you change the calendar library versions** in `CALENDAR_CONFIG` (`js/calendar.js`), update `LIBRARIES` in `apps/app-sw.js` too.
 **Entire website:** the last option in the window, *Save for offline*. It registers the root `sw.js`, which saves about 11 MB (pages, components, CSS, JS, CyberQuizzy, profile photo; news and blog photos once viewed) and shows "✓ saved". It also adds `manifest.json` (icons in `assets/icons/`) so the site can be installed as the "Michael T." app. *Remove* deletes it from the device. The choice is remembered in `localStorage` (`websiteOffline`); for visitors who never choose it, `js/offline.js` makes sure no website worker or saved copy is left. The single-module apps keep working on their own, because their workers have a more specific scope (`apps/<app>/`). After a large site update, raise `CACHE_VERSION` in `sw.js`.
 
+**How visitors delete an offline app:**
+- **Entire website:** Extras menu → **Offline apps** → *Remove* (deletes the saved website and its worker).
+- **Desktop Chrome / Edge:** open the app → ⋮ menu in its title bar → *Uninstall* (tick *Also clear data* to delete the saved files), or right-click it in `chrome://apps` / `edge://apps` → *Remove*.
+- **Desktop Firefox:** delete the bookmark, or use *Remove tab from taskbar* in the address bar. To delete the saved files: padlock icon in the address bar → *Clear cookies and site data*.
+- **Android (Chrome):** press and hold the app icon → *Uninstall*. To delete the saved files: Chrome → Settings → Site settings → All sites → micdejc.github.io → *Delete*.
+- **iPhone / iPad:** press and hold the app icon → *Remove App* → *Delete from Home Screen* (its saved files go with it). For copies saved in Safari itself: Settings → Apps → Safari → Advanced → Website Data → remove micdejc.github.io.
+
+Removing the icon alone can leave the saved files in the browser; clearing the site's data removes everything, **including CyberQuizzy and DLN progress**, which is shared with the website on that device.
+
 ---
 
 ## Performance
