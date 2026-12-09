@@ -118,6 +118,12 @@ body.app-shell .app-install h2 {
     line-height: 1.5;
 }
 
+.app-install p.app-uninstall {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
 .app-install-btn {
     width: 100%;
     min-height: 44px;
