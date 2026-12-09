@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!--
+        Holidays & Events: standalone offline app (see apps/app.js and apps/app-sw.js).
+        Only this module is saved on the device; the rest of the website is not.
+    -->
+    <title>Holidays & Events</title>
+    <meta name="description" content="Holidays and events calendar by Michael Tchuindjang. Works offline.">
+    <meta name="robots" content="noindex">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Holidays">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Paths in the shared site scripts start from the website root -->
+    <script>window.SITE_ROOT = "../../";</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/calendar.css">
+    <link rel="stylesheet" href="../../css/modern.css">
+    <link rel="stylesheet" href="../../css/overlays-modern.css">
+    <link rel="stylesheet" href="../../apps/app.css">
+</head>
+
+<body class="app-shell" data-app="calendar">
+
+    <!-- Same light / dark / dark-light theme as the website -->
+    <script>
+        (function () {
+            var theme = "light";
+            try { theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+            if (theme === "dark" || theme === "dark-light") document.body.classList.add(theme);
+        })();
+    </script>
+
+    <!-- Reusable SVG Icons -->
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="position: absolute; width: 0; height: 0; overflow: hidden;"
+         aria-hidden="true">
+    
+        <!-- Diagonal arrow ↗ -->
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+            <path d="M7 17 17 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M7 7h10v10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </symbol>
+    
+        <!-- Right arrow → -->
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+            <path d="M5 12h14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="m13 6 6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </symbol>
+    
+    </svg>
+
+    <!-- Home screen of the app: shown when the module is closed -->
+    <main class="app-home">
+        <img class="app-home-icon" src="icons/icon-192.png" alt="" width="96" height="96">
+        <h1>Holidays & Events</h1>
+        <p class="app-home-tagline">Holidays and events from around the world, available offline.</p>
+
+        <button type="button" class="app-open" id="calendarToggle">Open the calendar</button>
+
+        <p class="app-status" id="appStatus" role="status" aria-live="polite"></p>
+
+        <section class="app-install" id="appInstall" hidden>
+            <h2>Install on this device</h2>
+            <p id="appInstallText"></p>
+            <button type="button" class="app-install-btn" id="appInstallButton" hidden>Install app</button>
+        </section>
+
+        <a class="app-site" href="../../" rel="noopener">By Michael Tchuindjang · Visit the website ↗</a>
+    </main>
+
+    <div id="calendarContainer"></div>
+
+    <script src="../../js/calendar.js"></script>
+    <script src="../../js/overlays-fx.js"></script>
+    <script type="module" src="../app.js"></script>
+</body>
+</html>
