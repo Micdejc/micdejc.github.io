@@ -1239,6 +1239,10 @@ Visitors can install **one module at a time** as an offline app, or choose to sa
 **How visitors get an app:** Extras menu → **Offline apps** (`js/offline.js`, styles in `css/offline.css`). It lists the three apps; *Get the app* opens the app's page, where they install it:
 - Android / desktop Chrome: the **Install app** button on the app page, or the browser menu → *Install app*.
 - iPhone (Safari): Share → *Add to Home Screen*.
+- Desktop Firefox (no *Install* button): on Windows, the **Add tab to taskbar** button in the address bar pins the app as its own window.
+- Any desktop browser, without installing: open the app page once while online and **bookmark it** (for example `micdejc.github.io/apps/cyberquizzy/`). The bookmark then opens the app even with no internet.
+
+On desktop, installed apps appear in the Start menu (Windows) or `~/Applications/` (Mac); the saved files are kept in the browser's own storage, not in the Downloads folder. Clearing the browser's data for the site deletes the offline copy; one online visit saves it again.
 
 Each app page shows "✓ Ready to use offline" once its files are saved.
 
