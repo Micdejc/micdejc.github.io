@@ -1196,6 +1196,22 @@ Visitors can switch between the modern design and the original (classic) design 
 
 ---
 
+## Offline app (installable)
+
+The website can be installed on a phone or computer and works offline, games included.
+
+- `manifest.json`: app name, icons (`assets/icons/`), colours, and a CyberQuizzy shortcut.
+- `sw.js`: the service worker. On the first visit it saves the site's pages, components, CSS, JS, CyberQuizzy question bank, characters and flags (`PRECACHE`). Pages load the latest version when online and the saved copy when offline. Other files show the saved copy at once and refresh in the background, so updates appear on the next visit. News and blog images are saved the first time they are viewed.
+- `index.html` and `cyberquizzy.html` link the manifest and register `sw.js`.
+
+**Installing:**
+- Android (Chrome): menu → *Install app* / *Add to Home screen*.
+- iPhone (Safari): Share → *Add to Home Screen*.
+
+**After adding new files,** add them to `PRECACHE` in `sw.js` if they must work offline before first use. **After a large update,** raise `CACHE_VERSION` (v1 → v2) so every device downloads a fresh copy.
+
+---
+
 ## Performance
 
 The design is optimised to remain as lightweight as the original theme while loading faster.
