@@ -1,21 +1,21 @@
 /* =====================================================================
-   OFFLINE SUPPORT (service worker)
+   ENTIRE WEBSITE OFFLINE (service worker, root scope)
    ---------------------------------------------------------------------
-   Used only by the installed app (see the script at the end of
-   index.html): visitors using the website in a browser are not affected.
+   Registered ONLY when a visitor chooses "Entire website" in the
+   Offline apps window (js/offline.js). Visitors who don't are not
+   affected. The single-module apps in apps/ have their own workers.
 
-   - When the app is first opened, the files listed in PRECACHE are saved.
-   - Online: every file comes from the live website, exactly as in a
-     browser, and the saved copy is refreshed at the same time.
-   - Offline: the saved copy is used. Anything not listed below (news and
-     blog images, for example) is saved the first time it is viewed.
+   - When switched on, the files in PRECACHE are saved.
+   - Online: every file comes from the live website (saved copy refreshed).
+   - Offline: saved copies are used. Files not listed (news and blog
+     images, for example) are saved the first time they are viewed.
 
-   When you change many files at once, raise CACHE_VERSION (v1 -> v2) to
-   make every device download a fresh copy.
+   After a large update, raise CACHE_VERSION (v1 -> v2).
    ===================================================================== */
 
 const CACHE_VERSION = "v1";
 const CACHE_NAME = `micdejc-site-${CACHE_VERSION}`;
+const READY = new URL("__website-offline-ready", self.registration.scope).href;
 
 const PRECACHE = [
     "./",
@@ -105,6 +105,7 @@ const PRECACHE = [
     "css/features-modal.css",
     "css/game.css",
     "css/modern.css",
+    "css/offline.css",
     "css/overlays-modern.css",
     "css/search-modern.css",
     "css/search.css",
@@ -123,6 +124,7 @@ const PRECACHE = [
     "js/game.js",
     "js/main.js",
     "js/modern.js",
+    "js/offline.js",
     "js/overlays-fx.js",
     "js/questions.js",
     "js/search.js",
@@ -168,23 +170,23 @@ const PRECACHE = [
     "assets/profile.png"
 ];
 
-// Outside files that are saved too: Google Fonts (the site's fonts) and
-// cdn.jsdelivr.net (the calendar's Islamic, Jewish and Indian holiday libraries).
-// They are saved the first time they are used while online.
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
+// Outside files the site uses: Google Fonts and the calendar's holiday libraries.
+const OUTSIDE_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE_NAME);
-        // One file at a time, so a single missing file does not stop the rest.
-        await Promise.all(PRECACHE.map(async (url) => {
+        let missing = 0;
+        await Promise.all(PRECACHE.map(async (path) => {
             try {
-                const response = await fetch(url, { cache: "reload" });
-                if (response.ok) await cache.put(url, response);
+                const response = await fetch(path, { cache: "reload" });
+                if (response.ok) await cache.put(path, response);
+                else missing++;
             } catch (error) {
-                /* skipped: it will be saved when first used */
+                missing++;
             }
         }));
+        if (!missing) await cache.put(READY, new Response("ok"));
         await self.skipWaiting();
     })());
 });
@@ -193,14 +195,15 @@ self.addEventListener("activate", (event) => {
     event.waitUntil((async () => {
         const names = await caches.keys();
         await Promise.all(names
-            .filter(name => name.startsWith("micdejc-site-") && name !== CACHE_NAME)
-            .map(name => caches.delete(name)));
+            // older versions of this cache, and the retired "choose what to save" data
+            .filter(n => (n.startsWith("micdejc-site-") && n !== CACHE_NAME) || n.startsWith("micdejc-offline-"))
+            .map(n => caches.delete(n)));
         await self.clients.claim();
     })());
 });
 
-// Saved copy for a request; files with ?v= numbers also match their saved copy without it.
-async function fromCache(cache, request) {
+async function fromCache(request) {
+    const cache = await caches.open(CACHE_NAME);
     return (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
 }
 
@@ -210,23 +213,22 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(request.url);
     const sameOrigin = url.origin === self.location.origin;
-    const isFont = FONT_HOSTS.includes(url.hostname);
+    if (!sameOrigin && !OUTSIDE_HOSTS.includes(url.hostname)) return;
+    if (url.href === READY) return;
 
-    if (!sameOrigin && !isFont) return;   // analytics, social links etc.: normal network
-
-    // Network first: the live file when online (saved copy refreshed),
-    // the saved copy when offline.
     event.respondWith((async () => {
-        const cache = await caches.open(CACHE_NAME);
         try {
             const response = await fetch(request);
-            if (response.ok || response.type === "opaque") cache.put(request, response.clone());
+            if (response.ok || response.type === "opaque") {
+                const cache = await caches.open(CACHE_NAME);
+                cache.put(request, response.clone());
+            }
             return response;
         } catch (error) {
-            const cached = await fromCache(cache, request);
+            const cached = await fromCache(request);
             if (cached) return cached;
             if (request.mode === "navigate") {
-                const home = await cache.match("index.html");
+                const home = await fromCache(new Request(new URL("index.html", self.registration.scope).href));
                 if (home) return home;
             }
             return Response.error();
